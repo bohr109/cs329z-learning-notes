@@ -77,7 +77,19 @@ One important distinction is [who chooses the steps](../concepts/workflows-vs-ag
 
 The lecture groups agent engineering into [system design, data, and evaluation](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=55). System design asks which components and control points the task needs. Data includes the examples, demonstrations, and context that shape what the system can do. Evaluation asks whether it succeeds under realistic conditions. Improving one layer does not automatically solve problems in the others.
 
-The [closing slides](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=61) preview difficulties that recur throughout the course. Errors can compound over multiple steps; long tasks can accumulate distracting context; training signals can be sparse or expensive; and a completed task can still involve unsafe behavior. Reliability includes consistency across runs, robustness to small changes, and failures that people can understand and recover from. Evaluation therefore needs to examine more than a polished final response. It should also ask what evidence and actions led to that response.
+The [challenge map](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=61) names five recurring difficulties:
+
+| Challenge | Question to ask |
+| --- | --- |
+| Reliability | Do errors compound across steps, and can the system recover? |
+| Training | How can an agent learn when rewards are sparse and rollouts are long and expensive? |
+| Long-horizon work | How does it keep relevant context from being buried or drifting over time? |
+| Safety | Can it finish the task without crossing a boundary it should respect? |
+| Evaluation | What should we measure, and how do we test it? |
+
+The lecture then separates **reliability** from the act of **evaluating** it. Reliability includes [consistency across runs, robustness to small perturbations, and predictable failure modes](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=62). A capable agent may still be unreliable on these dimensions; the [capability-reliability dashboard](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=63) makes that gap visible. A single successful run cannot establish that the system will behave similarly next time or fail in a legible, recoverable way.
+
+The safety examples widen the lens further. [Task completion and safety compliance](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=64) can diverge. An agent may act before [asking for missing user preferences](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=65), be diverted by [adversarial pop-ups](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=66), or reveal information that is inappropriate for a [particular recipient](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=67). The lecture also points to [sycophancy and reward tampering](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=68) and [multi-agent collusion](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=69). These examples motivate evaluations that inspect the evidence, intermediate actions, and respected boundaries, alongside the final result.
 
 ## Connection to practice
 
