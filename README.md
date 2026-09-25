@@ -4,7 +4,7 @@ Unofficial notes on [Stanford CS 329Z: Engineering AI Agents](https://cs329z.sta
 
 ## Start here
 
-- **Follow the course:** Read [Lecture 1: Introduction to agentic systems](lectures/01-introduction-to-agentic-systems.md), a five-minute guide to the history, agent loop, compound systems, and engineering challenges.
+- **Follow the course:** Read [Lecture 1: Introduction to agentic systems](lectures/01-introduction-to-agentic-systems.md), an overview of the history, agent loop, reasoning, memory, compound systems, and engineering challenges.
 - **Look up a question:** Use the [notes index](INDEX.md) to jump to a lecture section, concept, or field note.
 - **Study with an assistant:** Follow [Learn with an AI assistant](LEARN_WITH_AGENT.md) for a guided session with examples, questions, and source citations.
 

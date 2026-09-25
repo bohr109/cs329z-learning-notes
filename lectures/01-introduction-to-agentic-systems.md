@@ -47,6 +47,20 @@ The lecture contrasts [reasoning without acting](https://cs329z.stanford.edu/sta
 
 In the slides' Apple Remote question, reasoning alone gives an incorrect answer. The ReAct trace searches for the software the remote originally controlled, follows a search result to the right entry, and answers **keyboard function keys**. The [comparison slide](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=37) notes that hallucination is a serious issue for CoT and that ReAct can help mitigate it. The next slide introduces **self-consistency**: sample multiple CoT reasoning paths and aggregate their final answers. That can improve an answer without adding the external observations that distinguish ReAct.
 
+## Agent memory
+
+The [memory slides](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=45) start with a practical limit: an agent cannot keep every past event in its context window, and even a very large context may make relevant events hard to find or use. Memory therefore needs both a way to **store** information and a way to **retrieve** it when useful.
+
+The lecture [groups memory by what it contains](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=46):
+
+| Type | What it stores | Write and read pattern shown in the slides |
+| --- | --- | --- |
+| [Episodic](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=47) | Experiences and events | Append events; retrieve using heuristic scores. |
+| [Semantic](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=48) | Knowledge distilled from events | Use model reasoning to write knowledge; retrieve it later. |
+| [Procedural](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=49) | Reusable skills | Store code-based skills; retrieve using embeddings. |
+
+**Connection to practice:** The runbook-like skills in my [alert investigation system](../field-notes/alert-investigation.md) resemble procedural memory in the sense that they preserve reusable know-how. My system selects the right skill through a known alert-to-skill mapping in code, rather than the embedding retrieval shown in the lecture's example. The memory *content* and the retrieval *method* are separate design choices.
+
 ## Compound systems and control
 
 The [compound-system portion](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=56) shows several ways to give a model capabilities beyond what is stored in its weights. Retrieval-augmented generation (RAG) finds relevant external material and places it in the context for an answer. Tool calling lets the model request a defined operation and use the returned result. MCP is introduced as one way to connect systems and tools. The lecture previews these mechanisms; their design details come later in the course.
