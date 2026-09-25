@@ -12,6 +12,20 @@ When a task has a known route and repeatable checks, code can carry out those de
 
 For example, an incident system can route an alert to a runbook in code, execute prescribed checks, and use a model to explain the results. If the model proposes a system-changing action, a separate approval step can decide whether it proceeds. See the [alert investigation field note](../field-notes/alert-investigation.md) for one implementation.
 
+This diagram illustrates that hybrid arrangement; it is an interpretation of the course distinction, not a reproduction of the slide:
+
+```mermaid
+flowchart TD
+  I["Alert"] --> C["Code: select skill"]
+  C --> Q["Code: run prescribed checks"]
+  Q --> M["Model: interpret evidence"]
+  M --> D{"System change?"}
+  D -->|yes| H["Human approval"]
+  H -->|approved| X["Execute action"]
+  H -->|declined| R["Report findings"]
+  D -->|no| R["Report findings"]
+```
+
 ## Check your understanding
 
 For a system you know, list three decisions it makes. Which are fixed in code, and which depend on the model's judgment? What would happen if you moved one decision across that boundary?

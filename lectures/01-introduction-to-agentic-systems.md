@@ -22,6 +22,18 @@ The [agent diagram](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page
 - **Tools:** Let the system retrieve information, calculate, run code, or interact with other software.
 - **Environment:** The external system whose state the agent observes and may affect.
 
+This is one way to picture the loop described in the [agent diagram](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=29):
+
+```mermaid
+flowchart LR
+  E["Environment"] -->|observation| C["Context and memory"]
+  C --> M["Model: reason and decide"]
+  M -->|tool call| T["Tool"]
+  T -->|action| E
+  T -->|result| C
+  M -->|finish| R["Response"]
+```
+
 The loop is **observe -> decide -> act -> observe again**. In the [ReAct example](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=36), a search result changes what the system looks for next. That illustrates why a tool call is more than an add-on to a final answer: its result can correct an assumption and redirect the investigation. A useful question for any design is which observations the model will receive, and which actions it is allowed to take in response.
 
 ## Compound systems and control
