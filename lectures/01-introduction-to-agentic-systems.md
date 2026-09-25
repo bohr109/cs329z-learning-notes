@@ -69,13 +69,19 @@ The lecture uses [Toolformer](https://cs329z.stanford.edu/static/slides/lecture0
 
 ## Compound systems and control
 
-The [compound-system portion](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=56) shows several ways to give a model capabilities beyond what is stored in its weights. Retrieval-augmented generation (RAG) finds relevant external material and places it in the context for an answer. Tool calling lets the model request a defined operation and use the returned result. MCP is introduced as one way to connect systems and tools. The lecture previews these mechanisms; their design details come later in the course.
+The lecture frames agent engineering through [three layers](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=55): the **system** (architecture and control), the **data** (examples, demonstrations, and context), and the **evals** (tests and metrics). A [compound AI system](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=56) combines an LLM with other components. Improving the model alone does not settle how those components should work together.
 
 One important distinction is [who chooses the steps](../concepts/workflows-vs-agents.md). In a workflow, code determines the procedure. In an agent, the model has more responsibility for deciding what to do next. The same application can fix some choices in code and leave others to the model. This makes the amount of model autonomy a design choice that can be examined, rather than a label applied to the whole product.
 
-## Challenges previewed by the course
+The next slides introduce three ways to extend what a model can do on its own:
 
-The lecture groups agent engineering into [system design, data, and evaluation](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=55). System design asks which components and control points the task needs. Data includes the examples, demonstrations, and context that shape what the system can do. Evaluation asks whether it succeeds under realistic conditions. Improving one layer does not automatically solve problems in the others.
+- **RAG:** [Retrieve -> augment -> generate](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=57). Find relevant material in an external collection, add it to the question's context, then generate an answer using that material.
+- **Tool calls:** [Select -> supply arguments -> validate -> execute](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=58). A caller selects from available tool schemas and fills typed arguments; the call is checked before sandboxed execution, and its result returns to the context. The slide's `read_file` example makes each step concrete.
+- **MCP:** The [Model Context Protocol diagram](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=59) shows a standardized connection between AI applications and external data sources or tools, with data flowing in both directions.
+
+These mechanisms answer different questions: how to bring in information, how to request an operation, and how applications connect to external systems. None by itself determines whether code or the model chooses the overall sequence. The lecture previews them here; their implementation details come later.
+
+## Challenges previewed by the course
 
 The [challenge map](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=61) names five recurring difficulties:
 
