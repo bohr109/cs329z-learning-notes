@@ -36,6 +36,17 @@ flowchart LR
 
 The loop is **observe -> decide -> act -> observe again**. In the [ReAct example](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=36), a search result changes what the system looks for next. That illustrates why a tool call is more than an add-on to a final answer: its result can correct an assumption and redirect the investigation. A useful question for any design is which observations the model will receive, and which actions it is allowed to take in response.
 
+### ReAct compared with chain-of-thought
+
+The lecture contrasts [reasoning without acting](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=35) with [ReAct (Reason + Act)](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=36):
+
+| Approach | How it reaches an answer | Main limitation or benefit |
+| --- | --- | --- |
+| Chain-of-thought (CoT) | Generates intermediate reasoning before answering, using the information already in its context. | A plausible reasoning path can still rest on a mistaken fact. |
+| ReAct | Alternates reasoning, tool actions, and observations; later steps can use newly retrieved evidence. | Can check and revise assumptions, though its answer still depends on the quality of its searches and interpretation. |
+
+In the slides' Apple Remote question, reasoning alone gives an incorrect answer. The ReAct trace searches for the software the remote originally controlled, follows a search result to the right entry, and answers **keyboard function keys**. The [comparison slide](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=37) notes that hallucination is a serious issue for CoT and that ReAct can help mitigate it. The next slide introduces **self-consistency**: sample multiple CoT reasoning paths and aggregate their final answers. That can improve an answer without adding the external observations that distinguish ReAct.
+
 ## Compound systems and control
 
 The [compound-system portion](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=56) shows several ways to give a model capabilities beyond what is stored in its weights. Retrieval-augmented generation (RAG) finds relevant external material and places it in the context for an answer. Tool calling lets the model request a defined operation and use the returned result. MCP is introduced as one way to connect systems and tools. The lecture previews these mechanisms; their design details come later in the course.
