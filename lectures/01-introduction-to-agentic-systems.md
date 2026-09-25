@@ -14,7 +14,7 @@ This history is useful because it keeps the focus on **interaction**. A model ge
 
 ## The agent loop and its components
 
-The [agent diagram](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=29) separates several jobs that are easy to blur together:
+The [agent diagram](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=30) separates several jobs that are easy to blur together:
 
 - **Model:** Produces the next response or action from the context it receives.
 - **Reasoning and planning:** Helps the system work through a choice before acting or decide what to do after new evidence appears.
@@ -22,16 +22,16 @@ The [agent diagram](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page
 - **Tools:** Let the system retrieve information, calculate, run code, or interact with other software.
 - **Environment:** The external system whose state the agent observes and may affect.
 
-This is one way to picture the loop described in the [agent diagram](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=29):
+This is a simplified view of the relationships in the [slide 30 diagram](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=30):
 
 ```mermaid
-flowchart LR
-  E["Environment"] -->|observation| C["Context and memory"]
-  C --> M["Model: reason and decide"]
-  M -->|tool call| T["Tool"]
-  T -->|action| E
-  T -->|result| C
-  M -->|finish| R["Response"]
+flowchart TD
+  P["Planning and reasoning"] --> L["LLM core"]
+  M["Memory"] --> L
+  E["Environment"] -->|observe| L
+  L --> T["Tools"]
+  T --> A["Agent actions: tool calls, interactions, responses"]
+  A -->|act| E
 ```
 
 The loop is **observe -> decide -> act -> observe again**. In the [ReAct example](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=36), a search result changes what the system looks for next. That illustrates why a tool call is more than an add-on to a final answer: its result can correct an assumption and redirect the investigation. A useful question for any design is which observations the model will receive, and which actions it is allowed to take in response.
