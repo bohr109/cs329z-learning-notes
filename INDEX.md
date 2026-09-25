@@ -35,7 +35,7 @@ These notes are organized around questions, with lectures providing a path throu
 
 - **Concept:** [Workflows versus agents](concepts/workflows-vs-agents.md) explains where decisions live in a compound system.
 - **Personal experience:** [Alert investigation with a bounded agent](field-notes/alert-investigation.md) covers runbooks, known query values, human approval, and a proposed evaluation loop.
-- **Personal experience and proposed design:** [PDF extraction: choosing the next verification step](field-notes/pdf-document-extraction.md) connects OCR, abbreviations, event descriptions, and images to a proposed verification loop.
+- **Personal experience and design reflections:** [PDF extraction: choosing the next verification step](field-notes/pdf-document-extraction.md) uses a fictional report and simplified verification loop to explore decisions involving OCR, abbreviations, events, and images.
 
 ## Learn with an assistant
 

@@ -26,7 +26,7 @@ flowchart TD
   D -->|no| R["Report findings"]
 ```
 
-The [PDF extraction field note](../field-notes/pdf-document-extraction.md) explores another decision boundary: when extracted information is uncertain, should code prescribe the next check or should the model choose it from the evidence? It connects an implemented extraction workflow to a proposed verification loop.
+The [PDF extraction field note](../field-notes/pdf-document-extraction.md) explores another decision boundary: when extracted information is uncertain, should code prescribe the next check or should the model choose it from the evidence? It draws on implementation experience and uses a simplified teaching example to explain how code and the model can share verification decisions.
 
 ## Check your understanding
 
