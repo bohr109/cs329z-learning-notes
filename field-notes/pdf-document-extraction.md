@@ -33,7 +33,7 @@ Another OCR pass may clarify letters; understanding their meaning may require a 
 
 ## Proposed next step
 
-The following loop is a proposed extension, with benefits still to evaluate. The model selects checks; code controls permitted tools, execution limits, validation, and archiving. Reviewers can inspect original values, candidates, sources, and action records.
+Drawing on my PDF extraction experience, I propose this loop to illustrate how a model can choose the next check from the available evidence, while code controls permitted tools, execution limits, validation, and archiving. Reviewers can inspect original values, candidates, sources, and action records.
 
 ```mermaid
 %%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
@@ -53,7 +53,7 @@ flowchart TD
 
 OCR retries should actually process the image again. Stop when limits are reached or repeated actions add no evidence. Preserve human corrections and unresolved values; archiving does not certify correctness.
 
-I would compare this loop with fixed checks on the same fictional reports, using independently checked answers. The measures would include correctness, mistaken automatic acceptance, human review effort, time, and cost. Model confidence or successful tool calls alone cannot establish correctness.
+A next step would be to implement this loop and compare it with fixed checks on the same fictional reports, using independently checked answers. The measures would include correctness, mistaken automatic acceptance, human review effort, time, and cost. Model confidence or successful tool calls alone cannot establish correctness.
 
 ## Questions to explore
 
