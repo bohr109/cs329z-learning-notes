@@ -1,19 +1,34 @@
 # Notes index
 
-These notes are organized around questions, with lectures providing a path through the course. Start with a lecture, then follow its links when you want more detail.
+These notes are organized around questions, with lectures providing a path through the course. Start with a lecture to follow the class, or use the question map to find one idea. The [official CS 329Z site](https://cs329z.stanford.edu/) remains the source for slides and schedule updates.
 
 ## Lectures
 
-- [Lecture 1: Introduction to agentic systems](lectures/01-introduction-to-agentic-systems.md) - the course map, agent components, compound systems, and engineering challenges.
+- [Lecture 1: Introduction to agentic systems](lectures/01-introduction-to-agentic-systems.md) - a five-minute overview of the course landscape.
 
-## Concepts
+### Lecture 1 sections
 
-- [Workflows versus agents](concepts/workflows-vs-agents.md) - who chooses the next step, and how a system can combine fixed procedures with model judgment.
+- [From agents to LLM agents](lectures/01-introduction-to-agentic-systems.md#from-agents-to-llm-agents)
+- [The agent loop and its components](lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components)
+- [Compound systems and control](lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control)
+- [Challenges previewed by the course](lectures/01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course)
+- [Questions to carry forward](lectures/01-introduction-to-agentic-systems.md#questions-to-carry-forward)
 
-## Field notes
+## Find an answer
 
-- [Alert investigation with a bounded agent](field-notes/alert-investigation.md) - routing, runbooks, human approval, and a proposed feedback-to-evaluation loop.
+| Question | Start here |
+| --- | --- |
+| What is an agent loop, and what are its parts? | [Lecture 1: The agent loop](lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components) |
+| When should code choose the steps, and when should the model? | [Workflows versus agents](concepts/workflows-vs-agents.md) |
+| How do retrieval and tools extend a model? | [Lecture 1: Compound systems](lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control) |
+| What can go wrong even when an agent completes a task? | [Lecture 1: Engineering challenges](lectures/01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course) |
+| How do these choices appear in an operational system? | [Alert investigation field note](field-notes/alert-investigation.md) |
 
-## Learning path
+## Concepts and field notes
 
-Use [Learn with an AI assistant](LEARN_WITH_AGENT.md) to study a page through questions, examples, and checks for understanding. The [official CS 329Z site](https://cs329z.stanford.edu/) remains the source for course materials and schedule updates.
+- **Concept:** [Workflows versus agents](concepts/workflows-vs-agents.md) explains where decisions live in a compound system.
+- **Personal experience:** [Alert investigation with a bounded agent](field-notes/alert-investigation.md) covers runbooks, known query values, human approval, and a proposed evaluation loop.
+
+## Learn with an assistant
+
+Use [Learn with an AI assistant](LEARN_WITH_AGENT.md) to choose a page, explore it through questions and examples, and check your understanding. Assistants should cite the relevant note and distinguish course summaries from personal field notes.
