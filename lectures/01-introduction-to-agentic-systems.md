@@ -4,24 +4,44 @@
 
 ## In brief
 
-The opening lecture maps the territory for the rest of CS 329Z. It introduces the parts of an agent system, examples of compound systems, and the engineering challenges that appear when models act in an environment. The later lectures will examine these topics in depth.
+The opening lecture maps the territory for the rest of CS 329Z. An agent system combines a model with components that let it gather information, take actions, and respond to what happens next. The course asks how to design those components, provide the right data, and tell whether the resulting system works reliably and safely. This page is a guide to the lecture's main ideas; later lectures will examine each topic in depth.
 
 ## From agents to LLM agents
 
-The [historical overview](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=18) starts with earlier ideas about agents that perceive an environment and act within it. The LLM era adds flexible language-based reasoning and tool use. The useful question for this course is how to turn those capabilities into systems that can carry out tasks reliably.
+The [historical overview](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=18) starts well before current language models. Earlier definitions describe an agent through its relationship with an environment: it perceives what is happening, acts, and receives new information. Reinforcement learning made this interaction loop a central object of study. LLM-based systems extend the idea by using language to interpret observations, choose tools, and express intermediate plans.
+
+This history is useful because it keeps the focus on **interaction**. A model generating one answer from one prompt is only part of the story. Once it can search, call an API, or change a file, its next decision depends on the result of its previous action.
 
 ## The agent loop and its components
 
-The [agent diagram](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=29) puts a model together with reasoning, memory, tools, and an environment. An agent observes a situation, chooses an action, receives a result, and may revise its next step. The loop makes tool results and environmental feedback part of the task, rather than treating the model's first answer as final.
+The [agent diagram](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=29) separates several jobs that are easy to blur together:
+
+- **Model:** Produces the next response or action from the context it receives.
+- **Reasoning and planning:** Helps the system work through a choice before acting or decide what to do after new evidence appears.
+- **Memory:** Retains information that may matter in later steps or later tasks. The lecture previews memory for experiences, knowledge, and reusable skills.
+- **Tools:** Let the system retrieve information, calculate, run code, or interact with other software.
+- **Environment:** The external system whose state the agent observes and may affect.
+
+The loop is **observe -> decide -> act -> observe again**. In the [ReAct example](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=36), a search result changes what the system looks for next. That illustrates why a tool call is more than an add-on to a final answer: its result can correct an assumption and redirect the investigation. A useful question for any design is which observations the model will receive, and which actions it is allowed to take in response.
 
 ## Compound systems and control
 
-The lecture introduces retrieval, tool use, and MCP as ways to connect a model to information and actions outside its prompt. It also distinguishes [workflows from agents](../concepts/workflows-vs-agents.md) by who decides the steps. That choice is an engineering decision: a system can prescribe known procedures and leave particular judgments to the model.
+The [compound-system portion](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=56) shows several ways to give a model capabilities beyond what is stored in its weights. Retrieval-augmented generation (RAG) finds relevant external material and places it in the context for an answer. Tool calling lets the model request a defined operation and use the returned result. MCP is introduced as one way to connect systems and tools. The lecture previews these mechanisms; their design details come later in the course.
+
+One important distinction is [who chooses the steps](../concepts/workflows-vs-agents.md). In a workflow, code determines the procedure. In an agent, the model has more responsibility for deciding what to do next. The same application can fix some choices in code and leave others to the model. This makes the amount of model autonomy a design choice that can be examined, rather than a label applied to the whole product.
 
 ## Challenges previewed by the course
 
-The closing slides introduce reliability, long tasks, training, safety, and evaluation. A capable system can still use the wrong evidence, drift over many steps, or reach an unsafe outcome. The lecture suggests looking at both what the system accomplishes and how it gets there. These are questions to revisit as the course covers the individual components.
+The lecture groups agent engineering into [system design, data, and evaluation](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=55). System design asks which components and control points the task needs. Data includes the examples, demonstrations, and context that shape what the system can do. Evaluation asks whether it succeeds under realistic conditions. Improving one layer does not automatically solve problems in the others.
+
+The [closing slides](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=61) preview difficulties that recur throughout the course. Errors can compound over multiple steps; long tasks can accumulate distracting context; training signals can be sparse or expensive; and a completed task can still involve unsafe behavior. Reliability includes consistency across runs, robustness to small changes, and failures that people can understand and recover from. Evaluation therefore needs to examine more than a polished final response. It should also ask what evidence and actions led to that response.
 
 ## Connection to practice
 
-My earlier talk on agent harnesses explored the surrounding controls: context, tools, permissions, traces, and evaluation. The [alert investigation field note](../field-notes/alert-investigation.md) shows how those controls affect a system I built. It includes a current human review process and a planned feedback-to-evaluation loop. The field note is personal experience, separate from the lecture's claims.
+My earlier talk on agent harnesses explored the surrounding controls: context, tools, permissions, traces, and evaluation. The [alert investigation field note](../field-notes/alert-investigation.md) shows how those controls affect a system I built. It includes a current human review process and a planned feedback-to-evaluation loop. This is personal experience, separate from the lecture's claims.
+
+## Questions to carry forward
+
+1. For a task you know, which steps can be specified in advance, and which require model judgment?
+2. What information must the system preserve between steps so the model does not need to reconstruct known facts?
+3. How would you tell whether a correct-looking answer came from sound evidence and safe actions?
