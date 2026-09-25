@@ -61,6 +61,12 @@ The lecture [groups memory by what it contains](https://cs329z.stanford.edu/stat
 
 **Connection to practice:** The runbook-like skills in my [alert investigation system](../field-notes/alert-investigation.md) resemble procedural memory in the sense that they preserve reusable know-how. My system selects the right skill through a known alert-to-skill mapping in code, rather than the embedding retrieval shown in the lecture's example. The memory *content* and the retrieval *method* are separate design choices.
 
+## Tool use
+
+The lecture uses [Toolformer](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=51) to illustrate that tool use involves several decisions: **which** API to call, **when** to call it, **what arguments** to supply, and **how** to incorporate the result. Its examples include a calculator, search, translation, and question answering. [Gorilla](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=52) extends the picture to large API collections; the slide shows API-call training and retrieval of API information, alongside comparisons of accuracy and hallucination. Having access to a tool is only the beginning: selecting and using it correctly is part of the agent's task.
+
+**Connection to practice:** In my [alert investigation system](../field-notes/alert-investigation.md), incorrect parameters in a prescribed query could undermine an otherwise sound analysis. When the alert-to-skill mapping or a parameter value is already known, I pass it through in code. The model mainly interprets the returned evidence. This is a design choice from my experience, not a claim that the lecture's tool-use examples prescribe that approach.
+
 ## Compound systems and control
 
 The [compound-system portion](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=56) shows several ways to give a model capabilities beyond what is stored in its weights. Retrieval-augmented generation (RAG) finds relevant external material and places it in the context for an answer. Tool calling lets the model request a defined operation and use the returned result. MCP is introduced as one way to connect systems and tools. The lecture previews these mechanisms; their design details come later in the course.

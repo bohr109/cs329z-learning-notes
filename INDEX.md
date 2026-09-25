@@ -12,6 +12,7 @@ These notes are organized around questions, with lectures providing a path throu
 - [The agent loop and its components](lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components)
 - [ReAct compared with chain-of-thought](lectures/01-introduction-to-agentic-systems.md#react-compared-with-chain-of-thought)
 - [Agent memory](lectures/01-introduction-to-agentic-systems.md#agent-memory)
+- [Tool use](lectures/01-introduction-to-agentic-systems.md#tool-use)
 - [Compound systems and control](lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control)
 - [Challenges previewed by the course](lectures/01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course)
 - [Questions to carry forward](lectures/01-introduction-to-agentic-systems.md#questions-to-carry-forward)
@@ -23,6 +24,7 @@ These notes are organized around questions, with lectures providing a path throu
 | What is an agent loop, and what are its parts? | [Lecture 1: The agent loop](lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components) |
 | How does ReAct differ from chain-of-thought? | [Lecture 1: ReAct compared with chain-of-thought](lectures/01-introduction-to-agentic-systems.md#react-compared-with-chain-of-thought) |
 | What do agents remember, and how do they retrieve it? | [Lecture 1: Agent memory](lectures/01-introduction-to-agentic-systems.md#agent-memory) |
+| What decisions are involved in calling a tool correctly? | [Lecture 1: Tool use](lectures/01-introduction-to-agentic-systems.md#tool-use) |
 | When should code choose the steps, and when should the model? | [Workflows versus agents](concepts/workflows-vs-agents.md) |
 | How do retrieval and tools extend a model? | [Lecture 1: Compound systems](lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control) |
 | What can go wrong even when an agent completes a task? | [Lecture 1: Engineering challenges](lectures/01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course) |
