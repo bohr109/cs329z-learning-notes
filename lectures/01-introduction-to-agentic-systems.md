@@ -36,6 +36,8 @@ flowchart TD
 
 The loop is **observe -> decide -> act -> observe again**. In the [ReAct example](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=36), a search result changes what the system looks for next. That illustrates why a tool call is more than an add-on to a final answer: its result can correct an assumption and redirect the investigation. A useful question for any design is which observations the model will receive, and which actions it is allowed to take in response.
 
+**Connection to practice:** A contributor saw this loop while using GitHub Copilot at work. After the contributor described a task in a prompt, Copilot began searching a Linux virtual machine for relevant strings. It first ran `rg` and received "command not found." That result showed `rg` was not available on the machine, so Copilot switched to `grep` to continue the search. Running `rg` was the action, the error was the observation, and that observation changed the next action: Copilot had no way to know `rg` was missing until it saw the result. Reasoning alone could not have revealed that fact, which is the gap the ReAct comparison below examines. This is contributor experience, not a claim from the lecture.
+
 ### ReAct compared with chain-of-thought
 
 The lecture contrasts [reasoning without acting](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=35) with [ReAct (Reason + Act)](https://cs329z.stanford.edu/static/slides/lecture01.pdf#page=36):
