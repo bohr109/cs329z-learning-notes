@@ -5,6 +5,7 @@ These notes are organized around questions, with lectures providing a path throu
 ## Lectures
 
 - [Lecture 1: Introduction to agentic systems](lectures/01-introduction-to-agentic-systems.md) - an overview of the course landscape.
+- [Lecture 2: LLMs for Builders](lectures/02-llms-for-builders.md) - how language models work, train, and run, with implications for agents.
 
 ### Lecture 1 sections
 
@@ -16,6 +17,14 @@ These notes are organized around questions, with lectures providing a path throu
 - [Compound systems and control](lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control)
 - [Challenges previewed by the course](lectures/01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course)
 - [Questions to carry forward](lectures/01-introduction-to-agentic-systems.md#questions-to-carry-forward)
+
+### Lecture 2 sections
+
+- [What are language models?](lectures/02-llms-for-builders.md#part-1-what-are-language-models-slides-6-23)
+- [Language model architecture](lectures/02-llms-for-builders.md#part-2-language-model-architecture-slides-24-91)
+- [Language model training](lectures/02-llms-for-builders.md#part-3-language-model-training-slides-92-118)
+- [Language model inference](lectures/02-llms-for-builders.md#part-4-language-model-inference-slides-119-148)
+- [LLMs for agents](lectures/02-llms-for-builders.md#part-5-llms-for-agents-slides-149-173)
 
 ## Find an answer
 
@@ -30,10 +39,22 @@ These notes are organized around questions, with lectures providing a path throu
 | How do retrieval and tools extend a model? | [Lecture 1: Compound systems](lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control) |
 | What can go wrong even when an agent completes a task? | [Lecture 1: Engineering challenges](lectures/01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course) |
 | How do these choices appear in an operational system? | [Alert investigation field note](field-notes/alert-investigation.md) |
+| How do earlier tokens affect a model's next prediction? | [Attention and usable context](concepts/attention-and-usable-context.md) |
+| What changes between pretraining, midtraining, and posttraining? | [Training stages](concepts/training-stages.md) |
+| Why are long prompts and long outputs slow in different ways? | [Prefill, decode, and the KV cache](concepts/prefill-decode-and-kv-cache.md) |
+| When is extra reasoning or repeated sampling worth the cost? | [Inference-time scaling](concepts/inference-time-scaling.md) |
+| Is a correctly formatted tool call safe to execute? | [Structured output and validation](concepts/structured-output-and-validation.md) |
+| What information should an agent include in its context? | [Context engineering](concepts/context-engineering.md) |
 
 ## Concepts and field notes
 
 - **Concept:** [Workflows versus agents](concepts/workflows-vs-agents.md) explains where decisions live in a compound system.
+- **Concept:** [Attention and usable context](concepts/attention-and-usable-context.md) connects model architecture to long-history tasks.
+- **Concept:** [Pretraining, midtraining, and posttraining](concepts/training-stages.md) distinguishes what each training phase changes.
+- **Concept:** [Prefill, decode, and the KV cache](concepts/prefill-decode-and-kv-cache.md) explains input and output latency.
+- **Concept:** [Inference-time scaling](concepts/inference-time-scaling.md) compares extra reasoning, repeated attempts, and verification.
+- **Concept:** [Structured output and validation](concepts/structured-output-and-validation.md) separates valid format, valid values, and approval.
+- **Concept:** [Context engineering for agents](concepts/context-engineering.md) covers selection, ordering, compaction, and evaluation.
 - **Personal experience:** [Alert investigation with a bounded agent](field-notes/alert-investigation.md) covers runbooks, known query values, human approval, and a proposed evaluation loop.
 - **Personal experience and design reflections:** [PDF extraction: choosing the next verification step](field-notes/pdf-document-extraction.md) uses a fictional report and simplified verification loop to explore decisions involving OCR, abbreviations, events, and images.
 

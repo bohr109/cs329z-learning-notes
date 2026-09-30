@@ -2,11 +2,11 @@
 
 **Type:** Personal experience and planned improvements
 
-**Course connections:** [Workflows versus agents](../concepts/workflows-vs-agents.md); [Lecture 1](../lectures/01-introduction-to-agentic-systems.md)
+**Course connections:** [Workflows versus agents](../concepts/workflows-vs-agents.md); [Lecture 1](../lectures/01-introduction-to-agentic-systems.md); [Lecture 2](../lectures/02-llms-for-builders.md)
 
 ## The system
 
-I built a back office system that investigates operational alerts. Code maps each alert to an appropriate skill. The skill prescribes which queries and checks to run, how to interpret the alert, and when the evidence supports a proposed response or requires human intervention. The model interprets the collected metrics and logs and explains its findings. A person approves every action that changes the system.
+I built a back office system that investigates operational alerts. Code maps each alert to an appropriate skill. The skill prescribes which queries and checks to run, how to interpret the alert, and when the evidence supports a proposed response or requires human intervention. The model interprets the collected metrics and logs and explains its findings. The investigation node produces workflow-specific structured output for the execution phase. Depending on the workflow, this can contain parameters for launching an existing pipeline job or numeric values for increasing a resource. A programmatic verifier checks that the proposed values are legitimate. The workflow then pauses and presents the plan to a person; the programmatic execution node runs the system-changing action only after that person approves it.
 
 ## What I learned
 

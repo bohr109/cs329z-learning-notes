@@ -1,0 +1,216 @@
+# Lecture 2: LLMs for Builders
+
+**Course material:** [Lecture 2 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
+
+Slide references below use PDF page numbers. The Google Drive viewer may not open directly to a cited page.
+
+This lecture has five parts: what language models are, language model architecture, training, inference, and LLMs for agents. All five parts are drafted below; this page is still under review.
+
+Shorter concept guides: [attention and usable context](../concepts/attention-and-usable-context.md); [training stages](../concepts/training-stages.md); [prefill, decode, and the KV cache](../concepts/prefill-decode-and-kv-cache.md); [inference-time scaling](../concepts/inference-time-scaling.md); [structured output and validation](../concepts/structured-output-and-validation.md); [context engineering](../concepts/context-engineering.md).
+
+## Part 1: What are language models? (slides 6-23)
+
+### A probability model over token sequences
+
+A language model assigns a probability to a sequence of **tokens**. Using the probability chain rule, the probability of a complete sequence is the product of next-token probabilities, each conditioned on the tokens before it ([slides 7-9][lecture-slides]):
+
+```text
+P(x1, x2, ..., xn) = P(x1) * P(x2 | x1) * ... * P(xn | x1, ..., x(n-1))
+```
+
+For the slides' sentence, "The class was about agents.", the model scores each successive token given the prefix it has already seen. Multiplying many small probabilities produces a tiny number, so implementations usually sum **log probabilities** instead. The identity matters: the model's immediate prediction is a distribution over possible next tokens, even when the application asks it for an answer, a plan, or a tool call.
+
+### Why generation follows from the model
+
+The lecture contrasts **discriminative** models, which distinguish classes, with **generative** models, which learn a distribution over data ([slides 10-13][lecture-slides]). Since a language model provides a next-token distribution, we can repeatedly select a token, append it to the prefix, and ask for the next distribution. That loop generates text ([slides 14-19][lecture-slides]). The selected token changes the prefix and therefore changes all subsequent predictions.
+
+### Decoding is a design choice
+
+**How does a probability distribution become text?** We choose a **decoding method** to select the next token, append that token to the text, and repeat. For example, greedy decoding always chooses the most likely next token, while sampling can choose a less likely one. The first choice changes the prefix, so it also changes all later predictions. This is why two methods can produce different continuations from the same starting text.
+
+The most likely next token does not always produce the best *whole sequence*. The lecture introduces several ways to turn next-token probabilities into an output ([slides 18-22][lecture-slides]):
+
+| Method | Basic idea | Trade-off to notice |
+| --- | --- | --- |
+| Greedy decoding | Choose the most likely token at each step. | Simple and fast, but a locally best token may lead to a worse continuation. |
+| Temperature | Reshape the next-token distribution before choosing. | Lower values concentrate probability on likely tokens; higher values increase diversity. |
+| Top-k sampling | Sample only from the `k` highest-probability tokens. | Removes the long tail, but keeps a fixed number of candidates even when the distribution is unusually sharp or flat. |
+| Nucleus (top-p) sampling | Sample from the smallest set of tokens whose cumulative probability reaches `p`. | Candidate-set size adapts to the distribution. |
+| Beam search | Keep several high-scoring partial sequences and expand them together. | Looks beyond one locally best choice, at higher time and memory cost. |
+
+Temperature changes how strongly the method favors likely tokens; it does not, by itself, select one. **Technical clarification:** The temperature slide describes dividing probabilities by `T` and renormalizing. In standard decoding, temperature is applied to the *logits* before softmax (equivalently, raise probabilities to the power `1/T` and renormalize). This is why lowering `T` sharpens the distribution rather than leaving it unchanged.
+
+The [closing slide for this part (slide 22)][lecture-slides] frames these choices around the task and budget: predictable outputs such as code or math often favor less diversity; creative writing may benefit from more. Beam search also spends more computation and memory. These are tendencies to test, not guarantees of correctness.
+
+### What this suggests for agent builders
+
+This part explains why the same prompt need not yield the same action text every run: generation depends on a distribution and the decoding procedure. But reducing sampling diversity alone cannot establish that an action, parameter, or explanation is correct. That is a systems-design implication of the lecture's mechanics; later parts will cover structured I/O and context engineering, where we can examine stronger controls.
+
+## Part 2: Language model architecture (slides 24-91)
+
+### Transformer and decoder, in plain language
+
+A **Transformer** is a model architecture that processes tokens and their relationships. Its central mechanism, **attention**, lets a token's representation draw on information from other relevant tokens. A **decoder-only Transformer** uses this architecture for next-token generation: it reads the text so far, predicts a distribution for the next token, and repeats after a token is chosen. Its **causal** attention can use earlier tokens but cannot look ahead at future ones.
+
+The word *decoder* here names part of the model's architecture. A *decoding method* (Part 1) is the separate rule that chooses a token from the model's output probabilities. The model produces the probabilities; the decoding method turns them into text.
+
+### From tokens to a next-token distribution
+
+The lecture briefly traces language models from n-grams through recurrent networks and LSTMs to Transformers ([slides 25-27][lecture-slides]). It then builds a **decoder-only Transformer** step by step ([slides 28-60][lecture-slides]). Here is the path through that build-up:
+
+```mermaid
+flowchart LR
+  A["Input tokens"] --> B["Token and position information"]
+  B --> C["Transformer blocks, repeated"]
+  C --> D["Language-model head"]
+  D --> E["Next-token probabilities"]
+```
+
+Each token is converted into a vector, called an **embedding**. The model also needs position information: without it, the same token vectors would not tell it whether one word came before another. The slides depict this by adding positional embeddings to token embeddings ([slides 28-31][lecture-slides]). A stack of Transformer blocks then transforms those vectors. Finally, a language-model head produces scores for possible next tokens, which softmax turns into probabilities ([slides 50-60][lecture-slides]). Those are the probabilities discussed in Part 1.
+
+### What attention does
+
+Consider "The worker crashed because it ran out of memory." To interpret "it," information about the earlier "worker" is useful. **Self-attention** lets the representation at one position incorporate information from other positions in the same sequence. It does not supply a dictionary definition or guarantee the right interpretation; it gives the model a way to combine context.
+
+The slides construct attention with three learned projections of the input vectors: **queries (Q)**, **keys (K)**, and **values (V)** ([slides 33-40][lecture-slides]). A query is compared with keys to produce relevance scores; those scores become attention weights that determine how the value vectors are combined. Roughly: *which earlier information is relevant here, and how much should it contribute?*
+
+The **causal mask** prevents a position from attending to tokens that come after it ([slide 37][lecture-slides]). During next-token prediction, the model must not peek at future tokens. **Multi-head attention** repeats the attention calculation with different learned projections, then combines their outputs ([slides 44-49][lecture-slides]). This gives the model multiple ways to relate tokens, without requiring us to prescribe what each head should learn.
+
+A Transformer block also includes a feed-forward network, layer normalization, and residual connections; the lecture stacks the blocks many times before the language-model head ([slides 50-59][lecture-slides]). Attention is central, but it is not the entire model.
+
+### What softmax does in attention
+
+**Softmax** turns scores into positive weights that add up to 1. For example, scores of `2`, `1`, and `0` become weights of about `0.67`, `0.24`, and `0.09`. In attention, these weights control how much information to take from each eligible token. The same mathematical operation appears again at the language-model head, but there it turns *vocabulary scores* into *next-token probabilities*. Attention weights and next-token probabilities answer different questions.
+
+### Why context length changes the cost
+
+For a sequence of `n` tokens, **full softmax attention** compares positions across the sequence. Its attention work grows quadratically with sequence length during processing of the whole sequence, `O(n^2)` ([slides 61 and 87][lecture-slides]). Unlike recurrent models, its training-time operations across positions can be parallelized efficiently on GPUs ([slide 61][lecture-slides]). During autoregressive generation, implementations can reuse previously computed keys and values in a **KV cache**; that cache grows with the context length ([slide 87][lecture-slides]).
+
+The lecture then introduces **linear attention** ([slides 63-83][lecture-slides]). Why does it change softmax? In standard attention, the softmax weighting for a query depends on its comparisons with the eligible keys. That prevents the simple regrouping that would let us summarize all earlier keys and values once in a fixed-size state. Linear-attention methods use a different weighting calculation so the operations can be regrouped: earlier tokens update a running state, and a new token reads that state instead of comparing directly with every earlier token. This can make attention work scale linearly with sequence length and keep the state at constant size, rather than growing a full-attention KV cache ([slides 83 and 87][lecture-slides]). The slides call this "dropping softmax," but working linear-attention designs need their own weighting and normalization rules; simply deleting softmax from a Transformer is not a drop-in optimization.
+
+That compression has a cost. With full attention, a new token can directly refer to earlier tokens; with linear attention, it reads a compressed representation of them. The lecture shows a long-context performance gap ([slide 84][lecture-slides]) and then **hybrid** designs that combine full and linear attention ([slides 86-90][lecture-slides]). The point is a trade-off, not that one architecture always wins.
+
+### Context windows are not the same as usable memory
+
+The [context-length note (slide 85)][lecture-slides] emphasizes that position handling and training affect how well a model uses long inputs. A system may technically accept a long context yet still struggle to retrieve or apply a detail buried within it. Practical context limits also depend on a model's configuration and serving setup. For agents, this matters because tool results, logs, and prior steps can make the input very long; **capacity**, **cost**, and **effective use of the information** are separate questions.
+
+The lecture's [agent takeaway (slide 91)][lecture-slides] is to choose models and supporting systems with these strengths and weaknesses in mind. For now, the key architectural contrast is:
+
+| | Full softmax attention | Linear attention |
+| --- | --- | --- |
+| Earlier context | Direct access to prior token representations | Access through a compressed running state |
+| Whole-sequence attention work | `O(n^2)` in sequence length | `O(n)` in sequence length |
+| Generation-time memory in the slides' comparison | KV cache grows with context | State size stays constant |
+| Main tension | More expensive as context grows | Compression can make long-range detail harder to use |
+
+**Learning check:** Why might an agent that reads a long tool-result history care about both the model's context-window size and its attention architecture?
+
+## Part 3: Language model training (slides 92-118)
+
+### How does a model learn from text?
+
+Part 1 described **generation**: the model predicts next-token probabilities, and a decoding method chooses a token. During basic language-model **training**, we already know the next token from the training text. We compare the model's predicted probability for that actual token with what happened, then adjust the model's weights to make the prediction better. The slides use "The class was about how agents work..." as an example: after "The class was about," the actual next token is "how" ([slides 93-100][lecture-slides]).
+
+The error measure is called **loss**. For one correct next token, its cross-entropy loss is the negative log of the probability the model assigned to that token. A high probability means a small loss; a low probability means a large loss. Training minimizes this loss over many token positions and examples. Unlike generation, this learning step uses the known text as the target; it does not need to sample a continuation to find out which token came next.
+
+**Arithmetic note:** [Slide 99][lecture-slides] shows `-log(0.0124) = 1.907`. That number uses base-10 logarithms. Cross-entropy is commonly reported with the natural logarithm, for which `-ln(0.0124)` is about `4.39`. The lesson is the same: assigning little probability to the actual next token incurs a larger loss.
+
+### Pretraining: learning from a broad data mix
+
+**Pretraining** applies that prediction task at large scale to a broad mixture of text ([slides 101-107][lecture-slides]). The lecture emphasizes that the raw material is not simply poured into the model. Its [data pipeline (slide 102)][lecture-slides] extracts text, identifies language, applies rule-based and quality filters, and removes duplicates before producing training data. The [data examples (slide 105)][lecture-slides] illustrate how varied the sources can be.
+
+**Data mixing** asks how much of each source or domain to include ([slide 107][lecture-slides]). That choice helps determine what the model sees often enough to learn. Model architecture and training algorithm matter, but the composition and quality of the data are also design decisions.
+
+### Midtraining: shifting toward target domains
+
+The lecture uses **midtraining** for a later phase that changes the training-data mix toward target domains such as code or mathematics ([slides 108-111][lecture-slides]). It still resembles continued language-model pretraining, but the examples are more deliberately aligned with capabilities we want. The slides argue that bringing target-domain material into this phase can help before instruction-focused posttraining. Think of it as changing *what the model practices on*, not yet teaching it to follow a chat instruction format.
+
+### Posttraining: shaping useful behavior
+
+**Posttraining** moves from broad text prediction toward behavior we want from an assistant ([slides 112-116][lecture-slides]):
+
+| Method | Beginner-friendly meaning | What the slides emphasize |
+| --- | --- | --- |
+| [Instruction fine-tuning (PDF page 113)](https://drive.google.com/file/d/1kekt_p0n-_Q4Y2dKYEkH87NEx6mr8nRE/view) | Train on examples of instructions paired with useful responses. | Helps the model respond to requests rather than only continue arbitrary text. |
+| [Learning from human preferences (PDF page 114)](https://drive.google.com/file/d/1kekt_p0n-_Q4Y2dKYEkH87NEx6mr8nRE/view) | Have people compare responses, then use those judgments to improve the model. | The example pipeline trains a reward model from comparisons and uses reinforcement learning to optimize the policy. |
+| [Reinforcement learning with verifiable rewards (PDF page 116)](https://drive.google.com/file/d/1kekt_p0n-_Q4Y2dKYEkH87NEx6mr8nRE/view) | Reward outputs that pass an explicit check. | Unit tests, formal proofs, exact matches, and system state can provide checks, especially for code or math. |
+
+Feedback quality is a limitation, not a footnote. The [human-feedback slide (slide 115)][lecture-slides] notes inconsistent annotators, differing preferences, incentives toward sycophancy or unwarranted authority, and ethical issues in sourcing the data. Verifiable rewards avoid some ambiguity, but the **verifier** must check what we actually care about. Passing a weak test is not the same as solving the real task.
+
+### Training for agent tasks
+
+The lecture closes this section with [SWE-Smith (slides 117-118)][lecture-slides], an example of producing software-engineering task instances from real repositories and tests. The [pipeline diagram (slide 117)][lecture-slides] shows environment creation, task generation, and verified tests. For agent training, the examples and checks need to reflect interaction with an environment, not just a polished final answer. This is the lecture's example of agent-specific training; it does not imply that every agent builder needs to train a model.
+
+**Learning check:** What is the difference between using a known next token as a training target and choosing a next token during generation? How do pretraining, midtraining, and posttraining change the data or feedback the model learns from?
+
+## Part 4: Language model inference (slides 119-148)
+
+### What happens when we ask a model to respond?
+
+**Inference** means using a trained model to produce an output; its weights are not being updated for this request. The lecture divides a request into two phases ([slides 120-135][lecture-slides]):
+
+| Phase | What happens | What the user notices |
+| --- | --- | --- |
+| **Prefill** | The model processes the input prompt and prepares information needed for generation, including attention keys and values for a KV cache. The prompt's token positions can be processed together. | A long prompt can increase the wait before the first output token. |
+| **Decode** | The model produces output tokens one after another, using earlier tokens and the cache. Each new token depends on the tokens already generated. | The speed at which the response appears after it starts. |
+
+The [timeline (slide 123)][lecture-slides] shows the prompt processed in prefill, followed by successive decode steps. The [metrics slide (slide 135)][lecture-slides] names **time to first token** and **time per output token**. These measure different parts of the experience: a model can start slowly yet stream quickly, or start quickly yet generate slowly.
+
+Three similar terms now have different jobs: a **decoder-only Transformer** is a model architecture (Part 2); a **decoding method** chooses tokens from probabilities (Part 1); the **decode phase** is the token-by-token portion of inference.
+
+### Why the two phases have different performance limits
+
+The [roofline slides (122 and 134)][lecture-slides] compare computation with the cost of moving data to and from memory. In the lecture's simplified picture, prefill often makes good use of parallel GPU computation and can be **compute-bound**; one-token-at-a-time decode often spends relatively more time moving model data and can be **memory-bandwidth-bound**. The balance depends on the model, hardware, batch size, and request shape. This is why making a prompt shorter and making output tokens cheaper are related but different optimizations.
+
+The [KV-cache diagram (slide 133)][lecture-slides] connects this to Part 2: keeping earlier keys and values avoids recomputing them for each new token. The cache saves work but consumes memory as the context grows.
+
+### Getting tokens out faster: speculative decoding
+
+In **speculative decoding**, a smaller or faster *draft model* proposes several tokens, and the *target model* checks them together ([slides 136-137][lecture-slides]). Accepted draft tokens let the system advance multiple positions with fewer sequential target-model calls. If proposals are often rejected, the drafting and checking overhead can erase the speedup. The lecture shows that acceptance rates vary by domain; more predictable continuations can be easier to draft successfully. With the appropriate acceptance procedure, this is a speed technique that preserves the target model's output distribution, not a way to make the target model reason better.
+
+### Spending more computation on an answer
+
+The rest of the section is about **inference-time (test-time) scaling**: using more computation *during a request*, without changing the model's weights ([slides 138-148][lecture-slides]). The lecture gives several approaches:
+
+- **Chain-of-thought and reasoning models:** Allocate room for intermediate reasoning before a final answer ([slides 139-144][lecture-slides]). The jacket example on [slide 140][lecture-slides] shows a reasoning path correcting the mistaken idea that a 25% increase and a 25% discount cancel: `$80 * 1.25 * 0.75 = $75`. A higher reasoning-effort setting may use more tokens and time; it is a budget choice, not a correctness guarantee.
+- **Repeated sampling with a verifier:** Generate multiple candidate answers, then use a check such as unit tests or a proof checker to select a valid one ([slides 145-146][lecture-slides]). This has two separate hurdles: generate at least one good candidate, then identify it reliably.
+- **Self-consistency without an external verifier:** Sample several reasoning paths and aggregate their final answers ([slides 147-148][lecture-slides]). Agreement can help, but several paths can share the same mistake; a majority vote is not independent evidence from the outside world.
+
+For agents, these choices affect both **latency** and **quality**. A long tool-result history raises prefill and cache costs; a long response or many agent steps multiply decode time. Extra reasoning or repeated attempts can help difficult decisions, but each call adds time and cost. These are design implications from the lecture, not a claim that one setting works for every agent task.
+
+**Learning check:** If an agent is slow to produce its first token, which phase would you investigate first? If it starts quickly but generates slowly, which phase would you investigate? Why is sampling five answers different from making one answer generate faster?
+
+## Part 5: LLMs for agents (slides 149-173)
+
+### Structured I/O: a contract between components
+
+An agent connects a model to tools, data, and other software. These pieces need a **shared contract** for exchanging information ([slides 151-152][lecture-slides]). If a tool expects `service_id` and `time_range`, a free-form sentence is harder to use reliably than a response with named, typed fields. Structure makes the output easier for code to parse and validate; it does not, by itself, make the values correct.
+
+The lecture shows several ways to narrow what the model may produce:
+
+| Approach | What it constrains | Example in the slides |
+| --- | --- | --- |
+| **Constrained decoding** | Which tokens may be emitted next, so the result follows a required format or grammar. | SGLang uses finite-state machines to guide structured generation ([PDF pages 153-154](https://drive.google.com/file/d/1kekt_p0n-_Q4Y2dKYEkH87NEx6mr8nRE/view)). |
+| **Typed input/output signatures** | Names and types of fields the model is asked to fill. | A DSPy signature asks for `name`, optional `email`, and an `intent` from specified choices ([PDF pages 155-156](https://drive.google.com/file/d/1kekt_p0n-_Q4Y2dKYEkH87NEx6mr8nRE/view)). |
+| **Classification** | Which label or action may be selected from a defined set. | A classifier maps an input representation to labels; the "system one" example scores adaptable action candidates ([PDF pages 157-158](https://drive.google.com/file/d/1kekt_p0n-_Q4Y2dKYEkH87NEx6mr8nRE/view)). |
+
+These are different levels of control. A typed prompt tells the model what shape to produce; constrained decoding restricts generation itself to a valid shape; a classifier selects among candidates instead of writing arbitrary text. The [tool-calling examples (slide 159)][lecture-slides] show why this matters when a model's output requests an operation. Even a perfectly formed tool call can choose the wrong tool or fill a parameter incorrectly, so the surrounding system still needs validation.
+
+### Context engineering: choosing what the model sees
+
+**Context** is the information sent with a request. For an agent, that can include the system prompt, message history, memories, tool results, and attached files ([slides 160-162][lecture-slides]). Context engineering is the ongoing choice of *which* of those items to include, *when* to include them, and *how* to keep them usable as the task develops. The [diagram on slide 161][lecture-slides] contrasts a single-turn prompt with an agent context assembled from many possible sources.
+
+Why not include everything? The [context-rot slides (163-164)][lecture-slides] illustrate that longer inputs can make it harder for models to find and combine relevant details, even when those details fit within the advertised context window. More material also costs time and tokens. The lecture offers practical ways to manage this ([slides 165-171][lecture-slides]):
+
+- **Avoid bloat:** Give the model the tools and instructions it needs for this task; retrieve relevant files or memories instead of loading all of them ([slides 166-167][lecture-slides]).
+- **Add context sequentially:** Keep an unchanged prefix where possible so the serving system can reuse cached computations. In the slides' example, inserting text before previously cached tokens changes their positions and invalidates that cache ([slides 168-169][lecture-slides]). This is a performance consideration, not a reason to omit information the task requires.
+- **Evaluate the choice:** Test whether a context change actually improves task outcomes, rather than assuming a longer or shorter prompt is better ([slide 170][lecture-slides]).
+- **Compact carefully:** When history becomes too long, decide what must survive in a smaller context. Keeping too much leads to another compaction soon; dropping a critical requirement can change the agent's behavior ([slide 171][lecture-slides]).
+
+The lecture also presents **recursive language models** as a different way to handle very large material: keep the material in an external environment, inspect portions of it, and delegate subquestions instead of placing everything into one model call ([slides 172-173][lecture-slides]). The result shown is one benchmark example, not a guarantee that recursion is best for every task.
+
+### Connection to my alert-investigation agent
+
+In my [alert-investigation system](../field-notes/alert-investigation.md), code selects a known skill and the investigation node produces workflow-specific structured output. A programmatic verifier checks the proposed values; the workflow presents the plan and pauses for human approval before a programmatic execution node acts. This is a concrete example of a shared contract with additional validation and an approval boundary. The system details and planned evaluation approach are in the field note; they are personal experience, not claims from the lecture.
+
+[lecture-slides]: https://drive.google.com/file/d/1kekt_p0n-_Q4Y2dKYEkH87NEx6mr8nRE/view
