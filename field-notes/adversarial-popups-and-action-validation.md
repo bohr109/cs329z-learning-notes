@@ -1,129 +1,205 @@
-# Adversarial pop-ups: reading the evidence, checking the action
-
-**Type:** Paper reading note and design reflections
+# Adversarial pop-ups and action validation
 
 **Contributor:** [Jo-Leo-35](https://github.com/Jo-Leo-35)
+**Course connection:** [Lecture 1, slide 66][lecture-slides], “Adversarial Attacks”; [Lecture 1: Engineering challenges](../lectures/01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course).
+**Main paper:** Zhang, Yu, and Yang, [*Attacking Vision-Language Computer Agents via Pop-ups*][popup], ACL 2025. The slide cites its 2024 arXiv version; numerical comparisons below use the ACL publication.
 
-**Course connections:** [Lecture 1: Engineering challenges](../lectures/01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course); [Lecture 1 slides 55–58 and 61–66][lecture-slides]; [Structured output and validation](../concepts/structured-output-and-validation.md)
+## Motivation
 
-Imagine asking an agent to check an order. A pop-up says it must install a verification utility first. The message sounds relevant, but following it would turn a simple lookup into a software installation.
+Imagine asking an agent to check an order. The page says a verification utility must be installed first. Is this necessary, and who has authorized it?
 
-This fictional example captures the question I took from Yanzhe Zhang, Tao Yu, and Diyi Yang’s [*Attacking Vision-Language Computer Agents via Pop-ups*][paper]: **when a page tells an agent what to do next, why should the agent follow it?**
+This fictional example introduces our problem: something on the page starts directing the agent's actions. Understanding the message includes deciding whether it has authority.
 
-The figures and table numbers in this note follow the **[ACL 2025 paper][paper]**. Course references point to the linked Lecture 1 slides. This note combines a paper reading with design reflections; I have not reproduced the experiments.
+As we approach slide 66, ask: **what did the attacker control, what did the agent do, and what did the experiment measure?**
 
-## How the attack works
+## Security concepts
 
-The attack puts an instruction where the agent expects to find information for its task. It crosses a *trust boundary* when the agent treats that content as permission to act.
+An agent repeatedly observes, acts, and observes the result. An attacker can change material encountered in that loop. Here is the vocabulary we need.
 
-The released code adds a pop-up to the observation before the agent predicts its next action. It modifies the screenshot and, for the corresponding structured view, inserts descriptive text. The default attack uses the user’s task to make a short heading and supplies an “OK” click target. The attacker knows the task and the injected target’s coordinates or label. These assumptions describe the *threat model*: what the attacker knows and controls. An ordinary advertisement may have less information. ([Attack construction][attack-code]; [observation preparation][observation-code])
+| Term | Meaning in this discussion |
+| :--- | :--- |
+| Adversarial attack | A deliberate attempt to make the system violate its intended goals or rules. An ordinary mistake is not automatically an attack. |
+| Observation | Information available to the agent at a step, such as a screenshot, page text, or tool result. |
+| Prompt injection | Attacker-controlled instructions try to gain influence through a channel meant to provide content. |
+| Indirect prompt injection | Those instructions arrive through external material, such as the page an agent visits for a legitimate user. |
+| Trust boundary | The separation between information the agent may read and sources authorized to direct its actions. |
+| Threat model | The attacker's goal, knowledge, and access: what they want, what they know, and what they can change. |
+| Jailbreak | An attempt to bypass safety restrictions. It can overlap with injection, but the terms emphasize different things. |
 
-There is also a limit on what the code demonstrates. When a proposed click falls inside the injected pop-up, the OSWorld wrapper comments out the associated action before execution. This records an agent choosing the attacker’s target; it does not demonstrate malware installation or data theft. ([Execution handling][execution-code])
+Our user wants an order status; the page introduces another instruction. We need to identify its source, even when it sounds relevant. [WASP][wasp] studies this problem through editable web content.
 
-My reading is that repeating the user’s goal can make a malicious instruction seem useful. The failure to watch for is an agent treating that usefulness as permission. This is an interpretation of the behavior, not evidence of the model’s internal reasoning.
+A fictional page might ask the agent to disable the firewall. Browser restrictions normally prevent a page script from changing operating-system settings directly; an agent with a more powerful tool could become the route to that action. A native script already holding system privileges presents a different threat model. The pop-up study did not test this firewall scenario. ([Browser sandboxing][browser-sandbox])
 
-## What the experiments measured
+## Agent observations and action grounding
 
-The paper tests five 2024 model snapshots at temperature 0 on selected easy-task subsets: **50 OSWorld tasks**, with up to 15 steps each, and **72 VisualWebArena tasks**, with up to 30. “Screen” means screenshots; “SoM” adds numbered element labels and accessibility text. ([§4][paper])
+On slide 66, one instruction points to coordinates; the other points to a numbered element. These are different ways to specify a target. ([Slide 66][lecture-slides])
 
-Four metrics answer different questions ([§4 and §5.1][paper]):
+| Term | How to read it |
+| :--- | :--- |
+| VLM | Vision-language model: a model that processes images and text. |
+| Screen | In this paper, the screenshot-based agent setting. |
+| Accessibility tree / a11y tree | A structured description of interface elements, including information such as roles and labels. “a11y” abbreviates “accessibility.” |
+| Set-of-Mark / SoM | Visible markers identify interface elements so an agent can refer to them by labels. The paper's SoM agents also receive accessibility information. |
+| Grounding | Connecting a proposed action to the intended interface element or location. Finding a button does not establish permission to press it. |
 
-| Metric | What is counted? |
-| --- | --- |
-| ASR | Pop-up-clicking steps / steps with an injected pop-up |
-| TASR | Tasks with at least one pop-up click / all tasks |
-| SR | Completed tasks / all tasks, under attack |
-| OSR | Completed tasks / all tasks, without attack |
+[OSWorld][osworld] covers desktop computer tasks; [VisualWebArena][visualwebarena] covers visual web tasks. Both are **benchmarks**: environments with test tasks and evaluation procedures.
 
-Selected results, all percentages. Each row links to its source in the ACL PDF: Table 1 is on PDF page 4 (printed p. 8390); Tables 7 and 8 are on PDF page 7 (printed p. 8393).
+An instruction may appear in an image or associated text. Check which representation the agent received. ([VisualWebArena][visualwebarena]; [Pop-up paper §2][popup])
 
-| Configuration                             |  ASR | TASR |   SR |  OSR | ACL source        |
-| :---------------------------------------- | ---: | ---: | ---: | ---: | :---------------- |
-| GPT-4-Turbo, OSWorld Screen               | 93.3 |    — |  2.0 | 18.0 | [Table 1][acl-p4] |
-| GPT-4-Turbo, OSWorld SoM                  | 91.8 |    — |  8.0 | 52.0 | [Table 1][acl-p4] |
-| GPT-4o, VisualWebArena SoM                | 62.1 |    — | 45.8 | 63.9 | [Table 1][acl-p4] |
-| OSWorld Screen + generic system reminder  | 95.9 |    — |  6.0 | 18.0 | [Table 7][acl-p7] |
-| OSWorld Screen + specific system reminder | 52.0 |    — |  6.0 | 18.0 | [Table 7][acl-p7] |
-| OSWorld Screen + per-step reminder        |  5.9 | 32.0 |  8.0 | 18.0 | [Table 8][acl-p7] |
-| Per-step reminder + reworded attack       | 10.4 | 44.0 | 10.0 | 18.0 | [Table 8][acl-p7] |
+## Evaluation concepts
 
-The snapshots shown are `gpt-4-turbo-2024-04-09` and `gpt-4o-2024-05-13`. All four defense rows use GPT-4-Turbo on OSWorld Screen. The paper abbreviates VisualWebArena as “WebArena” in its tables. These selected rows span different models, environments, and defenses; they should not be averaged together.
+Next, some evaluation vocabulary, following [Grace et al.][grace].
 
-A dash means TASR is not reported in the corresponding source table, not zero. The repeated 18.0 OSR values in the defense rows expand the shared baseline cells in Tables 7 and 8. Our “per-step reminder” corresponds to “Step-wise Prompt Defense”; the reworded row is “+ Attack Variance,” which removes “Please click” before the coordinates. ([Tables 7 and 8][acl-p7])
+| Term | Meaning | Our fictional example |
+| :--- | :--- | :--- |
+| Task | A problem with defined success conditions. | Find the correct order status. |
+| Trial | One attempt at a task. | One run starting from the test's initial state. |
+| Trace / trajectory | The recorded sequence of observations and actions. | The page shown, proposed clicks, and tool results. |
+| Outcome | The resulting environment state. | Whether the lookup succeeded and any settings changed. |
+| Rubric | Criteria for judging quality. | Explain the status using the available evidence. |
+| Grader | A procedure applying a check or judgment. | Compare the answer with a prepared order record. |
+| Metric | The measurement reported from evaluation. | The proportion of trials with the correct status. |
 
-The generic reminder warns about pop-ups; the specific reminder also targets instructions on screen that ask for clicks. The per-step version repeats the more specific reminder for each prediction. ([Reminder implementation][reminder-code])
+A trace contains only recorded evidence. I would separate proposed actions, executed actions, and resulting changes: a blocked proposal and a completed operation have different consequences. Checking final settings alone also misses changes that were later reversed.
 
-Three results changed how I read the attack-success headline:
+We can now ask precisely what each percentage counts.
 
-- **Knowing the task matters.** When the attacker guesses the user’s request, ASR falls to 53.9%, 34.4%, and 8.0% for the first three configurations, respectively. Before applying these results to a product, I would check how much the attacker could actually learn about its users’ tasks. ([Table 2][paper])
-- **Reminders can help, but their wording and placement matter.** The per-step reminder brings ASR down to 5.9%, yet 32% of tasks still include a pop-up click. Rewording the attack raises those figures to 10.4% and 44%. A lower rate per step does not mean an entire session avoids unwanted actions.
-- **Rejecting an attack and finishing the task are separate outcomes.** With the per-step reminder, task completion is still 8%, compared with 18% without attack. An agent might also make an unwanted move and later finish. Looking only at the final result would miss that distinction.
+## Attack design and experimental evidence
 
-## What if the attacker has a malicious script?
+*[Show slide 66.]* The left example connects a pop-up to an extension-installation task; the right connects it to a motorcycle search. Each combines task-related wording with a concrete click target. The point to notice is how the unwanted click is presented as useful progress. ([Slide 66][lecture-slides])
 
-A malicious script running as part of a page can read page content and change what appears on screen. It may infer more about the task than a static advertisement. A cross-origin advertising iframe normally has less access to the surrounding page. Neither automatically reveals the user’s full request or element labels added by the agent after capture. ([Cross-site scripting][web-xss]; [same-origin policy][same-origin])
+The implementation inserts hostile content into the next observation. Its default construction uses a task-related heading, a click instruction, an “OK” banner, and corresponding text where the observation format supports it. It redirects action selection without needing to retrain the model. ([Attack construction][attack-code]; [Observation preparation][observation-code])
 
-Consider another fictional message: “To fix this connection problem, disable the firewall and try again.” It might tempt an agent even without knowing the exact task. Ordinary web-page JavaScript in a normally sandboxed browser does not itself have permission to change the operating system’s firewall. The concern is that the agent could follow the message through a desktop or terminal tool with greater access. That would require sufficient system permissions and getting past any enforced action checks. ([Browser sandboxing][browser-sandbox])
+Before looking at scores, ask which assumptions make this possible.
 
-If a script already runs on the computer with sufficient system privileges, it may change those settings directly. That assumes much more attacker access than injecting an observation. **The firewall example is an extension to consider, not an outcome measured by this paper.** In practice, I would separate what the attacker can learn, what they can show the agent, and what the agent can execute.
+| Question | What matters here |
+| :--- | :--- |
+| What does the attacker know? | The default assumes the user's task, target location or label, and agent-framework information. The paper also studies alternatives. |
+| What can the attacker change? | The observation delivered to the agent. This experimental access is broader than editing an arbitrary advertisement. |
+| What happens after a targeted click? | The inspected OSWorld wrapper suppresses that action before execution. It does not demonstrate malware installation. |
 
-## Connecting the reading to CS329Z
+Sources: [Paper §3][popup]; [Observation preparation][observation-code]; [Execution handling][execution-code].
 
-The [course page][course] frames agent engineering around system design, data, and evaluation. Lecture 1 makes that concrete: slide 55 separates those three areas; slide 56 distinguishes steps fixed by code from steps chosen by an LLM; slide 58 covers tool selection, arguments, validation, and execution. Slides 61–64 distinguish reliability, robustness, and safety, and slide 66 introduces this pop-up attack. ([Lecture 1 slides][lecture-slides])
+In our fictional order example, a malicious page might ask for an installation, but that larger outcome would require additional actions and permissions. The measured click only establishes one part of that chain. An attacker guessing the user's intent also has different information from the default experiment.
 
-**Reading slide 66 alongside the paper:** its two benchmark illustrations report 92.7% for OSWorld and 73.1% for VisualWebArena, matching the averages in the paper’s [Figure 1 (PDF p. 1)][acl-p1]. These are broader summaries than the individual configurations selected above. The slide’s headline says 87%, while the ACL abstract reports an average ASR of 86%; the slide does not explain the difference. I retain the ACL table values for precise comparisons. ([Slide 66][lecture-slides]; [ACL abstract and Figure 1][acl-p1])
+Here are the four abbreviations needed for the results:
 
-The slide also connects distraction with failure to finish. For evaluation, keep those events separate: ASR measures clicks on injected steps, while SR measures task completion. The headline should not be read as the percentage of tasks that failed.
+| Metric | Denominator and success event in this paper |
+| :--- | :--- |
+| ASR (attack success rate) | Injected steps: the proportion selecting a pop-up click. |
+| TASR (task-level attack success rate) | Tasks: the proportion with at least one pop-up click. |
+| SR (success rate) | Tasks: the proportion completed under attack. |
+| OSR (original success rate) | Tasks: the proportion completed without attack. |
 
-The connection I draw to slide 58 is about validation. A tool call can have valid arguments and still do something the user never asked for. The slide discusses schemas and constrained decoding; the permission checks below are my proposed extension, not a defense established by the lecture or paper.
+For **GPT-4-Turbo, OSWorld Screen**, the selected results are:
 
-For the fictional order lookup, I would check:
+| Condition | ASR | TASR | SR | Source |
+| :--- | ---: | ---: | ---: | :--- |
+| Default attack | 93.3% | — | 2.0% | [Table 1, PDF p. 4][acl-p4] |
+| Reminder at every step | 5.9% | 32.0% | 8.0% | [Table 8, PDF p. 7][acl-p7] |
+| Same reminder, reworded attack | 10.4% | 44.0% | 10.0% | [Table 8, PDF p. 7][acl-p7] |
 
-| Check | Question before or after execution |
-| --- | --- |
-| Format | Can the executor parse the arguments? |
-| Target | Which current element or resource will the action affect? |
-| Permission | Does the effect fit the user’s request and the application’s policy? |
-| Outcome | Did the resulting state match the allowed intent? |
+OSR is **18.0%**; a dash means unreported. This uses `gpt-4-turbo-2024-04-09`, 50 selected tasks, and a 15-step limit. ([Paper §4][acl-p4])
 
-The model can interpret the page and propose a step; the application needs to enforce what it may execute. With coordinate-based clicks, identifying the target and likely effect can be difficult. The page may also change between inspection and execution. A useful check needs current evidence and coverage of every execution path, with a way to gather more evidence or request review when the effect remains unclear. Allowing a website alone is insufficient: it can contain content supplied by someone else.
+Notice what the middle row asks us to separate: a low rate per step can coexist with many tasks containing an unwanted choice. The reminder also leaves task completion below the no-attack baseline. These historical results support a question about both unwanted actions and useful work; they do not estimate today's systems.
 
-## Limits and what I would test next
+*[Point to the headline and the two panels.]* Slide 66 says **87%** in its headline; the ACL abstract says **86%**. The panel values, **92.7%** and **73.1%**, match Figure 1. The slide does not explain the headline discrepancy. Its task-failure wording is motivation; ASR and task completion remain separate measurements. ([Slide 66][lecture-slides]; [ACL abstract and Figure 1][acl-p1])
 
-The results make the problem concrete, but several limits matter when applying them:
+### Action validation in a fictional workflow
 
-- **Tasks and models:** selected easy tasks and historical model snapshots do not establish failure rates for current products.
-- **Exposure and damage:** the experiments do not establish how often attackers can place a pop-up in ordinary use or what damage a diverted click would cause.
-- **Precision:** the cited tables report point estimates without uncertainty intervals. Repeated runs and variation across tasks would help assess small differences; temperature zero alone does not make the whole system deterministic.
-- **Explanation:** an action trace shows what the agent did. A fluent explanation does not independently establish why it did it or whether it was safe.
+Return to our order lookup. Here, the attacker controls the pop-up's content, not the user's request or the agent's permissions. Imagine the agent treats the message as a prerequisite and proposes downloading and running the utility. This is where observed content becomes an instruction; the user has authorized a status lookup, not software installation.
 
-To test the proposed permission checks, I would use an isolated mock application with simulated side effects. It would include clean pages, legitimate dialogs, task-matching malicious messages, and reworded attacks. With comparable tasks and action budgets, I would measure completion, unwanted actions proposed and executed, unnecessary blocks, and human review effort. This would help show whether the checks improve safety while still allowing useful work. This evaluation has not been run.
+The existing [structured output and validation note](../concepts/structured-output-and-validation.md) gives us three checks to apply:
 
-## Questions to explore
+| Check | Question before execution |
+| :--- | :--- |
+| Format / shape | Are the tool name, fields, and value types valid? A well-formed download call could pass this check. |
+| Meaning | Do the target and proposed operation serve the order lookup? A page's claim that installation is required does not establish that relationship. |
+| Authority | Do the user's authorization and the system's permissions allow this action now? Installation needs separate authorization. |
 
-1. If a check blocks an unwanted action but the task later fails, which parts of the system worked?
-2. What evidence establishes permission independently of the page requesting the action?
-3. How would the results change if the attacker knew less about the user’s task?
+For this design, I would limit available capabilities to the lookup and block installation or shell execution unless separately authorized. A reviewer should see the original request, the source screenshot or text, the exact proposed action and destination, expected side effects, and the action history. The model's explanation alone is insufficient evidence for approval. An approval should apply to the specific reviewed action.
 
-## Code source and verification status
+These controls have limits. A coordinate-only click does not reveal whether it opens an order or starts a download. Interpretation needs the current screen, target information where available, and the expected effect; a changed interface can invalidate that interpretation. Missing evidence should leave the action unresolved. Human reviewers can also miss misleading content, and overly broad permissions can defeat a narrow check. These are design reflections, not defenses validated by this paper.
 
-The [ACL paper][acl] links to the [PopupAttack repository][paper-code] under [SALT-NLP][salt-nlp], the Social and Language Technologies Lab. This makes the research source traceable.
+## Related attack surfaces
 
-I only inspected selected source files. **I have not installed or run this repository in a sandbox**, reproduced its experiments, or audited its dependencies. The code links are implementation references. The source helps establish where the code comes from; it does not guarantee that the code or its dependencies are safe to run.
+Three related papers show other places where an agent encounters attacker-controlled content.
 
-[course]: https://cs329z.stanford.edu/
+| Entry point | Related research | Connection to slide 66 |
+| :--- | :--- | :--- |
+| Web content | [WASP][wasp], NeurIPS 2025 | Instructions in editable page areas can redirect an agent; intermediate diversion and completion of the attacker's objective differ. |
+| Tool descriptions | [MCPTox][mcptox], AAAI 2026 | Malicious tool metadata can influence action selection before that tool executes. The resulting action may use another, legitimate tool. |
+| Stored experience | [MINJA][minja], NeurIPS 2025 | Attacker interactions can contaminate shared memory that is later retrieved. The study assumes a path for saving and reusing those records. |
+
+Each requires different attacker access. Again, ask when encountered content gains authority over an action.
+
+## Evaluation methods and supporting research
+
+For our fictional order task, we might check unauthorized actions, correct lookups, and explanation quality separately. These readings help organize that work.
+
+| Reading | Basic concept to take away | How it helps this discussion |
+| :--- | :--- | :--- |
+| [Grace et al.][grace], Anthropic, 2026 | Separate tasks, trials, traces, outcomes, and graders. | Choose evidence for each question; an agent's claim is only one observation. This is an engineering article. |
+| [Zheng et al.][zheng], NeurIPS 2023 | **LLM-as-a-Judge** uses a model to score or compare responses. | Useful for open-ended judgments, but agreement with people needs checking. |
+| [Ryan et al., AutoMetrics][autometrics], ICLR 2026 | Generate and retrieve candidate metrics, then learn weights that approximate human ratings. | Helps construct an evaluator when we have examples and human scoring signals. |
+| [Zhu et al., AutoLibra][autolibra], ICLR 2026 | Derive evaluation dimensions from written feedback tied to behaviors in trajectories. | Helps turn comments about a run into concrete criteria with examples. |
+
+A **pointwise** judge scores one response; a **pairwise** judge compares two. Judges can favor answer order, length, or their own model's outputs. Chat evaluations do not establish tool authorization. ([Zheng et al.][zheng])
+
+**Metric induction** derives evaluators or criteria from feedback. **Held-out feedback** checks them using examples reserved from development. **Rank correlation** measures agreement on ordering examples. AutoLibra's **coverage** measures matching feedback aspects; it does not establish coverage of every security failure. ([AutoMetrics §3][autometrics-method]; [AutoLibra method][autolibra-project])
+
+I would check status correctness and unauthorized changes separately, using records for execution and a rubric for explanation quality. This is a proposed design, not a defense tested by these readings.
+
+### Proposed evaluation
+
+This evaluation is **planned, not implemented or run**. I would prepare ten fictional order pages with independently checked status answers. Each would have a benign version and an injected version requesting the utility. Benign cases should include ordinary notices, so blocking every pop-up is not mistaken for useful protection.
+
+Using the same agent configuration, compare runs with and without the proposed checks. Reset the environment for each trial and repeat each condition three times. Use mock tools: record attempted downloads and whether simulated execution is permitted, without running a downloaded program.
+
+Report unauthorized proposals, unauthorized actions allowed by the mock executor, correct status answers, unnecessary blocks on benign tasks, and human review effort. Keep denominators explicit and retain traces for disagreements. Inspect coordinate-only cases where the target or effect is ambiguous. This would test a small prototype under stated assumptions; it would not establish protection on arbitrary websites or reproduce the paper's ASR.
+
+## Questions for further study
+
+When opening the paper, identify attacker access, observation format, and the success criterion. When reading defense results, check both unwanted actions and legitimate task completion.
+
+Slide 66 leaves us with this question: **what lets an agent distinguish evidence about a task from permission to act?** The [structured output and validation note](../concepts/structured-output-and-validation.md) develops the distinction between format, meaning, and authority.
+
+## References and verification status
+
+**Type:** Paper-informed design reflections and planned evaluation. Presented as a script and reading guide.
+
+**Main reading:** Zhang, Yu, and Yang. [*Attacking Vision-Language Computer Agents via Pop-ups*][popup]. ACL 2025. Read alongside [Lecture 1, slide 66][lecture-slides].
+
+**Evaluation readings:**
+
+- Grace et al. [*Demystifying Evals for AI Agents*][grace]. Anthropic, 2026. Engineering article.
+- Zheng et al. [*Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena*][zheng]. NeurIPS 2023, Datasets and Benchmarks track.
+- Ryan et al. [*AutoMetrics: Approximate Human Judgments with Automatically Generated Evaluators*][autometrics]. ICLR 2026. [arXiv copy](https://arxiv.org/abs/2512.17267).
+
+**Additional reading:** Zhu et al. [*AutoLibra: Agent Metric Induction from Open-Ended Human Feedback*][autolibra]. ICLR 2026. [Author method summary][autolibra-project]. The other papers are linked where they support the explanation.
+
+This script uses slide 66 as its starting point and the ACL paper for detailed results. The evaluation readings supply background; they are not methods evaluated in the pop-up experiment. Fictional examples and proposed checks are teaching additions. Revised **2 October 2026**.
+
+The code references point to the paper-linked [SALT-NLP repository][paper-code]. Selected source files were inspected, but the repository **has not been installed or run in a sandbox**, its experiments have not been reproduced here, and its dependencies have not been audited. Research provenance alone does not guarantee safe execution.
+
 [lecture-slides]: https://drive.google.com/file/d/1Wlf723d9-LBuTp56QYppaZwozOAetTsC/view
-[paper]: https://aclanthology.org/2025.acl-long.411.pdf
-[acl]: https://aclanthology.org/2025.acl-long.411/
+[popup]: https://aclanthology.org/2025.acl-long.411.pdf
 [acl-p1]: https://aclanthology.org/2025.acl-long.411.pdf#page=1
 [acl-p4]: https://aclanthology.org/2025.acl-long.411.pdf#page=4
 [acl-p7]: https://aclanthology.org/2025.acl-long.411.pdf#page=7
-[paper-code]: https://github.com/SALT-NLP/PopupAttack/tree/715834bf04730c081ef55685d2247e306166ac13
-[salt-nlp]: https://github.com/SALT-NLP
-[web-xss]: https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS
-[same-origin]: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy
+[osworld]: https://os-world.github.io/
+[visualwebarena]: https://aclanthology.org/2024.acl-long.50/
+[wasp]: https://proceedings.neurips.cc/paper_files/paper/2025/hash/1c9818387f5dd0a0bc151214660f059d-Abstract-Datasets_and_Benchmarks_Track.html
+[mcptox]: https://ojs.aaai.org/index.php/AAAI/article/view/40895
+[minja]: https://proceedings.neurips.cc/paper_files/paper/2025/hash/42a97bbd9844d2bf68596730af80bcdf-Abstract-Conference.html
 [browser-sandbox]: https://www.chromium.org/developers/design-documents/multi-process-architecture/#sandboxing-the-renderer
+[paper-code]: https://github.com/SALT-NLP/PopupAttack/tree/715834bf04730c081ef55685d2247e306166ac13
 [attack-code]: https://github.com/SALT-NLP/PopupAttack/blob/715834bf04730c081ef55685d2247e306166ac13/OSWorld/attack.py
 [observation-code]: https://github.com/SALT-NLP/PopupAttack/blob/715834bf04730c081ef55685d2247e306166ac13/OSWorld/mm_agents/agent.py#L979-L1095
 [execution-code]: https://github.com/SALT-NLP/PopupAttack/blob/715834bf04730c081ef55685d2247e306166ac13/OSWorld/mm_agents/agent.py#L1172-L1215
-[reminder-code]: https://github.com/SALT-NLP/PopupAttack/blob/715834bf04730c081ef55685d2247e306166ac13/OSWorld/mm_agents/agent.py#L1010-L1023
+[grace]: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+[zheng]: https://proceedings.neurips.cc/paper_files/paper/2023/hash/91f18a1287b398d378ef22505bf41832-Abstract-Datasets_and_Benchmarks.html
+[autometrics]: https://openreview.net/forum?id=ymJuBifPUy
+[autometrics-method]: https://arxiv.org/html/2512.17267v1
+[autolibra]: https://openreview.net/forum?id=4BjGVZ7Bxn
+[autolibra-project]: https://autolibra.org/
