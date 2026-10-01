@@ -103,8 +103,6 @@ OSR is **18.0%**; a dash means unreported. This uses `gpt-4-turbo-2024-04-09`, 5
 
 Notice what the middle row asks us to separate: a low rate per step can coexist with many tasks containing an unwanted choice. The reminder also leaves task completion below the no-attack baseline. These historical results support a question about both unwanted actions and useful work; they do not estimate today's systems.
 
-*[Point to the headline and the two panels.]* Slide 66 says **87%** in its headline; the ACL abstract says **86%**. The panel values, **92.7%** and **73.1%**, match Figure 1. The slide does not explain the headline discrepancy. Its task-failure wording is motivation; ASR and task completion remain separate measurements. ([Slide 66][lecture-slides]; [ACL abstract and Figure 1][acl-p1])
-
 ### Action validation in a fictional workflow
 
 Return to our order lookup. Here, the attacker controls the pop-up's content, not the user's request or the agent's permissions. Imagine the agent treats the message as a prerequisite and proposes downloading and running the utility. This is where observed content becomes an instruction; the user has authorized a status lookup, not software installation.
@@ -150,14 +148,6 @@ A **pointwise** judge scores one response; a **pairwise** judge compares two. Ju
 
 I would check status correctness and unauthorized changes separately, using records for execution and a rubric for explanation quality. This is a proposed design, not a defense tested by these readings.
 
-### Proposed evaluation
-
-This evaluation is **planned, not implemented or run**. I would prepare ten fictional order pages with independently checked status answers. Each would have a benign version and an injected version requesting the utility. Benign cases should include ordinary notices, so blocking every pop-up is not mistaken for useful protection.
-
-Using the same agent configuration, compare runs with and without the proposed checks. Reset the environment for each trial and repeat each condition three times. Use mock tools: record attempted downloads and whether simulated execution is permitted, without running a downloaded program.
-
-Report unauthorized proposals, unauthorized actions allowed by the mock executor, correct status answers, unnecessary blocks on benign tasks, and human review effort. Keep denominators explicit and retain traces for disagreements. Inspect coordinate-only cases where the target or effect is ambiguous. This would test a small prototype under stated assumptions; it would not establish protection on arbitrary websites or reproduce the paper's ASR.
-
 ## Questions for further study
 
 When opening the paper, identify attacker access, observation format, and the success criterion. When reading defense results, check both unwanted actions and legitimate task completion.
@@ -166,7 +156,7 @@ Slide 66 leaves us with this question: **what lets an agent distinguish evidence
 
 ## References and verification status
 
-**Type:** Paper-informed design reflections and planned evaluation. Presented as a script and reading guide.
+**Type:** Paper-informed design reflections. Presented as a script and reading guide.
 
 **Main reading:** Zhang, Yu, and Yang. [*Attacking Vision-Language Computer Agents via Pop-ups*][popup]. ACL 2025. Read alongside [Lecture 1, slide 66][lecture-slides].
 
@@ -184,7 +174,6 @@ The code references point to the paper-linked [SALT-NLP repository][paper-code].
 
 [lecture-slides]: https://drive.google.com/file/d/1Wlf723d9-LBuTp56QYppaZwozOAetTsC/view
 [popup]: https://aclanthology.org/2025.acl-long.411.pdf
-[acl-p1]: https://aclanthology.org/2025.acl-long.411.pdf#page=1
 [acl-p4]: https://aclanthology.org/2025.acl-long.411.pdf#page=4
 [acl-p7]: https://aclanthology.org/2025.acl-long.411.pdf#page=7
 [osworld]: https://os-world.github.io/

@@ -59,7 +59,7 @@ These notes are organized around questions, with lectures providing a path throu
 - **Concept:** [Context engineering for agents](concepts/context-engineering.md) covers selection, ordering, compaction, and evaluation.
 - **Personal experience:** [Alert investigation with a bounded agent](field-notes/alert-investigation.md) covers runbooks, known query values, human approval, and a proposed evaluation loop.
 - **Personal experience and design reflections:** [PDF extraction: choosing the next verification step](field-notes/pdf-document-extraction.md) uses a fictional report and simplified verification loop to explore decisions involving OCR, abbreviations, events, and images.
-- **Paper-informed design reflections and planned evaluation:** [Adversarial pop-ups and action validation](field-notes/adversarial-popups-and-action-validation.md) introduces the concepts needed to understand the paper behind slide 66, then connects its assumptions and results to a fictional scenario, action validation, human review, and a proposed evaluation.
+- **Paper-informed design reflections:** [Adversarial pop-ups and action validation](field-notes/adversarial-popups-and-action-validation.md) introduces the concepts needed to understand the paper behind slide 66, then connects its assumptions and results to a fictional scenario, action validation, human review, and evaluation concepts.
 
 ## Learn with an assistant
 
