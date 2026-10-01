@@ -38,7 +38,7 @@ These notes are organized around questions, with lectures providing a path throu
 | Who should choose the next check when PDF extraction is uncertain? | [PDF extraction field note](field-notes/pdf-document-extraction.md) |
 | How do retrieval and tools extend a model? | [Lecture 1: Compound systems](lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control) |
 | What can go wrong even when an agent completes a task? | [Lecture 1: Engineering challenges](lectures/01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course) |
-| When can external content mislead an agent into an unauthorized action? | [Adversarial pop-ups field note](field-notes/adversarial-popups-and-action-validation.md) |
+| What do pop-up attack experiments tell us about agent safety? | [Adversarial pop-ups reading note](field-notes/adversarial-popups-and-action-validation.md) |
 | How do these choices appear in an operational system? | [Alert investigation field note](field-notes/alert-investigation.md) |
 | How do earlier tokens affect a model's next prediction? | [Attention and usable context](concepts/attention-and-usable-context.md) |
 | What changes between pretraining, midtraining, and posttraining? | [Training stages](concepts/training-stages.md) |
@@ -58,7 +58,7 @@ These notes are organized around questions, with lectures providing a path throu
 - **Concept:** [Context engineering for agents](concepts/context-engineering.md) covers selection, ordering, compaction, and evaluation.
 - **Personal experience:** [Alert investigation with a bounded agent](field-notes/alert-investigation.md) covers runbooks, known query values, human approval, and a proposed evaluation loop.
 - **Personal experience and design reflections:** [PDF extraction: choosing the next verification step](field-notes/pdf-document-extraction.md) uses a fictional report and simplified verification loop to explore decisions involving OCR, abbreviations, events, and images.
-- **Paper-informed design reflections and planned evaluation:** [Adversarial pop-ups: from observed content to authorized action](field-notes/adversarial-popups-and-action-validation.md) uses a fictional order-status task to examine trust boundaries, action validation, and the difference between unsafe proposals and executed actions.
+- **Paper reading note and design reflections:** [Adversarial pop-ups: reading the evidence, checking the action](field-notes/adversarial-popups-and-action-validation.md) examines attacker assumptions, experimental results, defense tradeoffs, and limitations before connecting them to action validation.
 
 ## Learn with an assistant
 

@@ -101,7 +101,7 @@ The lecture then separates **reliability** from the act of **evaluating** it. Re
 
 The safety examples widen the lens further. [Task completion and safety compliance (slide 64)][lecture-slides] can diverge. An agent may act before [asking for missing user preferences (slide 65)][lecture-slides], be diverted by [adversarial pop-ups (slide 66)][lecture-slides], or reveal information that is inappropriate for a [particular recipient (slide 67)][lecture-slides]. The lecture also points to [sycophancy and reward tampering (slide 68)][lecture-slides] and [multi-agent collusion (slide 69)][lecture-slides]. These examples motivate evaluations that inspect the evidence, intermediate actions, and respected boundaries, alongside the final result.
 
-**Related field note:** [Adversarial pop-ups: from observed content to authorized action](../field-notes/adversarial-popups-and-action-validation.md) connects the paper behind slide 66 to a fictional order-status task, proposed action checks, and a planned evaluation. It distinguishes the paper's findings from design reflections and experiments that have not been run.
+**Related reading note:** [Adversarial pop-ups: reading the evidence, checking the action](../field-notes/adversarial-popups-and-action-validation.md) examines the paper behind slide 66, distinguishing step-level attack success, task-level exposure, and task completion. It connects the experimental assumptions and limitations to practical action checks, with design reflections kept separate from measured findings.
 
 ## Connection to practice
 
