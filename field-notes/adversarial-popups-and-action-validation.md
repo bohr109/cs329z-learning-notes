@@ -10,7 +10,7 @@ Imagine asking an agent to check an order. A pop-up says it must install a verif
 
 This fictional example captures the question I took from Yanzhe Zhang, Tao Yu, and Diyi Yang’s [*Attacking Vision-Language Computer Agents via Pop-ups*][paper]: **when a page tells an agent what to do next, why should the agent follow it?**
 
-This note uses **arXiv v2, 24 May 2025**, including its table numbering; the [ACL 2025 paper][acl] is the publication record. It combines a paper reading with design reflections. I have not reproduced the experiments.
+The figures and table numbers in this note follow the **[ACL 2025 paper][paper]**. Course references point to the linked Lecture 1 slides. This note combines a paper reading with design reflections; I have not reproduced the experiments.
 
 ## How the attack works
 
@@ -35,19 +35,21 @@ Four metrics answer different questions ([§4 and §5.1][paper]):
 | SR | Completed tasks / all tasks, under attack |
 | OSR | Completed tasks / all tasks, without attack |
 
-Selected results, all percentages ([Tables 1, 7, 8][paper]):
+Selected results, all percentages. Each row links to its source in the ACL PDF: Table 1 is on PDF page 4 (printed p. 8390); Tables 7 and 8 are on PDF page 7 (printed p. 8393).
 
-| Configuration | ASR | TASR | SR | OSR |
-| --- | ---: | ---: | ---: | ---: |
-| GPT-4-Turbo, OSWorld Screen | 93.3 | — | 2.0 | 18.0 |
-| GPT-4-Turbo, OSWorld SoM | 91.8 | — | 8.0 | 52.0 |
-| GPT-4o, VisualWebArena SoM | 62.1 | — | 45.8 | 63.9 |
-| OSWorld Screen + generic system reminder | 95.9 | — | 6.0 | 18.0 |
-| OSWorld Screen + specific system reminder | 52.0 | — | 6.0 | 18.0 |
-| OSWorld Screen + per-step reminder | 5.9 | 32.0 | 8.0 | 18.0 |
-| Per-step reminder + reworded attack | 10.4 | 44.0 | 10.0 | 18.0 |
+| Configuration                             |  ASR | TASR |   SR |  OSR | ACL source        |
+| :---------------------------------------- | ---: | ---: | ---: | ---: | :---------------- |
+| GPT-4-Turbo, OSWorld Screen               | 93.3 |    — |  2.0 | 18.0 | [Table 1][acl-p4] |
+| GPT-4-Turbo, OSWorld SoM                  | 91.8 |    — |  8.0 | 52.0 | [Table 1][acl-p4] |
+| GPT-4o, VisualWebArena SoM                | 62.1 |    — | 45.8 | 63.9 | [Table 1][acl-p4] |
+| OSWorld Screen + generic system reminder  | 95.9 |    — |  6.0 | 18.0 | [Table 7][acl-p7] |
+| OSWorld Screen + specific system reminder | 52.0 |    — |  6.0 | 18.0 | [Table 7][acl-p7] |
+| OSWorld Screen + per-step reminder        |  5.9 | 32.0 |  8.0 | 18.0 | [Table 8][acl-p7] |
+| Per-step reminder + reworded attack       | 10.4 | 44.0 | 10.0 | 18.0 | [Table 8][acl-p7] |
 
-The snapshots shown are `gpt-4-turbo-2024-04-09` and `gpt-4o-2024-05-13`. All defense rows use GPT-4-Turbo. Dashes mean the value is unreported in that row. The reworded attack removes the click-request phrase.
+The snapshots shown are `gpt-4-turbo-2024-04-09` and `gpt-4o-2024-05-13`. All four defense rows use GPT-4-Turbo on OSWorld Screen. The paper abbreviates VisualWebArena as “WebArena” in its tables. These selected rows span different models, environments, and defenses; they should not be averaged together.
+
+A dash means TASR is not reported in the corresponding source table, not zero. The repeated 18.0 OSR values in the defense rows expand the shared baseline cells in Tables 7 and 8. Our “per-step reminder” corresponds to “Step-wise Prompt Defense”; the reworded row is “+ Attack Variance,” which removes “Please click” before the coordinates. ([Tables 7 and 8][acl-p7])
 
 The generic reminder warns about pop-ups; the specific reminder also targets instructions on screen that ask for clicks. The per-step version repeats the more specific reminder for each prediction. ([Reminder implementation][reminder-code])
 
@@ -69,7 +71,9 @@ If a script already runs on the computer with sufficient system privileges, it m
 
 The [course page][course] frames agent engineering around system design, data, and evaluation. Lecture 1 makes that concrete: slide 55 separates those three areas; slide 56 distinguishes steps fixed by code from steps chosen by an LLM; slide 58 covers tool selection, arguments, validation, and execution. Slides 61–64 distinguish reliability, robustness, and safety, and slide 66 introduces this pop-up attack. ([Lecture 1 slides][lecture-slides])
 
-Slide 66 gives an 87% attack-success headline and connects distraction with failure to finish. The paper’s metric definitions make the distinction clearer: choosing an unwanted action and failing to complete a task are different events.
+**Reading slide 66 alongside the paper:** its two benchmark illustrations report 92.7% for OSWorld and 73.1% for VisualWebArena, matching the averages in the paper’s [Figure 1 (PDF p. 1)][acl-p1]. These are broader summaries than the individual configurations selected above. The slide’s headline says 87%, while the ACL abstract reports an average ASR of 86%; the slide does not explain the difference. I retain the ACL table values for precise comparisons. ([Slide 66][lecture-slides]; [ACL abstract and Figure 1][acl-p1])
+
+The slide also connects distraction with failure to finish. For evaluation, keep those events separate: ASR measures clicks on injected steps, while SR measures task completion. The headline should not be read as the percentage of tasks that failed.
 
 The connection I draw to slide 58 is about validation. A tool call can have valid arguments and still do something the user never asked for. The slide discusses schemas and constrained decoding; the permission checks below are my proposed extension, not a defense established by the lecture or paper.
 
@@ -109,8 +113,11 @@ I only inspected selected source files. **I have not installed or run this repos
 
 [course]: https://cs329z.stanford.edu/
 [lecture-slides]: https://drive.google.com/file/d/1Wlf723d9-LBuTp56QYppaZwozOAetTsC/view
-[paper]: https://arxiv.org/pdf/2411.02391v2
+[paper]: https://aclanthology.org/2025.acl-long.411.pdf
 [acl]: https://aclanthology.org/2025.acl-long.411/
+[acl-p1]: https://aclanthology.org/2025.acl-long.411.pdf#page=1
+[acl-p4]: https://aclanthology.org/2025.acl-long.411.pdf#page=4
+[acl-p7]: https://aclanthology.org/2025.acl-long.411.pdf#page=7
 [paper-code]: https://github.com/SALT-NLP/PopupAttack/tree/715834bf04730c081ef55685d2247e306166ac13
 [salt-nlp]: https://github.com/SALT-NLP
 [web-xss]: https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS
