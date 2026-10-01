@@ -45,6 +45,7 @@ These notes are organized around questions, with lectures providing a path throu
 | When is extra reasoning or repeated sampling worth the cost? | [Inference-time scaling](concepts/inference-time-scaling.md) |
 | Is a correctly formatted tool call safe to execute? | [Structured output and validation](concepts/structured-output-and-validation.md) |
 | What information should an agent include in its context? | [Context engineering](concepts/context-engineering.md) |
+| Who decides where to look when upstream data formats vary? | [Prospector field note](field-notes/prospector-event-extraction.md) |
 
 ## Concepts and field notes
 
@@ -57,6 +58,7 @@ These notes are organized around questions, with lectures providing a path throu
 - **Concept:** [Context engineering for agents](concepts/context-engineering.md) covers selection, ordering, compaction, and evaluation.
 - **Personal experience:** [Alert investigation with a bounded agent](field-notes/alert-investigation.md) covers runbooks, known query values, human approval, and a proposed evaluation loop.
 - **Personal experience and design reflections:** [PDF extraction: choosing the next verification step](field-notes/pdf-document-extraction.md) uses a fictional report and simplified verification loop to explore decisions involving OCR, abbreviations, events, and images.
+- **Personal experience:** [Prospector: field extraction from inconsistent event data](field-notes/prospector-event-extraction.md) covers an agent that locates expected fields hidden in unexpected parts of upstream events, and the current gap in automated evaluation.
 
 ## Learn with an assistant
 
