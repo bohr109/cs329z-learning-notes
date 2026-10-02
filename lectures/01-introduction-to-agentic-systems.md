@@ -101,6 +101,8 @@ The lecture then separates **reliability** from the act of **evaluating** it. Re
 
 The safety examples widen the lens further. [Task completion and safety compliance (slide 64)][lecture-slides] can diverge. An agent may act before [asking for missing user preferences (slide 65)][lecture-slides], be diverted by [adversarial pop-ups (slide 66)][lecture-slides], or reveal information that is inappropriate for a [particular recipient (slide 67)][lecture-slides]. The lecture also points to [sycophancy and reward tampering (slide 68)][lecture-slides] and [multi-agent collusion (slide 69)][lecture-slides]. These examples motivate evaluations that inspect the evidence, intermediate actions, and respected boundaries, alongside the final result.
 
+**Related field note:** [Adversarial pop-ups and action validation](../field-notes/adversarial-popups-and-action-validation.md) introduces the terms, assumptions, results, and limitations of the paper behind slide 66 for readers new to agent security. It uses a fictional scenario to discuss action validation, human review, and evaluation concepts.
+
 ## Connection to practice
 
 My earlier talk on agent harnesses explored the surrounding controls: context, tools, permissions, traces, and evaluation. The [alert investigation field note](../field-notes/alert-investigation.md) shows how those controls affect a system I built. It includes a current human review process and a planned feedback-to-evaluation loop. This is personal experience, separate from the lecture's claims.
