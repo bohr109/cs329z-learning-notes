@@ -7,12 +7,15 @@ if (!/^[0-9a-f]{40}$/.test(base ?? '')) {
   process.exit(2);
 }
 
+const exemptFiles = new Set(['INDEX.md', 'README.md', 'LEARN_WITH_AGENT.md']);
+const exemptDirs = ['.github/', '.obsidian/', 'scripts/'];
 const added = execFileSync('git', [
   'diff', '--name-only', '--diff-filter=A', '-z', base, 'HEAD', '--',
-  'lectures', 'concepts', 'field-notes',
 ], { encoding: 'utf8' })
   .split('\0')
-  .filter((path) => path.endsWith('.md'));
+  .filter((path) => path.endsWith('.md')
+    && !exemptFiles.has(path)
+    && !exemptDirs.some((dir) => path.startsWith(dir)));
 
 const index = readFileSync('INDEX.md', 'utf8');
 const indexed = new Set(

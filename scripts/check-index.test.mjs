@@ -8,7 +8,7 @@ import test from 'node:test';
 
 const script = fileURLToPath(new URL('./check-index.mjs', import.meta.url));
 
-test('new notes need an INDEX.md link', () => {
+test('new notes in existing or new folders need an INDEX.md link', () => {
   const dir = mkdtempSync(join(tmpdir(), 'check-index-'));
   const git = (...args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8' }).trim();
 
@@ -23,8 +23,11 @@ test('new notes need an INDEX.md link', () => {
 
     mkdirSync(join(dir, 'concepts'));
     writeFileSync(join(dir, 'concepts', 'new-note.md'), '# New note\n');
-    git('add', 'concepts/new-note.md');
-    git('commit', '-qm', 'Add note');
+    mkdirSync(join(dir, 'projects'));
+    writeFileSync(join(dir, 'projects', 'new-project.md'), '# New project\n');
+    writeFileSync(join(dir, 'README.md'), '# Repository readme\n');
+    git('add', 'concepts/new-note.md', 'projects/new-project.md', 'README.md');
+    git('commit', '-qm', 'Add notes and readme');
 
     const check = () => spawnSync(process.execPath, [script, base], {
       cwd: dir,
@@ -33,11 +36,17 @@ test('new notes need an INDEX.md link', () => {
     const missing = check();
     assert.equal(missing.status, 1);
     assert.match(missing.stderr, /concepts\/new-note\.md/);
+    assert.match(missing.stderr, /projects\/new-project\.md/);
+    assert.doesNotMatch(missing.stderr, /README\.md/);
 
-    writeFileSync(join(dir, 'INDEX.md'), '[New note](concepts/new-note.md)\n');
+    writeFileSync(join(dir, 'INDEX.md'), [
+      '[New note](concepts/new-note.md)',
+      '[New project](projects/new-project.md)',
+      '',
+    ].join('\n'));
     const linked = check();
     assert.equal(linked.status, 0, linked.stderr);
-    assert.match(linked.stdout, /All 1 new note/);
+    assert.match(linked.stdout, /All 2 new note/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
