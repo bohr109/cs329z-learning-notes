@@ -47,6 +47,8 @@ These notes are organized around questions, with lectures providing a path throu
 | Who should choose the next check when PDF extraction is uncertain? | [PDF extraction field note](field-notes/pdf-document-extraction.md) |
 | How do retrieval and tools extend a model? | [Lecture 1: Compound systems](lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control) |
 | What can go wrong even when an agent completes a task? | [Lecture 1: Engineering challenges](lectures/01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course) |
+| What should I understand before reading the pop-up paper on slide 66? | [Adversarial pop-ups and action validation](field-notes/adversarial-popups-and-action-validation.md) |
+| How do tasks, traces, graders, and metrics help interpret an attack result? | [Evaluation concepts](field-notes/adversarial-popups-and-action-validation.md#evaluation-concepts) |
 | How do these choices appear in an operational system? | [Alert investigation field note](field-notes/alert-investigation.md) |
 | How do earlier tokens affect a model's next prediction? | [Attention and usable context](concepts/attention-and-usable-context.md) |
 | What changes between pretraining, midtraining, and posttraining? | [Training stages](concepts/training-stages.md) |
@@ -78,6 +80,7 @@ These notes are organized around questions, with lectures providing a path throu
 - **Personal experience:** [Alert investigation with a bounded agent](field-notes/alert-investigation.md) covers runbooks, known query values, human approval, and a proposed evaluation loop.
 - **Personal experience and design reflections:** [PDF extraction: choosing the next verification step](field-notes/pdf-document-extraction.md) uses a fictional report and simplified verification loop to explore decisions involving OCR, abbreviations, events, and images.
 - **Personal experience:** [Auditor: reconstructing file-activity records from inconsistent events](field-notes/auditor-event-extraction.md) covers an agent that locates expected fields hidden in unexpected parts of upstream events, and the current gap in automated evaluation.
+- **Paper-informed design reflections:** [Adversarial pop-ups and action validation](field-notes/adversarial-popups-and-action-validation.md) introduces the concepts needed to understand the paper behind slide 66, then connects its assumptions and results to a fictional scenario, action validation, human review, and evaluation concepts.
 
 ## Learn with an assistant
 
