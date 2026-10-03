@@ -1,6 +1,6 @@
 # Retrieval units and indexing
 
-**Course source:** [Lecture 3: Indexing](../lectures/03-rag-and-agents.md#part-2-indexing---what-can-the-retriever-search-pdf-pages-23-38) | [PDF pages 23-38](https://drive.google.com/file/d/1q6HIZHlfIKgV8GOXubSdz1EkDukOm7pE/view)
+**Course source:** [Lecture 3: Indexing](../lectures/03-rag-and-agents.md#part-2-indexing---what-can-the-retriever-search-pdf-pages-23-38) | [PDF pages 23-38](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=23)
 
 ## The question
 

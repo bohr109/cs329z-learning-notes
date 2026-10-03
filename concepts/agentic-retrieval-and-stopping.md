@@ -1,6 +1,6 @@
 # Agentic retrieval and stopping
 
-**Course source:** [Lecture 3: Agentic RAG](../lectures/03-rag-and-agents.md#part-4-agentic-rag---retrieval-inside-the-loop-pdf-pages-56-61) | [PDF pages 56-61](https://drive.google.com/file/d/1q6HIZHlfIKgV8GOXubSdz1EkDukOm7pE/view)
+**Course source:** [Lecture 3: Agentic RAG](../lectures/03-rag-and-agents.md#part-4-agentic-rag---retrieval-inside-the-loop-pdf-pages-56-61) | [PDF pages 56-61](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=56)
 
 ## The question
 

@@ -1,6 +1,6 @@
 # Retrieval evaluation and answer grounding
 
-**Course source:** [Lecture 3: Retrieval and measurement](../lectures/03-rag-and-agents.md#part-3-retrieval-ranking-and-measurement-pdf-pages-40-54) | [PDF pages 45-46 and 63](https://drive.google.com/file/d/1q6HIZHlfIKgV8GOXubSdz1EkDukOm7pE/view)
+**Course source:** [Lecture 3: Retrieval and measurement](../lectures/03-rag-and-agents.md#part-3-retrieval-ranking-and-measurement-pdf-pages-40-54) | [PDF pages 45-46 and 63](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=45)
 
 ## The question
 

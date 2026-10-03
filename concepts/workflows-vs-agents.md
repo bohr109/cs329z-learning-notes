@@ -1,6 +1,6 @@
 # Workflows versus agents
 
-**Course source:** [Lecture 1, slide 56](https://drive.google.com/file/d/1Wlf723d9-LBuTp56QYppaZwozOAetTsC/view)
+**Course source:** [Lecture 1, slide 56](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=56)
 
 ## The question
 

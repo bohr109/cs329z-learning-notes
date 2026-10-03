@@ -4,7 +4,7 @@
 
 **Contributor:** [AllenLi0110](https://github.com/AllenLi0110)
 
-**Course connections:** [Workflows versus agents](../concepts/workflows-vs-agents.md); [Lecture 1](../lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control); [slide 56](https://drive.google.com/file/d/1Wlf723d9-LBuTp56QYppaZwozOAetTsC/view)
+**Course connections:** [Workflows versus agents](../concepts/workflows-vs-agents.md); [Lecture 1](../lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control); [slide 56](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=56)
 
 ## The workflow
 
