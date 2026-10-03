@@ -38,6 +38,18 @@ flowchart TD
 
 The loop is **observe -> decide -> act -> observe again**. In the [ReAct example (slide 36)][lecture-slides], a search result changes what the system looks for next. That illustrates why a tool call is more than an add-on to a final answer: its result can correct an assumption and redirect the investigation. A useful question for any design is which observations the model will receive, and which actions it is allowed to take in response.
 
+### Reasoning in an LLM versus an agent
+
+What does **reasoning and planning** mean in this loop? The [comparison on slide 33][lecture-slides] distinguishes three perspectives:
+
+| Perspective | What reasoning and planning mean |
+| --- | --- |
+| Humans | Mental processes such as deduction, analogy, and planning. |
+| LLMs | Intermediate generations that imitate some human mental processes, such as working through a problem before producing an answer. |
+| Agents | Internal actions that update the agent's own state, helping it decide what to do next. |
+
+Here, **state** means what the agent carries between steps, such as gathered information, its current plan, and pending tasks. Think of an LLM answering a prompt as a **consultant** suggesting steps, and an agent built around it as a **project executor** that also acts, tracks progress, and adjusts to feedback.
+
 **Connection to practice:** During a coding session at work, GitHub Copilot searched a Linux virtual machine for strings relevant to a task. It first ran `rg` and received "command not found," then switched to `grep` to continue the search. The failed call revealed that `rg` was unavailable, and that observation changed the next action. The original prompt had not established which commands were installed; the environment supplied that information. This illustrates the act-observe-act loop and the ReAct comparison below. The example comes from practice, not from the lecture.
 
 ### ReAct compared with chain-of-thought

@@ -12,6 +12,7 @@ These notes are organized around questions, with lectures providing a path throu
 
 - [From agents to LLM agents](lectures/01-introduction-to-agentic-systems.md#from-agents-to-llm-agents)
 - [The agent loop and its components](lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components)
+- [Reasoning in an LLM versus an agent](lectures/01-introduction-to-agentic-systems.md#reasoning-in-an-llm-versus-an-agent)
 - [ReAct compared with chain-of-thought](lectures/01-introduction-to-agentic-systems.md#react-compared-with-chain-of-thought)
 - [Agent memory](lectures/01-introduction-to-agentic-systems.md#agent-memory)
 - [Tool use](lectures/01-introduction-to-agentic-systems.md#tool-use)
@@ -40,6 +41,7 @@ These notes are organized around questions, with lectures providing a path throu
 | Question | Start here |
 | --- | --- |
 | What is an agent loop, and what are its parts? | [Lecture 1: The agent loop](lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components) |
+| How does reasoning in an LLM differ from reasoning in an agent? | [Lecture 1: Reasoning in an LLM versus an agent](lectures/01-introduction-to-agentic-systems.md#reasoning-in-an-llm-versus-an-agent) |
 | How does ReAct differ from chain-of-thought? | [Lecture 1: ReAct compared with chain-of-thought](lectures/01-introduction-to-agentic-systems.md#react-compared-with-chain-of-thought) |
 | What do agents remember, and how do they retrieve it? | [Lecture 1: Agent memory](lectures/01-introduction-to-agentic-systems.md#agent-memory) |
 | What decisions are involved in calling a tool correctly? | [Lecture 1: Tool use](lectures/01-introduction-to-agentic-systems.md#tool-use) |
