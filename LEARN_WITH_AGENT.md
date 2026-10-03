@@ -2,7 +2,7 @@
 
 You can use these notes with an assistant that can read files in a local checkout, or upload the relevant Markdown files to a chat assistant. A link to the repository works only if that assistant can fetch web pages; verify that it actually read the files before relying on its answer.
 
-Watch a [two-minute demo](assets/demos/learn-with-agent.gif): clone the repo, find a topic in INDEX.md, then use the prompt below to learn through questions and draft a contribution. The demo combines captured wiki pages and a real Codex CLI conversation, with waiting time shortened.
+Watch a [short demo](assets/demos/learn-with-agent.gif): clone the repo, find a topic in INDEX.md, then use the prompt below to learn through questions and draft a contribution. The demo combines captured wiki pages and a real Codex CLI conversation, with waiting time shortened.
 
 ## A study session
 
