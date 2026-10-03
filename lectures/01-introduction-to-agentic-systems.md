@@ -38,8 +38,6 @@ flowchart TD
 
 The loop is **observe -> decide -> act -> observe again**. In the [ReAct example (slide 36)][lecture-slides], a search result changes what the system looks for next. That illustrates why a tool call is more than an add-on to a final answer: its result can correct an assumption and redirect the investigation. A useful question for any design is which observations the model will receive, and which actions it is allowed to take in response.
 
-### Reasoning in an LLM versus an agent
-
 What does **reasoning and planning** mean in this loop? The [comparison on slide 33][lecture-slides] distinguishes three perspectives:
 
 | Perspective | What reasoning and planning mean |
