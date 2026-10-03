@@ -1,0 +1,20 @@
+name: Check index
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-index:
+    name: Check index entries
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Test index check
+        run: node --test scripts/check-index.test.mjs
+      - name: Check new notes are indexed
+        run: node scripts/check-index.mjs "${{ github.event.pull_request.base.sha }}"
