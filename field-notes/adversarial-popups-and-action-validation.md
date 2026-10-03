@@ -172,7 +172,7 @@ This script uses slide 66 as its starting point and the ACL paper for detailed r
 
 The code references point to the paper-linked [SALT-NLP repository][paper-code]. Selected source files were inspected, but the repository **has not been installed or run in a sandbox**, its experiments have not been reproduced here, and its dependencies have not been audited. Research provenance alone does not guarantee safe execution.
 
-[lecture-slides]: https://drive.google.com/file/d/1Wlf723d9-LBuTp56QYppaZwozOAetTsC/view
+[lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=66
 [popup]: https://aclanthology.org/2025.acl-long.411.pdf
 [acl-p4]: https://aclanthology.org/2025.acl-long.411.pdf#page=4
 [acl-p7]: https://aclanthology.org/2025.acl-long.411.pdf#page=7
