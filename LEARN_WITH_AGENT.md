@@ -9,11 +9,11 @@ You can use these notes with an assistant that can read files in a local checkou
 3. Ask the assistant to explain one idea, then ask you to apply it to a new example. Answer in your own words before asking for feedback. After feedback, have the assistant offer one or two more examples in different situations, so you can see the idea applied again and deepen your understanding — especially useful when your answer revealed a misunderstanding.
 4. Have the assistant cite the note behind each claim and, when it can access the original lecture PDF, the relevant slide. Treat field notes as personal experience, not as course claims.
 5. Keep the roadmap visible as the session progresses, marking topics as completed, current, or upcoming. Estimates may change based on your answers.
-6. End with a short recap: what you understood, what remains uncertain, and which source to read next. If you want to share a question, source, or experience, have the assistant help draft a small contribution and suggest where it belongs.
+6. End with a short recap: what you understood, what remains uncertain, and which source to read next. Once a lecture's closing reflection questions are answered, then have the assistant list the session's applied questions and answers in bullet points. If you want to share a question, source, or experience, have the assistant help draft a small contribution and suggest where it belongs.
 
 ### Start studying
 
-> Help me study a CS 329Z lecture from this repo. Ask which lecture if I haven't chosen one. Read INDEX.md, its lecture note, and linked concept and field-note pages, then ask what I already know and give me a short roadmap. Teach one concept at a time and check my understanding with examples. Cite the notes and slides when accessible, distinguish course material from field notes, and say when a source is unavailable. End with a brief recap and what to read next.
+> Help me study a CS 329Z lecture from this repo. Ask which lecture if I haven't chosen one. Read INDEX.md, its lecture note, and linked concept and field-note pages, then ask what I already know and give me a short roadmap. Teach one concept at a time and check my understanding with examples. Cite the notes and slides when accessible, distinguish course material from field notes, and say when a source is unavailable. End with a brief recap and what to read next. Once the lecture's closing reflection questions are answered, then list the session's questions, my answers, and the feedback given.
 
 ### Turn a discussion into a contribution
 
