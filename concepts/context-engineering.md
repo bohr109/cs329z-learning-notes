@@ -23,6 +23,10 @@ The lecture also introduces **recursive language models**, which inspect and del
 
 The author's [alert-investigation field note](../field-notes/alert-investigation.md) describes selecting a known skill in code and carrying known parameter values forward rather than making the model reconstruct them from a growing history. That is one way to reduce dependence on the model remembering every detail; it is an observation from practice, not a claim made by the lecture.
 
+## Further reading
+
+[Route Context Just in Time](https://github.com/lopopolo/harness-engineering/blob/trunk/docs/just-in-time-context/README.md) is an external practitioner's perspective, not Stanford course material. Its sections on using `AGENTS.md` as a map, delivering context in phases, and letting the worker discover the next layer show how a small starting context can route an agent to relevant documents when needed. The context-curator sidecar and publication controls later in the essay are advanced design proposals beyond Lecture 2.
+
 ## Check your understanding
 
 An agent has a long history of tool results but only one result matters for the next decision. What would you keep in the immediate context, and what could remain retrievable? Which requirements must survive any compaction?
