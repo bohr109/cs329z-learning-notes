@@ -18,3 +18,7 @@ jobs:
         run: node --test scripts/check-index.test.mjs
       - name: Check new notes are indexed
         run: node scripts/check-index.mjs "${{ github.event.pull_request.base.sha }}"
+      - name: Run the ReAct trace exercise tests
+        run: |
+          python3 -m pip install pillow
+          python3 labs/01-react-trace/test_react_trace.py

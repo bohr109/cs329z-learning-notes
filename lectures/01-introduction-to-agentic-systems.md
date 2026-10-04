@@ -117,6 +117,10 @@ The safety examples widen the lens further. [Task completion and safety complian
 
 My earlier talk on agent harnesses explored the surrounding controls: context, tools, permissions, traces, and evaluation. The [alert investigation field note](../field-notes/alert-investigation.md) shows how those controls affect a system I built. It includes a current human review process and a planned feedback-to-evaluation loop. This is personal experience, separate from the lecture's claims.
 
+## Try the loop offline
+
+The [ReAct trace exercise](../labs/01-react-trace/README.md) uses one fictional question, an initial belief of "volume," and a handful of short passages. Code, not a model, decides whether to search. One run repeats the belief. Another run reads that the remote was made for a keyboard, searches for that keyboard, and answers from the second passage. A further pair of runs shows the same trap passage producing different answers when the stop rule changes. The page records the program output, so it can be read without running anything. It also has a prompt for Claude Code, Codex, or Cursor if you want to change one passage and look at the new output together. No training or inference setup is required. The exercise page states why the experiment was made, then gives an expectation, a procedure, and a conclusion. It maps the runs to [slides 35–37](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=35). The question and the passages are fictional; the slide's own example answers "keyboard function keys."
+
 ## Questions to carry forward
 
 1. For a task you know, which steps can be specified in advance, and which require model judgment?
