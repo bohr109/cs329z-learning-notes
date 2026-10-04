@@ -87,3 +87,5 @@ These notes are organized around questions, with lectures providing a path throu
 ## Learn with an assistant
 
 Use [Learn with an AI assistant](LEARN_WITH_AGENT.md) to choose a page, explore it through questions and examples, and check your understanding. Assistants should cite the relevant note and distinguish course summaries from personal field notes.
+
+Repository-aware assistants can use [agent guidance](AGENTS.md) to find the right pages and preserve those source distinctions.
