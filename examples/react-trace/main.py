@@ -1,4 +1,4 @@
-"""Print the ReAct trace exercise for manual checking."""
+"""Print the scripted ReAct illustration. No language model is called."""
 
 from react_trace import QUESTION, PRIOR, run
 
@@ -30,10 +30,9 @@ def format_run(title: str, scenario: str, mode: str) -> str:
 
 
 def main() -> None:
-    print("ReAct trace exercise")
+    print("Scripted illustration, no LLM call")
     print(f"Question: {QUESTION}")
     print(f"Initial belief: {PRIOR}")
-    print("This program does not call a language model.")
     print()
     print("\n\n".join(format_run(title, scenario, mode) for title, scenario, mode in RUNS))
 

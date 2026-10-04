@@ -17,6 +17,6 @@ Here is a starting prompt:
 
 The notes are a companion to the [original course materials](https://cs329z.stanford.edu/), which you can open alongside the assistant's explanations.
 
-## An exercise you can read or change
+## A scripted trace you can read or change
 
-The [ReAct trace exercise](labs/01-react-trace/README.md) is a concrete page for this kind of help. Reading it goes from the purpose, to the expectation, to the procedure and the recorded output, and then to the conclusion. If you want to change a passage, the page has a prompt for Claude Code, Codex, or Cursor. The exercise does not train a model or call an API.
+The CoT and ReAct comparison in [Lecture 1](lectures/01-introduction-to-agentic-systems.md#scripted-illustration-no-llm-call) includes a short scripted trace. The [runnable copy](examples/react-trace/README.md) labels itself as a scripted illustration and does not call a language model. If you want to change a passage, that page has a prompt for Claude Code, Codex, or Cursor.

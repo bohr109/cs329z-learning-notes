@@ -88,7 +88,7 @@ def two_hop() -> Image.Image:
     draw.text((56, 40), "A search result can change the next query", font=title, fill=INK)
     _paragraph(
         draw,
-        "Same question both times. The picture uses the words the program prints.",
+        "Scripted illustration, no LLM call. The picture uses the words the program prints.",
         small,
         56,
         96,
@@ -131,7 +131,8 @@ def trap() -> Image.Image:
     answer = _font(SANS_BOLD, 42)
 
     draw.text((56, 40), "The same sentence can stop in two ways", font=title, fill=INK)
-    quote = (48, 120, 1232, 250)
+    draw.text((56, 86), "Scripted illustration, no LLM call.", font=small, fill=MUTED)
+    quote = (48, 130, 1232, 250)
     _card(draw, quote)
     sentence = greedy.steps[0].observation
     lines = _wrap(draw, sentence, body, 1100)

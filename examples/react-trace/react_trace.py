@@ -1,4 +1,4 @@
-"""Offline ReAct comparison for one fictional question.
+"""Scripted illustration of one fictional ReAct comparison.
 
 The decision rules are ordinary code. Nothing in this module calls a language model.
 """

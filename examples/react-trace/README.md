@@ -1,6 +1,8 @@
-# ReAct trace exercise
+# Scripted ReAct illustration
 
-**Personal exercise.** This page is not a Stanford assignment, and its question does not appear in the lecture. It follows the shape of the Apple Remote example in [Lecture 1, slides 35–37](../../lectures/01-introduction-to-agentic-systems.md#react-compared-with-chain-of-thought). The write-up has four parts: why the experiment was made, the expectation before the run, the procedure that was carried out, and the conclusion drawn from the recorded output.
+**Scripted illustration, no LLM call.** The passages and the decisions are fixed Python rules. This page does not call a language model, and it is not a course lab. It follows the shape of the Apple Remote example in [Lecture 1, slides 35–37](../../lectures/01-introduction-to-agentic-systems.md#react-compared-with-chain-of-thought). The short trace sits in that lecture section. This page keeps the purpose, the expectation, the procedure, and the conclusion for the same runs.
+
+The question does not appear in the Stanford slides.
 
 You do not need to know how a model is trained, and you do not need to run inference or call an API. The choices are ordinary Python rules in `react_trace.py`. The page does not replay a saved trace from [the agent book](https://github.com/bojieli/ai-agent-book).
 
@@ -53,14 +55,13 @@ These pictures are the observation, drawn from the same words the program prints
 
 ![The sentence says the remote adjusts brightness. One stop answers brightness. The other answers insufficient evidence.](images/trap.png)
 
-The block below is the output of `python3 labs/01-react-trace/main.py`, copied into the page. The test compares it with a fresh run, so a change to the program has to update this copy in the same commit.
+The block below is the output of `python3 examples/react-trace/main.py`, copied into the page. The test compares it with a fresh run, so a change to the program has to update this copy in the same commit.
 
 <!-- actual-output:start -->
 ```text
-ReAct trace exercise
+Scripted illustration, no LLM call
 Question: What does the green button on the Northwind desk remote do?
 Initial belief: volume
-This program does not call a language model.
 
 --- 1. Answer from the initial belief ---
 Passages:
@@ -131,8 +132,8 @@ Stop: abstained
 To print it again, from the repository root:
 
 ```bash
-python3 labs/01-react-trace/main.py
-python3 labs/01-react-trace/test_react_trace.py
+python3 examples/react-trace/main.py
+python3 examples/react-trace/test_react_trace.py
 ```
 
 The second command checks the seven decisions and checks that the pictures and the copied output still match a fresh run. `Ran 9 tests` followed by `OK` means those checks passed. It is not another answer.
@@ -169,7 +170,7 @@ The following lecture slide, on self-consistency, combines several reasoning pat
 
 Open this repository in Claude Code, Codex, or Cursor and paste:
 
-> I am learning the agent loop from this repository. I do not need an explanation of model training or inference. Read `labs/01-react-trace/README.md` and `labs/01-react-trace/react_trace.py`. From the repository root, run `python3 labs/01-react-trace/main.py`. Compare that output with the expectation and the recorded output in the README. In everyday language, tell me which word from the first search result shows up in the second query, and why block 5 and block 6 disagree. Then change the trap passage's word `brightness` to `warmth` in `react_trace.py`, run the program again, and show me only the lines that changed. Restore the file after I have seen the result, unless I say to keep the edit. Do not add an API key, download a model, or start a training run.
+> I am learning the agent loop from this repository. I do not need an explanation of model training or inference. Read `examples/react-trace/README.md` and `examples/react-trace/react_trace.py`. From the repository root, run `python3 examples/react-trace/main.py`. Compare that output with the expectation and the recorded output in the README. In everyday language, tell me which word from the first search result shows up in the second query, and why block 5 and block 6 disagree. Then change the trap passage's word `brightness` to `warmth` in `react_trace.py`, run the program again, and show me only the lines that changed. Restore the file after I have seen the result, unless I say to keep the edit. Do not add an API key, download a model, or start a training run.
 
 What you should see from the agent:
 

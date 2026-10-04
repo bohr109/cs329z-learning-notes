@@ -35,9 +35,9 @@ These notes are organized around questions, with lectures providing a path throu
 - [Agentic RAG](lectures/03-rag-and-agents.md#part-4-agentic-rag---retrieval-inside-the-loop-pdf-pages-56-61)
 - [Where RAG fails](lectures/03-rag-and-agents.md#part-5-where-rag-fails-pdf-page-63)
 
-## Labs
+## Examples
 
-- [ReAct trace exercise](labs/01-react-trace/README.md) — why a fixed-rule search loop was built, then an expectation, a procedure, and a conclusion. No model is called.
+- [Scripted ReAct illustration](examples/react-trace/README.md) — fixed rules, no language-model call. The short trace is in [Lecture 1](lectures/01-introduction-to-agentic-systems.md#scripted-illustration-no-llm-call).
 
 ## Find an answer
 
@@ -45,7 +45,7 @@ These notes are organized around questions, with lectures providing a path throu
 | --- | --- |
 | What is an agent loop, and what are its parts? | [Lecture 1: The agent loop](lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components) |
 | How does ReAct differ from chain-of-thought? | [Lecture 1: ReAct compared with chain-of-thought](lectures/01-introduction-to-agentic-systems.md#react-compared-with-chain-of-thought) |
-| How can a search result change the next query? | [ReAct trace exercise](labs/01-react-trace/README.md) |
+| How can a search result change the next query? | [Lecture 1: scripted illustration](lectures/01-introduction-to-agentic-systems.md#scripted-illustration-no-llm-call) |
 | What do agents remember, and how do they retrieve it? | [Lecture 1: Agent memory](lectures/01-introduction-to-agentic-systems.md#agent-memory) |
 | What decisions are involved in calling a tool correctly? | [Lecture 1: Tool use](lectures/01-introduction-to-agentic-systems.md#tool-use) |
 | When should code choose the steps, and when should the model? | [Workflows versus agents](concepts/workflows-vs-agents.md) |
