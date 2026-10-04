@@ -12,13 +12,13 @@ Shorter concept guides: [retrieval units and indexing](../concepts/retrieval-uni
 
 ### Why retrieve information?
 
-The lecture asks which office hour this week is least crowded ([slide 10][lecture-slides]). A language model answering from general patterns might guess that a midweek afternoon is quiet. But the answer depends on recent queue data. Given that data, it can instead compare the actual sessions and explain its choice.
+The lecture asks which office hour this week is least crowded ([slide 10](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=10)). A language model answering from general patterns might guess that a midweek afternoon is quiet. But the answer depends on recent queue data. Given that data, it can instead compare the actual sessions and explain its choice.
 
-**Retrieval-augmented generation (RAG)** supplies relevant material when the question is asked. This helps with information that changes, is specific to a private or specialized collection, or needs a source the reader can inspect ([slides 11-14][lecture-slides]). Retrieval gives the model evidence to use; it does not guarantee that the evidence is complete, current, or interpreted correctly.
+**Retrieval-augmented generation (RAG)** supplies relevant material when the question is asked. This helps with information that changes, is specific to a private or specialized collection, or needs a source the reader can inspect ([slides 11-14](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=11)). Retrieval gives the model evidence to use; it does not guarantee that the evidence is complete, current, or interpreted correctly.
 
 ### The two-stage idea
 
-The basic pipeline is **retrieve, then read/generate** ([slides 12-16][lecture-slides]):
+The basic pipeline is **retrieve, then read/generate** ([slides 12-16](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=12)):
 
 ```mermaid
 flowchart LR
@@ -30,7 +30,7 @@ flowchart LR
   G --> A["Answer grounded in passages"]
 ```
 
-The **retriever** searches a collection and returns a small set of passages likely to help with the question. The **reader or generator** uses the question and those passages to produce an answer. Earlier open-domain question-answering systems used this retriever-reader pattern; modern RAG systems commonly use a language model as the generator ([slides 12-14][lecture-slides]). The precise search method is a separate design choice, covered later in this lecture.
+The **retriever** searches a collection and returns a small set of passages likely to help with the question. The **reader or generator** uses the question and those passages to produce an answer. Earlier open-domain question-answering systems used this retriever-reader pattern; modern RAG systems commonly use a language model as the generator ([slides 12-14](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=12)). The precise search method is a separate design choice, covered later in this lecture.
 
 For the office-hour example, the collection could contain recent queue logs. The retriever's job is to find the relevant entries, not to decide the final recommendation. The generator's job is to compare those entries and answer with the supporting numbers. If the retrieved entries do not cover this week, a confident answer would still be unwarranted.
 
@@ -49,19 +49,19 @@ Ingestion is developed in Part 2; retrieval is developed in Part 3. Augmentation
 
 ### What the original RAG formulation adds
 
-The original RAG model describes a retriever that scores passages for a question, `p(z | x)`, and a generator that scores an answer given both the question and a passage, `p(y | x, z)` ([slides 16-19][lecture-slides]). Here `x` is the question, `z` is a passage, and `y` is the answer. The model focuses on the top `K` retrieved passages and combines their contributions instead of assuming that the first passage is certainly right.
+The original RAG model describes a retriever that scores passages for a question, `p(z | x)`, and a generator that scores an answer given both the question and a passage, `p(y | x, z)` ([slides 16-19](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=16)). Here `x` is the question, `z` is a passage, and `y` is the answer. The model focuses on the top `K` retrieved passages and combines their contributions instead of assuming that the first passage is certainly right.
 
-The slides distinguish **RAG-Sequence**, which uses passage evidence for a whole answer sequence, from **RAG-Token**, which can combine passage evidence separately while generating each token ([slide 16][lecture-slides]). We do not need to implement either variant to understand the engineering idea: answer quality depends on both *which evidence gets retrieved* and *how the generator uses it*. Training the retriever and generator together is one approach presented in the slides ([slide 17][lecture-slides]); many practical systems also assemble separately chosen retrievers and generators.
+The slides distinguish **RAG-Sequence**, which uses passage evidence for a whole answer sequence, from **RAG-Token**, which can combine passage evidence separately while generating each token ([slide 16](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=16)). We do not need to implement either variant to understand the engineering idea: answer quality depends on both *which evidence gets retrieved* and *how the generator uses it*. Training the retriever and generator together is one approach presented in the slides ([slide 17](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=17)); many practical systems also assemble separately chosen retrievers and generators.
 
 ### Generator and evidence from the original RAG system
 
-The example generator is **BART**, an encoder-decoder model. It receives the question `x` and a retrieved passage `z` together, then generates the answer one token at a time ([PDF page 19][lecture-slides]). BART is an implementation choice, not a requirement for all RAG systems. The important interface is that the generator can use both the question and retrieved evidence.
+The example generator is **BART**, an encoder-decoder model. It receives the question `x` and a retrieved passage `z` together, then generates the answer one token at a time ([PDF page 19](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=19)). BART is an implementation choice, not a requirement for all RAG systems. The important interface is that the generator can use both the question and retrieved evidence.
 
-The lecture then shows results from the original RAG work on four open-domain QA benchmarks: Natural Questions, TriviaQA, WebQuestions, and CuratedTrec ([PDF page 20][lecture-slides]). The table uses **Exact Match**: an answer counts as correct when it matches the reference answer under that benchmark's scoring rule. For example, RAG-Sequence scores 44.5 on Natural Questions and 52.2 on CuratedTrec in this table. The RAG variants are competitive with or ahead of the listed baselines on several datasets; neither RAG-Sequence nor RAG-Token wins every column. In a separate human assessment of generated Jeopardy questions, evaluators preferred RAG over BART for factuality 42.7% of the time, versus 7.1% preferring BART; the remaining judgments were ties or had no majority. These are results for the evaluated models and tasks, not a guarantee that adding retrieval improves every application.
+The lecture then shows results from the original RAG work on four open-domain QA benchmarks: Natural Questions, TriviaQA, WebQuestions, and CuratedTrec ([PDF page 20](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=20)). The table uses **Exact Match**: an answer counts as correct when it matches the reference answer under that benchmark's scoring rule. For example, RAG-Sequence scores 44.5 on Natural Questions and 52.2 on CuratedTrec in this table. The RAG variants are competitive with or ahead of the listed baselines on several datasets; neither RAG-Sequence nor RAG-Token wins every column. In a separate human assessment of generated Jeopardy questions, evaluators preferred RAG over BART for factuality 42.7% of the time, versus 7.1% preferring BART; the remaining judgments were ties or had no majority. These are results for the evaluated models and tasks, not a guarantee that adding retrieval improves every application.
 
 ### From a basic pipeline to variants
 
-The [variant diagram on PDF page 21][lecture-slides] separates three ways of organizing RAG:
+The [variant diagram on PDF page 21](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=21) separates three ways of organizing RAG:
 
 | Variant | What changes | Example question to ask |
 | --- | --- | --- |
@@ -93,11 +93,11 @@ flowchart LR
   D --> E["Searchable collection"]
 ```
 
-An **embedding** is a vector representation produced by a model. A passage embedding tries to put chunks with related meaning near each other under a similarity measure such as cosine similarity or inner product ([PDF page 23][lecture-slides]). The slide also lists word, token, multimodal, and graph embeddings; they represent different units, so they are not interchangeable. In a basic passage-retrieval setup, we compare an embedded query with embedded chunks. A vector can help match paraphrases, but it does not preserve every exact fact or identifier in a chunk.
+An **embedding** is a vector representation produced by a model. A passage embedding tries to put chunks with related meaning near each other under a similarity measure such as cosine similarity or inner product ([PDF page 23](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=23)). The slide also lists word, token, multimodal, and graph embeddings; they represent different units, so they are not interchangeable. In a basic passage-retrieval setup, we compare an embedded query with embedded chunks. A vector can help match paraphrases, but it does not preserve every exact fact or identifier in a chunk.
 
 ### Chunking changes what can be found
 
-A document may be too long or cover too many topics to represent as one useful search unit. **Chunking** divides it into passages ([PDF pages 24-25][lecture-slides]). The slides compare:
+A document may be too long or cover too many topics to represent as one useful search unit. **Chunking** divides it into passages ([PDF pages 24-25](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=24)). The slides compare:
 
 | Strategy | Main idea | Risk or benefit |
 | --- | --- | --- |
@@ -118,21 +118,21 @@ Before indexing, a text analyzer decides how to split and normalize terms. The q
 
 ### Give isolated chunks enough context
 
-A chunk saying only that a company's revenue grew by 3% is hard to retrieve for a question about a particular company and quarter. **Contextual retrieval** adds a short description of where the chunk came from before indexing it ([PDF pages 26-28][lecture-slides]). In the slide's example, that description names the company, filing, and quarter. The context can be generated once per chunk using the whole document, then prepended for both embedding-based and keyword-based indexes; it is not a fresh LLM call for every search query.
+A chunk saying only that a company's revenue grew by 3% is hard to retrieve for a question about a particular company and quarter. **Contextual retrieval** adds a short description of where the chunk came from before indexing it ([PDF pages 26-28](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=26)). In the slide's example, that description names the company, filing, and quarter. The context can be generated once per chunk using the whole document, then prepended for both embedding-based and keyword-based indexes; it is not a fresh LLM call for every search query.
 
-The slide's experiment measures **failed retrieval at 20**: the share of questions for which none of the top 20 results contains the needed evidence. In that setup, plain embeddings fail on 5.7% of questions, contextual embeddings on 3.7%, and contextual embeddings combined with BM25 on 2.9% ([PDF page 29][lecture-slides]). This supports testing context enrichment and hybrid retrieval; the exact gains depend on the collection and questions.
+The slide's experiment measures **failed retrieval at 20**: the share of questions for which none of the top 20 results contains the needed evidence. In that setup, plain embeddings fail on 5.7% of questions, contextual embeddings on 3.7%, and contextual embeddings combined with BM25 on 2.9% ([PDF page 29](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=29)). This supports testing context enrichment and hybrid retrieval; the exact gains depend on the collection and questions.
 
-**Late chunking** carries document context into chunk vectors another way. A long-context encoder first processes the whole document; only afterward are token representations pooled into chunk embeddings ([PDF pages 30-31][lecture-slides]). Unlike the preceding method, it does not prepend generated text to each chunk or require a separate LLM context-generation call. The comparison slide shows retrieval gains across several datasets and chunk sizes, with variation rather than a universal best chunk size. Contextual retrieval changes the indexed *text*; late chunking changes how each chunk's *vector* is computed.
+**Late chunking** carries document context into chunk vectors another way. A long-context encoder first processes the whole document; only afterward are token representations pooled into chunk embeddings ([PDF pages 30-31](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=30)). Unlike the preceding method, it does not prepend generated text to each chunk or require a separate LLM context-generation call. The comparison slide shows retrieval gains across several datasets and chunk sizes, with variation rather than a universal best chunk size. Contextual retrieval changes the indexed *text*; late chunking changes how each chunk's *vector* is computed.
 
 ### Index beyond flat chunks
 
-Some questions ask for one fact; others ask for a theme spread across many passages. **RAPTOR** builds a tree: cluster chunks, summarize each cluster, embed those summaries, and repeat at higher levels. Search can then find a detailed leaf or a broader summary node ([PDF pages 32-33][lecture-slides]). The Cinderella example contrasts a thematic question with a question about a specific event. A single flat chunk may serve the latter but miss the distributed evidence needed for the former.
+Some questions ask for one fact; others ask for a theme spread across many passages. **RAPTOR** builds a tree: cluster chunks, summarize each cluster, embed those summaries, and repeat at higher levels. Search can then find a detailed leaf or a broader summary node ([PDF pages 32-33](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=32)). The Cinderella example contrasts a thematic question with a question about a specific event. A single flat chunk may serve the latter but miss the distributed evidence needed for the former.
 
-**GraphRAG** is another structured approach. The depicted pipeline extracts entities and relationships from source chunks, builds a knowledge graph, detects communities, and summarizes those communities for broader questions ([PDF pages 34-35][lecture-slides]). This is a family of designs, not a required step in ordinary RAG. Both tree and graph approaches add preprocessing and maintenance costs; they make most sense when flat passage retrieval demonstrably misses cross-document or whole-corpus questions.
+**GraphRAG** is another structured approach. The depicted pipeline extracts entities and relationships from source chunks, builds a knowledge graph, detects communities, and summarizes those communities for broader questions ([PDF pages 34-35](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=34)). This is a family of designs, not a required step in ordinary RAG. Both tree and graph approaches add preprocessing and maintenance costs; they make most sense when flat passage retrieval demonstrably misses cross-document or whole-corpus questions.
 
 ### Search many vectors without scanning them all
 
-If there are `N` chunk vectors of dimension `d`, comparing a query with all of them costs roughly `O(N * d)` per query. **Approximate nearest-neighbor (ANN)** indexes trade a little retrieval recall for faster search at scale ([PDF page 36][lecture-slides]):
+If there are `N` chunk vectors of dimension `d`, comparing a query with all of them costs roughly `O(N * d)` per query. **Approximate nearest-neighbor (ANN)** indexes trade a little retrieval recall for faster search at scale ([PDF page 36](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=36)):
 
 | Index idea | Beginner's picture |
 | --- | --- |
@@ -140,7 +140,7 @@ If there are `N` chunk vectors of dimension `d`, comparing a query with all of t
 | Product quantization (PQ) | Compress vectors into short codes so search uses less storage and memory. |
 | HNSW | Link nearby vectors in a multilayer graph; start with coarse shortcuts, then descend toward a close match. |
 
-The HNSW slides show sparse upper layers above a dense bottom layer, and describe how inserted vectors are linked to neighbors so a greedy walk can navigate the graph ([PDF pages 37-38][lecture-slides]). ANN is about making an existing vector collection fast to search. It does not repair a missing document, a badly cut chunk, or a misleading embedding.
+The HNSW slides show sparse upper layers above a dense bottom layer, and describe how inserted vectors are linked to neighbors so a greedy walk can navigate the graph ([PDF pages 37-38](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=37)). ANN is about making an existing vector collection fast to search. It does not repair a missing document, a badly cut chunk, or a misleading embedding.
 
 ### Keep the index aligned with its sources
 
@@ -160,7 +160,7 @@ A search index is a derived view of the source documents. If a runbook changes b
 
 ### Start with the question and a candidate set
 
-Part 2 prepared a searchable collection. At query time, a **retriever** gives each candidate passage a relevance score or rank and returns a short list. The lecture groups the options into word-overlap retrieval, dense vector retrieval, and token-level neural retrieval ([PDF page 40][lecture-slides]). They do not all mean the same thing by "similar":
+Part 2 prepared a searchable collection. At query time, a **retriever** gives each candidate passage a relevance score or rank and returns a short list. The lecture groups the options into word-overlap retrieval, dense vector retrieval, and token-level neural retrieval ([PDF page 40](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=40)). They do not all mean the same thing by "similar":
 
 | Method | Main signal | Likely strength | Likely blind spot |
 | --- | --- | --- | --- |
@@ -172,19 +172,19 @@ These are tendencies to test on the actual collection, not universal rankings. I
 
 ### BM25: a strong exact-term baseline
 
-**BM25** ranks passages by query-term matches, with adjustments for how rare a term is across the collection, how often it appears in a passage, and passage length ([PDF pages 41-42][lecture-slides]). A rare error code is more informative than a word found in nearly every document. Repeating the same term helps, but with diminishing returns: twenty mentions should not automatically be twenty times as useful as one. Length normalization prevents long passages from winning simply because they contain more words. The slide's formula expresses these three intuitions; understanding each term is more useful here than memorizing the equation.
+**BM25** ranks passages by query-term matches, with adjustments for how rare a term is across the collection, how often it appears in a passage, and passage length ([PDF pages 41-42](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=41)). A rare error code is more informative than a word found in nearly every document. Repeating the same term helps, but with diminishing returns: twenty mentions should not automatically be twenty times as useful as one. Length normalization prevents long passages from winning simply because they contain more words. The slide's formula expresses these three intuitions; understanding each term is more useful here than memorizing the equation.
 
 BM25 uses a **sparse** or lexical index. It needs no labeled question-passage pairs to start searching, making it a useful baseline. But a question about "memory exhaustion" may not match a passage that says only "OOM" unless the collection or query supplies that connection.
 
 ### DPR: retrieve by learned semantic similarity
 
-**Dense Passage Retrieval (DPR)** uses one encoder for questions and another for passages ([PDF pages 43-44][lecture-slides]). Passage vectors are computed and indexed offline; at query time, the question encoder produces a vector and the retriever ranks passages by vector similarity. This **bi-encoder** arrangement makes a large collection searchable without running a language model jointly on every query-passage pair.
+**Dense Passage Retrieval (DPR)** uses one encoder for questions and another for passages ([PDF pages 43-44](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=43)). Passage vectors are computed and indexed offline; at query time, the question encoder produces a vector and the retriever ranks passages by vector similarity. This **bi-encoder** arrangement makes a large collection searchable without running a language model jointly on every query-passage pair.
 
-DPR learns from positive question-passage pairs and negative passages that should rank lower. The slides show contrastive training with negatives from the same batch and harder negatives found by BM25 ([PDF pages 44 and 47][lecture-slides]). In the reported experiment, DPR beats BM25 on four of five datasets for top-20 retrieval accuracy, and a separate slide shows improvement even with 1,000 training QA pairs ([PDF pages 47-48][lecture-slides]). Those results establish that dense retrieval can work well; they do not mean it will beat BM25 for every corpus, especially one dominated by exact identifiers.
+DPR learns from positive question-passage pairs and negative passages that should rank lower. The slides show contrastive training with negatives from the same batch and harder negatives found by BM25 ([PDF pages 44 and 47](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=44)). In the reported experiment, DPR beats BM25 on four of five datasets for top-20 retrieval accuracy, and a separate slide shows improvement even with 1,000 training QA pairs ([PDF pages 47-48](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=47)). Those results establish that dense retrieval can work well; they do not mean it will beat BM25 for every corpus, especially one dominated by exact identifiers.
 
 ### What does a better retriever mean?
 
-To evaluate retrieval, we need questions with known relevant passages. The lecture gives several metrics ([PDF pages 45-46][lecture-slides]):
+To evaluate retrieval, we need questions with known relevant passages. The lecture gives several metrics ([PDF pages 45-46](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=45)):
 
 | Metric | Beginner's interpretation | What it misses |
 | --- | --- | --- |
@@ -212,17 +212,19 @@ For a small evaluation set, record at least the question, expected source or sou
 
 ### Hybrid search and reranking
 
-**Hybrid search** runs lexical and dense retrieval, then merges the candidate lists ([PDF page 49][lecture-slides]). The lecture shows **reciprocal rank fusion (RRF)**: with the slide's setting, each appearance of a passage contributes `1 / (60 + rank)` to a combined score. It merges *ranks* rather than trying to compare BM25 and vector scores on incompatible scales; `60` is a smoothing setting, not the number of results to return or a universal constant. A passage found by both methods gets support from both lists. Hybrid search is especially plausible when users ask both paraphrased questions and questions containing precise IDs.
+**Hybrid search** runs lexical and dense retrieval, then merges the candidate lists ([PDF page 49](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=49)). The lecture shows **reciprocal rank fusion (RRF)**: with the slide's setting, each appearance of a passage contributes `1 / (60 + rank)` to a combined score. It merges *ranks* rather than trying to compare BM25 and vector scores on incompatible scales; `60` is a smoothing setting, not the number of results to return or a universal constant. A passage found by both methods gets support from both lists. Hybrid search is especially plausible when users ask both paraphrased questions and questions containing precise IDs.
 
-After cheap first-stage retrieval has narrowed the corpus, a **cross-encoder** can rerank the shortlist. A bi-encoder encodes a question and a passage separately, so passage representations can be precomputed. A cross-encoder processes the question and a candidate passage together, allowing direct attention across their words, but must do that work again for each candidate ([PDF page 50][lecture-slides]). It can be a better judge of fine distinctions on a small shortlist, not a practical way to scan the whole corpus one passage at a time.
+**Implementation study:** [RAGFlow's hybrid retrieval](../field-notes/ragflow-hybrid-retrieval.md) shows another way to combine keyword and vector signals. Its pinned implementation uses weighted scores rather than the slide's RRF formula, and its retrieval-testing workflow helps separate missing evidence from an answer that misuses retrieved evidence.
+
+After cheap first-stage retrieval has narrowed the corpus, a **cross-encoder** can rerank the shortlist. A bi-encoder encodes a question and a passage separately, so passage representations can be precomputed. A cross-encoder processes the question and a candidate passage together, allowing direct attention across their words, but must do that work again for each candidate ([PDF page 50](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=50)). It can be a better judge of fine distinctions on a small shortlist, not a practical way to scan the whole corpus one passage at a time.
 
 **Relevance is not answerability.** A passage about refundable shipping may be related to a question about how long refunds take, yet contain no refund processing time. First-stage search can retain it as a candidate; a later filter, reranker, or evidence check should ask whether the passage can support the requested answer. If the answer depends on a condition in the parent section, bring that context back before generating. The final citation should point to evidence that actually states the answer, not merely to a related topic.
 
-**ColBERT** takes a middle path called *late interaction* ([PDF pages 51-53][lecture-slides]). It encodes the question and passages separately but keeps a vector per token rather than squeezing each passage into one vector. For each query token, **MaxSim** finds its best-matching passage token; the score sums those best matches. This can preserve token-level evidence while still allowing offline passage encoding. The trade-off is a larger index and more matching work than one-vector-per-passage DPR.
+**ColBERT** takes a middle path called *late interaction* ([PDF pages 51-53](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=51)). It encodes the question and passages separately but keeps a vector per token rather than squeezing each passage into one vector. For each query token, **MaxSim** finds its best-matching passage token; the score sums those best matches. This can preserve token-level evidence while still allowing offline passage encoding. The trade-off is a larger index and more matching work than one-vector-per-passage DPR.
 
 ### Choose a pipeline, then measure it
 
-The lecture's final comparison places BM25 and DPR on the fast, precomputed end; ColBERT in the middle; and cross-encoder reranking on a shortlist at the slower end ([PDF page 54][lecture-slides]). Its quoted latencies come from different studies and hardware, so they illustrate an ordering of costs, not numbers to promise in a new deployment. A practical pipeline might retrieve candidates with BM25 and DPR, fuse their lists, then rerank a small number with a cross-encoder. Each stage should justify its added latency and complexity by improving the kinds of questions the system actually receives.
+The lecture's final comparison places BM25 and DPR on the fast, precomputed end; ColBERT in the middle; and cross-encoder reranking on a shortlist at the slower end ([PDF page 54](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=54)). Its quoted latencies come from different studies and hardware, so they illustrate an ordering of costs, not numbers to promise in a new deployment. A practical pipeline might retrieve candidates with BM25 and DPR, fuse their lists, then rerank a small number with a cross-encoder. Each stage should justify its added latency and complexity by improving the kinds of questions the system actually receives.
 
 **Learning check:** Your collection contains exact alert codes as well as natural-language incident descriptions. Why might BM25 and DPR return different top results for the same question? If an answer requires several runbook passages, which metric would reveal that only some reached the top 10?
 
@@ -230,17 +232,19 @@ The lecture's final comparison places BM25 and DPR on the fast, precomputed end;
 
 ### Who decides when to search?
 
-The pipeline in Parts 1-3 assumes that a question arrives, the system retrieves passages, and a generator answers. In an **agentic RAG** design, retrieval can happen during the agent's work rather than only once at the beginning. The agent or its surrounding control logic must decide three things: **whether to retrieve**, **what query to issue**, and **whether the results are good enough to answer or another step is needed** ([PDF page 56][lecture-slides]).
+The pipeline in Parts 1-3 assumes that a question arrives, the system retrieves passages, and a generator answers. In an **agentic RAG** design, retrieval can happen during the agent's work rather than only once at the beginning. The agent or its surrounding control logic must decide three things: **whether to retrieve**, **what query to issue**, and **whether the results are good enough to answer or another step is needed** ([PDF page 56](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=56)).
 
 For example, a question about a stable definition may be answerable directly. A question about today's incident status needs current evidence. If the first search returns an unrelated incident, the system might reformulate the query, try a different source, or stop with an explicit uncertainty. More searches are not automatically better: every extra step adds latency and can introduce irrelevant or misleading material. The decision policy may be learned, model-driven, or fixed in code when the right action is known in advance.
 
 ### Three approaches in the slides
 
-| Approach | Main idea | What to watch for |
-| --- | --- | --- |
-| **Self-RAG** | Train a model to decide when retrieval is useful and to critique retrieved evidence and its own generated passages ([PDF page 57][lecture-slides]). | A self-critique is a signal, not independent proof that an answer is true. The method also depends on training the model for this behavior. |
-| **CRAG** | Add a critic that assesses the relevance of retrieved documents and uses its confidence to trigger a different retrieval action when evidence looks weak ([PDF page 58][lecture-slides]). | Grading the search results helps detect weak evidence, but it cannot recover evidence absent from every available source. |
-| **Search-R1** | Use reinforcement learning to improve a model's multi-turn search behavior as part of its reasoning trajectory ([PDF pages 59-61][lecture-slides]). | A policy may learn when and how to search, but each search still costs time and can carry errors into later steps. |
+The approach names link to the original papers. The page references link to the lecture PDF.
+
+| Approach                                          | Main idea                                                                                                                                                               | What to watch for                                                                                                                           |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| [**Self-RAG**](https://arxiv.org/abs/2310.11511)  | Train a model to decide when retrieval is useful and to critique retrieved evidence and its own generated passages ([PDF page 57](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=57)).                                       | A self-critique is a signal, not independent proof that an answer is true. The method also depends on training the model for this behavior. |
+| [**CRAG**](https://arxiv.org/abs/2401.15884)      | Add a critic that assesses the relevance of retrieved documents and uses its confidence to trigger a different retrieval action when evidence looks weak ([PDF page 58](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=58)). | Grading the search results helps detect weak evidence, but it cannot recover evidence absent from every available source.                   |
+| [**Search-R1**](https://arxiv.org/abs/2503.09516) | Use reinforcement learning to improve a model's multi-turn search behavior as part of its reasoning trajectory ([PDF pages 59-61](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=59)).                                       | A policy may learn when and how to search, but each search still costs time and can carry errors into later steps.                          |
 
 These methods address different parts of the same loop. Self-RAG couples retrieval with generation and self-assessment; CRAG puts a quality check on retrieved evidence; Search-R1 trains a multi-step search policy. The Search-R1 slides show a search engine inside the model's rollout and results on question-answering benchmarks. Those results describe the paper's evaluated setup, not a reason to make every application perform learned search.
 
@@ -254,7 +258,7 @@ If a future investigation needs to choose additional evidence sources based on e
 
 ## Part 5: Where RAG fails (PDF page 63)
 
-The lecture closes by grouping RAG failures by **where they enter the system** ([PDF page 63][lecture-slides]). A convincing final answer can hide any of these problems, so inspecting only the final text is not enough.
+The lecture closes by grouping RAG failures by **where they enter the system** ([PDF page 63](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=63)). A convincing final answer can hide any of these problems, so inspecting only the final text is not enough.
 
 | Stage | Failure | What it means in practice |
 | --- | --- | --- |
@@ -282,4 +286,4 @@ When a failed case reveals a gap in a searchable knowledge base, review whether 
 
 **Learning check:** An agent proposes a plausible fix after a metric query returns no data. Is the primary problem missing evidence, misreading evidence, or a loop decision? What trace would let you tell the difference?
 
-[lecture-slides]: https://drive.google.com/file/d/1q6HIZHlfIKgV8GOXubSdz1EkDukOm7pE/view
+[lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture03.pdf
