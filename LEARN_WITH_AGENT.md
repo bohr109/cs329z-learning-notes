@@ -20,3 +20,7 @@ You can use these notes with an assistant that can read files in a local checkou
 > I have a question, source, or experience to add to these notes. Ask one clarifying question at a time, help me connect it to the existing material, and draft a small contribution in my words. Suggest where it belongs, or an issue if the placement is unclear. Do not invent evidence or submit anything before I review it.
 
 The notes are a companion to the [original course materials](https://cs329z.stanford.edu/), which you can open alongside the assistant's explanations.
+
+## A scripted trace you can read or change
+
+The CoT and ReAct comparison in [Lecture 1](lectures/01-introduction-to-agentic-systems.md#scripted-illustration-no-llm-call) includes a short scripted trace. The [runnable copy](examples/react-trace/README.md) labels itself as a scripted illustration and does not call a language model. If you want to change a passage, that page has a prompt for Claude Code, Codex, or Cursor.

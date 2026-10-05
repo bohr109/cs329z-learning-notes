@@ -18,3 +18,5 @@ jobs:
         run: node --test scripts/check-index.test.mjs
       - name: Check new notes are indexed
         run: node scripts/check-index.mjs "${{ github.event.pull_request.base.sha }}"
+      - name: Run the scripted ReAct illustration tests
+        run: python3 examples/react-trace/test_react_trace.py

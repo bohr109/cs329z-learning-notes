@@ -61,6 +61,24 @@ The lecture contrasts [reasoning without acting (slide 35)](https://web.stanford
 
 In the slides' Apple Remote question, reasoning alone gives an incorrect answer. The ReAct trace searches for the software the remote originally controlled, follows a search result to the right entry, and answers **keyboard function keys**. The [comparison slide (slide 37)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=37) notes that hallucination is a serious issue for CoT and that ReAct can help mitigate it. The next slide introduces **self-consistency**: sample multiple CoT reasoning paths and aggregate their final answers. That can improve an answer without adding the external observations that distinguish ReAct.
 
+#### Scripted illustration, no LLM call
+
+The trace below uses the same sequence as the Apple Remote example, with a question written for these notes. The passages and the choices are fixed rules in [examples/react-trace](../examples/react-trace/README.md). No language model is called. The slide's own answer remains **keyboard function keys**.
+
+The question is: what does the green button on the Northwind desk remote do? The initial belief is `volume`.
+
+| | Chain-of-thought | ReAct |
+| --- | --- | --- |
+| What it uses | The belief already in hand. Two passages are listed and not opened. | Each search result can choose the next query. |
+| Trace | No search. | Search 1 sees "The Northwind desk remote was originally made for the Northwind keyboard." Search 2 queries `Northwind keyboard` and sees "On the Northwind keyboard, the green button sends F14." |
+| Answer | `volume` | `F14` |
+
+`keyboard` is not in the question. It enters the second query from the first observation. That is the slide 36 step, written with these passages.
+
+![No search answers volume. The first search says the remote was made for a keyboard. The second search answers F14. Scripted illustration, no LLM call.](../examples/react-trace/images/two-hop.png)
+
+[Slide 37](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=37) presents the ReAct and chain-of-thought results and an error analysis, including hallucination. The brightness comparison is an extension of this scripted example, not a claim from that slide: the sentence "The Northwind desk remote adjusts brightness" is answered `brightness` by one rule and `insufficient evidence` by a stricter rule that waits until the green button is named. The [illustration page](../examples/react-trace/README.md) records all seven runs, including that pair.
+
 ## Agent memory
 
 The [memory slides (45-49)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=45) start with a practical limit: an agent cannot keep every past event in its context window, and even a very large context may make relevant events hard to find or use. Memory therefore needs both a way to **store** information and a way to **retrieve** it when useful.
