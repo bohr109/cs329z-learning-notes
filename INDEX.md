@@ -83,7 +83,7 @@ These notes are organized around questions, with lectures providing a path throu
 - **Open-source implementation study:** [RAGFlow: tracing hybrid retrieval](field-notes/ragflow-hybrid-retrieval.md) follows a pinned keyword/vector retrieval path and its retrieval-testing workflow, then contrasts weighted scoring with Lecture 3's RRF example.
 - **Personal experience:** [Auditor: reconstructing file-activity records from inconsistent events](field-notes/auditor-event-extraction.md) covers an agent that locates expected fields hidden in unexpected parts of upstream events, and the current gap in automated evaluation.
 - **Paper-informed design reflections:** [Adversarial pop-ups and action validation](field-notes/adversarial-popups-and-action-validation.md) introduces the concepts needed to understand the paper behind slide 66, then connects its assumptions and results to a fictional scenario, action validation, human review, and evaluation concepts.
-- **Personal experience:** [Choosing which directories a coding assistant reads in an OpenWrt-based SDK](field-notes/openwrt-directory-selection.md) covers preparing description files that tell a coding assistant what to read, what to skip, and what some directories contain, with missing log entries as an example.
+- **Personal experience:** [Choosing which directories a coding assistant reads in an OpenWrt-based SDK](field-notes/openwrt-directory-selection.md) covers preparing instruction files that tell a coding assistant what to read, what to skip, and what some directories contain, with missing log entries as an example.
 
 ## Learn with an assistant
 
