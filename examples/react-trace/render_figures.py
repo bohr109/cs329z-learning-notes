@@ -11,8 +11,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 import react_trace as rt
 
-SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-SANS_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+_FONTS = Path(__file__).resolve().parent / "fonts"
+SANS = str(_FONTS / "DejaVuSans.ttf")
+SANS_BOLD = str(_FONTS / "DejaVuSans-Bold.ttf")
 
 BG = (246, 244, 239)
 INK = (28, 25, 23)

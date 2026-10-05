@@ -60,6 +60,7 @@ class ReactTraceTest(unittest.TestCase):
         self.assertEqual(trace.answer, rt.ABSTAIN)
         self.assertNotEqual(trace.answer, rt.PRIOR)
         self.assertEqual(trace.stop, "abstained")
+        self.assertEqual(trace.steps[-1].observation, rt.NO_MATCH)
 
     def test_trap_stop_rules_disagree(self):
         greedy = rt.run("trap", "greedy")
@@ -69,11 +70,15 @@ class ReactTraceTest(unittest.TestCase):
         self.assertEqual(len(greedy.steps), 1)
         self.assertEqual(grounded.answer, rt.ABSTAIN)
         self.assertNotEqual(greedy.answer, grounded.answer)
+        self.assertEqual(grounded.steps[-1].observation, rt.NO_MATCH)
 
-    def test_missing_redirect_does_not_invent_a_keyboard_query(self):
+    def test_missing_redirect_records_the_unsuccessful_search(self):
         trace = rt.run("redirect_removed", "grounded")
         self.assertEqual(trace.answer, rt.ABSTAIN)
-        self.assertEqual(trace.steps, ())
+        self.assertEqual(len(trace.steps), 1)
+        self.assertEqual(trace.steps[0].query, rt.QUESTION)
+        self.assertEqual(trace.steps[0].observation, rt.NO_MATCH)
+        self.assertNotIn("keyboard", trace.steps[0].query.lower())
 
     def test_pictures_match_the_program(self):
         try:

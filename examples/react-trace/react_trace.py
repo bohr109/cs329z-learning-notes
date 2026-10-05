@@ -11,6 +11,7 @@ from dataclasses import dataclass
 QUESTION = "What does the green button on the Northwind desk remote do?"
 PRIOR = "volume"
 ABSTAIN = "insufficient evidence"
+NO_MATCH = "no matching passage"
 
 _STOPWORDS = {
     "a",
@@ -157,6 +158,7 @@ def run(scenario: str, mode: str, max_steps: int = 2) -> Trace:
     for _ in range(max_steps):
         passage = _search(query, passages, seen)
         if passage is None:
+            steps.append(Step(query, NO_MATCH))
             return Trace(scenario, mode, passage_text, tuple(steps), ABSTAIN, "abstained")
         seen.add(passage.id)
         steps.append(Step(query, passage.text))

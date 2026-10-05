@@ -77,7 +77,7 @@ The question is: what does the green button on the Northwind desk remote do? The
 
 ![No search answers volume. The first search says the remote was made for a keyboard. The second search answers F14. Scripted illustration, no LLM call.](../examples/react-trace/images/two-hop.png)
 
-Slide 37 says the answer still depends on how the result is read. The same scripted sentence, "The Northwind desk remote adjusts brightness," is answered `brightness` by one rule and `insufficient evidence` by a stricter rule that waits until the green button is named. The [illustration page](../examples/react-trace/README.md) records all seven runs, including that pair.
+[Slide 37](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=37) presents the ReAct and chain-of-thought results and an error analysis, including hallucination. The brightness comparison is an extension of this scripted example, not a claim from that slide: the sentence "The Northwind desk remote adjusts brightness" is answered `brightness` by one rule and `insufficient evidence` by a stricter rule that waits until the green button is named. The [illustration page](../examples/react-trace/README.md) records all seven runs, including that pair.
 
 ## Agent memory
 

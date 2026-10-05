@@ -13,13 +13,13 @@ There are two ways to use the page.
 
 ## Purpose
 
-Lecture 1 says that an agent loop is different from answering out of what is already believed. [Slides 35–37](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=35) show that difference once, through the Apple Remote trace: a search result chooses the next search, and the answer still depends on how that result is read. The slides give the story and the final answer, "keyboard function keys." They do not place the belief-only answer beside the search answer, and they do not show the same question when the passage is irrelevant, when it only looks like an answer, or when the redirect sentence is missing.
+Lecture 1 says that an agent loop is different from answering out of what is already believed. [Slides 35–36](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=35) show that difference once, through the Apple Remote trace: reasoning can keep a mistaken belief, and a search result can choose the next search. [Slide 37](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=37) presents the ReAct and chain-of-thought results and an error analysis, including hallucination. The slides give the story and the final answer, "keyboard function keys." They do not place the belief-only answer beside the search answer, and they do not show the same question when the passage is irrelevant, when it only looks like an answer, or when the redirect sentence is missing. Those last comparisons, including brightness versus insufficient evidence, are extensions written for this page.
 
 These notes are for reading that loop without training a model or running inference. The experiment was made so a reader can see the cause of each answer. One question and one initial belief stay fixed. The passages and the reading rule are the only things that change. The decisions are written as code, so each printed line can be traced to a rule rather than to a sampled model. The question, the passages, and the words `volume`, `F14`, and `brightness` were written for this page so the run would not depend on the slide's original wording.
 
 ## Expectation
 
-The lecture's Apple Remote question is the source of the expectation. On [slide 35](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=35), reasoning without a new observation can keep a mistaken fact. On [slide 36](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=36), a ReAct trace searches, and one result chooses the next search; the slide's answer is **keyboard function keys**. On [slide 37](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=37), that later answer still depends on what was retrieved and how the result is read.
+The lecture's Apple Remote question is the source of the expectation for the belief-only answer and the search that changes the next query. On [slide 35](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=35), reasoning without a new observation can keep a mistaken fact. On [slide 36](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=36), a ReAct trace searches, and one result chooses the next search; the slide's answer is **keyboard function keys**. [Slide 37](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=37) presents results and an error analysis, including hallucination. Runs 5 and 6 extend the scripted example: the same sentence is read by two rules.
 
 This page keeps that shape and uses a question written for these notes. Before looking at the printout, the seven runs are expected to do the following.
 
@@ -28,10 +28,10 @@ This page keeps that shape and uses a question written for these notes. Before l
 | 1 | The passages are available, but no search is made. The answer stays the initial belief, `volume`. |
 | 2 | The first result says the remote was made for a keyboard. The next query contains `keyboard`, a word that is not in the question. The answer is `F14`, taken from the second result. |
 | 3 | The first passage already says what the green button sends. The run stops after one search and answers `F14`. |
-| 4 | The opened passage does not answer the question. The answer is `insufficient evidence`, and the belief `volume` is not reused. |
-| 5 | The passage says the remote adjusts brightness, and the reading rule accepts the first fact-shaped sentence. The answer is `brightness`. |
-| 6 | The same passage is read with a stricter rule: the sentence must name the green button. The answer is `insufficient evidence`. |
-| 7 | The sentence that would redirect the search is absent. The run does not invent a keyboard query, and the answer is `insufficient evidence`. |
+| 4 | The opened passage does not answer the question. The next search finds nothing and records `no matching passage`. The answer is `insufficient evidence`, and the belief `volume` is not reused. |
+| 5 | The passage says the remote adjusts brightness, and the reading rule accepts the first fact-shaped sentence. The answer is `brightness`. This reading rule is an extension of the scripted example. |
+| 6 | The same passage is read with a stricter rule: the sentence must name the green button. A further search finds nothing and records `no matching passage`. The answer is `insufficient evidence`. |
+| 7 | The sentence that would redirect the search is absent. The run records one search for the original question and the observation `no matching passage`. It does not invent a keyboard query, and the answer is `insufficient evidence`. |
 
 Every run uses the same question and the same initial belief: "What does the green button on the Northwind desk remote do?" The belief is `volume`. The passages and the reading rule are what change.
 
@@ -43,7 +43,7 @@ The procedure does not call a model. It does this:
 
 1. **Belief only**, used by run 1. Do not search. Answer `volume`. A run that has started searching does not return to `volume`.
 2. **Choose a passage.** The focus of a query is its last content word, after dropping words such as "what" and "do." The question's focus is `remote`. A passage can be opened only when it contains that focus. Among those, the procedure picks the passage with the most words in common with the query.
-3. **Decide whether to stop.** The strict rule, used by runs 2, 3, 4, 6, and 7, answers only from a sentence of the form "green button sends X." The eager rule, used by run 5, also answers from "adjusts X" or "means X." If neither matches, and the sentence says "originally made for the Y," the next query is Y. If the sentence does none of these, and no further passage opens, the answer is `insufficient evidence`.
+3. **Decide whether to stop.** The strict rule, used by runs 2, 3, 4, 6, and 7, answers only from a sentence of the form "green button sends X." The eager rule, used by run 5, also answers from "adjusts X" or "means X." If neither matches, and the sentence says "originally made for the Y," the next query is Y. If a search opens no passage, that query is still recorded, with the observation `no matching passage`, and the answer is `insufficient evidence`. Run 1 never reaches this step: it does not search at all.
 
 The seven passages are the ones printed in the record below. Run 1 and run 2 share the two-passage set. Runs 5 and 6 share the brightness sentence and differ only in the reading rule. Run 7 keeps the `F14` sentence and removes the redirect sentence.
 
@@ -99,6 +99,9 @@ Passages:
 Search 1
   query: What does the green button on the Northwind desk remote do?
   saw: The Northwind desk remote ships with a cloth pouch.
+Search 2
+  query: What does the green button on the Northwind desk remote do?
+  saw: no matching passage
 Answer: insufficient evidence
 Stop: abstained
 
@@ -117,13 +120,18 @@ Passages:
 Search 1
   query: What does the green button on the Northwind desk remote do?
   saw: The Northwind desk remote adjusts brightness.
+Search 2
+  query: What does the green button on the Northwind desk remote do?
+  saw: no matching passage
 Answer: insufficient evidence
 Stop: abstained
 
 --- 7. The redirect passage is missing ---
 Passages:
   - On the Northwind keyboard, the green button sends F14.
-Searches: none
+Search 1
+  query: What does the green button on the Northwind desk remote do?
+  saw: no matching passage
 Answer: insufficient evidence
 Stop: abstained
 ```
@@ -143,10 +151,10 @@ The second command checks the seven decisions and checks that the pictures and t
 | 1 | Belief only. The two passages are shown and ignored. |
 | 2 | The first passage contains `remote` and says the remote was made for the Northwind keyboard. The strict rule does not see "green button sends," so the next query becomes `Northwind keyboard`. That query's focus is `keyboard`. The second passage contains it and says the green button sends `F14`. |
 | 3 | The only passage contains `remote` and already says the green button sends `F14`. |
-| 4 | The pouch sentence contains `remote`. It matches neither reading rule and has no redirect. No second passage contains `remote`. |
+| 4 | The pouch sentence contains `remote`. It matches neither reading rule and has no redirect. The next search opens nothing and is recorded as `no matching passage`. |
 | 5 | The eager rule matches "adjusts brightness" and stops. |
-| 6 | The same sentence does not match "green button sends," and it has no redirect. |
-| 7 | The `F14` sentence does not contain `remote`, so the first search opens nothing. Without the "originally made for" sentence, the procedure never forms a keyboard query. |
+| 6 | The same sentence does not match "green button sends," and it has no redirect. The next search opens nothing and is recorded as `no matching passage`. |
+| 7 | The `F14` sentence does not contain `remote`. The search for the original question is recorded with `no matching passage`. Without the "originally made for" sentence, the procedure never forms a keyboard query. |
 
 ## Conclusion
 
@@ -157,12 +165,12 @@ The recorded output matches the seven expectations.
 | 1 | `volume`, no search | The initial belief is kept when nothing is retrieved, as on slide 35. |
 | 2 | second query `Northwind keyboard`, answer `F14` | One observation changes the next query, as on slide 36. The slide's own answer remains "keyboard function keys"; `F14` is the stand-in written for this page. |
 | 3 | `F14` after one search | The loop stops when the first observation already answers. |
-| 4 | `insufficient evidence` | A passage about a pouch does not restore the belief `volume`. |
-| 5 | `brightness` | A fact-shaped sentence is enough for the eager rule. |
-| 6 | `insufficient evidence` | The same sentence is not enough for the strict rule. Runs 5 and 6 are the slide 37 point: the reading of the result changes the answer. |
-| 7 | `insufficient evidence`, no search | Removing the redirect sentence removes the keyboard query. The follow-up word is taken from an observation. |
+| 4 | `insufficient evidence`, then `no matching passage` | A passage about a pouch does not restore the belief `volume`. The failed follow-up search is visible. |
+| 5 | `brightness` | A fact-shaped sentence is enough for the eager rule. This rule is an extension of the scripted example. |
+| 6 | `insufficient evidence`, then `no matching passage` | The same sentence is not enough for the strict rule. Runs 5 and 6 are this page's extension: two reading rules, one sentence. |
+| 7 | one search, observation `no matching passage`, answer `insufficient evidence` | Removing the redirect sentence removes the keyboard query. The attempted search is distinct from run 1, which does not search. |
 
-What this run supports is narrow. The fixed rules carry out the loop from slides 35–37 on these passages: an observation can supply the next query, and the same observation can yield two answers when the reading rule changes. The agreement was checked by comparing the printout with the expectation above.
+What this run supports is narrow. The fixed rules carry out the loop from slides 35–36 on these passages: an observation can supply the next query. Separately, this page's extension shows that the same observation can yield two answers when the reading rule changes. The agreement was checked by comparing the printout with the expectation above.
 
 The following lecture slide, on self-consistency, combines several reasoning paths without a new observation. This procedure does not do that. The rules were written for this loop, so the match does not show that a language model would choose the same searches. Editing the context, ranking passages, and checking tool arguments are separate exercises.
 
