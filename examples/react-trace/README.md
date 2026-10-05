@@ -144,7 +144,7 @@ python3 examples/react-trace/main.py
 python3 examples/react-trace/test_react_trace.py
 ```
 
-The second command checks the seven decisions and checks that the pictures and the copied output still match a fresh run. `Ran 9 tests` followed by `OK` means those checks passed. It is not another answer.
+The second command checks the seven decisions and checks that the copied output still matches a fresh run. `Ran 8 tests` followed by `OK` means those checks passed. It is not another answer. The pictures are illustrative; look at them when they change. The test does not compare pixels.
 
 | Run | How the procedure produced the printed lines |
 | --- | --- |

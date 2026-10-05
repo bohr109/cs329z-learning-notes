@@ -1,6 +1,6 @@
-"""Draw the two pictures used by the exercise page.
+"""Draw the two pictures used by the illustration page.
 
-The words come from react_trace.run, so the pictures match the program.
+The words come from react_trace.run. Regenerated PNGs can differ by platform, so review image changes by looking at them. The tests do not compare pixels.
 """
 
 from __future__ import annotations

@@ -80,18 +80,6 @@ class ReactTraceTest(unittest.TestCase):
         self.assertEqual(trace.steps[0].observation, rt.NO_MATCH)
         self.assertNotIn("keyboard", trace.steps[0].query.lower())
 
-    def test_pictures_match_the_program(self):
-        try:
-            from PIL import Image
-            import render_figures
-        except ImportError:
-            self.skipTest("pillow is required to check the pictures")
-        folder = Path(__file__).resolve().parent / "images"
-        for name, fresh in render_figures.build_images().items():
-            saved = Image.open(folder / name).convert("RGB")
-            self.assertEqual(saved.size, fresh.size, name)
-            self.assertEqual(list(saved.get_flattened_data()), list(fresh.get_flattened_data()), name)
-
     def test_readme_records_the_program_output(self):
         completed = subprocess.run(
             [sys.executable, str(Path(__file__).resolve().parent / "main.py")],
