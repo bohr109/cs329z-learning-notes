@@ -13,7 +13,7 @@ You can use these notes with an assistant that can read files in a local checkou
 
 ### Start studying
 
-> Help me study a CS 329Z lecture from this repo. Ask which lecture if I haven't chosen one. Read INDEX.md, its lecture note, and linked concept and field-note pages, then ask what I already know and give me a short roadmap. Teach one concept at a time and check my understanding with examples. Cite the notes and slides when accessible, distinguish course material from field notes, and say when a source is unavailable. End with a brief recap and what to read next. Once the lecture's closing reflection questions are answered, then list the session's questions, my answers, and the feedback given.
+> Help me study a CS 329Z lecture from this repo. Ask which lecture if I haven't chosen one. Read INDEX.md, its lecture note, and linked concept and field-note pages. Before teaching, confirm you can open the lecture's slide PDF by reporting its page count and the title of one slide the note cites, without summarizing its content; if you cannot, tell me why and what is missing. Then ask what I already know and give me a short roadmap. Teach one concept at a time and check my understanding with examples. Cite the notes and slides when accessible, distinguish course material from field notes, and say when a source is unavailable. End with a brief recap and what to read next. Once the lecture's closing reflection questions are answered, then list the session's questions, my answers, and the feedback given.
 
 ### Turn a discussion into a contribution
 
