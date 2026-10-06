@@ -52,6 +52,7 @@ These notes are organized around questions, with lectures providing a path throu
 
 | Question | Start here |
 | --- | --- |
+| Where can I look up agent acronyms and technical terms? | [Terminology glossary](GLOSSARY.md) |
 | What is an agent loop, and what are its parts? | [Lecture 1: The agent loop](lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components) |
 | How does ReAct differ from chain-of-thought? | [Lecture 1: ReAct compared with chain-of-thought](lectures/01-introduction-to-agentic-systems.md#react-compared-with-chain-of-thought) |
 | How can a search result change the next query? | [Lecture 1: scripted illustration](lectures/01-introduction-to-agentic-systems.md#scripted-illustration-no-llm-call) |
