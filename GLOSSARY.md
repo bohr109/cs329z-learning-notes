@@ -22,7 +22,7 @@ While [INDEX.md](INDEX.md) is organized around questions, this glossary is organ
 
 ### MCP (Model Context Protocol)
 - An open standard protocol introduced to standardize how client applications and agent hosts expose tools, resources, and prompt context to language models through a client-server architecture.
-- *Course reference:* [Lecture 1: Tool use](lectures/01-introduction-to-agentic-systems.md#tool-use)
+- *Course reference:* [Lecture 1: Compound systems and control](lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control)
 
 ---
 
@@ -53,7 +53,7 @@ While [INDEX.md](INDEX.md) is organized around questions, this glossary is organ
 - *Course reference:* [Prefill, decode, and the KV cache](concepts/prefill-decode-and-kv-cache.md)
 
 ### TTFT (Time to First Token)
-- The latency elapsed between submitting a prompt and receiving the very first output token, primarily dominated by the prompt length and prefill compute.
+- The elapsed time between submitting a prompt and receiving the very first output token, shaped by queueing, prompt processing (prefill), and the initial decode step.
 - *Course reference:* [Prefill, decode, and the KV cache](concepts/prefill-decode-and-kv-cache.md)
 
 ### Self-Consistency
@@ -73,7 +73,7 @@ While [INDEX.md](INDEX.md) is organized around questions, this glossary is organ
 - *Course reference:* [Lexical, dense, and hybrid retrieval](concepts/lexical-dense-and-hybrid-retrieval.md)
 
 ### DPR (Dense Passage Retrieval)
-- A semantic retrieval technique that maps queries and passages into dense embedding vectors using dual-encoder neural networks, matching them via vector distance rather than keyword overlap.
+- A semantic retrieval technique that maps queries and passages into dense embedding vectors using dual-encoder neural networks, matching them via vector similarity rather than keyword overlap.
 - *Course reference:* [Lexical, dense, and hybrid retrieval](concepts/lexical-dense-and-hybrid-retrieval.md)
 
 ### ColBERT (Contextualized Late Interaction over BERT)
