@@ -2,7 +2,7 @@
 
 **Type:** Personal experience and planned improvements
 
-**Course connections:** [Workflows versus agents](../concepts/workflows-vs-agents.md); [Lecture 1](../lectures/01-introduction-to-agentic-systems.md); [Lecture 2](../lectures/02-llms-for-builders.md); [Lecture 3](../lectures/03-rag-and-agents.md)
+**Course connections:** [Workflows versus agents](../concepts/workflows-vs-agents.md); [Lecture 1](../lectures/01-introduction-to-agentic-systems.md); [Lecture 2](../lectures/02-llms-for-builders.md); [Lecture 3](../lectures/03-rag-and-agents.md); [Lecture 4](../lectures/04-tool-use.md); [Tool interfaces and execution boundaries](../concepts/tool-interfaces-and-execution-boundaries.md); [Evaluating tool use](../concepts/evaluating-tool-use.md)
 
 ## The system
 
@@ -22,4 +22,4 @@ Today, people review the system's reasoning and tool-call traces when an investi
 
 ## Open question
 
-Which feedback cases expose a general failure pattern, and which are specific to one incident? The later course lectures on tools and evaluation may help answer this.
+Which feedback cases expose a general failure pattern, and which are specific to one incident? Which checks should target the tool call, investigation trace, and final analysis separately?

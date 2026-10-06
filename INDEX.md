@@ -7,6 +7,7 @@ These notes are organized around questions, with lectures providing a path throu
 - [Lecture 1: Introduction to agentic systems](lectures/01-introduction-to-agentic-systems.md) - an overview of the course landscape.
 - [Lecture 2: LLMs for Builders](lectures/02-llms-for-builders.md) - how language models work, train, and run, with implications for agents.
 - [Lecture 3: RAG + Agents](lectures/03-rag-and-agents.md) - how agents find, use, and evaluate external evidence.
+- [Lecture 4: Tool Use](lectures/04-tool-use.md) - why agents call tools, how to connect them, and how to evaluate tool-use workflows.
 
 ### Lecture 1 sections
 
@@ -34,6 +35,14 @@ These notes are organized around questions, with lectures providing a path throu
 - [Retrieval, ranking, and measurement](lectures/03-rag-and-agents.md#part-3-retrieval-ranking-and-measurement-pdf-pages-40-54)
 - [Agentic RAG](lectures/03-rag-and-agents.md#part-4-agentic-rag---retrieval-inside-the-loop-pdf-pages-56-61)
 - [Where RAG fails](lectures/03-rag-and-agents.md#part-5-where-rag-fails-pdf-page-63)
+
+### Lecture 4 sections
+
+- [From RAG to tools](lectures/04-tool-use.md#part-1-from-rag-to-tools-pdf-pages-4-20)
+- [Learning to call tools](lectures/04-tool-use.md#part-2-learning-to-call-tools-pdf-pages-22-35)
+- [Scaling to many tools](lectures/04-tool-use.md#part-3-scaling-to-many-tools-pdf-pages-37-45)
+- [Standard interfaces](lectures/04-tool-use.md#part-4-standard-interfaces-pdf-pages-47-56)
+- [Evaluating tool use](lectures/04-tool-use.md#part-5-evaluating-tool-use-pdf-pages-58-68)
 
 ## Examples
 
@@ -69,6 +78,19 @@ These notes are organized around questions, with lectures providing a path throu
 | Did the right evidence reach the answer, and does it support the claims? | [Retrieval evaluation and answer grounding](concepts/retrieval-evaluation-and-grounding.md) |
 | When should an agent search again or stop? | [Agentic retrieval and stopping](concepts/agentic-retrieval-and-stopping.md) |
 | What can fail even when a RAG answer sounds plausible? | [Lecture 3: Where RAG fails](lectures/03-rag-and-agents.md#part-5-where-rag-fails-pdf-page-63) |
+| Why does an agent need tools beyond retrieved text? | [Lecture 4: From RAG to tools](lectures/04-tool-use.md#part-1-from-rag-to-tools-pdf-pages-4-20) |
+| How can a model learn when to call a tool? | [Lecture 4: Learning to call tools](lectures/04-tool-use.md#part-2-learning-to-call-tools-pdf-pages-22-35) |
+| What decisions are involved in learning and selecting tools? | [Learning and selecting tools](concepts/learning-and-selecting-tools.md) |
+| How does Toolformer calculate loss and decide whether a tool call is useful? | [Lecture 4: Toolformer loss and usefulness](lectures/04-tool-use.md#how-are-loss-and-usefulness-calculated) |
+| How does ToolkenGPT learn when to switch to a tool? | [Lecture 4: Toolken training example](lectures/04-tool-use.md#how-does-the-model-know-when-to-switch) |
+| How can an agent select among thousands of APIs? | [Lecture 4: Scaling to many tools](lectures/04-tool-use.md#part-3-scaling-to-many-tools-pdf-pages-37-45) |
+| How can we tell an invented API from an incorrect call to a real one? | [Lecture 4: AST matching](lectures/04-tool-use.md#check-the-calls-structure-not-just-its-appearance) |
+| How do REST, function calling, and MCP fit together? | [Lecture 4: Standard interfaces](lectures/04-tool-use.md#part-4-standard-interfaces-pdf-pages-47-56) |
+| Where do agent skills fit, and who executes a proposed tool call? | [Tool interfaces and execution boundaries](concepts/tool-interfaces-and-execution-boundaries.md) |
+| Who authorizes an MCP call that accesses another service? | [Lecture 4: Two permission boundaries](lectures/04-tool-use.md#wrapping-a-course-api-two-permission-boundaries) |
+| What do BFCL, ToolBench, and τ-bench measure? | [Lecture 4: Evaluating tool use](lectures/04-tool-use.md#part-5-evaluating-tool-use-pdf-pages-58-68) |
+| How should tool calls, traces, outcomes, and repeatability be checked? | [Evaluating tool use](concepts/evaluating-tool-use.md) |
+| Why measure repeated success with pass^k? | [Lecture 4: Why repeat the same task?](lectures/04-tool-use.md#why-repeat-the-same-task-passk) |
 
 ## Concepts and field notes
 
@@ -83,6 +105,9 @@ These notes are organized around questions, with lectures providing a path throu
 - **Concept:** [Lexical, dense, and hybrid retrieval](concepts/lexical-dense-and-hybrid-retrieval.md) compares exact-term and semantic search with fusion and reranking.
 - **Concept:** [Retrieval evaluation and answer grounding](concepts/retrieval-evaluation-and-grounding.md) separates finding evidence from using and citing it correctly.
 - **Concept:** [Agentic retrieval and stopping](concepts/agentic-retrieval-and-stopping.md) explains search decisions and evidence-sufficiency boundaries.
+- **Concept:** [Learning and selecting tools](concepts/learning-and-selecting-tools.md) separates learning when to call, finding an available tool, filling arguments, and execution policy.
+- **Concept:** [Tool interfaces and execution boundaries](concepts/tool-interfaces-and-execution-boundaries.md) connects REST, function calling, MCP, agent skills, and host authorization.
+- **Concept:** [Evaluating tool use](concepts/evaluating-tool-use.md) compares call, trace, outcome, and repeatability checks.
 - **Personal experience:** [Alert investigation with a bounded agent](field-notes/alert-investigation.md) covers runbooks, known query values, human approval, and a proposed evaluation loop.
 - **Personal experience and design reflections:** [PDF extraction: choosing the next verification step](field-notes/pdf-document-extraction.md) uses a fictional report and simplified verification loop to explore decisions involving OCR, abbreviations, events, and images.
 - **Open-source implementation study:** [RAGFlow: tracing hybrid retrieval](field-notes/ragflow-hybrid-retrieval.md) follows a pinned keyword/vector retrieval path and its retrieval-testing workflow, then contrasts weighted scoring with Lecture 3's RRF example.
