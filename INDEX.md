@@ -87,6 +87,7 @@ These notes are organized around questions, with lectures providing a path throu
 | How can we tell an invented API from an incorrect call to a real one? | [Lecture 4: AST matching](lectures/04-tool-use.md#check-the-calls-structure-not-just-its-appearance) |
 | How do REST, function calling, and MCP fit together? | [Lecture 4: Standard interfaces](lectures/04-tool-use.md#part-4-standard-interfaces-pdf-pages-47-56) |
 | Where do agent skills fit, and who executes a proposed tool call? | [Tool interfaces and execution boundaries](concepts/tool-interfaces-and-execution-boundaries.md) |
+| How can an agent discover a tool, understand its result, and verify what it changed? | [Tool legibility field note](field-notes/tool-legibility.md) |
 | Who authorizes an MCP call that accesses another service? | [Lecture 4: Two permission boundaries](lectures/04-tool-use.md#wrapping-a-course-api-two-permission-boundaries) |
 | What do BFCL, ToolBench, and τ-bench measure? | [Lecture 4: Evaluating tool use](lectures/04-tool-use.md#part-5-evaluating-tool-use-pdf-pages-58-68) |
 | How should tool calls, traces, outcomes, and repeatability be checked? | [Evaluating tool use](concepts/evaluating-tool-use.md) |
@@ -114,6 +115,7 @@ These notes are organized around questions, with lectures providing a path throu
 - **Personal experience:** [Auditor: reconstructing file-activity records from inconsistent events](field-notes/auditor-event-extraction.md) covers an agent that locates expected fields hidden in unexpected parts of upstream events, and the current gap in automated evaluation.
 - **Paper-informed design reflections:** [Adversarial pop-ups and action validation](field-notes/adversarial-popups-and-action-validation.md) introduces the concepts needed to understand the paper behind slide 66, then connects its assumptions and results to a fictional scenario, action validation, human review, and evaluation concepts.
 - **Personal experience:** [Choosing which directories a coding assistant reads in an OpenWrt-based SDK](field-notes/openwrt-directory-selection.md) covers preparing instruction files that tell a coding assistant what to read, what to skip, and what some directories contain, with missing log entries as an example.
+- **External-prose design reflection:** [Making tools legible and operable](field-notes/tool-legibility.md) connects an external harness-engineering essay to Lecture 4's tool selection, interface, recovery, and evaluation questions.
 
 ## Learn with an assistant
 
