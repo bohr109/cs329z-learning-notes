@@ -59,6 +59,8 @@ The lecture contrasts [reasoning without acting (slide 35)](https://web.stanford
 | Chain-of-thought (CoT) | Generates intermediate reasoning before answering, using the information already in its context. | A plausible reasoning path can still rest on a mistaken fact. |
 | ReAct | Alternates reasoning, tool actions, and observations; later steps can use newly retrieved evidence. | Can check and revise assumptions, though its answer still depends on the quality of its searches and interpretation. |
 
+![COT vs ReAct](../resources/concepts-visualization/cot-vs-reAct.gif)
+
 In the slides' Apple Remote question, reasoning alone gives an incorrect answer. The ReAct trace searches for the software the remote originally controlled, follows a search result to the right entry, and answers **keyboard function keys**. The [comparison slide (slide 37)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=37) notes that hallucination is a serious issue for CoT and that ReAct can help mitigate it. The next slide introduces **self-consistency**: sample multiple CoT reasoning paths and aggregate their final answers. That can improve an answer without adding the external observations that distinguish ReAct.
 
 #### Scripted illustration, no LLM call
