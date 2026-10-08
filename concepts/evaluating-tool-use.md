@@ -17,6 +17,8 @@ If an agent gives a plausible final answer, how can we tell whether it used tool
 
 The lecture's benchmarks emphasize different levels. BFCL includes function-call matching and tasks where the correct behavior is to abstain. ToolBench / ToolEval assesses longer API-use solutions with an automated evaluator. The original tau-bench compares final database state to an annotated goal and repeats trials to expose inconsistent success. No single score proves all four levels are sound; see the [lecture note](../lectures/04-tool-use.md#three-benchmarks-three-views-of-success) for each benchmark's setup and limits.
 
+The [Lecture 5 closing advice](../lectures/05-frameworks-and-orchestration.md#evaluate-the-task-you-actually-have) extends this beyond tool calls: choose representative tasks and domain-specific metrics before optimizing a workflow or harness. Telemetry shows what happened, while an evaluation judges whether the result met the task's requirements.
+
 ## Connection to practice
 
 The following is a **practical extension** from the author's earlier agent-harness material. A useful runtime trace records the proposed tool and arguments, validation result, actual call and result, retries, approval decision, and final state. This supports debugging and evaluation while making unauthorized or duplicate actions visible. A timeout on a write tool needs special care: check whether the first call changed state before retrying. For high-risk actions, a preview and human approval can be part of the expected trace. These safeguards are design choices, not guarantees supplied by a benchmark.

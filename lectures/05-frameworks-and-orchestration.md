@@ -1,0 +1,234 @@
+# Lecture 5: Frameworks and Orchestration
+
+**Course material:** [Lecture 5 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
+
+Slide links below use PDF page numbers. The six parts follow the lecture's framing, DSPy, LangGraph, open-source agent harnesses, orchestration and telemetry, and closing best practices.
+
+## Part 1: What does it mean to engineer agents? (PDF pages 9-18)
+
+### What is a framework abstracting?
+
+The lecture begins with an analogy to using PyTorch instead of writing backpropagation by hand ([PDF pages 4-5](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=4)). A framework packages recurring work so a builder can focus on a higher-level problem. That convenience also hides some implementation details. The course's goal here is to understand the abstractions and relate them back to the underlying system designs, not to treat a framework as the definition of an agent ([PDF page 6](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=6)).
+
+For a beginner, the useful question is: **what decision or mechanism does this framework take care of, and what remains my responsibility?** Later parts answer it for programming model calls, building agent loops, and keeping long-running work reliable.
+
+### Three pillars of an AI system
+
+The [three-pillars diagram (PDF pages 10-12)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=10) groups the engineering work into:
+
+| Pillar | Examples on the slide | Question for the builder |
+| --- | --- | --- |
+| **Data** | Training examples, rollouts, demonstrations, human feedback | What examples or observations can we learn from and test against? |
+| **System or model** | A language model, compound workflow, or agentic system | What components perform the task, and who controls their sequence? |
+| **Evaluation and metrics** | Pass rate, exact match, an LLM judge, cost, latency | How will we tell whether the system works, and at what cost? |
+
+Engineering an agent therefore involves more than choosing a model or writing prompts. The builder also decides what data to collect, how to arrange the system, and what outcomes to measure. These pillars interact: changing the workflow can change which traces are useful, and a metric can expose a failure that a fluent final answer hides. The lecture uses this framing to locate the rest of the course ([PDF page 13](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=13)).
+
+### Where does control flow live?
+
+The [framework landscape (PDF page 14)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=14) places systems on a spectrum according to who chooses the next step:
+
+| Position on the slide | Where control mainly lives | Example to picture |
+| --- | --- | --- |
+| **Model** | The model is one component of a larger application. | Application code makes a model call and uses its output. |
+| **Workflow or compound AI system** | Program logic orchestrates model calls and other components. | Code fixes the order of retrieval, checking, and response generation. |
+| **Agent** | The model has more responsibility for choosing the next action in a loop. | After observing a tool result, it chooses whether and where to act next. |
+
+This is a spectrum of **control decisions**, not a ranking of sophistication. A system can mix fixed steps with model-selected steps. The slide places model APIs on the left, DSPy and LangGraph near workflows, and coding-agent harnesses on the right as examples of the landscape; those placements are not hard limits on what each framework can build. For the fuller course distinction, see [workflows versus agents](../concepts/workflows-vs-agents.md).
+
+### Reliability and observability are cross-cutting
+
+The [next landscape slide (PDF page 15)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=15) adds reliability and observability *across* the spectrum. Reliability asks whether work can keep running or recover when steps fail. Observability asks whether we can inspect what happened through traces, logs, and other records. These concerns do not disappear when a framework makes it easier to wire model calls together. The lecture returns to them in its orchestration and telemetry section.
+
+The [recap (PDF page 18)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=18) ties the two views together: frameworks support different positions on the control-flow spectrum, while some tools focus on making those systems reliable and observable. The adoption examples on [PDF page 17](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=17) illustrate interest in these tools; their star counts and job listings are snapshots, not evidence that a particular framework is the right choice for a given system.
+
+**What to carry forward:** When comparing frameworks, ask which part of the data-system-evaluation loop they help with, which control decisions they encode, and how you will observe and recover from failures. Framework choice follows the system's needs; it does not replace those design decisions.
+
+**Learning check:** Suppose code always chooses the next check after an alert, while a model explains the check results. Where does most control flow live? What data would you collect to improve the system, and what would you measure to tell whether it improved?
+
+## Part 2: DSPy - signatures, modules, and optimizers (PDF pages 19-51)
+
+Part 1 asked where the control decisions live. DSPy lets a builder express a language-model program in reusable pieces. The lecture's [three-part overview (PDF page 22)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=22) is a useful map:
+
+| Piece | Beginner's question | Role in the lecture |
+| --- | --- | --- |
+| **Signature** | What goes in, and what should come out? | Names and describes the input and output fields of an LM task. |
+| **Module** | How should that task be carried out? | Runs a signature with a strategy and can compose multiple calls with program logic. |
+| **Optimizer** | How can the program improve on examples? | Uses training data and a metric to tune prompts or, in some setups, model weights. |
+
+### Signatures: describe the task
+
+The simplest example declares `message -> response`, then passes that signature to `dspy.Predict` ([PDF page 25](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=25)). The string tells DSPy which field is the input and which is the output; the predictor supplies a way to run it. A sentiment example first asks for `message -> sentiment`, but its outputs use inconsistent capitalization. A typed version restricts the label to `positive`, `negative`, or `neutral` and adds a numeric confidence field ([PDF pages 26-27](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=26)).
+
+The more realistic `ExtractEvent` signature uses an email as input and optional event name, date, start time, and duration as outputs ([PDF page 28](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=28)). A class makes the fields and their descriptions easier to see than a short string. **A declared output type or format is a contract to aim for, not proof that the extracted value is correct or that an action should run.** The calendar example later makes that distinction important.
+
+### Modules: choose a strategy and compose calls
+
+`dspy.Predict(ExtractEvent)` and `dspy.ChainOfThought(ExtractEvent)` can work toward the same output contract with different inference strategies ([PDF pages 28 and 30](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=28)). The signature answers *what* the task is; the module contributes *how* to attempt it. The lecture then defines a second signature for choosing an emoji from an event name ([PDF page 31](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=31)).
+
+In `UpdateCalendarFromEmail`, a Python module composes these two LM calls with deterministic control flow ([PDF pages 32-34](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=32)):
+
+1. Extract event details from the email.
+2. If essential fields are missing, return a no-event result.
+3. Otherwise choose an emoji, call the calendar tool, and return the result.
+
+This is a *workflow*: Python decides the sequence and the no-event branch, while model calls fill particular fields. The slide's calendar view shows the effect of a tool call; the signature alone does not authorize or verify that side effect. A production integration would still need its own value checks and permission policy. See [tool interfaces and execution boundaries](../concepts/tool-interfaces-and-execution-boundaries.md) for those separate responsibilities.
+
+### Optimizers need data and a metric
+
+The demo prepares 50 labeled emails, shuffles them, and uses 30 for training and 20 for testing ([PDF pages 37-38](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=37)). Its metric returns a passing score only when the predicted **date, start time, and duration** all match the gold values; it also returns feedback describing mismatches ([PDF page 39](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=39)). The event name is part of the extraction task but is *not* checked by this metric. A perfect score on this metric therefore does not establish perfect event extraction or correct calendar actions.
+
+The slides first score an untuned small model at 55% on the 20-example test set. They then compile it with `dspy.GEPA`, using the training set, the metric, and a larger reflection model. The displayed score rises to 100% on that same test set ([PDF pages 40-43](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=40)). In this demo the [inspected artifact (PDF page 44)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=44) is revised instructions, not a claim that the small model's weights changed. The result illustrates what optimizing *for a specified metric* can do on this example; 20 test cases do not establish general performance on every email or downstream action.
+
+### Agent modules are another way to fulfill a signature
+
+The lecture finishes with `dspy.ReAct`, which receives a task contract and tools for a calendar request, and `dspy.RLM`, which works through a long inbox to answer a question ([PDF pages 45-50](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=45)). The [summary (PDF page 51)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=51) groups these with `Predict`, `ChainOfThought`, and other modules. The point is that a signature can be fulfilled by a simple prediction, a multi-call program, or a tool-using agent; the chosen module changes the control behavior and cost.
+
+**What to carry forward:** DSPy separates the task contract, execution strategy, and optimization objective. It can help compose or tune an LM program, but the builder still owns the data, metric, action validation, and approval boundaries. See [LM programs and metric-driven optimization](../concepts/lm-programs-and-optimization.md) for the reusable idea.
+
+**Learning check:** If the calendar extractor gets every date, start time, and duration right but invents event names, what would the slide's metric report? What would you change before using that metric to optimize a calendar-writing workflow?
+
+## Part 3: LangGraph - state, nodes, and edges (PDF pages 52-77)
+
+DSPy described a model task through signatures and modules. LangGraph gives the builder a different way to express the *control flow* around model calls: a graph whose steps read and update shared state. The [progressive diagram (PDF pages 53-58)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=53) introduces its pieces one at a time:
+
+| Piece | Beginner's picture | Role in the graph |
+| --- | --- | --- |
+| **State** | A shared workspace | Carries values that later steps need, such as the input email and extracted details. |
+| **Node** | A step in the workflow | Reads the current state, performs work, and returns the fields it changed. |
+| **Edge** | A route between steps | Determines which node runs next; a conditional edge can branch based on state. |
+| **Start / End** | Entry and exit points | Mark where execution begins and where a path finishes. |
+
+The diagram calls state a shared object that the graph modifies. In the backup code, a node returns a *partial update* such as `{"details": ...}`; it need not construct an entirely new state each time ([PDF pages 62-64](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=62)). The first graph is deliberately small: `START -> extract -> END`. Its state holds the email and the extracted event details. The `extract` node calls a model configured for structured `ExtractEvent` output, and the compiled graph returns both the original email and the new details ([PDF pages 61-65](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=61)). As in the DSPy example, a structured result gives downstream code named fields; it does not prove their values are correct.
+
+### A conditional calendar workflow
+
+The slides extend that graph with `pick_emoji` and `add_to_calendar` nodes ([PDF pages 66-70](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=66)). After extraction, a Python routing function checks whether the event has a name, date, and start time. The route is:
+
+```text
+START -> extract -> missing required fields? -> END
+                 -> fields present? -> pick_emoji -> add_to_calendar -> END
+```
+
+The first path stops without writing a calendar event. The second asks a model to choose an emoji and then calls the calendar tool. The [two runs (PDF page 71)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=71) show an appointment taking the second path and a non-event email taking the first. The no-event result has no `status` field because that branch never writes one; callers must handle both possible output shapes. The calendar view on [PDF page 72](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=72) shows the side effect of the event path.
+
+**Who chooses the next step?** In this graph, Python decides whether to continue after extraction. A model supplies details and an emoji, but it does not choose the route. It is a workflow built with LangGraph, not automatically an agent because a graph library is present. The route checks that fields are present; whether their *values* are correct and whether the calendar write is permitted remain separate concerns.
+
+### An agent loop uses a different edge decision
+
+The [agent diagram (PDF page 58)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=58) uses state that can include message history, plus a loop between an LLM node and a tools node. After each model step, the system either follows a requested tool call and returns its observation to the model, or ends. Here the model's output helps determine which route is taken. This is the control-flow distinction introduced in [Part 1](#where-does-control-flow-live) and [workflows versus agents](../concepts/workflows-vs-agents.md).
+
+The backup demo creates a prebuilt tool-using calendar agent with `create_agent` imported from `langchain.agents` ([PDF pages 73-75](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=73)). This is different from manually adding each node to `StateGraph` in the earlier calendar workflow. The example shows what the prebuilt agent *does*, not a requirement that every graph use that helper or that a model may execute every available action without validation or approval. The slide snippets document the lecture's example; library interfaces may evolve.
+
+### How this relates to DSPy
+
+The [recap (PDF pages 76-77)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=76) contrasts their main abstractions: DSPy emphasizes signatures, modules, and optimization against a metric; LangGraph emphasizes state, nodes, and edges. Both can compose model calls with program logic. Neither chooses the right control boundary or evaluation target for the builder.
+
+### Practical connection: a LangGraph alert workflow
+
+The [alert-investigation system](../field-notes/alert-investigation.md) is orchestrated with LangGraph. Its graph coordinates an investigation node, programmatic value checks, a human approval pause, and execution after approval. The model interprets evidence and proposes a next step, while code owns known routing and validation. Its open evaluation problem is whether that recommendation is *supported* by the evidence, beyond whether its parameters are valid. This is personal experience, not a claim or example from the lecture slides.
+
+**What to carry forward:** A graph makes state and routing explicit. Inspect each branch to see who chooses it, which fields it writes, what side effects it can trigger, and how those effects are checked. A fixed graph can implement a workflow, while a model-tools loop can implement an agent.
+
+**Learning check:** In the calendar graph, what happens after extraction if the start time is missing? If the extracted start time is present but wrong, will the conditional edge catch that error? Who decides whether the prebuilt agent calls a calendar tool?
+
+## Part 4: Open-source agent harnesses (PDF pages 78-89)
+
+The [harness diagram (PDF page 80)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=80) returns to Lecture 1's agent loop: a model observes an environment, can use tools and memory, and produces actions. A *harness* is the surrounding software that makes this loop run. It determines which tools are available, what history the model sees, how commands execute, and when the run continues or stops. The [design questions (PDF page 81)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=81) are about tools, memory, context management, and execution; the tradeoffs include task success, cost, latency, and user control.
+
+### Four different design choices
+
+The following are snapshots **as described by the lecture slides**, not a current feature comparison or a ranking of the projects.
+
+| Harness | Choices emphasized in the lecture | Consequence to consider |
+| --- | --- | --- |
+| [Mini SWE-Agent (PDF page 82)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=82) | A single bash tool, linear message history, and a separate subprocess for each action. | The loop is small and easy to inspect; a shell session's state does not carry between commands. |
+| [OpenHands (PDF page 83)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=83) | Each step is stored as an event; messages are rebuilt from events. A persistent tmux terminal carries shell state, and repeated identical action/result pairs trigger a stop. | Persistent execution helps multi-command tasks, while the event log and repeat detector support inspection and stopping. |
+| [Pi Agent (PDF page 84)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=84) | Four tools (read, write, edit, bash), a short system prompt, and tree-shaped history that can branch from an earlier message. The slide says it has no built-in permission system, plan mode, or subagent tool. | A small tool surface and branchable history keep the interface simple; access control must come from how it is launched. |
+| [OpenClaw (PDF page 85)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=85) | A long-lived Gateway, scheduled heartbeat turns, Markdown files injected as identity and memory, and a background memory-consolidation job. | A continuously running assistant needs explicit choices about when to wake, when to stay silent, and what to retain. |
+
+The examples differ even though each can put an LLM in a loop. For instance, a persistent shell lets `cd` or environment variables affect later commands; independent subprocesses do not preserve that shell state. Likewise, a linear message list, event log, and branchable history offer different ways to reconstruct or revisit what happened. These are *system behaviors*, not properties of the model weights.
+
+### The harness can change the result
+
+The [Terminal-Bench 2 chart (PDF page 86)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=86), credited in the slide to [Arena's harness comparison](https://arena.ai/blog/coding-agents-harness-tax), compares several Claude models inside Pi, Codex, and Claude Code. For a given model, the plotted success rate and cost per rollout vary by harness. For example, Claude Fable 5 is shown at 71.1%, 72.2%, and 75.6% success across those three harnesses, with different costs. The ordering is not the same for every model: the Claude Opus 4.8 row shows Pi and Codex tied at 72.2% and Claude Code at 68.9%. Read this as evidence that the *model-plus-harness* matters for the measured task, not as a universal winner or a prediction for a different workload.
+
+### A harness can itself be an optimization target
+
+The [meta-harness loop (PDF page 87)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=87), credited to [the Meta-Harness paper](https://arxiv.org/pdf/2603.28052), proposes harness code, evaluates it with a model on tasks, and stores code, traces, and scores for the next proposal. The [following slide (PDF page 88)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=88) reports improvements in that paper's text-classification and TerminalBench-2 experiments. The useful idea is broader than those particular scores: tool interfaces, prompts, history handling, and execution policies are design variables that can be tested. A changed harness still needs evaluation on the tasks and constraints you actually care about.
+
+### Practical connection: the alert-investigation harness
+
+In the [alert-investigation field note](../field-notes/alert-investigation.md), LangGraph orchestrates the nodes, while the surrounding design fixes alert-to-skill mapping, supplies deterministic parameters, checks proposed values, and pauses for human approval before any system-changing action. These choices define what the model sees and can do, even though the model still interprets investigation evidence and recommends a next step. This is a personal application of the harness-design questions above, not a case study from the lecture.
+
+**What to carry forward:** Compare harnesses by their tool surface, state and history, execution environment, stopping rules, and permission boundaries. Evaluate those choices alongside model choice, using success, cost, latency, and user control for your own tasks. See [agent harness design](../concepts/agent-harness-design.md) for the comparison checklist.
+
+**Learning check:** If the same model succeeds in one coding harness but repeatedly fails in another, what differences in tool access, shell persistence, history, or stop behavior would you inspect before changing the model?
+
+## Part 5: Orchestration and telemetry (PDF pages 90-122)
+
+The [lecture's motivation (PDF pages 92-93)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=92) is that longer-running agents need reliable infrastructure and records that help people debug what happened. Two concerns are related but distinct:
+
+| Concern | Question it answers | Examples in this section |
+| --- | --- | --- |
+| **Orchestration and durability** | Can a multi-step run continue after a failure or wait? | Persisted workflow history, activity retries, durable timers. |
+| **Telemetry and observability** | Can we see what ran, how long it took, and where it failed? | Execution timelines, model-call inputs and outputs, latency and cost views. |
+
+### Temporal: keep progress outside a single process
+
+The [Temporal execution diagram (PDF pages 95-98)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=95) separates **activities**, the units of work that can fail, from a **workflow**, which links them together. Workers execute workflow and activity tasks. The server holds task queues and execution history, so the run's progress is not solely in a worker's memory. For the calendar example, think of it as:
+
+```text
+email -> extract event -> [no event: finish]
+                       -> select emoji -> add to calendar -> finish
+```
+
+The [backup demo (PDF pages 101-104)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=101) reuses the earlier DSPy extraction and emoji modules as activities and puts the same conditional sequence into a Temporal workflow. The workflow sets a one-minute activity timeout and a retry policy of at most five attempts. A worker registers the workflow and activities on a task queue; the client starts two runs, one that adds an event and one that finds no event. This is still the fixed calendar **workflow** from Parts 2-3. Temporal adds durable execution around it; it does not make the model choose the next node.
+
+**Why keep the workflow code deterministic?** Temporal may replay it from the recorded history when a worker resumes. The workflow should make the same scheduling decisions on replay; model calls, external API calls, and other unpredictable I/O belong in activities. Completed activity results come from history during replay, rather than re-running those activities just to reconstruct workflow state. [Temporal's workflow documentation](https://docs.temporal.io/workflow-definition) explains this constraint; the lecture's code comments call it out on [PDF page 102](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=102).
+
+### Retries and waits solve different failures
+
+The [flaky-activity demo (PDF pages 107-111)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=107) makes emoji selection fail twice, then succeed on its third attempt. The calendar event is added after that success. The example illustrates retrying a failed *activity* without starting the whole workflow from scratch. A retry policy helps with transient failures; it does not make an incorrect model interpretation correct. For external writes such as `add_to_calendar`, a timeout or lost acknowledgment can leave the caller unsure whether the side effect happened. Design those activities to be idempotent or use an external deduplication key, so a retry cannot create an unwanted duplicate. This is an engineering implication of retries, not a guarantee made by the slide's tiny calendar implementation; see [Temporal's idempotency guidance](https://docs.temporal.io/glossary#idempotency).
+
+The [timer demo (PDF pages 113-117)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=113) starts a reminder workflow that runs a child calendar workflow, then waits on `workflow.sleep`. The worker is stopped during the wait; the workflow remains running. When a worker returns, the reminder finishes, and the earlier model steps are not called again merely to recover the workflow. That is the value of a durable wait: the process need not stay alive for the entire delay.
+
+### What telemetry shows
+
+The Temporal [execution timelines (PDF pages 106, 111, and 117)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=106) make the activity sequence, retry attempts, and wait visible. The lecture also shows [MLflow (PDF page 119)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=119) for a model call's inputs and outputs, [LangSmith (PDF page 120)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=120) for runs, latency, and feedback filters, and [Langfuse (PDF page 121)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=121) for usage, cost, traces, and scores. These are examples of views, not a requirement to adopt all three tools. A trace explains *what happened*; an evaluation still has to decide whether the resulting recommendation or action was *good*.
+
+### Practical connection: the alert workflow
+
+The [alert-investigation field note](../field-notes/alert-investigation.md) already describes a LangGraph workflow with programmatic checks and a human approval pause. That pause makes the durability question concrete: what happens if the process restarts while awaiting approval, and what happens if it restarts after execution begins? LangGraph orchestration and a durable-execution system address different aspects of that question; this note does **not** claim the alert system uses Temporal. Its existing logs of reasoning and tool calls support review, while proposed evaluations should check both the evidence-gathering steps and final analysis.
+
+**What to carry forward:** Durable orchestration protects progress across retries and long waits. Telemetry lets you inspect calls, timing, state, and failures. Neither replaces domain-specific validation, safe handling of repeated side effects, human approval, or evaluation of answer quality ([PDF page 122](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=122)). See [durable execution and retries](../concepts/durable-execution-and-retries.md) for the replay/retry distinction.
+
+**Learning check:** A calendar activity times out just after it writes an event. What can a retry do, and how would you prevent a duplicate? Separately, if a worker stops during a reminder's wait, what lets the run continue when a worker returns?
+
+## Part 6: Best practices and challenges (PDF pages 123-132)
+
+The lecture closes with an engineering cycle: **build -> run -> evaluate -> improve**, then repeat ([PDF page 130](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=130)). The point is to let observed failures and task results justify the next design change, rather than assuming a more elaborate framework will help.
+
+### Start with the simplest control flow that fits
+
+The [keep-it-simple slide (PDF page 124)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=124) revisits the model-to-workflow-to-agent spectrum from Part 1. If code already knows the sequence, a workflow may be enough. When the model does need to choose actions, the builder still has to decide which tools it may use. With sufficient data, end-to-end model optimization is another possible path. These are alternatives to test against the task, not stages every system must pass through.
+
+### Make failures visible and recoverable
+
+The [failure slide (PDF page 125)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=125) calls for traces of model calls, tool calls, state changes, and errors, plus timeouts, retry limits, execution budgets, logs, and system monitoring. A trace helps locate a failure: did the model choose the wrong tool, did a tool fail, did state change unexpectedly, or did the final answer misread correct evidence? Recovery needs its own policy; an error shown to the agent can sometimes support a retry, but repeating an unsafe action without a limit or a duplicate-action guard can make matters worse. The [Shepherd figure (PDF page 126)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=126) illustrates a meta-agent observing an agent run and potentially reverting or forking it. That is one research example of intervention, not a requirement to add a second agent to every workflow.
+
+### Evaluate the task you actually have
+
+The [evaluation slides (PDF pages 127-128)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=127) emphasize representative tasks, edge cases, failures, and metrics such as accuracy, cost, and latency. A standard coding benchmark is useful when studying a general coding agent or harness; it may say little about an operational alert workflow. Build a domain evaluation around the decisions and consequences your system faces. A high score on a narrow metric still leaves anything outside that metric unmeasured, as the DSPy calendar example in [Part 2](#optimizers-need-data-and-a-metric) showed.
+
+**Practical connection:** For the [alert-investigation system](../field-notes/alert-investigation.md), the current programmatic verifier checks proposed parameter values, while people review traces when an analysis looks wrong. The planned evaluation cases would check the necessary evidence and parameters, the analysis, and whether the recommendation is justified or should be handed to a human with uncertainty stated. That is a domain-specific way to apply the lecture's evaluation advice. It is a proposed improvement from personal experience, not an evaluation result reported in the slides.
+
+### Understand the abstractions you adopt
+
+The [limitations slide (PDF page 129)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=129) warns that frameworks can hide system details and add dependencies. When a run fails, inspect the actual prompt or state supplied to the model, the tool inputs and outputs, routing, retries, and approval boundary. Knowing the framework's name is not enough to diagnose behavior. The [recap (PDF page 130)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=130) combines this with the other principles: justify complexity, design for recovery, and use evidence to assess quality, cost, and latency.
+
+**What to carry forward:** Choose a control structure that fits the task, make each consequential step inspectable and recoverable, and evaluate on representative domain cases. Improve the measured failure before adding another layer of abstraction.
+
+**Learning check:** An alert workflow uses the correct queries and valid action parameters but gives a confident recommendation that the evidence does not support. Which trace would you inspect, which evaluation check is missing, and would a different framework alone fix the problem?
+
+[lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture05.pdf

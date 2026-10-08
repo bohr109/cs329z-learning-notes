@@ -1,0 +1,31 @@
+# Agent harness design
+
+**Course source:** [Lecture 5: Open-source agent harnesses](../lectures/05-frameworks-and-orchestration.md#part-4-open-source-agent-harnesses-pdf-pages-78-89) | [PDF pages 80-89](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=80)
+
+## The question
+
+If two agents use the same model, why might they take different actions or get different results?
+
+## What the harness decides
+
+A harness is the software around the model's observe-act loop. The lecture highlights choices about tools, memory, context management, and execution ([PDF pages 80-81](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=80)). To compare harnesses, ask:
+
+| Design choice | What changes for the agent? |
+| --- | --- |
+| **Tool surface** | Which actions it can request and how those actions are described. |
+| **History and context** | Which earlier messages, events, files, or memories reach the next model call. |
+| **Execution environment** | Whether commands share a persistent session or run independently. |
+| **Control and stopping** | When the loop continues, ends, times out, or asks for approval. |
+| **Permissions** | Which requested actions may actually execute under the host's policy. |
+
+The lecture's Mini SWE-Agent, OpenHands, Pi Agent, and OpenClaw examples make different choices along these dimensions ([PDF pages 82-85](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=82)). The examples are snapshots in the lecture, not a current feature ranking. The [Terminal-Bench 2 chart (PDF page 86)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=86) shows that success and cost can vary across harnesses even for the same model. That result is task- and setup-specific; compare harnesses on your own workload before choosing one.
+
+Harness design complements [workflows versus agents](workflows-vs-agents.md): the latter asks *who chooses the next step*, while the harness determines what choices and observations are available and how they execute. It also intersects [context engineering](context-engineering.md) and [tool execution boundaries](tool-interfaces-and-execution-boundaries.md).
+
+## Connection to practice
+
+In the [alert-investigation field note](../field-notes/alert-investigation.md), code chooses the matching skill and carries known parameters forward; a verifier checks proposed values, and a person approves system-changing actions. These surrounding rules shape model behavior without changing the model itself. The field note describes a real system, not a case study from the lecture slides.
+
+## Check your understanding
+
+An agent repeats the same unsuccessful command. Which harness choices could help you inspect the loop and stop it? Why would switching models alone leave some causes untouched?
