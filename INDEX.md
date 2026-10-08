@@ -87,6 +87,7 @@ These notes are organized around questions, with lectures providing a path throu
 | Who decides where to look when upstream data formats vary? | [Auditor field note](field-notes/auditor-event-extraction.md) |
 | Why retrieve external information, and how does it reach an answer? | [Lecture 3: Why RAG and how the pipeline works](lectures/03-rag-and-agents.md#part-1-why-rag-and-how-the-pipeline-works-slides-9-22) |
 | Should retrieval return a whole file, section, or chunk? | [Retrieval units and indexing](concepts/retrieval-units-and-indexing.md) |
+| How do chunk boundaries, added context, and index structures affect retrieval? | [Chunking, context, and index structures](concepts/chunking-context-and-index-structures.md) |
 | When should I use BM25, dense search, or both? | [Lexical, dense, and hybrid retrieval](concepts/lexical-dense-and-hybrid-retrieval.md) |
 | How does a real knowledge-base system combine keyword and vector search? | [RAGFlow hybrid retrieval field note](field-notes/ragflow-hybrid-retrieval.md) |
 | How do cross-encoders and ColBERT compare when ranking passages? | [Lecture 3: Hybrid search and reranking](lectures/03-rag-and-agents.md#hybrid-search-and-reranking) |
@@ -136,6 +137,7 @@ These notes are organized around questions, with lectures providing a path throu
 - **Concept:** [Structured output and validation](concepts/structured-output-and-validation.md) separates valid format, valid values, and approval.
 - **Concept:** [Context engineering for agents](concepts/context-engineering.md) covers selection, ordering, compaction, and evaluation.
 - **Concept:** [Retrieval units and indexing](concepts/retrieval-units-and-indexing.md) compares files, sections, chunks, and freshness.
+- **Concept:** [Chunking, context, and index structures](concepts/chunking-context-and-index-structures.md) compares chunk boundaries, context enrichment, RAPTOR, and GraphRAG.
 - **Concept:** [Lexical, dense, and hybrid retrieval](concepts/lexical-dense-and-hybrid-retrieval.md) compares exact-term and semantic search with fusion and reranking.
 - **Concept:** [Retrieval evaluation and answer grounding](concepts/retrieval-evaluation-and-grounding.md) separates finding evidence from using and citing it correctly.
 - **Concept:** [Agentic retrieval and stopping](concepts/agentic-retrieval-and-stopping.md) explains search decisions and evidence-sufficiency boundaries.
