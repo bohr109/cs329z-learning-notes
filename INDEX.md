@@ -8,6 +8,7 @@ These notes are organized around questions, with lectures providing a path throu
 - [Lecture 2: LLMs for Builders](lectures/02-llms-for-builders.md) - how language models work, train, and run, with implications for agents.
 - [Lecture 3: RAG + Agents](lectures/03-rag-and-agents.md) - how agents find, use, and evaluate external evidence.
 - [Lecture 4: Tool Use](lectures/04-tool-use.md) - why agents call tools, how to connect them, and how to evaluate tool-use workflows.
+- [Lecture 5: Frameworks and Orchestration](lectures/05-frameworks-and-orchestration.md) - how frameworks fit into agent engineering, from DSPy and LangGraph to harnesses, durability, and evaluation.
 
 ### Lecture 1 sections
 
@@ -43,6 +44,15 @@ These notes are organized around questions, with lectures providing a path throu
 - [Scaling to many tools](lectures/04-tool-use.md#part-3-scaling-to-many-tools-pdf-pages-37-45)
 - [Standard interfaces](lectures/04-tool-use.md#part-4-standard-interfaces-pdf-pages-47-56)
 - [Evaluating tool use](lectures/04-tool-use.md#part-5-evaluating-tool-use-pdf-pages-58-68)
+
+### Lecture 5 sections
+
+- [What does it mean to engineer agents?](lectures/05-frameworks-and-orchestration.md#part-1-what-does-it-mean-to-engineer-agents-pdf-pages-9-18)
+- [DSPy: signatures, modules, and optimizers](lectures/05-frameworks-and-orchestration.md#part-2-dspy---signatures-modules-and-optimizers-pdf-pages-19-51)
+- [LangGraph: state, nodes, and edges](lectures/05-frameworks-and-orchestration.md#part-3-langgraph---state-nodes-and-edges-pdf-pages-52-77)
+- [Open-source agent harnesses](lectures/05-frameworks-and-orchestration.md#part-4-open-source-agent-harnesses-pdf-pages-78-89)
+- [Orchestration and telemetry](lectures/05-frameworks-and-orchestration.md#part-5-orchestration-and-telemetry-pdf-pages-90-122)
+- [Best practices and challenges](lectures/05-frameworks-and-orchestration.md#part-6-best-practices-and-challenges-pdf-pages-123-132)
 
 ## Examples
 
@@ -88,6 +98,24 @@ These notes are organized around questions, with lectures providing a path throu
 | How can we tell an invented API from an incorrect call to a real one? | [Lecture 4: AST matching](lectures/04-tool-use.md#check-the-calls-structure-not-just-its-appearance) |
 | How do REST, function calling, and MCP fit together? | [Lecture 4: Standard interfaces](lectures/04-tool-use.md#part-4-standard-interfaces-pdf-pages-47-56) |
 | Where do agent skills fit, and who executes a proposed tool call? | [Tool interfaces and execution boundaries](concepts/tool-interfaces-and-execution-boundaries.md) |
+| How do data, system design, and evaluation fit together when engineering an agent? | [Lecture 5: Engineering agents](lectures/05-frameworks-and-orchestration.md#three-pillars-of-an-ai-system) |
+| Where do model, workflow, and agent frameworks fit on the control-flow spectrum? | [Lecture 5: Framework landscape](lectures/05-frameworks-and-orchestration.md#where-does-control-flow-live) |
+| How do DSPy signatures, modules, and optimizers fit together? | [Lecture 5: DSPy](lectures/05-frameworks-and-orchestration.md#part-2-dspy---signatures-modules-and-optimizers-pdf-pages-19-51) |
+| How can an LM program be improved against examples and a metric? | [LM programs and metric-driven optimization](concepts/lm-programs-and-optimization.md) |
+| How do LangGraph state, nodes, and conditional edges form a workflow? | [Lecture 5: LangGraph](lectures/05-frameworks-and-orchestration.md#part-3-langgraph---state-nodes-and-edges-pdf-pages-52-77) |
+| When is a graph-based flow a workflow versus an agent? | [Lecture 5: Agent loop](lectures/05-frameworks-and-orchestration.md#an-agent-loop-uses-a-different-edge-decision) |
+| What can a narrow optimizer metric miss? | [Lecture 5: optimizer metrics](lectures/05-frameworks-and-orchestration.md#optimizers-need-data-and-a-metric) |
+| What does parameter validation miss in a LangGraph alert workflow? | [Alert investigation field note](field-notes/alert-investigation.md#current-review-and-next-step) and [Lecture 5: practical connection](lectures/05-frameworks-and-orchestration.md#practical-connection-a-langgraph-alert-workflow) |
+| Which harness choices change what an agent can see and do? | [Lecture 5: Open-source agent harnesses](lectures/05-frameworks-and-orchestration.md#part-4-open-source-agent-harnesses-pdf-pages-78-89) |
+| What does an agent harness control beyond the model? | [Agent harness design](concepts/agent-harness-design.md) |
+| Can two harnesses using the same model perform differently? | [Lecture 5: The harness can change the result](lectures/05-frameworks-and-orchestration.md#the-harness-can-change-the-result) |
+| How does a multi-step agent run survive failed activities or a long wait? | [Lecture 5: Temporal and durable workflows](lectures/05-frameworks-and-orchestration.md#temporal-keep-progress-outside-a-single-process) |
+| What is the difference between replay and retry? | [Durable execution and retries](concepts/durable-execution-and-retries.md) |
+| How do retries differ from workflow replay, and when can they duplicate an action? | [Lecture 5: Retries and waits](lectures/05-frameworks-and-orchestration.md#retries-and-waits-solve-different-failures) |
+| What can traces show, and what still requires evaluation? | [Lecture 5: What telemetry shows](lectures/05-frameworks-and-orchestration.md#what-telemetry-shows) |
+| How should I decide whether an agent needs a more complex framework? | [Lecture 5: Start with the simplest control flow](lectures/05-frameworks-and-orchestration.md#start-with-the-simplest-control-flow-that-fits) |
+| Why use domain-specific evaluations instead of a general coding benchmark? | [Lecture 5: Evaluate the task you actually have](lectures/05-frameworks-and-orchestration.md#evaluate-the-task-you-actually-have) |
+| How can I make agent failures observable and recoverable? | [Lecture 5: Make failures visible and recoverable](lectures/05-frameworks-and-orchestration.md#make-failures-visible-and-recoverable) |
 | How can an agent discover a tool, understand its result, and verify what it changed? | [Tool legibility field note](field-notes/tool-legibility.md) |
 | Who authorizes an MCP call that accesses another service? | [Lecture 4: Two permission boundaries](lectures/04-tool-use.md#wrapping-a-course-api-two-permission-boundaries) |
 | What do BFCL, ToolBench, and τ-bench measure? | [Lecture 4: Evaluating tool use](lectures/04-tool-use.md#part-5-evaluating-tool-use-pdf-pages-58-68) |
@@ -110,6 +138,9 @@ These notes are organized around questions, with lectures providing a path throu
 - **Concept:** [Learning and selecting tools](concepts/learning-and-selecting-tools.md) separates learning when to call, finding an available tool, filling arguments, and execution policy.
 - **Concept:** [Tool interfaces and execution boundaries](concepts/tool-interfaces-and-execution-boundaries.md) connects REST, function calling, MCP, agent skills, and host authorization.
 - **Concept:** [Evaluating tool use](concepts/evaluating-tool-use.md) compares call, trace, outcome, and repeatability checks.
+- **Concept:** [LM programs and metric-driven optimization](concepts/lm-programs-and-optimization.md) separates task contracts, execution strategies, and optimization metrics.
+- **Concept:** [Agent harness design](concepts/agent-harness-design.md) compares tool, context, execution, stopping, and permission choices around a model.
+- **Concept:** [Durable execution and retries](concepts/durable-execution-and-retries.md) distinguishes workflow replay, activity retry, durable waits, and duplicate-action protection.
 - **Personal experience:** [Alert investigation with a bounded agent](field-notes/alert-investigation.md) covers runbooks, known query values, human approval, and a proposed evaluation loop.
 - **Personal experience and design reflections:** [PDF extraction: choosing the next verification step](field-notes/pdf-document-extraction.md) uses a fictional report and simplified verification loop to explore decisions involving OCR, abbreviations, events, and images.
 - **Open-source implementation study:** [RAGFlow: tracing hybrid retrieval](field-notes/ragflow-hybrid-retrieval.md) follows a pinned keyword/vector retrieval path and its retrieval-testing workflow, then contrasts weighted scoring with Lecture 3's RRF example.
