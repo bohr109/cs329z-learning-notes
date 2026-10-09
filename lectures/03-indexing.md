@@ -27,7 +27,7 @@ The first three rows expand the chunking options on [PDF pages 24-25](https://we
 | Method | What changes in the index | When to use it | Main cost |
 | --- | --- | --- | --- |
 | **RAPTOR** | Use the original text chunks as leaf nodes. Group semantically related nodes, summarize each group as a parent node, and repeat to form higher levels. | Questions need details or a broad view. | Summaries and tree maintenance add cost. Summaries can lose details. |
-| **GraphRAG** | Extract entities and relationships from text to build a knowledge graph. Use community detection to form a hierarchy and generate community summaries. | Knowledge bases and documents need reasoning across several steps and information from across the collection. | Extraction, summaries, and graph maintenance add cost. They can also introduce errors. |
+| **GraphRAG** | Extract entities and relationships from text to build a knowledge graph. Use community detection to form a hierarchy and generate community summaries. | Questions ask for themes or trends across the whole collection, with evidence spread across many documents. | Extraction, summaries, and graph maintenance add cost. They can also introduce errors. |
 
 ---
 
@@ -155,9 +155,7 @@ Sources: [PDF pages 32-33](https://web.stanford.edu/class/cs329z/slides/lecture0
 
 ### GraphRAG
 
-RAPTOR groups similar **text** by semantic similarity. GraphRAG first finds **entities** in the text and **relationships** between them. It then groups entities by their connections.
-
-This method supports questions about the whole collection. For example: "What are the main trends across product lines in these reports?" Such questions need relationships and a broad view beyond one passage.
+RAPTOR groups semantically similar text nodes and summarizes each group. GraphRAG extracts entities and relationships from passages across the corpus to build a knowledge graph. It then groups closely connected entities into communities and summarizes each community. These summaries bring together related information from different source passages. They help RAG answer questions about themes or trends across the corpus. Check important relationships and claims against the source passages.
 
 GraphRAG builds its index in five steps:
 

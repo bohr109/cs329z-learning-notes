@@ -137,7 +137,7 @@ The four methods change different parts of the searchable collection:
 | **Contextual Retrieval** | Have an LLM write short context for each chunk. Add this text before building the BM25 and vector indexes. | Added context can help search find a chunk when the original chunk omits relevant context from its document. Generating context for each chunk adds cost. Incorrect context can mislead retrieval. |
 | **Late Chunking** | Encode a document span first. Then pool the token vectors within each chunk to form its vector. This step needs no generated text. | Chunk vectors can carry surrounding context without adding words to the chunks. The span must fit the encoder's context limit. |
 | **RAPTOR** | Use source chunks as leaf nodes. Cluster related nodes, have an LLM summarize each cluster, and repeat to build a tree. | Search can return a source chunk or a broader summary. Generating summaries adds cost, and summaries can omit details. |
-| **GraphRAG** | Have an LLM extract entities and relationships to build a graph. Detect communities and generate a summary for each one. | Community summaries can help with questions spanning the collection. Graph construction adds cost, and extraction errors can create misleading connections. |
+| **GraphRAG** | Have an LLM extract entities and relationships to build a graph. Detect communities and generate a summary for each one. | Community summaries bring together related information from different source passages. This helps RAG answer questions about themes or trends across the corpus. Graph construction adds cost, and extraction errors can create misleading connections. |
 
 This diagram shows where each method changes the material that the retriever can search. The paths can be combined.
 
