@@ -77,16 +77,19 @@ These notes are organized around questions, with lectures providing a path throu
 | How do tasks, traces, graders, and metrics help interpret an attack result? | [Evaluation concepts](lectures/01-adversarial-popups-and-action-validation.md#evaluation-concepts) |
 | How do these choices appear in an operational system? | [Alert investigation field note](field-notes/alert-investigation.md) |
 | How do earlier tokens affect a model's next prediction? | [Attention and usable context](concepts/attention-and-usable-context.md) |
+| How do temperature, top-k, top-p, and beam search change generation? | [Lecture 2: Decoding is a design choice](lectures/02-llms-for-builders.md#decoding-is-a-design-choice) |
 | What changes between pretraining, midtraining, and posttraining? | [Training stages](concepts/training-stages.md) |
 | Why are long prompts and long outputs slow in different ways? | [Prefill, decode, and the KV cache](concepts/prefill-decode-and-kv-cache.md) |
 | When is extra reasoning or repeated sampling worth the cost? | [Inference-time scaling](concepts/inference-time-scaling.md) |
 | Is a correctly formatted tool call safe to execute? | [Structured output and validation](concepts/structured-output-and-validation.md) |
 | What information should an agent include in its context? | [Context engineering](concepts/context-engineering.md) |
+| How can repository instructions help a coding assistant find the right directories? | [OpenWrt directory-selection field note](field-notes/openwrt-directory-selection.md) |
 | Who decides where to look when upstream data formats vary? | [Auditor field note](field-notes/auditor-event-extraction.md) |
 | Why retrieve external information, and how does it reach an answer? | [Lecture 3: Why RAG and how the pipeline works](lectures/03-rag-and-agents.md#part-1-why-rag-and-how-the-pipeline-works-slides-9-22) |
 | Should retrieval return a whole file, section, or chunk? | [Retrieval units and indexing](concepts/retrieval-units-and-indexing.md) |
 | When should I use BM25, dense search, or both? | [Lexical, dense, and hybrid retrieval](concepts/lexical-dense-and-hybrid-retrieval.md) |
 | How does a real knowledge-base system combine keyword and vector search? | [RAGFlow hybrid retrieval field note](field-notes/ragflow-hybrid-retrieval.md) |
+| How do cross-encoders and ColBERT compare when ranking passages? | [Lecture 3: Hybrid search and reranking](lectures/03-rag-and-agents.md#hybrid-search-and-reranking) |
 | Did the right evidence reach the answer, and does it support the claims? | [Retrieval evaluation and answer grounding](concepts/retrieval-evaluation-and-grounding.md) |
 | When should an agent search again or stop? | [Agentic retrieval and stopping](concepts/agentic-retrieval-and-stopping.md) |
 | What can fail even when a RAG answer sounds plausible? | [Lecture 3: Where RAG fails](lectures/03-rag-and-agents.md#part-5-where-rag-fails-pdf-page-63) |
