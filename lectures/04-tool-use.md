@@ -183,7 +183,7 @@ These are not mutually exclusive replacements. An MCP server may expose a `get_w
 
 The interface tells the host how to call a tool, but the model still needs to distinguish the tools it can request. In a task scheduler, `task.create` and `task.cancel` should have descriptions that say when each is appropriate, along with schemas that specify their required arguments. Consistent names can make a catalog easier to scan; the descriptions and examples must still disambiguate overlapping operations. This is a design consideration from the author's earlier tool-building course, not a result established by the Lecture 4 slides.
 
-The [tool-legibility field note](../field-notes/tool-legibility.md) extends this question beyond selection: can the agent discover a capability, invoke it correctly, interpret a bounded result, recover from failure, and verify its effect? It draws on an external harness-engineering essay, not the lecture slides.
+The [tool-legibility concept note](../concepts/tool-legibility.md) extends this question beyond selection: can the agent discover a capability, invoke it correctly, interpret a bounded result, recover from failure, and verify its effect? It draws on an external harness-engineering essay, not the lecture slides.
 
 ### MCP: host, client, server
 
@@ -262,7 +262,7 @@ The [failure-mode slide (PDF page 67)](https://web.stanford.edu/class/cs329z/sli
 
 **Keep evidence for evaluation and approval.** Record the proposed tool and arguments, validation outcome, actual call and result, any retry, approval decision, and final state. Compare these separately: a correct final answer does not prove that the intermediate actions were permitted. A useful permission policy scales with risk: read-only checks may run automatically, while a change to an external system may require preview and human approval. These are implementation practices from the author's earlier agent-harness material; the benchmarks above measure particular aspects of tool use, not all runtime safeguards. See [structured output and validation](../concepts/structured-output-and-validation.md) for the distinct shape, meaning, and authority checks.
 
-The [tool-legibility field note](../field-notes/tool-legibility.md#results-and-recovery) adds a tool-design angle: a concise result should retain the real execution status and a path to full evidence, while consequential actions need a way to inspect their postcondition.
+The [tool-legibility concept note](../concepts/tool-legibility.md#results-and-recovery) adds a tool-design angle: a concise result should retain the real execution status and a path to full evidence, while consequential actions need a way to inspect their postcondition.
 
 **What to carry forward:** Choose an evaluation that matches the risk and length of the real workflow. Call-shape checks catch some errors; tool traces, policy checks, final-state checks, and repeated runs answer different questions. None should be inferred from a fluent final response alone.
 

@@ -1,0 +1,9 @@
+# Lecture notes
+
+Use this folder for notes that follow a CS 329Z lecture. Summarize the course material in the order it is taught, link to the relevant slides, and explain unfamiliar ideas for readers learning the topic.
+
+- Label your own examples, interpretations, and material from outside the slides as **Practical extension**. Cite external sources and keep their claims distinct from the lecture's.
+- Put a longer, lecture-specific deep dive in a companion page here. Add a short summary and link at the relevant point in the main lecture note so readers can follow the lecture without reading the extension.
+- Link new pages from [INDEX.md](../INDEX.md). For a reusable idea that spans lectures, see [concepts](../concepts/README.md); for a real-world case, see [field notes](../field-notes/README.md).
+
+See [Lecture 3](03-rag-and-agents.md) for an example of a lecture note with practical extensions.
