@@ -1,10 +1,10 @@
 # Making tools legible and operable
 
-**Source type:** External-prose design reflection, not personal deployment experience or a summary of Stanford's slides.
+**Source type:** Concept synthesis from external prose, not personal deployment experience or a summary of Stanford's slides.
 
 **Source:** [Make Capabilities Legible and Operable](https://github.com/lopopolo/harness-engineering/blob/226c8d35fb6ea3ed55467753dba6dea2b5fd5778/docs/tool-legibility/README.md) in Ryan Lopopolo's *Harness Engineering* repository (pinned to a commit so the reference remains stable).
 
-**Course connection:** [Lecture 4: scaling to many tools](../lectures/04-tool-use.md#part-3-scaling-to-many-tools-pdf-pages-37-45), [standard interfaces](../lectures/04-tool-use.md#part-4-standard-interfaces-pdf-pages-47-56), and [evaluating tool use](../lectures/04-tool-use.md#part-5-evaluating-tool-use-pdf-pages-58-68). See also [learning and selecting tools](../concepts/learning-and-selecting-tools.md) and [tool interfaces and execution boundaries](../concepts/tool-interfaces-and-execution-boundaries.md).
+**Course connection:** [Lecture 4: scaling to many tools](../lectures/04-tool-use.md#part-3-scaling-to-many-tools-pdf-pages-37-45), [standard interfaces](../lectures/04-tool-use.md#part-4-standard-interfaces-pdf-pages-47-56), and [evaluating tool use](../lectures/04-tool-use.md#part-5-evaluating-tool-use-pdf-pages-58-68). See also [learning and selecting tools](learning-and-selecting-tools.md) and [tool interfaces and execution boundaries](tool-interfaces-and-execution-boundaries.md).
 
 ## The question this essay helps answer
 

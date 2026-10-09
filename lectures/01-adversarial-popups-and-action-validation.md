@@ -1,7 +1,7 @@
 # Adversarial pop-ups and action validation
 
 **Contributor:** [Jo-Leo-35](https://github.com/Jo-Leo-35)
-**Course connection:** [Lecture 1, slide 66][lecture-slides], “Adversarial Attacks”; [Lecture 1: Engineering challenges](../lectures/01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course).
+**Course connection:** [Lecture 1, slide 66][lecture-slides], “Adversarial Attacks”; [Lecture 1: Engineering challenges](01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course).
 **Main paper:** Zhang, Yu, and Yang, [*Attacking Vision-Language Computer Agents via Pop-ups*][popup], ACL 2025. The slide cites its 2024 arXiv version; numerical comparisons below use the ACL publication.
 
 ## Motivation
