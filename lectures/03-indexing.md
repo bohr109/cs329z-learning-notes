@@ -1,6 +1,6 @@
 # Choosing chunks and index structures
 
-**Course source:** [Lecture 3: Indexing](../lectures/03-rag-and-agents.md#part-2-indexing---what-can-the-retriever-search-pdf-pages-23-38) | [PDF pages 24-35](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=24)
+**Course connection:** [Lecture 3: Indexing](03-rag-and-agents.md#part-2-indexing---what-can-the-retriever-search-pdf-pages-23-38) | [PDF pages 24-35](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=24)
 
 ## The question
 
@@ -20,7 +20,7 @@ This section compares seven methods. The first three select chunk boundaries. Co
 | **Contextual Retrieval** | Add a short explanation to each chunk, usually with an LLM. | A chunk lacks important information when read alone. | Generating and storing extra text adds cost. The generated context can be incorrect. |
 | **Late Chunking** | Encode the whole long document at once. Token vectors carry document context. Combine token vectors within each chunk into a chunk vector. | Chunk vectors need information from the surrounding document. | A suitable long-context embedding model is necessary. Document-level encoding also needs more computation. |
 
-The first three rows expand the chunking options on [PDF pages 24-25](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=24). A related choice is the retrieval unit: a whole file, a section, or a smaller chunk. See [Retrieval units and indexing](retrieval-units-and-indexing.md).
+The first three rows expand the chunking options on [PDF pages 24-25](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=24). A related choice is the retrieval unit: a whole file, a section, or a smaller chunk. See [Retrieval units and indexing](../concepts/retrieval-units-and-indexing.md).
 
 ### Methods that connect information across the collection
 
