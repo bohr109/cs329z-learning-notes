@@ -108,6 +108,7 @@ These notes are organized around questions, with lectures providing a path throu
 | How can an LM program be improved against examples and a metric? | [LM programs and metric-driven optimization](concepts/lm-programs-and-optimization.md) |
 | How do LangGraph state, nodes, and conditional edges form a workflow? | [Lecture 5: LangGraph](lectures/05-frameworks-and-orchestration.md#part-3-langgraph---state-nodes-and-edges-pdf-pages-52-77) |
 | When is a graph-based flow a workflow versus an agent? | [Lecture 5: Agent loop](lectures/05-frameworks-and-orchestration.md#an-agent-loop-uses-a-different-edge-decision) |
+| How does a LangGraph research agent decide to search again or stop? | [Gemini LangGraph research-loop field note](field-notes/gemini-langgraph-research-agent.md) |
 | What can a narrow optimizer metric miss? | [Lecture 5: optimizer metrics](lectures/05-frameworks-and-orchestration.md#optimizers-need-data-and-a-metric) |
 | What does parameter validation miss in a LangGraph alert workflow? | [Alert investigation field note](field-notes/alert-investigation.md#current-review-and-next-step) and [Lecture 5: practical connection](lectures/05-frameworks-and-orchestration.md#practical-connection-a-langgraph-alert-workflow) |
 | Which harness choices change what an agent can see and do? | [Lecture 5: Open-source agent harnesses](lectures/05-frameworks-and-orchestration.md#part-4-open-source-agent-harnesses-pdf-pages-78-89) |
@@ -149,6 +150,7 @@ These notes are organized around questions, with lectures providing a path throu
 - **Personal experience:** [Alert investigation with a bounded agent](field-notes/alert-investigation.md) covers runbooks, known query values, human approval, and a proposed evaluation loop.
 - **Personal experience and design reflections:** [PDF extraction: choosing the next verification step](field-notes/pdf-document-extraction.md) uses a fictional report and simplified verification loop to explore decisions involving OCR, abbreviations, events, and images.
 - **Open-source implementation study:** [RAGFlow: tracing hybrid retrieval](field-notes/ragflow-hybrid-retrieval.md) follows a pinned keyword/vector retrieval path and its retrieval-testing workflow, then contrasts weighted scoring with Lecture 3's RRF example.
+- **Open-source implementation study:** [Gemini LangGraph quickstart: tracing a research loop](field-notes/gemini-langgraph-research-agent.md) separates model evidence judgments from code-defined routing and stopping in a research agent.
 - **Personal experience:** [Auditor: reconstructing file-activity records from inconsistent events](field-notes/auditor-event-extraction.md) covers an agent that locates expected fields hidden in unexpected parts of upstream events, and the current gap in automated evaluation.
 - **Personal experience:** [Choosing which directories a coding assistant reads in an OpenWrt-based SDK](field-notes/openwrt-directory-selection.md) covers preparing instruction files that tell a coding assistant what to read, what to skip, and what some directories contain, with missing log entries as an example.
 
