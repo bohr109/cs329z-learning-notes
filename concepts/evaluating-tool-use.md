@@ -21,7 +21,7 @@ The [Lecture 5 closing advice](../lectures/05-frameworks-and-orchestration.md#ev
 
 ## Connection to practice
 
-The following is a **practical extension** from the author's earlier agent-harness material. A useful runtime trace records the proposed tool and arguments, validation result, actual call and result, retries, approval decision, and final state. This supports debugging and evaluation while making unauthorized or duplicate actions visible. A timeout on a write tool needs special care: check whether the first call changed state before retrying. For high-risk actions, a preview and human approval can be part of the expected trace. These safeguards are design choices, not guarantees supplied by a benchmark.
+The following is a **practical extension** from @bohr109's earlier agent-harness material. A useful runtime trace records the proposed tool and arguments, validation result, actual call and result, retries, approval decision, and final state. This supports debugging and evaluation while making unauthorized or duplicate actions visible. A timeout on a write tool needs special care: check whether the first call changed state before retrying. For high-risk actions, a preview and human approval can be part of the expected trace. These safeguards are design choices, not guarantees supplied by a benchmark.
 
 In the [alert-investigation field note](../field-notes/alert-investigation.md), people currently review reasoning and tool calls when an analysis seems wrong. Turning valid feedback into evaluation cases that check evidence, parameters, and final analysis is planned, not yet implemented.
 

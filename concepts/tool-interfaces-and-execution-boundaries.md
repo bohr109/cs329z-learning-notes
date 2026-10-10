@@ -19,7 +19,7 @@ These layers can coexist: an MCP server may implement `get_weather` by calling a
 
 ## Where agent skills fit
 
-The following is a **practical extension** from the author's earlier teaching and [alert-investigation field note](../field-notes/alert-investigation.md), not a claim from the Lecture 4 slides. An agent skill supplies task-specific instructions: which checks to perform, what evidence to gather, and how to interpret results. MCP supplies an interface for discovering and invoking capabilities. A skill may refer to tools exposed through MCP, a direct application integration, or another interface. The skill does not need to be an MCP server, and using MCP does not automatically validate instructions or grant permission.
+The following is a **practical extension** from @bohr109's earlier teaching and [alert-investigation field note](../field-notes/alert-investigation.md), not a claim from the Lecture 4 slides. An agent skill supplies task-specific instructions: which checks to perform, what evidence to gather, and how to interpret results. MCP supplies an interface for discovering and invoking capabilities. A skill may refer to tools exposed through MCP, a direct application integration, or another interface. The skill does not need to be an MCP server, and using MCP does not automatically validate instructions or grant permission.
 
 In the alert-investigation system, code selects the skill for a known alert and handles deterministic steps. The model interprets the returned evidence. Which tool interface carries a check is a separate choice from who selects that check; see [workflows versus agents](workflows-vs-agents.md).
 
