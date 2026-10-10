@@ -128,7 +128,7 @@ The [recap (PDF pages 76-77)](https://web.stanford.edu/class/cs329z/slides/lectu
 
 ### Practical connection: a LangGraph alert workflow
 
-@bohr109's [alert-investigation system](../field-notes/alert-investigation.md) is orchestrated with LangGraph. Its graph coordinates an investigation node, programmatic value checks, a human approval pause, and execution after approval. The model interprets evidence and proposes a next step, while code owns known routing and validation. Its open evaluation problem is whether that recommendation is *supported* by the evidence, beyond whether its parameters are valid. This is personal experience, not a claim or example from the lecture slides.
+The [alert-investigation system](../field-notes/alert-investigation.md) is orchestrated with LangGraph. Its graph coordinates an investigation node, programmatic value checks, a human approval pause, and execution after approval. The model interprets evidence and proposes a next step, while code owns known routing and validation. Its open evaluation problem is whether that recommendation is *supported* by the evidence, beyond whether its parameters are valid. This is personal experience, not a claim or example from the lecture slides.
 
 **What to carry forward:** A graph makes state and routing explicit. Inspect each branch to see who chooses it, which fields it writes, what side effects it can trigger, and how those effects are checked. A fixed graph can implement a workflow, while a model-tools loop can implement an agent.
 
@@ -161,7 +161,7 @@ The [meta-harness loop (PDF page 87)](https://web.stanford.edu/class/cs329z/slid
 
 ### Practical connection: the alert-investigation harness
 
-In @bohr109's [alert-investigation field note](../field-notes/alert-investigation.md), LangGraph orchestrates the nodes, while the surrounding design fixes alert-to-skill mapping, supplies deterministic parameters, checks proposed values, and pauses for human approval before any system-changing action. These choices define what the model sees and can do, even though the model still interprets investigation evidence and recommends a next step. This is a personal application of the harness-design questions above, not a case study from the lecture.
+In the [alert-investigation field note](../field-notes/alert-investigation.md), LangGraph orchestrates the nodes, while the surrounding design fixes alert-to-skill mapping, supplies deterministic parameters, checks proposed values, and pauses for human approval before any system-changing action. These choices define what the model sees and can do, even though the model still interprets investigation evidence and recommends a next step. This is a personal application of the harness-design questions above, not a case study from the lecture.
 
 **What to carry forward:** Compare harnesses by their tool surface, state and history, execution environment, stopping rules, and permission boundaries. Evaluate those choices alongside model choice, using success, cost, latency, and user control for your own tasks. See [agent harness design](../concepts/agent-harness-design.md) for the comparison checklist.
 
@@ -201,7 +201,7 @@ The Temporal [execution timelines (PDF pages 106, 111, and 117)](https://web.sta
 
 ### Practical connection: the alert workflow
 
-@bohr109's [alert-investigation field note](../field-notes/alert-investigation.md) already describes a LangGraph workflow with programmatic checks and a human approval pause. That pause makes the durability question concrete: what happens if the process restarts while awaiting approval, and what happens if it restarts after execution begins? LangGraph orchestration and a durable-execution system address different aspects of that question; this note does **not** claim the alert system uses Temporal. Its existing logs of reasoning and tool calls support review, while proposed evaluations should check both the evidence-gathering steps and final analysis.
+The [alert-investigation field note](../field-notes/alert-investigation.md) already describes a LangGraph workflow with programmatic checks and a human approval pause. That pause makes the durability question concrete: what happens if the process restarts while awaiting approval, and what happens if it restarts after execution begins? LangGraph orchestration and a durable-execution system address different aspects of that question; this note does **not** claim the alert system uses Temporal. Its existing logs of reasoning and tool calls support review, while proposed evaluations should check both the evidence-gathering steps and final analysis.
 
 **What to carry forward:** Durable orchestration protects progress across retries and long waits. Telemetry lets you inspect calls, timing, state, and failures. Neither replaces domain-specific validation, safe handling of repeated side effects, human approval, or evaluation of answer quality ([PDF page 122](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=122)). See [durable execution and retries](../concepts/durable-execution-and-retries.md) for the replay/retry distinction.
 
@@ -223,7 +223,7 @@ The [failure slide (PDF page 125)](https://web.stanford.edu/class/cs329z/slides/
 
 The [evaluation slides (PDF pages 127-128)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=127) emphasize representative tasks, edge cases, failures, and metrics such as accuracy, cost, and latency. A standard coding benchmark is useful when studying a general coding agent or harness; it may say little about an operational alert workflow. Build a domain evaluation around the decisions and consequences your system faces. A high score on a narrow metric still leaves anything outside that metric unmeasured, as the DSPy calendar example in [Part 2](#optimizers-need-data-and-a-metric) showed.
 
-**Practical connection:** For @bohr109's [alert-investigation system](../field-notes/alert-investigation.md), the current programmatic verifier checks proposed parameter values, while people review traces when an analysis looks wrong. The planned evaluation cases would check the necessary evidence and parameters, the analysis, and whether the recommendation is justified or should be handed to a human with uncertainty stated. That is a domain-specific way to apply the lecture's evaluation advice. It is a proposed improvement from personal experience, not an evaluation result reported in the slides.
+**Practical connection:** For the [alert-investigation system](../field-notes/alert-investigation.md), the current programmatic verifier checks proposed parameter values, while people review traces when an analysis looks wrong. The planned evaluation cases would check the necessary evidence and parameters, the analysis, and whether the recommendation is justified or should be handed to a human with uncertainty stated. That is a domain-specific way to apply the lecture's evaluation advice. It is a proposed improvement from personal experience, not an evaluation result reported in the slides.
 
 ### Understand the abstractions you adopt
 

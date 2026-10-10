@@ -1,5 +1,7 @@
 # Alert investigation with a bounded agent
 
+**Contributor:** [@bohr109](https://github.com/bohr109)
+
 **Type:** Personal experience and planned improvements
 
 **Course connections:** [Workflows versus agents](../concepts/workflows-vs-agents.md); [Lecture 1](../lectures/01-introduction-to-agentic-systems.md); [Lecture 2](../lectures/02-llms-for-builders.md); [Lecture 3](../lectures/03-rag-and-agents.md); [Lecture 4](../lectures/04-tool-use.md); [Lecture 5: engineering agents](../lectures/05-frameworks-and-orchestration.md#part-1-what-does-it-mean-to-engineer-agents-pdf-pages-9-18); [Lecture 5: LangGraph](../lectures/05-frameworks-and-orchestration.md#part-3-langgraph---state-nodes-and-edges-pdf-pages-52-77); [Tool interfaces and execution boundaries](../concepts/tool-interfaces-and-execution-boundaries.md); [Evaluating tool use](../concepts/evaluating-tool-use.md)
