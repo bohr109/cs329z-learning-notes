@@ -120,6 +120,8 @@ The [agent diagram (PDF page 58)](https://web.stanford.edu/class/cs329z/slides/l
 
 The backup demo creates a prebuilt tool-using calendar agent with `create_agent` imported from `langchain.agents` ([PDF pages 73-75](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=73)). This is different from manually adding each node to `StateGraph` in the earlier calendar workflow. The example shows what the prebuilt agent *does*, not a requirement that every graph use that helper or that a model may execute every available action without validation or approval. The slide snippets document the lecture's example; library interfaces may evolve.
 
+**Practical extension:** The [Gemini LangGraph research-loop field note](../field-notes/gemini-langgraph-research-agent.md) traces an open-source graph where a model judges whether evidence is sufficient, while code defines the search loop and its maximum number of iterations. It is an implementation study, not an example from the lecture slides.
+
 ### How this relates to DSPy
 
 The [recap (PDF pages 76-77)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=76) contrasts their main abstractions: DSPy emphasizes signatures, modules, and optimization against a metric; LangGraph emphasizes state, nodes, and edges. Both can compose model calls with program logic. Neither chooses the right control boundary or evaluation target for the builder.
