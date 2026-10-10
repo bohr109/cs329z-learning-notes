@@ -83,6 +83,8 @@ These notes are organized around questions, with lectures providing a path throu
 | When is extra reasoning or repeated sampling worth the cost? | [Inference-time scaling](concepts/inference-time-scaling.md) |
 | Is a correctly formatted tool call safe to execute? | [Structured output and validation](concepts/structured-output-and-validation.md) |
 | What information should an agent include in its context? | [Context engineering](concepts/context-engineering.md) |
+| Why do encoder and decoder exist as separate steps, and where did that design come from? | [Encoder-decoder architecture history](concepts/encoder-decoder-architecture-history.md) |
+| Why did decoding move from beam search to top-k and top-p sampling? | [Decoding strategy history](concepts/decoding-strategy-history.md) |
 | How can repository instructions help a coding assistant find the right directories? | [OpenWrt directory-selection field note](field-notes/openwrt-directory-selection.md) |
 | Who decides where to look when upstream data formats vary? | [Auditor field note](field-notes/auditor-event-extraction.md) |
 | Why retrieve external information, and how does it reach an answer? | [Lecture 3: Why RAG and how the pipeline works](lectures/03-rag-and-agents.md#part-1-why-rag-and-how-the-pipeline-works-slides-9-22) |
@@ -135,6 +137,8 @@ These notes are organized around questions, with lectures providing a path throu
 - **Concept:** [Inference-time scaling](concepts/inference-time-scaling.md) compares extra reasoning, repeated attempts, and verification.
 - **Concept:** [Structured output and validation](concepts/structured-output-and-validation.md) separates valid format, valid values, and approval.
 - **Concept:** [Context engineering for agents](concepts/context-engineering.md) covers selection, ordering, compaction, and evaluation.
+- **Concept:** [Encoder-decoder architecture history](concepts/encoder-decoder-architecture-history.md) traces why encoding and decoding exist as separate steps, from Shannon 1948 to GPT-1.
+- **Concept:** [Decoding strategy history](concepts/decoding-strategy-history.md) traces why decoding moved from beam search to top-k and top-p sampling.
 - **Concept:** [Retrieval units and indexing](concepts/retrieval-units-and-indexing.md) compares files, sections, chunks, and freshness.
 - **Concept:** [Lexical, dense, and hybrid retrieval](concepts/lexical-dense-and-hybrid-retrieval.md) compares exact-term and semantic search with fusion and reranking.
 - **Concept:** [Retrieval evaluation and answer grounding](concepts/retrieval-evaluation-and-grounding.md) separates finding evidence from using and citing it correctly.
