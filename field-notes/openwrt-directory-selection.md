@@ -1,5 +1,7 @@
 # Choosing which directories a coding assistant reads in an OpenWrt-based SDK
 
+**Contributor:** [@owenlili](https://github.com/owenlili)
+
 **Type:** Personal experience
 
 **Course connections:** [Context engineering for agents](../concepts/context-engineering.md); [Lecture 2: Context engineering](../lectures/02-llms-for-builders.md#context-engineering-choosing-what-the-model-sees)
