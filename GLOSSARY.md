@@ -69,7 +69,7 @@ While [INDEX.md](INDEX.md) is organized around questions, this glossary is organ
 - *Course reference:* [Lecture 3: RAG and agents](lectures/03-rag-and-agents.md)
 
 ### Marginalization (over retrieved passages)
-- Summing out a variable that is not observed. The original RAG model weights each top-K passage's answer probability by the retriever's score for that passage, `p(y | x) ≈ Σ_z p(z | x) p(y | x, z)`, and trains by minimizing the negative marginal log-likelihood. Because the passage is treated as a latent variable, training needs question-answer pairs but no label saying which passage is correct ([Lewis et al., 2020](https://arxiv.org/abs/2005.11401)).
+- Summing out a variable that is not observed. In the RAG-Sequence formulation, the original RAG model weights each top-K passage's answer probability by the probability the retriever assigns to that passage, `p(y | x) ≈ Σ_z p(z | x) p(y | x, z)`; RAG-Token instead marginalizes over passages separately for each generated token. Training minimizes the negative marginal log-likelihood. Because the passage is treated as a latent variable, training needs question-answer pairs but no label saying which passage is correct ([Lewis et al., 2020](https://arxiv.org/abs/2005.11401)).
 - *Course reference:* [Lecture 3: What the original RAG formulation adds](lectures/03-rag-and-agents.md#what-the-original-rag-formulation-adds)
 
 ### MIPS (Maximum Inner Product Search)
