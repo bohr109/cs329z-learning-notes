@@ -125,6 +125,7 @@ These notes are organized around questions, with lectures providing a path throu
 | What do BFCL, ToolBench, and τ-bench measure? | [Lecture 4: Evaluating tool use](lectures/04-tool-use.md#part-5-evaluating-tool-use-pdf-pages-58-68) |
 | How should tool calls, traces, outcomes, and repeatability be checked? | [Evaluating tool use](concepts/evaluating-tool-use.md) |
 | Why measure repeated success with pass^k? | [Lecture 4: Why repeat the same task?](lectures/04-tool-use.md#why-repeat-the-same-task-passk) |
+| How do you test and observe an agent whose output changes every run? | [Testing a non-deterministic agent field note](field-notes/testing-non-deterministic-agents.md) |
 
 ## Concepts and field notes
 
@@ -151,6 +152,7 @@ These notes are organized around questions, with lectures providing a path throu
 - **Open-source implementation study:** [RAGFlow: tracing hybrid retrieval](field-notes/ragflow-hybrid-retrieval.md) follows a pinned keyword/vector retrieval path and its retrieval-testing workflow, then contrasts weighted scoring with Lecture 3's RRF example.
 - **Personal experience:** [Auditor: reconstructing file-activity records from inconsistent events](field-notes/auditor-event-extraction.md) covers an agent that locates expected fields hidden in unexpected parts of upstream events, and the current gap in automated evaluation.
 - **Personal experience:** [Choosing which directories a coding assistant reads in an OpenWrt-based SDK](field-notes/openwrt-directory-selection.md) covers preparing instruction files that tell a coding assistant what to read, what to skip, and what some directories contain, with missing log entries as an example.
+- **Personal experience:** [Testing and observing a non-deterministic agent](field-notes/testing-non-deterministic-agents.md) describes a production ops agent's CI/CD — deterministic graders, LLM judges, a pass-rate gate, and a failure-diagnosis agent — then maps the practices onto the call, trace, outcome, and repeatability levels and names the gaps.
 
 ## Learn with an assistant
 
