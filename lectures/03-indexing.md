@@ -162,7 +162,7 @@ GraphRAG builds its index in five steps:
 1. Divide documents into chunks.
 2. Use an LLM to extract entities and their relationships from each chunk. Entities include companies, products, and dates.
 3. Combine entities and relationships from all chunks into one graph.
-4. Use a community detection algorithm to group strongly connected nodes. Each group is a **community**. Strongly connected entities enter the same community.
+4. Use a community detection algorithm to group related entities based on the graph's connection patterns. Each group is a **community**.
 5. Use an LLM to summarize each community.
 
 ```mermaid
