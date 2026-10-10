@@ -8,6 +8,7 @@ These notes are organized around questions, with lectures providing a path throu
 - [Lecture 1 companion: Adversarial pop-ups and action validation](lectures/01-adversarial-popups-and-action-validation.md) - a reading guide to the paper behind slide 66.
 - [Lecture 2: LLMs for Builders](lectures/02-llms-for-builders.md) - how language models work, train, and run, with implications for agents.
 - [Lecture 3: RAG + Agents](lectures/03-rag-and-agents.md) - how agents find, use, and evaluate external evidence.
+- [Lecture 3 companion: Indexing](lectures/03-indexing.md) - a detailed guide to the indexing methods on PDF pages 24-35.
 - [Lecture 4: Tool Use](lectures/04-tool-use.md) - why agents call tools, how to connect them, and how to evaluate tool-use workflows.
 - [Lecture 5: Frameworks and Orchestration](lectures/05-frameworks-and-orchestration.md) - how frameworks fit into agent engineering, from DSPy and LangGraph to harnesses, durability, and evaluation.
 
@@ -87,6 +88,7 @@ These notes are organized around questions, with lectures providing a path throu
 | Who decides where to look when upstream data formats vary? | [Auditor field note](field-notes/auditor-event-extraction.md) |
 | Why retrieve external information, and how does it reach an answer? | [Lecture 3: Why RAG and how the pipeline works](lectures/03-rag-and-agents.md#part-1-why-rag-and-how-the-pipeline-works-slides-9-22) |
 | Should retrieval return a whole file, section, or chunk? | [Retrieval units and indexing](concepts/retrieval-units-and-indexing.md) |
+| How do chunk boundaries, added context, and index structures affect retrieval? | [Lecture 3 indexing companion](lectures/03-indexing.md) |
 | When should I use BM25, dense search, or both? | [Lexical, dense, and hybrid retrieval](concepts/lexical-dense-and-hybrid-retrieval.md) |
 | How does a real knowledge-base system combine keyword and vector search? | [RAGFlow hybrid retrieval field note](field-notes/ragflow-hybrid-retrieval.md) |
 | How do cross-encoders and ColBERT compare when ranking passages? | [Lecture 3: Hybrid search and reranking](lectures/03-rag-and-agents.md#hybrid-search-and-reranking) |

@@ -130,6 +130,35 @@ Some questions ask for one fact; others ask for a theme spread across many passa
 
 **GraphRAG** is another structured approach. The depicted pipeline extracts entities and relationships from source chunks, builds a knowledge graph, detects communities, and summarizes those communities for broader questions ([PDF pages 34-35](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=34)). This is a family of designs, not a required step in ordinary RAG. Both tree and graph approaches add preprocessing and maintenance costs; they make most sense when flat passage retrieval demonstrably misses cross-document or whole-corpus questions.
 
+The four methods change different parts of the searchable collection:
+
+| Method | Main idea | Risk or benefit |
+| --- | --- | --- |
+| **Contextual Retrieval** | Have an LLM write short context for each chunk. Add this text before building the BM25 and vector indexes. | Added context can help search find a chunk when the original chunk omits relevant context from its document. Generating context for each chunk adds cost. Incorrect context can mislead retrieval. |
+| **Late Chunking** | Encode a document span first. Then pool the token vectors within each chunk to form its vector. This step needs no generated text. | Chunk vectors can carry surrounding context without adding words to the chunks. The span must fit the encoder's context limit. |
+| **RAPTOR** | Use source chunks as leaf nodes. Cluster related nodes, have an LLM summarize each cluster, and repeat to build a tree. | Search can return a source chunk or a broader summary. Generating summaries adds cost, and summaries can omit details. |
+| **GraphRAG** | Have an LLM extract entities and relationships to build a graph. Detect communities and generate a summary for each one. | Community summaries bring together related information from different source passages. This helps RAG answer questions about themes or trends across the corpus. Graph construction adds cost, and extraction errors can create misleading connections. |
+
+This diagram shows where each method changes the material that the retriever can search. The paths can be combined.
+
+```mermaid
+flowchart TD
+  D["Source documents"] --> B["Select chunk boundaries"]
+  B --> F["Index original chunks"]
+  B --> C["Contextual Retrieval: add context text to each chunk"]
+  C --> CI["Build lexical and vector indexes"]
+  D --> E["Late Chunking: encode the long document"]
+  B --> P["Pool token vectors within chunk boundaries"]
+  E --> P
+  P --> V["Index chunk vectors with context"]
+  B --> R["RAPTOR: repeat clustering and summarization"]
+  R --> T["Index leaves and summary nodes"]
+  B --> G["GraphRAG: extract entities and relationships"]
+  G --> H["Index graph communities and summaries"]
+```
+
+**Lecture companion:** [Choosing chunks and index structures](03-indexing.md) explains the methods from PDF pages 24-35 in more detail, with diagrams and source links.
+
 ### Search many vectors without scanning them all
 
 If there are `N` chunk vectors of dimension `d`, comparing a query with all of them costs roughly `O(N * d)` per query. **Approximate nearest-neighbor (ANN)** indexes trade a little retrieval recall for faster search at scale ([PDF page 36](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=36)):
