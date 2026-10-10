@@ -48,7 +48,7 @@ What does **reasoning and planning** mean in this loop? The [comparison on slide
 
 Here, **state** means what the agent carries between steps, such as gathered information, its current plan, and pending tasks. Think of an LLM answering a prompt as a **consultant** suggesting steps, and an agent built around it as a **project executor** that also acts, tracks progress, and adjusts to feedback.
 
-**Connection to practice:** During a coding session at work, GitHub Copilot searched a Linux virtual machine for strings relevant to a task. It first ran `rg` and received "command not found," then switched to `grep` to continue the search. The failed call revealed that `rg` was unavailable, and that observation changed the next action. The original prompt had not established which commands were installed; the environment supplied that information. This illustrates the act-observe-act loop and the ReAct comparison below. The example comes from practice, not from the lecture.
+**Connection to practice:** During a coding session at @bohr109's work, GitHub Copilot searched a Linux virtual machine for strings relevant to a task. It first ran `rg` and received "command not found," then switched to `grep` to continue the search. The failed call revealed that `rg` was unavailable, and that observation changed the next action. The original prompt had not established which commands were installed; the environment supplied that information. This illustrates the act-observe-act loop and the ReAct comparison below. The example comes from practice, not from the lecture.
 
 ### ReAct compared with chain-of-thought
 
@@ -93,13 +93,13 @@ The lecture [groups memory by what it contains (slide 46)](https://web.stanford.
 | [Semantic (slide 48)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=48) | Knowledge distilled from events | Use model reasoning to write knowledge; retrieve it later. |
 | [Procedural (slide 49)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=49) | Reusable skills | Store code-based skills; retrieve using embeddings. |
 
-**Connection to practice:** The runbook-like skills in my [alert investigation system](../field-notes/alert-investigation.md) resemble procedural memory in the sense that they preserve reusable know-how. My system selects the right skill through a known alert-to-skill mapping in code, rather than the embedding retrieval shown in the lecture's example. The memory *content* and the retrieval *method* are separate design choices.
+**Connection to practice:** The runbook-like skills in @bohr109's [alert investigation system](../field-notes/alert-investigation.md) resemble procedural memory in the sense that they preserve reusable know-how. The system selects the right skill through a known alert-to-skill mapping in code, rather than the embedding retrieval shown in the lecture's example. The memory *content* and the retrieval *method* are separate design choices.
 
 ## Tool use
 
 The lecture uses [Toolformer (slide 51)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=51) to illustrate that tool use involves several decisions: **which** API to call, **when** to call it, **what arguments** to supply, and **how** to incorporate the result. Its examples include a calculator, search, translation, and question answering. [Gorilla (slide 52)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=52) extends the picture to large API collections; the slide shows API-call training and retrieval of API information, alongside comparisons of accuracy and hallucination. Having access to a tool is only the beginning: selecting and using it correctly is part of the agent's task.
 
-**Connection to practice:** In my [alert investigation system](../field-notes/alert-investigation.md), incorrect parameters in a prescribed query could undermine an otherwise sound analysis. When the alert-to-skill mapping or a parameter value is already known, I pass it through in code. The model mainly interprets the returned evidence. This is a design choice from my experience, not a claim that the lecture's tool-use examples prescribe that approach.
+**Connection to practice:** In @bohr109's [alert investigation system](../field-notes/alert-investigation.md), incorrect parameters in a prescribed query could undermine an otherwise sound analysis. When the alert-to-skill mapping or a parameter value is already known, the system passes it through in code. The model mainly interprets the returned evidence. This is a design choice from practice, not a claim that the lecture's tool-use examples prescribe that approach.
 
 ## Compound systems and control
 
@@ -135,7 +135,7 @@ The safety examples widen the lens further. [Task completion and safety complian
 
 ## Connection to practice
 
-My earlier talk on agent harnesses explored the surrounding controls: context, tools, permissions, traces, and evaluation. The [alert investigation field note](../field-notes/alert-investigation.md) shows how those controls affect a system I built. It includes a current human review process and a planned feedback-to-evaluation loop. This is personal experience, separate from the lecture's claims.
+@bohr109's earlier talk on agent harnesses explored the surrounding controls: context, tools, permissions, traces, and evaluation. The [alert investigation field note](../field-notes/alert-investigation.md) shows how those controls affect that system. It includes a current human review process and a planned feedback-to-evaluation loop. This is personal experience, separate from the lecture's claims.
 
 ## Questions to carry forward
 

@@ -209,8 +209,8 @@ Why not include everything? The [context-rot slides (163-164)](https://web.stanf
 
 The lecture also presents **recursive language models** as a different way to handle very large material: keep the material in an external environment, inspect portions of it, and delegate subquestions instead of placing everything into one model call ([slides 172-173](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=172)). The result shown is one benchmark example, not a guarantee that recursion is best for every task.
 
-### Connection to my alert-investigation agent
+### Connection to @bohr109's alert-investigation agent
 
-In my [alert-investigation system](../field-notes/alert-investigation.md), code selects a known skill and the investigation node produces workflow-specific structured output. A programmatic verifier checks the proposed values; the workflow presents the plan and pauses for human approval before a programmatic execution node acts. This is a concrete example of a shared contract with additional validation and an approval boundary. The system details and planned evaluation approach are in the field note; they are personal experience, not claims from the lecture.
+In the [alert-investigation system](../field-notes/alert-investigation.md), code selects a known skill and the investigation node produces workflow-specific structured output. A programmatic verifier checks the proposed values; the workflow presents the plan and pauses for human approval before a programmatic execution node acts. This is a concrete example of a shared contract with additional validation and an approval boundary. The system details and planned evaluation approach are in the field note; they are personal experience, not claims from the lecture.
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture02.pdf
