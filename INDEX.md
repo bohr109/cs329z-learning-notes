@@ -6,6 +6,7 @@ These notes are organized around questions, with lectures providing a path throu
 
 - [Lecture 1: Introduction to agentic systems](lectures/01-introduction-to-agentic-systems.md) - an overview of the course landscape.
 - [Lecture 1 companion: Adversarial pop-ups and action validation](lectures/01-adversarial-popups-and-action-validation.md) - a reading guide to the paper behind slide 66.
+- [Lecture 1 companion: History of agents](lectures/01-history-of-agents.md) - from task negotiation and the Society of Mind to 1990s agent definitions.
 - [Lecture 2: LLMs for Builders](lectures/02-llms-for-builders.md) - how language models work, train, and run, with implications for agents.
 - [Lecture 3: RAG + Agents](lectures/03-rag-and-agents.md) - how agents find, use, and evaluate external evidence.
 - [Lecture 3 companion: Indexing](lectures/03-indexing.md) - a detailed guide to the indexing methods on PDF pages 24-35.
@@ -75,6 +76,7 @@ These notes are organized around questions, with lectures providing a path throu
 | How do retrieval and tools extend a model? | [Lecture 1: Compound systems](lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control) |
 | What can go wrong even when an agent completes a task? | [Lecture 1: Engineering challenges](lectures/01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course) |
 | What should I understand before reading the pop-up paper on slide 66? | [Adversarial pop-ups and action validation](lectures/01-adversarial-popups-and-action-validation.md) |
+| How did early work define and coordinate agents before LLMs? | [History of agents companion](lectures/01-history-of-agents.md) |
 | How do tasks, traces, graders, and metrics help interpret an attack result? | [Evaluation concepts](lectures/01-adversarial-popups-and-action-validation.md#evaluation-concepts) |
 | How do these choices appear in an operational system? | [Alert investigation field note](field-notes/alert-investigation.md) |
 | How do earlier tokens affect a model's next prediction? | [Attention and usable context](concepts/attention-and-usable-context.md) |

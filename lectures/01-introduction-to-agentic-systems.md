@@ -14,6 +14,8 @@ The [historical overview (slide 18)](https://web.stanford.edu/class/cs329z/slide
 
 This history is useful because it keeps the focus on **interaction**. A model generating one answer from one prompt is only part of the story. Once it can search, call an API, or change a file, its next decision depends on the result of its previous action.
 
+**Lecture companion:** [History of agents](01-history-of-agents.md) expands the pre-1990 and 1990s slides (slides 20-21): the Contract Net Protocol, the Society of Mind, Maes, Wooldridge and Jennings, and Russell and Norvig.
+
 ## The agent loop and its components
 
 The [agent diagram (slide 30)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=30) separates several jobs that are easy to blur together:
