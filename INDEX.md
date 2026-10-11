@@ -87,9 +87,11 @@ These notes are organized around questions, with lectures providing a path throu
 | How can repository instructions help a coding assistant find the right directories? | [OpenWrt directory-selection field note](field-notes/openwrt-directory-selection.md) |
 | Who decides where to look when upstream data formats vary? | [Auditor field note](field-notes/auditor-event-extraction.md) |
 | Why retrieve external information, and how does it reach an answer? | [Lecture 3: Why RAG and how the pipeline works](lectures/03-rag-and-agents.md#part-1-why-rag-and-how-the-pipeline-works-slides-9-22) |
+| How does the original RAG model combine evidence from several retrieved passages? | [Lecture 3: The original RAG formulation](lectures/03-rag-and-agents.md#what-the-original-rag-formulation-adds) |
 | Should retrieval return a whole file, section, or chunk? | [Retrieval units and indexing](concepts/retrieval-units-and-indexing.md) |
 | How do chunk boundaries, added context, and index structures affect retrieval? | [Lecture 3 indexing companion](lectures/03-indexing.md) |
 | When should I use BM25, dense search, or both? | [Lexical, dense, and hybrid retrieval](concepts/lexical-dense-and-hybrid-retrieval.md) |
+| How can a vector index find close matches without comparing the query with every vector? | [Lecture 3: Approximate nearest-neighbor search](lectures/03-rag-and-agents.md#search-many-vectors-without-scanning-them-all) |
 | How does a real knowledge-base system combine keyword and vector search? | [RAGFlow hybrid retrieval field note](field-notes/ragflow-hybrid-retrieval.md) |
 | How do cross-encoders and ColBERT compare when ranking passages? | [Lecture 3: Hybrid search and reranking](lectures/03-rag-and-agents.md#hybrid-search-and-reranking) |
 | Did the right evidence reach the answer, and does it support the claims? | [Retrieval evaluation and answer grounding](concepts/retrieval-evaluation-and-grounding.md) |
