@@ -36,7 +36,7 @@ The slides give each item about one line. The expansions below are outside mater
 
 | Item | Contribution |
 | --- | --- |
-| Maes (ed.), *Designing Autonomous Agents* (1994) | An edited volume subtitled "from Biology to Engineering and back." Its theme is building agents bottom-up: situated, embodied, behavior-based agents inspired by biology, whose complex behavior emerges from simple interacting modules rather than from top-down symbolic planning. |
+| Maes (ed.), *Designing Autonomous Agents* (1991; the slide says 1994) | An edited volume subtitled "from Biology to Engineering and back." Its theme is building agents bottom-up: situated, embodied, behavior-based agents inspired by biology, whose complex behavior emerges from simple interacting modules rather than from top-down symbolic planning. Year note: MIT Press catalogs the book as 1991, while slide 21 says 1994; the slide's year is kept where the slide is described. |
 | Wooldridge and Jennings, "Intelligent agents: theory and practice" (1995) | A survey that formalized the field. Autonomy means operating without direct intervention; social ability means communicating and negotiating with other agents; reactivity means perceiving the environment and responding in time; proactivity means taking initiative toward goals rather than merely reacting. The paper splits the field into agent theory, architectures (deliberative, reactive, hybrid, BDI), and languages. |
 | Russell and Norvig, *Artificial Intelligence: A Modern Approach* (1995) | Makes the agent the organizing concept for all of AI. The definition is deliberately broad — a thermostat, a human, a robot, and a software agent all qualify — and the focus shifts to the agent function mapping percept sequences to actions, with rationality as the goal. Introduces the taxonomy of simple reflex, model-based, goal-based, utility-based, and learning agents. |
 
@@ -54,7 +54,7 @@ Each item maps onto a Lecture 1 design question:
 - [Lecture 1 slides][lecture-slides], PDF pages 19-21.
 - Smith, R. G., "The Contract Net Protocol: High-Level Communication and Control in a Distributed Problem Solver," *IEEE Transactions on Computers*, 1980.
 - Minsky, M., *The Society of Mind*, Simon and Schuster, 1986.
-- Maes, P. (ed.), *Designing Autonomous Agents: Theory and Practice from Biology to Engineering and Back*, MIT Press, 1994.
+- Maes, P. (ed.), *Designing Autonomous Agents: Theory and Practice from Biology to Engineering and Back*, MIT Press, 1991.
 - Wooldridge, M., and Jennings, N. R., "Intelligent agents: theory and practice," *The Knowledge Engineering Review*, 1995.
 - Russell, S., and Norvig, P., *Artificial Intelligence: A Modern Approach*, Prentice Hall, 1995.
 
