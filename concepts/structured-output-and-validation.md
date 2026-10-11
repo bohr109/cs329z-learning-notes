@@ -22,6 +22,8 @@ The [tool-calling examples (PDF page 159)](https://web.stanford.edu/class/cs329z
 
 In the [alert-investigation system](../field-notes/alert-investigation.md), the investigation node returns workflow-specific structured output. A programmatic verifier checks proposed values, then the workflow presents the plan to a person and waits for approval before a programmatic execution node changes the system. This is personal experience, separate from the lecture's examples.
 
+The [model-grader field note](../field-notes/model-grader-verification.md) applies the same three checks to a grader's reply: a reply can be readable yet give a wrong mark for one rubric item, and deciding which grading mistakes to accept is a person's call. This is contributor experience, not a claim from the lecture.
+
 ## Check your understanding
 
 A tool call has the correct fields and types but uses the wrong service identifier. Which check failed? Would human approval alone be a substitute for a programmatic check of that identifier?

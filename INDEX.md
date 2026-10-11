@@ -84,6 +84,7 @@ These notes are organized around questions, with lectures providing a path throu
 | What changes between pretraining, midtraining, and posttraining? | [Training stages](concepts/training-stages.md) |
 | Why are long prompts and long outputs slow in different ways? | [Prefill, decode, and the KV cache](concepts/prefill-decode-and-kv-cache.md) |
 | When is extra reasoning or repeated sampling worth the cost? | [Inference-time scaling](concepts/inference-time-scaling.md) |
+| How can I check whether a model grader's marks are right? | [Model-grader field note](field-notes/model-grader-verification.md) |
 | Is a correctly formatted tool call safe to execute? | [Structured output and validation](concepts/structured-output-and-validation.md) |
 | What information should an agent include in its context? | [Context engineering](concepts/context-engineering.md) |
 | How can repository instructions help a coding assistant find the right directories? | [OpenWrt directory-selection field note](field-notes/openwrt-directory-selection.md) |
@@ -159,6 +160,7 @@ These notes are organized around questions, with lectures providing a path throu
 - **Open-source implementation study:** [Gemini LangGraph quickstart: tracing a research loop](field-notes/gemini-langgraph-research-agent.md) separates model evidence judgments from code-defined routing and stopping in a research agent.
 - **Personal experience:** [Auditor: reconstructing file-activity records from inconsistent events](field-notes/auditor-event-extraction.md) covers an agent that locates expected fields hidden in unexpected parts of upstream events, and the current gap in automated evaluation.
 - **Personal experience:** [Choosing which directories a coding assistant reads in an OpenWrt-based SDK](field-notes/openwrt-directory-selection.md) covers preparing instruction files that tell a coding assistant what to read, what to skip, and what some directories contain, with missing log entries as an example.
+- **Personal experience and design reflections:** [Checking a model grader's marks](field-notes/model-grader-verification.md) uses one made-up question and rubric to show five ways a model grader's marks can mislead, and one test for each.
 
 ## Learn with an assistant
 

@@ -20,6 +20,10 @@ This differs from **speculative decoding** ([PDF pages 136-137](https://web.stan
 
 An agent may call a model repeatedly. Extra reasoning or multiple attempts at every step can multiply latency and cost, while spending more at a consequential decision may be worthwhile. The choice should follow the task's error cost and the quality of the available verifier, then be tested with representative cases. See [structured output and validation](structured-output-and-validation.md) for the separate problem of checking an action proposal before execution.
 
+## Connection to practice
+
+The [model-grader field note](../field-notes/model-grader-verification.md) looks at a model used as the verifier itself: repeated runs of a grader can agree on the same wrong mark, so the grader also needs testing against prepared answers. This is contributor experience, not a claim from the lecture.
+
 ## Check your understanding
 
 Suppose an agent can make five attempts at a tool plan. What must be true of its verifier for those attempts to be more useful than one attempt?
