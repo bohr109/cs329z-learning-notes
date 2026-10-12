@@ -7,6 +7,7 @@ These notes are organized around questions, with lectures providing a path throu
 - [Lecture 1: Introduction to agentic systems](lectures/01-introduction-to-agentic-systems.md) - an overview of the course landscape.
 - [Lecture 1 companion: Adversarial pop-ups and action validation](lectures/01-adversarial-popups-and-action-validation.md) - a reading guide to the paper behind slide 66.
 - [Lecture 1 companion: History of agents](lectures/01-history-of-agents.md) - from task negotiation and the Society of Mind to 1990s agent definitions.
+- [Lecture 1 companion: Reflection and multi-agent coordination](lectures/01-reflection-and-multi-agent-coordination.md) - Reflexion, multi-agent debate, and orchestrators on slides 39-43.
 - [Lecture 2: LLMs for Builders](lectures/02-llms-for-builders.md) - how language models work, train, and run, with implications for agents.
 - [Lecture 3: RAG + Agents](lectures/03-rag-and-agents.md) - how agents find, use, and evaluate external evidence.
 - [Lecture 3 companion: Indexing](lectures/03-indexing.md) - a detailed guide to the indexing methods on PDF pages 24-35.
@@ -69,6 +70,7 @@ These notes are organized around questions, with lectures providing a path throu
 | What is an agent loop, and what are its parts? | [Lecture 1: The agent loop](lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components) |
 | How does ReAct differ from chain-of-thought? | [Lecture 1: ReAct compared with chain-of-thought](lectures/01-introduction-to-agentic-systems.md#react-compared-with-chain-of-thought) |
 | How can a search result change the next query? | [Lecture 1: scripted illustration](lectures/01-introduction-to-agentic-systems.md#scripted-illustration-no-llm-call) |
+| How can an agent learn from failed attempts, or several agents check and coordinate each other? | [Reflection and multi-agent coordination companion](lectures/01-reflection-and-multi-agent-coordination.md) |
 | What do agents remember, and how do they retrieve it? | [Lecture 1: Agent memory](lectures/01-introduction-to-agentic-systems.md#agent-memory) |
 | What decisions are involved in calling a tool correctly? | [Lecture 1: Tool use](lectures/01-introduction-to-agentic-systems.md#tool-use) |
 | When should code choose the steps, and when should the model? | [Workflows versus agents](concepts/workflows-vs-agents.md) |
