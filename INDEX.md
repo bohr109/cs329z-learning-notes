@@ -12,6 +12,7 @@ These notes are organized around questions, with lectures providing a path throu
 - [Lecture 3 companion: Indexing](lectures/03-indexing.md) - a detailed guide to the indexing methods on PDF pages 24-35.
 - [Lecture 4: Tool Use](lectures/04-tool-use.md) - why agents call tools, how to connect them, and how to evaluate tool-use workflows.
 - [Lecture 5: Frameworks and Orchestration](lectures/05-frameworks-and-orchestration.md) - how frameworks fit into agent engineering, from DSPy and LangGraph to harnesses, durability, and evaluation.
+- [Lecture 6: Agent Design Patterns and Scaffolds](lectures/06-agent-design-patterns-and-scaffolds.md) - workflow and agent patterns for control flow, reasoning, acting, and context management, illustrated by Pi.
 
 ### Lecture 1 sections
 
@@ -57,6 +58,14 @@ These notes are organized around questions, with lectures providing a path throu
 - [Orchestration and telemetry](lectures/05-frameworks-and-orchestration.md#part-5-orchestration-and-telemetry-pdf-pages-90-122)
 - [Best practices and challenges](lectures/05-frameworks-and-orchestration.md#part-6-best-practices-and-challenges-pdf-pages-123-132)
 
+### Lecture 6 sections
+
+- [Workflows versus agents](lectures/06-agent-design-patterns-and-scaffolds.md#part-1-workflows-versus-agents-pdf-pages-1-12)
+- [Workflow design patterns](lectures/06-agent-design-patterns-and-scaffolds.md#part-2-workflow-design-patterns-pdf-pages-13-30)
+- [Reasoning and acting patterns](lectures/06-agent-design-patterns-and-scaffolds.md#part-3-reasoning-and-acting-patterns-pdf-pages-31-54)
+- [Context management patterns](lectures/06-agent-design-patterns-and-scaffolds.md#part-4-context-management-patterns-pdf-pages-55-75)
+- [Pi case study](lectures/06-agent-design-patterns-and-scaffolds.md#part-5-pi-case-study-pdf-pages-76-83)
+
 ## Examples
 
 - [Scripted ReAct illustration](examples/react-trace/README.md) — fixed rules, no language-model call. The short trace is in [Lecture 1](lectures/01-introduction-to-agentic-systems.md#scripted-illustration-no-llm-call).
@@ -72,6 +81,15 @@ These notes are organized around questions, with lectures providing a path throu
 | What do agents remember, and how do they retrieve it? | [Lecture 1: Agent memory](lectures/01-introduction-to-agentic-systems.md#agent-memory) |
 | What decisions are involved in calling a tool correctly? | [Lecture 1: Tool use](lectures/01-introduction-to-agentic-systems.md#tool-use) |
 | When should code choose the steps, and when should the model? | [Workflows versus agents](concepts/workflows-vs-agents.md) |
+| How does Lecture 6 distinguish a workflow from an agent? | [Lecture 6: Workflows versus agents](lectures/06-agent-design-patterns-and-scaffolds.md#part-1-workflows-versus-agents-pdf-pages-1-12) |
+| What are the five workflow design patterns, and how can they combine? | [Lecture 6: Workflow design patterns](lectures/06-agent-design-patterns-and-scaffolds.md#part-2-workflow-design-patterns-pdf-pages-13-30) |
+| How do I compose workflow patterns without adding unnecessary steps? | [Composing workflow patterns](concepts/workflow-composition-patterns.md) |
+| How do ReAct, Reflexion, CodeAct, and plan-first agents differ? | [Lecture 6: Reasoning and acting patterns](lectures/06-agent-design-patterns-and-scaffolds.md#part-3-reasoning-and-acting-patterns-pdf-pages-31-54) |
+| Should an agent replan after each observation or execute a plan first? | [When to decide the next action](concepts/when-to-decide-the-next-action.md) |
+| What feedback makes an agent's next attempt more reliable? | [Feedback-grounded revision](concepts/feedback-grounded-revision.md) |
+| How can an agent shorten its prompt without losing important history? | [Lecture 6: Context management patterns](lectures/06-agent-design-patterns-and-scaffolds.md#part-4-context-management-patterns-pdf-pages-55-75) |
+| What is the difference between an agent's stored history and its next prompt? | [Stored history and model context](concepts/stored-history-and-model-context.md) |
+| How does a small coding-agent harness combine a tool loop, skills, compaction, and safety choices? | [Lecture 6: Pi case study](lectures/06-agent-design-patterns-and-scaffolds.md#part-5-pi-case-study-pdf-pages-76-83) |
 | Who should choose the next check when PDF extraction is uncertain? | [PDF extraction field note](field-notes/pdf-document-extraction.md) |
 | How do retrieval and tools extend a model? | [Lecture 1: Compound systems](lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control) |
 | What can go wrong even when an agent completes a task? | [Lecture 1: Engineering challenges](lectures/01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course) |
@@ -153,6 +171,10 @@ These notes are organized around questions, with lectures providing a path throu
 - **Concept:** [LM programs and metric-driven optimization](concepts/lm-programs-and-optimization.md) separates task contracts, execution strategies, and optimization metrics.
 - **Concept:** [Agent harness design](concepts/agent-harness-design.md) compares tool, context, execution, stopping, and permission choices around a model.
 - **Concept:** [Durable execution and retries](concepts/durable-execution-and-retries.md) distinguishes workflow replay, activity retry, durable waits, and duplicate-action protection.
+- **Concept:** [Composing workflow patterns](concepts/workflow-composition-patterns.md) compares five ways to organize model calls and their trade-offs.
+- **Concept:** [When to decide the next action](concepts/when-to-decide-the-next-action.md) compares observation-by-observation decisions with plan-first execution.
+- **Concept:** [Feedback-grounded revision](concepts/feedback-grounded-revision.md) explains when evaluation or external checks can improve another attempt.
+- **Concept:** [Stored history and model context](concepts/stored-history-and-model-context.md) separates the durable record from the selected view sent to the model.
 - **Personal experience:** [Alert investigation with a bounded agent](field-notes/alert-investigation.md) covers runbooks, known query values, human approval, and a proposed evaluation loop.
 - **Personal experience and design reflections:** [PDF extraction: choosing the next verification step](field-notes/pdf-document-extraction.md) uses a fictional report and simplified verification loop to explore decisions involving OCR, abbreviations, events, and images.
 - **Open-source implementation study:** [RAGFlow: tracing hybrid retrieval](field-notes/ragflow-hybrid-retrieval.md) follows a pinned keyword/vector retrieval path and its retrieval-testing workflow, then contrasts weighted scoring with Lecture 3's RRF example.
