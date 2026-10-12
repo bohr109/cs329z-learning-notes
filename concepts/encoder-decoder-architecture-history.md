@@ -61,11 +61,36 @@ Cites the finding above directly as motivation: "Cho et al. (2014b) showed that 
 5. **Remaining limitation:** still a full encoder-decoder architecture, suited to tasks like translation where input and output are genuinely different things.
 
 ## 2018 — Radford et al. (GPT-1), *Improving Language Understanding by Generative Pre-Training* [8]
-1. **Prior approach:** full encoder-decoder Transformer.
-2. **Problem:** for tasks like dialogue or text continuation, input and output are really the same continuous sequence and don't need a separate encoder; labeled data is also scarce for most NLP tasks.
-3. **Proposed solution:** keep only the **decoder**; pretrain generatively on large amounts of unlabeled text, then fine-tune on specific tasks.
-4. **Why it works:** a decoder-only model can simply continue a sequence that begins with the input; generative pretraining captures broad linguistic knowledge without labels.
-5. **Remaining limitation:** producing a probability distribution over the next token is only step one — the architecture itself does not decide how to pick a token from that distribution.
+1. **Prior approach:** Most NLP tasks relied on supervised learning, training each task from scratch on labeled data; the most compelling existing attempt to leverage unlabeled text was limited to word-level pretrained word embeddings.
+2. **Problem:** Labeled data for most NLP tasks is scarce, and manual annotation is slow and expensive.
+3. **Proposed solution:** A two-stage approach — unsupervised generative pre-training (a language-modeling objective) followed by supervised fine-tuning. The architecture is a Transformer, specifically the decoder-only variant — an existing design choice paired with the language-modeling objective. The model itself stays the same across tasks (task-agnostic); fine-tuning pairs it with task-aware input transformations that convert each task's structured input into a single token sequence, requiring only minimal changes to the architecture.
+4. **Why it works:** Pre-training already captures broad linguistic knowledge, so fine-tuning needs only a small amount of labeled data to adapt; compared to the prior approach of designing a task-specific architecture for every task, this lets the same model architecture generalize across tasks, changing only the input format rather than the architecture itself.
+
+**What labeled-data scarcity looks like, and how this contrasts with the prior approach:**
+
+For example, an e-commerce company building customer-service automation might need three capabilities: (1) classifying customer messages as positive or negative, (2) classifying whether a message is about returns, shipping, or product specs, and (3) answering customer questions based on product descriptions. Each of these tasks needs its own hand-labeled examples, and the more tasks there are, the more labeling effort is required. Under the prior approach, each of these three tasks would typically need its own labeled dataset and its own individually trained model — while vast amounts of unlabeled text (product reviews, forum posts, news articles) go unused. The question becomes: can this unlabeled text reduce how much labeled data each task needs?
+
+**What generative pre-training and fine-tuning each do:**
+
+1. **Generative pre-training:** The model is first trained on a large amount of unlabeled text to do something simple — predict the next word. For example, given "The weather today is very," the model learns to predict that the next word might be "good," "sunny," "cold," and so on. This stage needs no manual labels at all, because the text itself already contains the answer to "what's the next word." In this stage the model learns broad linguistic knowledge.
+2. **Fine-tuning:** After pre-training, only a small amount of labeled data is needed to adapt the model to each specific task. The key point is that **the model architecture itself does not change** (the same model can be applied to sentiment classification, intent classification, or question answering) — what changes is the **input format**, which is converted into a token sequence specific to each task (this is the "task-aware input transformation").
+
+**How different input formats get converted into a single token sequence:**
+
+Compared to the prior approach — adding a task-specific architecture on top of transferred representations (the kind of approach the paper cites as [43][44]) — GPT-1 replaces that step with a pure input-format conversion, leaving the model architecture almost untouched. The paper gives a concrete transformation for four task types, each using special tokens (start ⟨s⟩, end ⟨e⟩, delimiter $) to turn the input into a single contiguous sequence:
+
+- **Classification:** the input is already a contiguous piece of text, so no transformation is needed.
+- **Textual entailment:** concatenate the premise p and hypothesis h with a delimiter in between: `⟨s⟩ p $ h ⟨e⟩`.
+- **Similarity:** since "A is similar to B" is equivalent to "B is similar to A," the order shouldn't affect the answer, so both orderings are run (`⟨s⟩ A $ B ⟨e⟩` and `⟨s⟩ B $ A ⟨e⟩`), and the two resulting representations are added together before being passed to the output layer.
+- **Question answering / commonsense reasoning:** given a document z, question q, and each candidate answer a_k, each is formed into its own sequence `⟨s⟩ z q $ a_k ⟨e⟩`, and each candidate is run through the model independently.
+
+**How the final prediction is decoded:**
+
+After a sequence passes through the model, the hidden state at the final position is taken and passed through a linear layer, interpreted according to the task:
+
+- Classification / entailment: the linear layer outputs a score per class, passed through softmax to get a probability distribution; the highest-probability class is the prediction.
+- Similarity: the two directional representations are summed first, then passed through the linear layer and softmax.
+- Question answering / commonsense reasoning: each candidate answer gets its own score, and all candidates' scores are jointly passed through softmax; the highest-probability candidate is the model's chosen answer.
 
 ## Not yet covered (known to exist, not verified for this page)
 
