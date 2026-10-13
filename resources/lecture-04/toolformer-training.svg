@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="270" viewBox="0 0 960 270" role="img" aria-labelledby="title desc">
+  <title id="title">Toolformer training-data selection</title>
+  <desc id="desc">Starting from ordinary text, Toolformer samples candidate API calls, executes them, keeps calls whose returned result improves prediction of the actual continuation, and fine-tunes on the retained examples.</desc>
+  <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9" fill="none" stroke="#435264" stroke-width="1.5"/></marker></defs>
+  <rect width="960" height="270" fill="#fff"/>
+  <text x="30" y="36" fill="#203040" font-family="Arial, sans-serif" font-size="23" font-weight="700">Toolformer: select useful calls for training</text>
+  <text x="30" y="64" fill="#586674" font-family="Arial, sans-serif" font-size="15">The filter uses the known continuation of the training text.</text>
+  <rect x="30" y="103" width="157" height="86" rx="7" fill="#f1f5f7" stroke="#aebcc4"/>
+  <text x="108" y="136" text-anchor="middle" fill="#203040" font-family="Arial, sans-serif" font-size="18" font-weight="700">Text</text>
+  <text x="108" y="163" text-anchor="middle" fill="#4d5c68" font-family="Arial, sans-serif" font-size="14">real continuation</text>
+  <line x1="193" y1="146" x2="219" y2="146" stroke="#435264" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="228" y="103" width="160" height="86" rx="7" fill="#eaf1fa" stroke="#7197c7"/>
+  <text x="308" y="136" text-anchor="middle" fill="#214e80" font-family="Arial, sans-serif" font-size="18" font-weight="700">Sample calls</text>
+  <text x="308" y="163" text-anchor="middle" fill="#496b94" font-family="Arial, sans-serif" font-size="14">at possible positions</text>
+  <line x1="394" y1="146" x2="420" y2="146" stroke="#435264" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="429" y="103" width="145" height="86" rx="7" fill="#e5f4ee" stroke="#55a883"/>
+  <text x="501" y="136" text-anchor="middle" fill="#155c42" font-family="Arial, sans-serif" font-size="18" font-weight="700">Execute</text>
+  <text x="501" y="163" text-anchor="middle" fill="#356b58" font-family="Arial, sans-serif" font-size="14">get tool results</text>
+  <line x1="580" y1="146" x2="606" y2="146" stroke="#435264" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="615" y="103" width="162" height="86" rx="7" fill="#fff0d9" stroke="#d5a248"/>
+  <text x="696" y="136" text-anchor="middle" fill="#754b12" font-family="Arial, sans-serif" font-size="18" font-weight="700">Filter</text>
+  <text x="696" y="163" text-anchor="middle" fill="#79613e" font-family="Arial, sans-serif" font-size="14">loss improvement</text>
+  <line x1="783" y1="146" x2="809" y2="146" stroke="#435264" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="818" y="103" width="112" height="86" rx="7" fill="#f3eef9" stroke="#a280bd"/>
+  <text x="874" y="136" text-anchor="middle" fill="#63437b" font-family="Arial, sans-serif" font-size="18" font-weight="700">Fine-tune</text>
+  <text x="874" y="163" text-anchor="middle" fill="#765d89" font-family="Arial, sans-serif" font-size="14">kept calls</text>
+  <text x="696" y="222" text-anchor="middle" fill="#586674" font-family="Arial, sans-serif" font-size="15">Keep the call only when its result helps predict the next tokens.</text>
+</svg>
