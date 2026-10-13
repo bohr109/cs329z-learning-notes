@@ -76,6 +76,20 @@ Consider "The worker crashed because it ran out of memory." To interpret "it," i
 
 The slides construct attention with three learned projections of the input vectors: **queries (Q)**, **keys (K)**, and **values (V)** ([slides 33-40](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=33)). A query is compared with keys to produce relevance scores; those scores become attention weights that determine how the value vectors are combined. Roughly: *which earlier information is relevant here, and how much should it contribute?*
 
+**Worked example:** Take "The worker crashed because it ran out of memory" and look at the position holding "it". Its query is compared with the keys of every eligible position up through "it" (the causal mask excludes anything after "it"); suppose the resulting raw scores are 0.5 for "The", 4.0 for "worker", 1.0 for "crashed", 0.3 for "because", and 1.2 for "it" itself. **This is where softmax comes in:** it exponentiates each score (`e^0.5 ≈ 1.65`, `e^4.0 ≈ 54.6`, `e^1.0 ≈ 2.72`, `e^0.3 ≈ 1.35`, `e^1.2 ≈ 3.32`, summing to about `63.6`) and divides each exponentiated score by that sum, turning the five raw scores into weights that sum to 1 — about 0.03, 0.86, 0.04, 0.02, and 0.05. Because exponentiation amplifies differences between scores, "worker"'s modest lead in raw score (4.0 versus the next-highest 1.2) becomes a dominant share of the weight. "It"'s new representation is then the weighted sum of the five value vectors using those weights, so it ends up carrying mostly "worker"'s information. **This attention calculation happens inside every stacked Transformer block, not once before them** — each block has its own learned Q/K/V projections, so "it"'s representation is refined across all the layers. After the last block, the language-model head takes only the final position's resulting vector — a single vector, not the handful of candidate positions compared above — and compares it against every word in the vocabulary to produce the next-token scores.
+
+```mermaid
+flowchart LR
+  A["prefix"] --> B["Token embedding + position"]
+  B --> C["Transformer blocks, repeated<br/>(each layer: Q·K scores → softmax → weighted V)"]
+  C --> D["Final position's vector"]
+  D --> E["Language-model head<br/>(compared against the whole vocabulary)"]
+  E --> F["Softmax<br/>&rarr; next-token probabilities"]
+  F --> G["Decoding method selects a token"]
+  G --> H["Token appended to the prefix"]
+  H -.->|new prefix, repeat| B
+```
+
 The **causal mask** prevents a position from attending to tokens that come after it ([slide 37](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=37)). During next-token prediction, the model must not peek at future tokens. **Multi-head attention** repeats the attention calculation with different learned projections, then combines their outputs ([slides 44-49](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=44)). This gives the model multiple ways to relate tokens, without requiring us to prescribe what each head should learn.
 
 A Transformer block also includes a feed-forward network, layer normalization, and residual connections; the lecture stacks the blocks many times before the language-model head ([slides 50-59](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=50)). Attention is central, but it is not the entire model.
