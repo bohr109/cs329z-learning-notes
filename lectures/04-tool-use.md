@@ -66,6 +66,10 @@ Part 1 showed the shape of a tool call. This part asks how a model can learn **w
 2. **Execute them.** The APIs return actual results. The Pittsburgh question returns "Steel City"; another candidate question returns "United States."
 3. **Filter by usefulness.** Compare how well the model predicts the *real continuation* with the result against predicting it without that result. Keep a call when its returned information helps enough, then fine-tune on the retained examples.
 
+[![Toolformer samples API calls in training text, executes them, filters by next-token loss improvement, then fine-tunes on retained examples](../resources/lecture-04/toolformer-training.svg)](../resources/lecture-04/toolformer-training.svg)
+
+*Simplified redraw of Toolformer's training-data selection ([PDF pages 24-28](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=24)); see the [original paper](https://arxiv.org/abs/2302.04761).*
+
 #### How are loss and usefulness calculated?
 
 Toolformer already has the actual continuation from its training text. At each next token, it checks the probability the model assigned to the *correct* token given the text before it. The token's loss is `-log(probability of the correct token)`: a higher probability gives a lower loss. The [filtering formula (PDF page 27)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=27) combines weighted token losses over the following text. No person assigns the loss values.
@@ -188,6 +192,10 @@ The [tool-legibility concept note](../concepts/tool-legibility.md) extends this 
 ### MCP: host, client, server
 
 In the [architecture diagram (PDF page 52)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=52), the **host** is the AI application, an **MCP client** manages a connection from that host, and an **MCP server** exposes capabilities. A host can connect to multiple local or remote servers. Servers can expose tools, resources, and prompts; this part of the lecture follows tools.
+
+[![An AI application hosts two MCP clients, each connected to one MCP server that exposes tools, resources, or prompts](../resources/lecture-04/mcp-architecture.svg)](../resources/lecture-04/mcp-architecture.svg)
+
+*Adapted and simplified from the [Model Context Protocol project's core architecture](https://github.com/modelcontextprotocol/docs/blob/main/docs/concepts/architecture.mdx), licensed [CC BY 4.0](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/LICENSE). This redraw omits transport details and server isolation boundaries; see the source for those.*
 
 The tool flow has two steps:
 
