@@ -6,7 +6,7 @@ Slide references below use PDF page numbers and link to the cited page.
 
 This lecture has five parts: what language models are, language model architecture, training, inference, and LLMs for agents. All five parts are drafted below; this page is still under review.
 
-Shorter concept guides: [attention and usable context](../concepts/attention-and-usable-context.md); [training stages](../concepts/training-stages.md); [prefill, decode, and the KV cache](../concepts/prefill-decode-and-kv-cache.md); [inference-time scaling](../concepts/inference-time-scaling.md); [structured output and validation](../concepts/structured-output-and-validation.md); [context engineering](../concepts/context-engineering.md).
+Shorter concept guides: [attention and usable context](../concepts/attention-and-usable-context.md); [training stages](../concepts/training-stages.md); [prefill, decode, and the KV cache](../concepts/prefill-decode-and-kv-cache.md); [inference-time scaling](../concepts/inference-time-scaling.md); [structured output and validation](../concepts/structured-output-and-validation.md); [context engineering](../concepts/context-engineering.md); [encoder-decoder architecture history](../concepts/encoder-decoder-architecture-history.md); [decoding strategy history](../concepts/decoding-strategy-history.md).
 
 ## Part 1: What are language models? (slides 6-23)
 
@@ -41,6 +41,8 @@ The most likely next token does not always produce the best *whole sequence*. Th
 Temperature changes how strongly the method favors likely tokens; it does not, by itself, select one. **Technical clarification:** The temperature slide describes dividing probabilities by `T` and renormalizing. In standard decoding, temperature is applied to the *logits* before softmax (equivalently, raise probabilities to the power `1/T` and renormalize). This is why lowering `T` sharpens the distribution rather than leaving it unchanged.
 
 The [closing slide for this part (slide 22)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=22) frames these choices around the task and budget: predictable outputs such as code or math often favor less diversity; creative writing may benefit from more. Beam search also spends more computation and memory. These are tendencies to test, not guarantees of correctness.
+
+**Where did these methods come from?** The lecture presents this table as a snapshot; it does not explain why the field moved from one method to the next. For that history, see [encoder-decoder architecture history](../concepts/encoder-decoder-architecture-history.md) (why encoding and decoding exist as separate steps at all, from Shannon 1948 to GPT-1) and [decoding strategy history](../concepts/decoding-strategy-history.md) (why beam search gave way to top-k and top-p, starting around 2016).
 
 ### What this suggests for agent builders
 
