@@ -130,6 +130,10 @@ Some questions ask for one fact; others ask for a theme spread across many passa
 
 **GraphRAG** is another structured approach. The depicted pipeline extracts entities and relationships from source chunks, builds a knowledge graph, detects communities, and summarizes those communities for broader questions ([PDF pages 34-35](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=34)). This is a family of designs, not a required step in ordinary RAG. Both tree and graph approaches add preprocessing and maintenance costs; they make most sense when flat passage retrieval demonstrably misses cross-document or whole-corpus questions.
 
+[![GraphRAG pipeline from source documents through graph communities and community summaries to a global answer](../resources/lecture-03/graphrag-figure-1.png)](../resources/lecture-03/graphrag-figure-1.png)
+
+*Figure 1 from [From Local to Global](https://arxiv.org/abs/2404.16130) by Darren Edge et al.; the pipeline appears on [slide 34](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=34). Cropped from the paper; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+
 The four methods change different parts of the searchable collection:
 
 | Method | Main idea | Risk or benefit |
@@ -246,10 +250,6 @@ For a small evaluation set, record at least the question, expected source or sou
 **Implementation study:** [RAGFlow's hybrid retrieval](../field-notes/ragflow-hybrid-retrieval.md) shows another way to combine keyword and vector signals. Its pinned implementation uses weighted scores rather than the slide's RRF formula, and its retrieval-testing workflow helps separate missing evidence from an answer that misuses retrieved evidence.
 
 After cheap first-stage retrieval has narrowed the corpus, a **cross-encoder** can rerank the shortlist. A bi-encoder encodes a question and a passage separately, so passage representations can be precomputed. A cross-encoder processes the question and a candidate passage together, allowing direct attention across their words, but must do that work again for each candidate ([PDF page 50](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=50)). It can be a better judge of fine distinctions on a small shortlist, not a practical way to scan the whole corpus one passage at a time.
-
-[![Question sent to BM25 and dense retrieval; RRF combines the ranked candidates, a cross-encoder reranks a shortlist, and the answer uses selected evidence](../resources/lecture-03/hybrid-retrieval.svg)](../resources/lecture-03/hybrid-retrieval.svg)
-
-*Simplified pipeline combining the lecture's RRF and cross-encoder stages ([PDF pages 49-50](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=49)). Reranking is optional; the figure does not depict RAGFlow's weighted-score implementation.*
 
 **Relevance is not answerability.** A passage about refundable shipping may be related to a question about how long refunds take, yet contain no refund processing time. First-stage search can retain it as a candidate; a later filter, reranker, or evidence check should ask whether the passage can support the requested answer. If the answer depends on a condition in the parent section, bring that context back before generating. The final citation should point to evidence that actually states the answer, not merely to a related topic.
 

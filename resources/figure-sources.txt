@@ -1,0 +1,26 @@
+Figures cropped and rasterized from the cited papers, not from Stanford slide screenshots.
+The crops remove surrounding paper text without changing the diagrams themselves.
+
+lecture-02/swe-smith-figure-2.png
+  SWE-smith: Scaling Data for Software Engineering Agents, Figure 2
+  John Yang et al. https://arxiv.org/abs/2504.21798
+  CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  Shown on Lecture 2 PDF page 117.
+
+lecture-03/graphrag-figure-1.png
+  From Local to Global: A Graph RAG Approach to Query-Focused Summarization, Figure 1
+  Darren Edge et al. https://arxiv.org/abs/2404.16130
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Pipeline shown on Lecture 3 PDF page 34.
+
+lecture-05/rlm-figure-2.png
+  Recursive Language Models, Figure 2
+  Alex L. Zhang et al. https://arxiv.org/abs/2512.24601
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Shown on Lecture 5 PDF page 50.
+
+lecture-05/meta-harness-figure-2.png
+  Meta-Harness: End-to-End Optimization of Model Harnesses, Figure 2
+  Yoonho Lee et al. https://arxiv.org/abs/2603.28052
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Shown on Lecture 5 PDF page 87.

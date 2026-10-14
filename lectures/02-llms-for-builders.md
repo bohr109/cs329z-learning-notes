@@ -157,6 +157,10 @@ Feedback quality is a limitation, not a footnote. The [human-feedback slide (sli
 
 The lecture closes this section with [SWE-Smith (slides 117-118)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=117), an example of producing software-engineering task instances from real repositories and tests. The [pipeline diagram (slide 117)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=117) shows environment creation, task generation, and verified tests. For agent training, the examples and checks need to reflect interaction with an environment, not just a polished final answer. This is the lecture's example of agent-specific training; it does not imply that every agent builder needs to train a model.
 
+[![SWE-smith pipeline from real repositories through environment creation and task generation to verified task instances](../resources/lecture-02/swe-smith-figure-2.png)](../resources/lecture-02/swe-smith-figure-2.png)
+
+*Figure 2 from [SWE-smith](https://arxiv.org/abs/2504.21798) by John Yang et al., also shown on [slide 117](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=117). Cropped from the paper; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*
+
 **Learning check:** What is the difference between using a known next token as a training target and choosing a next token during generation? How do pretraining, midtraining, and posttraining change the data or feedback the model learns from?
 
 ## Part 4: Language model inference (slides 119-148)
@@ -170,11 +174,7 @@ The lecture closes this section with [SWE-Smith (slides 117-118)](https://web.st
 | **Prefill** | The model processes the input prompt and prepares information needed for generation, including attention keys and values for a KV cache. The prompt's token positions can be processed together. | A long prompt can increase the wait before the first output token. |
 | **Decode** | The model produces output tokens one after another, using earlier tokens and the cache. Each new token depends on the tokens already generated. | The speed at which the response appears after it starts. |
 
-[![Prefill processes prompt tokens and builds a KV cache; decode generates tokens one at a time while reading and extending the cache](../resources/lecture-02/prefill-decode-kv-cache.svg)](../resources/lecture-02/prefill-decode-kv-cache.svg)
-
-*Simplified redraw of the lecture's [inference timeline (PDF page 123)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=123) and [KV-cache explanation (PDF page 133)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=133).*
-
-The [timeline (slide 123)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=123) shows the prompt processed in prefill, followed by successive decode steps. The [metrics slide (slide 135)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=135) names **time to first token** and **time per output token**. These measure different parts of the experience: a model can start slowly yet stream quickly, or start quickly yet generate slowly.
+The [timeline (slide 123)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=123) shows the prompt processed in prefill, followed by successive decode steps. The [KV-cache diagram (slide 133)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=133) shows the stored keys and values. The [metrics slide (slide 135)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=135) names **time to first token** and **time per output token**. These measure different parts of the experience: a model can start slowly yet stream quickly, or start quickly yet generate slowly.
 
 Three similar terms now have different jobs: a **decoder-only Transformer** is a model architecture (Part 2); a **decoding method** chooses tokens from probabilities (Part 1); the **decode phase** is the token-by-token portion of inference.
 

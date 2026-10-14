@@ -84,6 +84,10 @@ The slides first score an untuned small model at 55% on the 20-example test set.
 
 The lecture finishes with `dspy.ReAct`, which receives a task contract and tools for a calendar request, and `dspy.RLM`, which works through a long inbox to answer a question ([PDF pages 45-50](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=45)). The [summary (PDF page 51)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=51) groups these with `Predict`, `ChainOfThought`, and other modules. The point is that a signature can be fulfilled by a simple prediction, a multi-call program, or a tool-using agent; the chosen module changes the control behavior and cost.
 
+[![Recursive Language Model treats a long prompt as an environment, uses code to inspect it, and delegates subtasks to recursive model calls](../resources/lecture-05/rlm-figure-2.png)](../resources/lecture-05/rlm-figure-2.png)
+
+*Figure 2 from [Recursive Language Models](https://arxiv.org/abs/2512.24601) by Alex L. Zhang et al., also shown on [slide 50](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=50). Cropped from the paper; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+
 **What to carry forward:** DSPy separates the task contract, execution strategy, and optimization objective. It can help compose or tune an LM program, but the builder still owns the data, metric, action validation, and approval boundaries. See [LM programs and metric-driven optimization](../concepts/lm-programs-and-optimization.md) for the reusable idea.
 
 **Learning check:** If the calendar extractor gets every date, start time, and duration right but invents event names, what would the slide's metric report? What would you change before using that metric to optimize a calendar-writing workflow?
@@ -117,10 +121,6 @@ The first path stops without writing a calendar event. The second asks a model t
 ### An agent loop uses a different edge decision
 
 The [agent diagram (PDF page 58)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=58) uses state that can include message history, plus a loop between an LLM node and a tools node. After each model step, the system either follows a requested tool call and returns its observation to the model, or ends. Here the model's output helps determine which route is taken. This is the control-flow distinction introduced in [Part 1](#where-does-control-flow-live) and [workflows versus agents](../concepts/workflows-vs-agents.md).
-
-[![LangGraph documentation compares fixed workflow patterns with an agent that loops between a model and a tool based on feedback](../resources/lecture-05/langgraph-agent-workflow.png)](../resources/lecture-05/langgraph-agent-workflow.png)
-
-*Figure from [LangGraph's workflows and agents guide](https://github.com/langchain-ai/docs/blob/main/src/oss/langgraph/workflows-agents.mdx), [MIT-licensed](https://github.com/langchain-ai/docs/blob/main/LICENSE). It illustrates the control-flow distinction; the calendar graph above is a separate lecture example.*
 
 The backup demo creates a prebuilt tool-using calendar agent with `create_agent` imported from `langchain.agents` ([PDF pages 73-75](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=73)). This is different from manually adding each node to `StateGraph` in the earlier calendar workflow. The example shows what the prebuilt agent *does*, not a requirement that every graph use that helper or that a model may execute every available action without validation or approval. The slide snippets document the lecture's example; library interfaces may evolve.
 
@@ -163,6 +163,10 @@ The [Terminal-Bench 2 chart (PDF page 86)](https://web.stanford.edu/class/cs329z
 
 The [meta-harness loop (PDF page 87)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=87), credited to [the Meta-Harness paper](https://arxiv.org/pdf/2603.28052), proposes harness code, evaluates it with a model on tasks, and stores code, traces, and scores for the next proposal. The [following slide (PDF page 88)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=88) reports improvements in that paper's text-classification and TerminalBench-2 experiments. The useful idea is broader than those particular scores: tool interfaces, prompts, history handling, and execution policies are design variables that can be tested. A changed harness still needs evaluation on the tasks and constraints you actually care about.
 
+[![Meta-Harness loop proposes harness code, evaluates the harness with an LLM on tasks, and stores code and traces for the next proposal](../resources/lecture-05/meta-harness-figure-2.png)](../resources/lecture-05/meta-harness-figure-2.png)
+
+*Figure 2 from [Meta-Harness](https://arxiv.org/abs/2603.28052) by Yoonho Lee et al., also shown on [slide 87](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=87). Cropped from the paper; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+
 ### Practical connection: the alert-investigation harness
 
 In the [alert-investigation field note](../field-notes/alert-investigation.md), LangGraph orchestrates the nodes, while the surrounding design fixes alert-to-skill mapping, supplies deterministic parameters, checks proposed values, and pauses for human approval before any system-changing action. These choices define what the model sees and can do, even though the model still interprets investigation evidence and recommends a next step. This is a personal application of the harness-design questions above, not a case study from the lecture.
@@ -183,10 +187,6 @@ The [lecture's motivation (PDF pages 92-93)](https://web.stanford.edu/class/cs32
 ### Temporal: keep progress outside a single process
 
 The [Temporal execution diagram (PDF pages 95-98)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=95) separates **activities**, the units of work that can fail, from a **workflow**, which links them together. Workers execute workflow and activity tasks. The server holds task queues and execution history, so the run's progress is not solely in a worker's memory. For the calendar example, think of it as:
-
-[![Temporal's diagram places workflow and activity code with workers in the application environment, connected to the Temporal service](../resources/lecture-05/temporal-workflow-workers.png)](../resources/lecture-05/temporal-workflow-workers.png)
-
-*Figure from [Temporal's architecture documentation](https://github.com/temporalio/documentation/blob/main/static/img/encyclopedia/architecture/your-environment-and-temporal-service.png), [MIT-licensed](https://github.com/temporalio/documentation/blob/main/LICENSE.md). The service's task queues and execution history are explained in the text; they are not shown inside this figure.*
 
 ```text
 email -> extract event -> [no event: finish]
