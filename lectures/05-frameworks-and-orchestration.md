@@ -118,10 +118,6 @@ The first path stops without writing a calendar event. The second asks a model t
 
 The [agent diagram (PDF page 58)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=58) uses state that can include message history, plus a loop between an LLM node and a tools node. After each model step, the system either follows a requested tool call and returns its observation to the model, or ends. Here the model's output helps determine which route is taken. This is the control-flow distinction introduced in [Part 1](#where-does-control-flow-live) and [workflows versus agents](../concepts/workflows-vs-agents.md).
 
-[![LangGraph documentation compares fixed workflow patterns with an agent that loops between a model and a tool based on feedback](../resources/lecture-05/langgraph-agent-workflow.png)](../resources/lecture-05/langgraph-agent-workflow.png)
-
-*Figure from [LangGraph's workflows and agents guide](https://github.com/langchain-ai/docs/blob/main/src/oss/langgraph/workflows-agents.mdx), [MIT-licensed](https://github.com/langchain-ai/docs/blob/main/LICENSE). It illustrates the control-flow distinction; the calendar graph above is a separate lecture example.*
-
 The backup demo creates a prebuilt tool-using calendar agent with `create_agent` imported from `langchain.agents` ([PDF pages 73-75](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=73)). This is different from manually adding each node to `StateGraph` in the earlier calendar workflow. The example shows what the prebuilt agent *does*, not a requirement that every graph use that helper or that a model may execute every available action without validation or approval. The slide snippets document the lecture's example; library interfaces may evolve.
 
 **Practical extension:** The [Gemini LangGraph research-loop field note](../field-notes/gemini-langgraph-research-agent.md) traces an open-source graph where a model judges whether evidence is sufficient, while code defines the search loop and its maximum number of iterations. It is an implementation study, not an example from the lecture slides.
@@ -183,10 +179,6 @@ The [lecture's motivation (PDF pages 92-93)](https://web.stanford.edu/class/cs32
 ### Temporal: keep progress outside a single process
 
 The [Temporal execution diagram (PDF pages 95-98)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=95) separates **activities**, the units of work that can fail, from a **workflow**, which links them together. Workers execute workflow and activity tasks. The server holds task queues and execution history, so the run's progress is not solely in a worker's memory. For the calendar example, think of it as:
-
-[![Temporal's diagram places workflow and activity code with workers in the application environment, connected to the Temporal service](../resources/lecture-05/temporal-workflow-workers.png)](../resources/lecture-05/temporal-workflow-workers.png)
-
-*Figure from [Temporal's architecture documentation](https://github.com/temporalio/documentation/blob/main/static/img/encyclopedia/architecture/your-environment-and-temporal-service.png), [MIT-licensed](https://github.com/temporalio/documentation/blob/main/LICENSE.md). The service's task queues and execution history are explained in the text; they are not shown inside this figure.*
 
 ```text
 email -> extract event -> [no event: finish]

@@ -170,11 +170,7 @@ The lecture closes this section with [SWE-Smith (slides 117-118)](https://web.st
 | **Prefill** | The model processes the input prompt and prepares information needed for generation, including attention keys and values for a KV cache. The prompt's token positions can be processed together. | A long prompt can increase the wait before the first output token. |
 | **Decode** | The model produces output tokens one after another, using earlier tokens and the cache. Each new token depends on the tokens already generated. | The speed at which the response appears after it starts. |
 
-[![Prefill processes prompt tokens and builds a KV cache; decode generates tokens one at a time while reading and extending the cache](../resources/lecture-02/prefill-decode-kv-cache.svg)](../resources/lecture-02/prefill-decode-kv-cache.svg)
-
-*Simplified redraw of the lecture's [inference timeline (PDF page 123)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=123) and [KV-cache explanation (PDF page 133)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=133).*
-
-The [timeline (slide 123)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=123) shows the prompt processed in prefill, followed by successive decode steps. The [metrics slide (slide 135)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=135) names **time to first token** and **time per output token**. These measure different parts of the experience: a model can start slowly yet stream quickly, or start quickly yet generate slowly.
+The [timeline (slide 123)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=123) shows the prompt processed in prefill, followed by successive decode steps. The [KV-cache diagram (slide 133)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=133) shows the stored keys and values. The [metrics slide (slide 135)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=135) names **time to first token** and **time per output token**. These measure different parts of the experience: a model can start slowly yet stream quickly, or start quickly yet generate slowly.
 
 Three similar terms now have different jobs: a **decoder-only Transformer** is a model architecture (Part 2); a **decoding method** chooses tokens from probabilities (Part 1); the **decode phase** is the token-by-token portion of inference.
 
