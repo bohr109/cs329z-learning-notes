@@ -83,6 +83,8 @@ The question is: what does the green button on the Northwind desk remote do? The
 
 [Slide 37](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=37) presents the ReAct and chain-of-thought results and an error analysis, including hallucination. The brightness comparison is an extension of this scripted example, not a claim from that slide: the sentence "The Northwind desk remote adjusts brightness" is answered `brightness` by one rule and `insufficient evidence` by a stricter rule that waits until the green button is named. The [illustration page](../examples/react-trace/README.md) records all seven runs, including that pair.
 
+**Lecture companion:** [Reflection and multi-agent coordination](01-reflection-and-multi-agent-coordination.md) covers slides 39-43: Reflexion, which learns across attempts from written reflections; multi-agent debate; and an orchestrator that delegates steps to specialized agents. It adds details from the original papers.
+
 ## Agent memory
 
 The [memory slides (45-49)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=45) start with a practical limit: an agent cannot keep every past event in its context window, and even a very large context may make relevant events hard to find or use. Memory therefore needs both a way to **store** information and a way to **retrieve** it when useful.
