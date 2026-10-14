@@ -157,6 +157,10 @@ Feedback quality is a limitation, not a footnote. The [human-feedback slide (sli
 
 The lecture closes this section with [SWE-Smith (slides 117-118)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=117), an example of producing software-engineering task instances from real repositories and tests. The [pipeline diagram (slide 117)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=117) shows environment creation, task generation, and verified tests. For agent training, the examples and checks need to reflect interaction with an environment, not just a polished final answer. This is the lecture's example of agent-specific training; it does not imply that every agent builder needs to train a model.
 
+[![SWE-smith pipeline from real repositories through environment creation and task generation to verified task instances](../resources/lecture-02/swe-smith-figure-2.png)](../resources/lecture-02/swe-smith-figure-2.png)
+
+*Figure 2 from [SWE-smith](https://arxiv.org/abs/2504.21798) by John Yang et al., also shown on [slide 117](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=117). Cropped from the paper; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*
+
 **Learning check:** What is the difference between using a known next token as a training target and choosing a next token during generation? How do pretraining, midtraining, and posttraining change the data or feedback the model learns from?
 
 ## Part 4: Language model inference (slides 119-148)

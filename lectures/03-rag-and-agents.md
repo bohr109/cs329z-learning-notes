@@ -130,6 +130,10 @@ Some questions ask for one fact; others ask for a theme spread across many passa
 
 **GraphRAG** is another structured approach. The depicted pipeline extracts entities and relationships from source chunks, builds a knowledge graph, detects communities, and summarizes those communities for broader questions ([PDF pages 34-35](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=34)). This is a family of designs, not a required step in ordinary RAG. Both tree and graph approaches add preprocessing and maintenance costs; they make most sense when flat passage retrieval demonstrably misses cross-document or whole-corpus questions.
 
+[![GraphRAG pipeline from source documents through graph communities and community summaries to a global answer](../resources/lecture-03/graphrag-figure-1.png)](../resources/lecture-03/graphrag-figure-1.png)
+
+*Figure 1 from [From Local to Global](https://arxiv.org/abs/2404.16130) by Darren Edge et al.; the pipeline appears on [slide 34](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=34). Cropped from the paper; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+
 The four methods change different parts of the searchable collection:
 
 | Method | Main idea | Risk or benefit |

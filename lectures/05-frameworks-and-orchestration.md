@@ -84,6 +84,10 @@ The slides first score an untuned small model at 55% on the 20-example test set.
 
 The lecture finishes with `dspy.ReAct`, which receives a task contract and tools for a calendar request, and `dspy.RLM`, which works through a long inbox to answer a question ([PDF pages 45-50](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=45)). The [summary (PDF page 51)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=51) groups these with `Predict`, `ChainOfThought`, and other modules. The point is that a signature can be fulfilled by a simple prediction, a multi-call program, or a tool-using agent; the chosen module changes the control behavior and cost.
 
+[![Recursive Language Model treats a long prompt as an environment, uses code to inspect it, and delegates subtasks to recursive model calls](../resources/lecture-05/rlm-figure-2.png)](../resources/lecture-05/rlm-figure-2.png)
+
+*Figure 2 from [Recursive Language Models](https://arxiv.org/abs/2512.24601) by Alex L. Zhang et al., also shown on [slide 50](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=50). Cropped from the paper; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+
 **What to carry forward:** DSPy separates the task contract, execution strategy, and optimization objective. It can help compose or tune an LM program, but the builder still owns the data, metric, action validation, and approval boundaries. See [LM programs and metric-driven optimization](../concepts/lm-programs-and-optimization.md) for the reusable idea.
 
 **Learning check:** If the calendar extractor gets every date, start time, and duration right but invents event names, what would the slide's metric report? What would you change before using that metric to optimize a calendar-writing workflow?
@@ -158,6 +162,10 @@ The [Terminal-Bench 2 chart (PDF page 86)](https://web.stanford.edu/class/cs329z
 ### A harness can itself be an optimization target
 
 The [meta-harness loop (PDF page 87)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=87), credited to [the Meta-Harness paper](https://arxiv.org/pdf/2603.28052), proposes harness code, evaluates it with a model on tasks, and stores code, traces, and scores for the next proposal. The [following slide (PDF page 88)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=88) reports improvements in that paper's text-classification and TerminalBench-2 experiments. The useful idea is broader than those particular scores: tool interfaces, prompts, history handling, and execution policies are design variables that can be tested. A changed harness still needs evaluation on the tasks and constraints you actually care about.
+
+[![Meta-Harness loop proposes harness code, evaluates the harness with an LLM on tasks, and stores code and traces for the next proposal](../resources/lecture-05/meta-harness-figure-2.png)](../resources/lecture-05/meta-harness-figure-2.png)
+
+*Figure 2 from [Meta-Harness](https://arxiv.org/abs/2603.28052) by Yoonho Lee et al., also shown on [slide 87](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=87). Cropped from the paper; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 ### Practical connection: the alert-investigation harness
 
