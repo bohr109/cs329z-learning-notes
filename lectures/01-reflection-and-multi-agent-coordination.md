@@ -91,6 +91,8 @@ The paper is [Du et al., 2023](https://arxiv.org/abs/2305.14325). The slides' ex
 | Multiple agents, majority vote | 69.0% | 81.0% |
 | Multiple agents, debate | 81.8% | 85.0% |
 
+The "single agent with reflection" row is the debate paper's own baseline, which cites both Reflexion and [Self-Refine](https://arxiv.org/abs/2303.17651). One agent critiques and revises its answer within the same attempt; it has no stored reflections carried across attempts, so the table is not a direct Reflexion-versus-debate comparison.
+
 The majority-vote row is close to [self-consistency (slide 38)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=38): several answers, no exchange of reasoning. Debate differs because each agent reads and critiques the others' reasoning before answering again. The paper also reports cases where every agent starts with a wrong answer and the debate still reaches the right one.
 
 The paper names three limitations:
