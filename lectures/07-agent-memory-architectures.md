@@ -404,7 +404,15 @@ The [Stateful-AIME plots on PDF page 60](https://web.stanford.edu/class/cs329z/s
 
 The lecture's [A-Mem overview on PDF page 61](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=61), credited to Xu et al. (2025), places an agentic memory component between the task agent and its store. The slide summarizes the idea as an agent for memory management. This assigns memory organization its own reasoning work rather than treating the store as passive storage.
 
+[![A-Mem contrasts a task agent reading and writing a traditional store with an agentic memory component that manages memory operations](../resources/lecture-07/a-mem-agentic-memory.png)](../resources/lecture-07/a-mem-agentic-memory.png)
+
+*The A-Mem comparison diagram used on [PDF page 61](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=61), extracted unchanged from the supplied lecture PDF. The slide credits [Xu et al., A-Mem: Agentic Memory for LLM Agents](https://arxiv.org/pdf/2502.12110). Select the image to view it at full size.*
+
 The [architecture on PDF page 62](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=62) shows four connected operations:
+
+[![A-Mem constructs notes from conversations, links related memories, evolves existing notes, and retrieves relevant memories using query embeddings](../resources/lecture-07/a-mem-memory-operations.png)](../resources/lecture-07/a-mem-memory-operations.png)
+
+*The A-Mem architecture diagram used on [PDF page 62](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=62), extracted unchanged from the supplied lecture PDF. The slide credits [Xu et al., A-Mem: Agentic Memory for LLM Agents](https://arxiv.org/pdf/2502.12110). Select the image to view it at full size.*
 
 | Operation | Role in the diagram |
 | --- | --- |
