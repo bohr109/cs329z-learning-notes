@@ -237,6 +237,10 @@ The lecture next shows a skill directory containing a `SKILL.md` file and suppor
 
 The [loading sequence on PDF page 40](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=40) keeps short skill descriptions in the initial context. After a user supplies a PDF task, the agent chooses to read the PDF skill, then follows a reference to more specific form instructions. This is selective loading: make a capability discoverable, then load the relevant detail when needed. It connects to Lecture 6's [context management patterns](06-agent-design-patterns-and-scaffolds.md#part-4-context-management-patterns-pdf-pages-55-75).
 
+[![Claude starts with short skill descriptions, reads the PDF SKILL.md for a form-filling request, then loads the referenced forms.md instructions into context](../resources/lecture-07/claude-skill-loading.png)](../resources/lecture-07/claude-skill-loading.png)
+
+*Anthropic's skill-loading diagram used on [PDF page 40](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=40), extracted unchanged from the supplied lecture PDF. The slide credits the [Claude Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview). Select the image to view it at full size.*
+
 **Does a skill file prove the agent learned it from experience?** No. It is a way to package procedural information; the file may be authored or revised separately. Voyager and AWM illustrate how procedures can be obtained from experience, while the skill-file slides illustrate how instructions can be organized and supplied to an agent.
 
 ### Compare the representations and their limits
