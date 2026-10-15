@@ -21,6 +21,12 @@ These checks answer different questions. A correct section can appear in the top
 
 Compare changes on the same source documents, questions, and answer requirements. Keep the top results, source identifiers, prompt context, and final citations in the trace; otherwise a wrong answer is hard to assign to retrieval, context assembly, or generation. For a workflow with fixed tool queries rather than document search, the analogous evaluation checks the necessary evidence, query parameters, final analysis, and behavior when evidence is missing.
 
+## Memory adds retention and downstream action
+
+Lecture 7's [memory evaluations](../lectures/07-agent-memory-architectures.md#part-4-evaluating-agent-memory-pdf-pages-67-94) extend these questions across sessions. LoCoMo separates retrieval recall from answer quality ([PDF page 73](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=73)); MemoryArena evaluates task completion while warning that final failures can arise outside memory ([PDF pages 88-92](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=88)).
+
+**Practical extension:** Diagnose a changed user preference in four stages: did the system retain or update it, did it reach the prompt, did the model interpret it correctly, and did the resulting action satisfy the task? A successful retrieval does not establish the latter stages. Record the relevant intermediate evidence and compare configurations with the same model and task settings. See [memory updates and forgetting](memory-updates-and-forgetting.md) for the retention stage and [appropriate use of personal memory](appropriate-use-of-personal-memory.md) for relevance and disclosure checks beyond factual correctness.
+
 ## Check your understanding
 
 The correct policy section appears at rank 2, but the answer cites a rank-1 shipping section and gives the wrong refund time. Which retrieval metric may still look good? What additional check reveals the failure?
