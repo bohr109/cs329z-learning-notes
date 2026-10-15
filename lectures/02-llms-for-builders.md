@@ -6,7 +6,7 @@ Slide references below use PDF page numbers and link to the cited page.
 
 This lecture has five parts: what language models are, language model architecture, training, inference, and LLMs for agents. All five parts are drafted below; this page is still under review.
 
-Shorter concept guides: [attention and usable context](../concepts/attention-and-usable-context.md); [training stages](../concepts/training-stages.md); [prefill, decode, and the KV cache](../concepts/prefill-decode-and-kv-cache.md); [inference-time scaling](../concepts/inference-time-scaling.md); [structured output and validation](../concepts/structured-output-and-validation.md); [context engineering](../concepts/context-engineering.md).
+Shorter concept guides: [attention and usable context](../concepts/attention-and-usable-context.md); [training stages](../concepts/training-stages.md); [prefill, decode, and the KV cache](../concepts/prefill-decode-and-kv-cache.md); [inference-time scaling](../concepts/inference-time-scaling.md); [structured output and validation](../concepts/structured-output-and-validation.md); [context engineering](../concepts/context-engineering.md); [encoder-decoder architecture history](../concepts/encoder-decoder-architecture-history.md); [decoding strategy history](../concepts/decoding-strategy-history.md).
 
 ## Part 1: What are language models? (slides 6-23)
 
@@ -42,6 +42,8 @@ Temperature changes how strongly the method favors likely tokens; it does not, b
 
 The [closing slide for this part (slide 22)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=22) frames these choices around the task and budget: predictable outputs such as code or math often favor less diversity; creative writing may benefit from more. Beam search also spends more computation and memory. These are tendencies to test, not guarantees of correctness.
 
+**Where did these methods come from?** The lecture presents this table as a snapshot; it does not explain why the field moved from one method to the next. For that history, see [encoder-decoder architecture history](../concepts/encoder-decoder-architecture-history.md) (why encoding and decoding exist as separate steps at all, from Shannon 1948 to GPT-1) and [decoding strategy history](../concepts/decoding-strategy-history.md) (why beam search gave way to top-k and top-p, starting around 2016).
+
 ### What this suggests for agent builders
 
 This part explains why the same prompt need not yield the same action text every run: generation depends on a distribution and the decoding procedure. But reducing sampling diversity alone cannot establish that an action, parameter, or explanation is correct. That is a systems-design implication of the lecture's mechanics; later parts will cover structured I/O and context engineering, where we can examine stronger controls.
@@ -73,6 +75,20 @@ Each token is converted into a vector, called an **embedding**. The model also n
 Consider "The worker crashed because it ran out of memory." To interpret "it," information about the earlier "worker" is useful. **Self-attention** lets the representation at one position incorporate information from other positions in the same sequence. It does not supply a dictionary definition or guarantee the right interpretation; it gives the model a way to combine context.
 
 The slides construct attention with three learned projections of the input vectors: **queries (Q)**, **keys (K)**, and **values (V)** ([slides 33-40](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=33)). A query is compared with keys to produce relevance scores; those scores become attention weights that determine how the value vectors are combined. Roughly: *which earlier information is relevant here, and how much should it contribute?*
+
+**Worked example:** Take "The worker crashed because it ran out of memory" and look at the position holding "it". Its query is compared with the keys of every eligible position up through "it" (the causal mask excludes anything after "it"); suppose the resulting raw scores are 0.5 for "The", 4.0 for "worker", 1.0 for "crashed", 0.3 for "because", and 1.2 for "it" itself. **This is where softmax comes in:** it exponentiates each score (`e^0.5 ≈ 1.65`, `e^4.0 ≈ 54.6`, `e^1.0 ≈ 2.72`, `e^0.3 ≈ 1.35`, `e^1.2 ≈ 3.32`, summing to about `63.6`) and divides each exponentiated score by that sum, turning the five raw scores into weights that sum to 1 — about 0.03, 0.86, 0.04, 0.02, and 0.05. Because exponentiation amplifies differences between scores, "worker"'s modest lead in raw score (4.0 versus the next-highest 1.2) becomes a dominant share of the weight. "It"'s new representation is then the weighted sum of the five value vectors using those weights, so it ends up carrying mostly "worker"'s information. **This attention calculation happens inside every stacked Transformer block, not once before them** — each block has its own learned Q/K/V projections, so "it"'s representation is refined across all the layers. After the last block, the language-model head takes only the final position's resulting vector — a single vector, not the handful of candidate positions compared above — and compares it against every word in the vocabulary to produce the next-token scores.
+
+```mermaid
+flowchart LR
+  A["prefix"] --> B["Token embedding + position"]
+  B --> C["Transformer blocks, repeated<br/>(each layer: Q·K scores → softmax → weighted V)"]
+  C --> D["Final position's vector"]
+  D --> E["Language-model head<br/>(compared against the whole vocabulary)"]
+  E --> F["Softmax<br/>&rarr; next-token probabilities"]
+  F --> G["Decoding method selects a token"]
+  G --> H["Token appended to the prefix"]
+  H -.->|new prefix, repeat| B
+```
 
 The **causal mask** prevents a position from attending to tokens that come after it ([slide 37](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=37)). During next-token prediction, the model must not peek at future tokens. **Multi-head attention** repeats the attention calculation with different learned projections, then combines their outputs ([slides 44-49](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=44)). This gives the model multiple ways to relate tokens, without requiring us to prescribe what each head should learn.
 
@@ -141,6 +157,10 @@ Feedback quality is a limitation, not a footnote. The [human-feedback slide (sli
 
 The lecture closes this section with [SWE-Smith (slides 117-118)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=117), an example of producing software-engineering task instances from real repositories and tests. The [pipeline diagram (slide 117)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=117) shows environment creation, task generation, and verified tests. For agent training, the examples and checks need to reflect interaction with an environment, not just a polished final answer. This is the lecture's example of agent-specific training; it does not imply that every agent builder needs to train a model.
 
+[![SWE-smith pipeline from real repositories through environment creation and task generation to verified task instances](../resources/lecture-02/swe-smith-figure-2.png)](../resources/lecture-02/swe-smith-figure-2.png)
+
+*Figure 2 from [SWE-smith](https://arxiv.org/abs/2504.21798) by John Yang et al., also shown on [slide 117](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=117). Cropped from the paper; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*
+
 **Learning check:** What is the difference between using a known next token as a training target and choosing a next token during generation? How do pretraining, midtraining, and posttraining change the data or feedback the model learns from?
 
 ## Part 4: Language model inference (slides 119-148)
@@ -154,7 +174,7 @@ The lecture closes this section with [SWE-Smith (slides 117-118)](https://web.st
 | **Prefill** | The model processes the input prompt and prepares information needed for generation, including attention keys and values for a KV cache. The prompt's token positions can be processed together. | A long prompt can increase the wait before the first output token. |
 | **Decode** | The model produces output tokens one after another, using earlier tokens and the cache. Each new token depends on the tokens already generated. | The speed at which the response appears after it starts. |
 
-The [timeline (slide 123)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=123) shows the prompt processed in prefill, followed by successive decode steps. The [metrics slide (slide 135)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=135) names **time to first token** and **time per output token**. These measure different parts of the experience: a model can start slowly yet stream quickly, or start quickly yet generate slowly.
+The [timeline (slide 123)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=123) shows the prompt processed in prefill, followed by successive decode steps. The [KV-cache diagram (slide 133)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=133) shows the stored keys and values. The [metrics slide (slide 135)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=135) names **time to first token** and **time per output token**. These measure different parts of the experience: a model can start slowly yet stream quickly, or start quickly yet generate slowly.
 
 Three similar terms now have different jobs: a **decoder-only Transformer** is a model architecture (Part 2); a **decoding method** chooses tokens from probabilities (Part 1); the **decode phase** is the token-by-token portion of inference.
 
@@ -209,8 +229,8 @@ Why not include everything? The [context-rot slides (163-164)](https://web.stanf
 
 The lecture also presents **recursive language models** as a different way to handle very large material: keep the material in an external environment, inspect portions of it, and delegate subquestions instead of placing everything into one model call ([slides 172-173](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=172)). The result shown is one benchmark example, not a guarantee that recursion is best for every task.
 
-### Connection to my alert-investigation agent
+### Connection to the alert-investigation agent
 
-In my [alert-investigation system](../field-notes/alert-investigation.md), code selects a known skill and the investigation node produces workflow-specific structured output. A programmatic verifier checks the proposed values; the workflow presents the plan and pauses for human approval before a programmatic execution node acts. This is a concrete example of a shared contract with additional validation and an approval boundary. The system details and planned evaluation approach are in the field note; they are personal experience, not claims from the lecture.
+In the [alert-investigation system](../field-notes/alert-investigation.md), code selects a known skill and the investigation node produces workflow-specific structured output. A programmatic verifier checks the proposed values; the workflow presents the plan and pauses for human approval before a programmatic execution node acts. This is a concrete example of a shared contract with additional validation and an approval boundary. The system details and planned evaluation approach are in the field note; they are personal experience, not claims from the lecture.
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture02.pdf

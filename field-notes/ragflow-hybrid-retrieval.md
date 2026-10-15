@@ -23,21 +23,61 @@ This traces the ordinary search path in the pinned Go implementation; engine and
 | Empty-result handling | [Search][search] may retry with looser matching or a dense-only fallback. A retry changes which evidence is considered; it is worth recording when evaluating a failed query. |
 | Final ranking | [Retrieval][retrieval] collects candidates, calls [scoreSearchResult][scoring], sorts by score, applies a threshold, and returns a page of chunks. A configured rerank model takes a different scoring path from the default. |
 
-One subtlety matters when comparing code with the UI's **Vector similarity weight**. For Infinity, the [candidate fusion expression][fusion] uses the requested term/vector weights. For other engines in this path, candidate fusion uses a fixed `0.001,1` pair to favor vector recall; the requested weight is applied later during scoring. The [standard reranker][reranker] combines term and vector similarities; [model-based reranking][model-reranker] combines term similarity with a rerank-model score. Therefore, the UI weight is not necessarily the weight used in the first engine query. RAGFlow's [testing guide][retrieval-testing] documents a default vector weight of `0.3`, with `0.7` for the other signal.
+The main path in a retrieval test looks like this; the table above covers optional retries and configuration-dependent branches:
 
-## Connection to Lecture 3
+```mermaid
+flowchart LR
+  Q["Query + test settings"] --> S["Dataset and metadata scope"]
+  D["Parsed, enabled chunks"] --> S
+  S --> M["Text match + dense match when configured"]
+  M --> C["Engine-specific candidate fusion"]
+  C --> R["Score or rerank candidates"]
+  R --> T["Apply threshold and Top"]
+  T --> V["Inspect returned chunks in Retrieval Testing"]
+```
 
-[Lecture 3's hybrid-search slide](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=49) illustrates **reciprocal rank fusion (RRF)**, which combines positions in result lists. The RAGFlow path above uses weighted scores and backend-specific candidate fusion. Both use lexical and semantic evidence, but their scores, tuning parameters, and failure modes differ. We should not infer that RAGFlow implements the slide's RRF formula.
+One subtlety matters when comparing code with the UI's **Vector similarity weight**. For Infinity, the [candidate fusion expression][fusion] uses the requested term/vector weights. For other engines in this path, candidate fusion uses a fixed `0.001,1` pair to favor vector recall; the requested weight is applied later during scoring. The [standard reranker][reranker] combines term and vector similarities; [model-based reranking][model-reranker] combines term similarity with a rerank-model score. Therefore, the UI weight is not necessarily the weight used in the first engine query. RAGFlow's [testing guide][retrieval-testing] uses `0.3` vector weight and `0.7` keyword weight as an example, not a stated default.
 
-For a hypothetical knowledge base, test a query with an exact incident code and a paraphrased query about the same incident. Check whether the needed chunk exists, whether each search leg can surface it, and whether final ranking keeps it in the top results. The code and docs describe mechanisms; this example is a proposed test, not a result we measured.
+## Retrieval Testing in practice
+
+RAGFlow's [Retrieval Testing guide][retrieval-testing] describes an interactive test of a parsed, enabled dataset. Enter a realistic query, choose settings, and click **Run**. The **Results** panel shows the returned chunks, their relevance information and source documents, in ranked order, plus a result count. Its **File** filter lets you inspect results from one document; it filters the displayed results, while the **Metadata** setting restricts the retrieval scope.
+
+The guide names these controls and their diagnostic uses:
+
+| Setting | What to check when changing it |
+| --- | --- |
+| **Similarity threshold** | Chunks below the threshold are excluded. Raising it may remove irrelevant chunks but also the needed one; the guide states `0.2` as the default. |
+| **Vector similarity weight** | Shift the balance between vector and text relevance in the tested configuration; the engine and reranker affect where that weight is applied, as described above. Compare an exact-identifier query with a paraphrase rather than assuming one weight suits both. |
+| **Rerank model** | Reorder retrieved candidates when the right chunk appears but ranks poorly; the guide notes a possible latency cost. |
+| **Top** | Limit the number of returned results. A useful chunk below this cutoff will not reach the next stage. |
+| **Metadata / cross-language search** | Check whether a filter excludes the right document or whether the selected languages cover the query and source content. |
+
+## Worked example: finding one incident chunk
+
+This example is hypothetical; it is not a measured RAGFlow result. Suppose a parsed, enabled runbook contains a chunk under incident `INC-4821`: "Checkout requests timed out after the database connection pool filled up. Check active connections before changing the pool limit." The expected evidence for both queries below is that same chunk, not just any result from the runbook.
+
+| Query | Illustrative result with Top 5 | What to check next |
+| --- | --- | --- |
+| `INC-4821 checkout timeout` | The expected chunk is ranked first. | Confirm its text actually contains the cause and check; an identifier match alone is insufficient. |
+| `Why did checkout requests start timing out when database connections were busy?` | The expected chunk is absent. | Confirm the chunk exists and is enabled, then check metadata filters and the current threshold before changing ranking settings. |
+
+For the second query, imagine the chunk appears at rank four when the similarity threshold is lowered, with all other settings unchanged. This would show that the test can return the chunk under a looser threshold; it would not establish that vector retrieval alone found it or that the original threshold was the only problem. Inspect the other four results too: lowering a threshold may admit irrelevant chunks. If the target is returned but ranks too low for the application, compare vector weight or a rerank model using *both* queries. Record the settings and ranks for each run. If the target remains absent even with a broader test, inspect parsing and chunk boundaries before drawing conclusions about BM25 or embeddings.
 
 ## How to evaluate a change
 
-Prepare a small set of representative questions: exact identifiers, paraphrases, answers spread across chunks, and questions with no supported answer. Record the expected source chunks. Use [Retrieval Testing][retrieval-testing] to inspect the returned content, source document, and rank. If a chunk is missing, check parsing, chunk content, metadata filters, then retrieval settings. If the right chunks are present but the answer is wrong, inspect the generation step and whether its citations support the claims. This follows Lecture 3's distinction between retrieval metrics and answer grounding.
+Prepare a small query set with expected source chunks: an exact incident code, a paraphrase of the same incident, a question requiring information across chunks, and a question with no supported answer. After each run, record whether the needed chunk appears, its source and rank, and whether the returned text contains enough evidence to answer. Change one setting at a time and rerun the whole set; improving one query can hurt another. The guide recommends checking parsing, generated chunks, and metadata before tuning retrieval parameters when a target chunk is missing. If the right chunks are present but the final answer is wrong, inspect generation and whether its citations support the claims.
+
+The UI supports inspecting individual results and comparing configurations; the guide does not describe an automatic labeled recall or precision score for this workflow. Those measurements would require a separate set of expected chunks and a way to compare them with the returned ranks.
 
 Retrieval Testing settings do **not** automatically carry over to Chat or Agent settings, according to the [guide][retrieval-testing]. A successful test therefore establishes what happened in that test configuration, not in every deployed flow.
 
-**Boundary of this note:** This is a reading of one upstream snapshot and its documentation. We have not run RAGFlow on a corpus, measured BM25 versus vector recall, or verified the behavior of every document engine. The proposed test cases and takeaways are our analysis, not performance claims by the project.
+## Connection to Lecture 3
+
+[Lecture 3's hybrid-search slide](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=49) illustrates **reciprocal rank fusion (RRF)**, which combines positions in result lists. The RAGFlow path above uses weighted scores and backend-specific candidate fusion. Both use lexical and semantic evidence, but their scores, tuning parameters, and failure modes differ. We should not infer that RAGFlow implements the slide's RRF formula. The test above separates missing evidence from poor ranking and from an answer that mishandles retrieved evidence, following Lecture 3's distinction between retrieval measurement and answer grounding.
+
+## Boundaries
+
+This is a reading of one upstream snapshot and its documentation. We have not run RAGFlow on a corpus, measured BM25 versus vector recall, or verified the behavior of every document engine. The proposed test cases and takeaways are our analysis, not performance claims by the project.
 
 [rag-overview]: https://github.com/infiniflow/ragflow/blob/2400ca8eb51432b1d304266d0de9ca232d9b53fa/docs/basics/rag.md
 [retrieval-testing]: https://github.com/infiniflow/ragflow/blob/2400ca8eb51432b1d304266d0de9ca232d9b53fa/docs/guides/dataset/retrieval_testing.md

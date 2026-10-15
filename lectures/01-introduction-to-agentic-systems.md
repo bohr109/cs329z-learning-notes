@@ -14,6 +14,8 @@ The [historical overview (slide 18)](https://web.stanford.edu/class/cs329z/slide
 
 This history is useful because it keeps the focus on **interaction**. A model generating one answer from one prompt is only part of the story. Once it can search, call an API, or change a file, its next decision depends on the result of its previous action.
 
+**Lecture companion:** [History of agents](01-history-of-agents.md) expands the pre-1990 and 1990s slides (slides 20-21): the Contract Net Protocol, the Society of Mind, Maes, Wooldridge and Jennings, and Russell and Norvig.
+
 ## The agent loop and its components
 
 The [agent diagram (slide 30)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=30) separates several jobs that are easy to blur together:
@@ -81,6 +83,8 @@ The question is: what does the green button on the Northwind desk remote do? The
 
 [Slide 37](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=37) presents the ReAct and chain-of-thought results and an error analysis, including hallucination. The brightness comparison is an extension of this scripted example, not a claim from that slide: the sentence "The Northwind desk remote adjusts brightness" is answered `brightness` by one rule and `insufficient evidence` by a stricter rule that waits until the green button is named. The [illustration page](../examples/react-trace/README.md) records all seven runs, including that pair.
 
+**Lecture companion:** [Reflection and multi-agent coordination](01-reflection-and-multi-agent-coordination.md) covers slides 39-43: Reflexion, which learns across attempts from written reflections; multi-agent debate; and an orchestrator that delegates steps to specialized agents. It adds details from the original papers.
+
 ## Agent memory
 
 The [memory slides (45-49)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=45) start with a practical limit: an agent cannot keep every past event in its context window, and even a very large context may make relevant events hard to find or use. Memory therefore needs both a way to **store** information and a way to **retrieve** it when useful.
@@ -93,13 +97,13 @@ The lecture [groups memory by what it contains (slide 46)](https://web.stanford.
 | [Semantic (slide 48)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=48) | Knowledge distilled from events | Use model reasoning to write knowledge; retrieve it later. |
 | [Procedural (slide 49)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=49) | Reusable skills | Store code-based skills; retrieve using embeddings. |
 
-**Connection to practice:** The runbook-like skills in my [alert investigation system](../field-notes/alert-investigation.md) resemble procedural memory in the sense that they preserve reusable know-how. My system selects the right skill through a known alert-to-skill mapping in code, rather than the embedding retrieval shown in the lecture's example. The memory *content* and the retrieval *method* are separate design choices.
+**Connection to practice:** The runbook-like skills in the [alert investigation system](../field-notes/alert-investigation.md) resemble procedural memory in the sense that they preserve reusable know-how. The system selects the right skill through a known alert-to-skill mapping in code, rather than the embedding retrieval shown in the lecture's example. The memory *content* and the retrieval *method* are separate design choices.
 
 ## Tool use
 
 The lecture uses [Toolformer (slide 51)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=51) to illustrate that tool use involves several decisions: **which** API to call, **when** to call it, **what arguments** to supply, and **how** to incorporate the result. Its examples include a calculator, search, translation, and question answering. [Gorilla (slide 52)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=52) extends the picture to large API collections; the slide shows API-call training and retrieval of API information, alongside comparisons of accuracy and hallucination. Having access to a tool is only the beginning: selecting and using it correctly is part of the agent's task.
 
-**Connection to practice:** In my [alert investigation system](../field-notes/alert-investigation.md), incorrect parameters in a prescribed query could undermine an otherwise sound analysis. When the alert-to-skill mapping or a parameter value is already known, I pass it through in code. The model mainly interprets the returned evidence. This is a design choice from my experience, not a claim that the lecture's tool-use examples prescribe that approach.
+**Connection to practice:** In the [alert investigation system](../field-notes/alert-investigation.md), incorrect parameters in a prescribed query could undermine an otherwise sound analysis. When the alert-to-skill mapping or a parameter value is already known, the system passes it through in code. The model mainly interprets the returned evidence. This is a design choice from practice, not a claim that the lecture's tool-use examples prescribe that approach.
 
 ## Compound systems and control
 
@@ -135,7 +139,7 @@ The safety examples widen the lens further. [Task completion and safety complian
 
 ## Connection to practice
 
-My earlier talk on agent harnesses explored the surrounding controls: context, tools, permissions, traces, and evaluation. The [alert investigation field note](../field-notes/alert-investigation.md) shows how those controls affect a system I built. It includes a current human review process and a planned feedback-to-evaluation loop. This is personal experience, separate from the lecture's claims.
+An earlier talk on agent harnesses explored the surrounding controls: context, tools, permissions, traces, and evaluation. The [alert investigation field note](../field-notes/alert-investigation.md) shows how those controls affect a real system. It includes a current human review process and a planned feedback-to-evaluation loop. This is personal experience, separate from the lecture's claims.
 
 ## Questions to carry forward
 

@@ -21,7 +21,7 @@ The lecture also introduces **recursive language models**, which inspect and del
 
 ## Connection to practice
 
-The author's [alert-investigation field note](../field-notes/alert-investigation.md) describes selecting a known skill in code and carrying known parameter values forward rather than making the model reconstruct them from a growing history. That is one way to reduce dependence on the model remembering every detail; it is an observation from practice, not a claim made by the lecture.
+The [alert-investigation field note](../field-notes/alert-investigation.md) describes selecting a known skill in code and carrying known parameter values forward rather than making the model reconstruct them from a growing history. That is one way to reduce dependence on the model remembering every detail; it is an observation from practice, not a claim made by the lecture.
 
 ## Further reading
 

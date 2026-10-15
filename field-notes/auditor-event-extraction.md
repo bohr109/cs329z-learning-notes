@@ -1,5 +1,7 @@
 # Auditor: reconstructing file-activity records from inconsistent events
 
+**Contributor:** [@chrwu](https://github.com/chrwu)
+
 **Type:** Personal experience and planned improvements
 
 **Course connections:** [Structured output and validation](../concepts/structured-output-and-validation.md); [Workflows versus agents](../concepts/workflows-vs-agents.md); [Lecture 1: Tool use](../lectures/01-introduction-to-agentic-systems.md#tool-use); [Lecture 1: Compound systems and control](../lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control)
