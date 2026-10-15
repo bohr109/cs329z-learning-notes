@@ -21,6 +21,12 @@ Several patterns change that view without requiring the original record to disap
 
 These patterns can be combined ([PDF pages 61-71](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=61)). They serve two goals that must be tested together: keep the next decision focused and preserve continuity. A smaller prompt saves tokens but can silently drop an approval requirement or earlier finding. The broader [context engineering](context-engineering.md) concept covers selection, ordering, and evaluation; this page focuses on the boundary between the *stored record* and the *next prompt*.
 
+## Memory tiers keep different views available
+
+Lecture 7's [MemGPT hierarchy](../lectures/07-agent-memory-architectures.md#pattern-2-tiered-memory-hierarchy-pdf-pages-42-49) separates editable working context, a recent-message queue, searchable recall storage, and archival storage ([PDF pages 43-46](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=43)). A message can leave the active queue while remaining in recall storage. Updating a current fact need not rewrite the original conversation.
+
+MemoryOS similarly retrieves from short-term, medium-term, and persona tiers ([PDF pages 48-49](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=48)). Both illustrate the record-versus-view distinction: external storage extends what can be accessed over time without making each model call see everything. See [memory types and representations](agent-memory-types-and-representations.md) for why these storage arrangements differ from episodic, semantic, and procedural roles.
+
 ## Connection to practice
 
 The [alert-investigation field note](../field-notes/alert-investigation.md) describes programmatically selecting one matching skill and loading its entire Markdown file. Selecting one file narrows the prompt, but the selected file may still be long. Carrying known parameters and checks in code reduces reliance on the model noticing every detail. This is a practical extension, not a claim that the system uses event logging or compaction.
