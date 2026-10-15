@@ -10,7 +10,7 @@
 
 At work I run a fixed chain of four coding agents on internal projects: **PM** turns a requirement into an event-storming document and business-language Gherkin, **SA** scans the real codebase and rewrites the Gherkin in technical terms with a pytest skeleton, **PG** implements, and **QA** writes and runs the tests. A fifth agent handles MLOps quality gates. Each is a Claude Code agent definition plus a set of Markdown skill files it must read before acting.
 
-The chain has run on five to ten internal projects in two-week sprints. Work items are pulled from the internal tracker, pushed through the chain, and written back with hours and token usage. The first version targeted C# and .NET; I rewrote it for Python and FastAPI for a different project, then generalized it so each project supplies its own `PROJECT_PROFILE.md` (stack, paths, test commands, glossary) instead of hard-coding one product line.
+The chain has run on five to ten internal projects in two-week sprints. Work items are pulled from the internal tracker, pushed through the chain, and written back with hours and token usage. The first version targeted C#; I rewrote it for Python and FastAPI for a different project, then generalized it so each project supplies its own `PROJECT_PROFILE.md` (stack, paths, test commands, glossary) instead of hard-coding one product line.
 
 This note is about one design question that kept coming back: **how do I stop an agent from being the judge of its own output?** The rules below were added in three layers. In hindsight they map onto the three checks in [structured output and validation](../concepts/structured-output-and-validation.md): shape, meaning, and authority.
 
@@ -40,7 +40,7 @@ When I generalized the agents into profile-driven skills, the rules shifted from
 
 Company records cannot be shared, so the excerpts below come from my own side projects, run with the same skills in Claude Code. Translated from Chinese; platform names and numeric identifiers removed.
 
-A 36-line record for a small change to a community server (seven questions, one evening) has this shape:
+A 36-line record for a small change to a community server (seven questions, one day) has this shape:
 
 ```text
 ## 1. Scope and inputs
@@ -80,11 +80,7 @@ Two other records show the rules bending. One opens with "this project has no `P
 
 ## Layer 3: authority — who is allowed to say "done"?
 
-The third layer came from running agents in parallel. I remember two or three incidents, and each became a rule:
-
-1. **Two parallel agents overwrote each other's files.** Each had its own test file, but both temporarily mutated and restored the same production file for a negative check, and one agent's `git checkout` erased the other's work.
-2. **`git stash` bounced between agents.** The stash is shared across the whole repository, including worktrees, so one agent's stash and pop pulled in another agent's uncommitted changes.
-3. **Leftover intermediate files nearly shipped.** An agent left scratch files in the working tree, and they were almost included in a deployment.
+The third layer came from running agents in parallel. I hit the same three failure modes that the dispatch skill below documents, one or two times each: two parallel agents overwrote each other's files; `git stash` bounced one agent's uncommitted changes into another's; and leftover scratch files nearly went out in a deployment. The skill's own explanation of the mechanisms is that negative checks mutate and restore the same production file from two agents at once, and that the stash is shared across the repository including worktrees. I did not keep logs of my own cases, so I report the categories as mine and the mechanics as the skill's.
 
 After these, I adopted a teammate's "dispatch round" skill as-is. Its rules fix the authority boundary:
 
