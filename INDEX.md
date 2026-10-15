@@ -14,6 +14,7 @@ Start with a lecture to follow the course, or scan the concepts and field notes 
 - [Lecture 4: Tool Use](lectures/04-tool-use.md) - tool learning, selection, interfaces, MCP, and evaluation.
 - [Lecture 5: Frameworks and Orchestration](lectures/05-frameworks-and-orchestration.md) - DSPy, LangGraph, harnesses, durable execution, telemetry, and evaluation.
 - [Lecture 6: Agent Design Patterns and Scaffolds](lectures/06-agent-design-patterns-and-scaffolds.md) - workflows versus agents, reasoning and acting, context management, and Pi.
+- [Lecture 7: Agent Memory Architectures](lectures/07-agent-memory-architectures.md) - memory motivation, types, architectures, evaluation, and challenges in retention, trust, privacy, and appropriate use.
 
 ## Concepts
 
@@ -29,6 +30,10 @@ Short, reusable explanations. Pick a topic here, then follow its lecture links f
 - [Inference-time scaling](concepts/inference-time-scaling.md) - extra reasoning, repeated attempts, and verification.
 - [Context engineering](concepts/context-engineering.md) - selecting, ordering, and compacting model context.
 - [Stored history and model context](concepts/stored-history-and-model-context.md) - the durable record versus the next prompt.
+- [Agent memory types and representations](concepts/agent-memory-types-and-representations.md) - experiences, facts, procedures, working context, and storage choices.
+- [Memory updates and forgetting](concepts/memory-updates-and-forgetting.md) - adding, revising, deleting, and retaining information as it changes.
+- [Observations and inferred memories](concepts/observations-and-inferred-memories.md) - source experiences versus derived lessons and claims.
+- [Appropriate use of personal memory](concepts/appropriate-use-of-personal-memory.md) - trust, relevance, privacy, and disclosure.
 
 ### Retrieval and evidence
 
@@ -43,6 +48,7 @@ Short, reusable explanations. Pick a topic here, then follow its lecture links f
 - [Workflow composition patterns](concepts/workflow-composition-patterns.md) - combining model calls without unnecessary steps.
 - [When to decide the next action](concepts/when-to-decide-the-next-action.md) - replan after each observation or execute a plan first.
 - [Feedback-grounded revision](concepts/feedback-grounded-revision.md) - using evaluation and external checks to improve another attempt.
+- [Learning and reusing procedures](concepts/learning-and-reusing-procedures.md) - generalizing successful runs into reusable skills and checking applicability.
 - [Structured output and validation](concepts/structured-output-and-validation.md) - format, parameter validity, and human approval.
 - [Learning and selecting tools](concepts/learning-and-selecting-tools.md) - when to call, which tool to use, and how to fill arguments.
 - [Tool interfaces and execution boundaries](concepts/tool-interfaces-and-execution-boundaries.md) - REST, function calling, MCP, skills, and authorization.

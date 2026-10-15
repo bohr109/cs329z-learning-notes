@@ -1,0 +1,31 @@
+# Observations and inferred memories
+
+**Course source:** [Lecture 7: Reflective memory consolidation](../lectures/07-agent-memory-architectures.md#pattern-3-reflective-memory-consolidation-pdf-pages-50-56) | [PDF pages 50-56](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=50)
+
+## The question
+
+How do we distinguish what an agent observed from what it inferred—and keep an inference from becoming an unquestioned fact?
+
+## Experience and interpretation have different roles
+
+Reflexion turns an evaluated attempt into a lesson for a later attempt. Generative Agents adds higher-level reflections and plans to a stream that also contains observations ([PDF pages 51-55](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=51)). Reflection can make experience easier to reuse, but it adds interpretation.
+
+| Kind of memory | What it represents |
+| --- | --- |
+| **Observation or episode** | A record of what occurred or was reported |
+| **Summary** | A condensed account of material |
+| **Reflection or inference** | A lesson, relationship, or broader conclusion derived from material |
+
+These categories can overlap: a summary can contain inferences, and an observation can be mistaken or incomplete. Their distinction helps identify what evidence a claim rests on. The lecture's architecture recap explicitly warns that reflective abstraction can introduce unsupported conclusions ([PDF page 66](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=66)).
+
+## Practical extension: preserve the basis for a conclusion
+
+Three morning-flight bookings are episodes. "The user prefers morning flights" is a derived claim. Price or meeting schedules might explain the choices instead. "The user always prefers morning flights" adds an even stronger claim that those episodes do not establish.
+
+To make such an inference reviewable, retain its supporting episodes, scope, and whether the user confirmed it. Revise it when later evidence contradicts it. These are design suggestions derived from the lecture's tradeoff, not a provenance system implemented by all the architectures it presents. **Provenance** means where information came from and how it was derived.
+
+Keeping source records does not guarantee correctness, but it makes checking a conclusion possible. [Memory updates and forgetting](memory-updates-and-forgetting.md) covers revision; [feedback-grounded revision](feedback-grounded-revision.md) covers the evidence needed for a useful lesson. Reflecting on experience need not change model weights: the resulting text can be supplied through context.
+
+## Check your understanding
+
+An assistant observes repeated morning bookings and infers a permanent preference. What evidence supports the claim, what alternative explanation remains, and what should change if the user later chooses an evening flight?
