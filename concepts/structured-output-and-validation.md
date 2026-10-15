@@ -18,6 +18,9 @@ Before acting on an output, separate these questions:
 
 The [tool-calling examples (PDF page 159)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=159) motivate the first two checks. The third is a system-design choice for the action's risk, not something a JSON schema can decide by itself.
 
+![structured-output-and-validation](../resources/concepts-visualization/structured-output-and-validation.gif)
+
+
 ## Connection to practice
 
 In the [alert-investigation system](../field-notes/alert-investigation.md), the investigation node returns workflow-specific structured output. A programmatic verifier checks proposed values, then the workflow presents the plan to a person and waits for approval before a programmatic execution node changes the system. This is personal experience, separate from the lecture's examples.
