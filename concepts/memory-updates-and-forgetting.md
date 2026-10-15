@@ -29,6 +29,10 @@ Future relevance is unknown when a memory is created. Keeping everything increas
 
 Deleting a profile item does not establish deletion from logs or backups. A retention policy needs to identify the stores it covers. Those are implementation considerations, not guarantees supplied by the operation names. See [appropriate use of personal memory](appropriate-use-of-personal-memory.md) for why retention and permission to disclose are separate decisions.
 
+## Connection to practice
+
+The [personal agent OS field note](../field-notes/personal-agent-os-memory.md) applied ADD, UPDATE, DELETE, and NOOP by asking one model call to rewrite a whole memory file under a hard line cap. It produced a correct NOOP on duplicate entries, but it forgets by volume rather than relevance and has no per-item history. That is one contributor's implementation, not a pattern from the lecture.
+
 ## Check your understanding
 
 A new statement appears to conflict with a stored preference. What would you check before replacing it? Which records would you inspect to establish that a deletion request was fulfilled?
