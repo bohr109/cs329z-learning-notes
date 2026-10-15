@@ -17,14 +17,15 @@ A growing learning notebook for [Stanford CS 329Z: Engineering AI Agents](https:
 | **Connect ideas to implementation** | The [field notes](INDEX.md#field-notes): personal experience, implementation studies, and open questions. |
 | **Work through a lesson interactively** | [Learn with an AI assistant](LEARN_WITH_AGENT.md): a guided session grounded in the notes and slides. |
 
-## Explore a question
+## Bring your question to an agent
 
-- **Who chooses the next step: code or the model?** [Workflows versus agents](concepts/workflows-vs-agents.md)
-- **How does an agent find evidence for an answer?** [Lecture 3: RAG + Agents](lectures/03-rag-and-agents.md)
-- **Does a valid tool call mean an action is safe?** [Structured output and validation](concepts/structured-output-and-validation.md)
-- **What should an agent remember between conversations?** [Lecture 7: Agent Memory Architectures](lectures/07-agent-memory-architectures.md)
+Start with what you want to understand: a lecture topic, an unfamiliar term, or a design decision in your own project. Open this repository in a coding agent, or provide the relevant notes to an assistant that can read them. The [study-session guide](LEARN_WITH_AGENT.md) explains how to work through ideas with examples, follow-up questions, and source citations.
 
-For a concrete first example, read the [scripted ReAct trace](lectures/01-introduction-to-agentic-systems.md#scripted-illustration-no-llm-call). It shows how a search result can change the next action. The [runnable version](examples/react-trace/README.md) uses fixed Python rules and makes no language-model calls.
+You can start with:
+
+> Help me explore [my question] using this repository. Read AGENTS.md, README.md, and INDEX.md first, then only the pages relevant to my question. Verify which sources you can access, ask what I already know, and explain one idea at a time. Help me apply it to my situation, cite the notes and slides, and distinguish course material from practical experience.
+
+Follow the questions that arise, try the learning checks, and use the [glossary](GLOSSARY.md) when a term is unfamiliar. The notes provide shared context for the conversation; the agent can help connect them to what you are trying to learn.
 
 ## Inside the notebook
 
@@ -36,14 +37,20 @@ For a concrete first example, read the [scripted ReAct trace](lectures/01-introd
 
 The Markdown files are the source of truth. Material beyond the slides is labeled as a **Practical extension**; source links let you trace an explanation back to its basis.
 
-## Study one section at a time
+For a concrete exercise, read the [scripted ReAct trace](lectures/01-introduction-to-agentic-systems.md#scripted-illustration-no-llm-call), which shows how a search result can change the next action. Its [runnable version](examples/react-trace/README.md) uses fixed Python rules and makes no language-model calls.
 
-Read a lecture part, try its learning check, and revisit the linked slides where something is unclear. Use the [glossary](GLOSSARY.md) for unfamiliar terms and the [index](INDEX.md) to follow related ideas.
+## Contribute your experience
 
-If you are studying with an assistant, start with the [study-session guide](LEARN_WITH_AGENT.md). Ask it to verify which sources it can read, explain one idea at a time, and help you apply it to a new example.
+**Field notes are especially welcome.** Real-world experience helps readers see how course ideas hold up against actual constraints. Share a system you built or studied, a design tradeoff, a failure you investigated, or an open question grounded in practice.
 
-## Contribute a correction or insight
+A useful field note explains:
 
-Found an unclear explanation, a broken link, or a useful connection? Open an issue or propose a focused pull request with the relevant source. Keep lecture summaries, practical extensions, and personal experience distinct, and link new Markdown pages from [INDEX.md](INDEX.md).
+- **The situation:** What were you trying to do, and what constraints mattered?
+- **The evidence:** What did you try and observe? Include relevant examples, traces, code, or sources where available.
+- **The connection:** Which lecture or concept helps explain the experience, and what remains uncertain?
+
+Partial results, failed approaches, and lessons from changing your design are welcome. Start an issue to discuss an experience, or propose a focused pull request using the [field-note guide](field-notes/README.md). Name the contributor for firsthand accounts and distinguish observations from interpretations and future plans.
+
+Corrections, clearer explanations, and broken-link fixes are welcome too. Keep lecture summaries, practical extensions, and personal experience distinct, and link new Markdown pages from [INDEX.md](INDEX.md).
 
 See the folder guides for [lecture notes](lectures/README.md), [concepts](concepts/README.md), and [field notes](field-notes/README.md).
