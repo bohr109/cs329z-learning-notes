@@ -80,16 +80,25 @@ In daydreamdex, `cxo-context/cto-latest.md` and `cpo-latest.md` still contain th
 
 ### What did get read: per-project handoff files
 
-While the central memory went unread, each active project grew a file whose first line tells the next session what to read:
+While the central memory went unread, each active project grew a file whose first line tells the next session what to read. I had written no rule for these files; the regularities below come from a scripted pass over five projects' handoff files and their git history, run on 2026-10-15.
 
 | Project | File | Pattern |
 | --- | --- | --- |
-| castflow-app (a social-content SaaS) | `HANDOFF.md`, 27 KB, updated the day of this count | One living file, rewritten each session; sections: product in one sentence, engineering state, in progress, next steps; items marked "waiting on me", "known", with test counts and revision numbers |
-| channel-learn (a teaching platform) | `HANDOFF.md` plus `HANDOFF-archived-before-2026-10-12.md` | Living file with the older half split into an archive when it grew too long |
-| photosearch (a freelance photo-search tool) | `HANDOFF_2026-08-09.md` … `HANDOFF_2026-09-14.md` | Dated snapshot per handoff, six files over five weeks, 2 to 17 KB each |
-| podmind (a podcast product) | `SESSION-RESUME.md` | One file, last touched 2026-04-15 |
+| castflow-app (a social-content SaaS) | `HANDOFF.md`, 64 lines, 28 KB | One living file; the first line says "read this, then `task.md`, then the implementation plan"; 21 edits in three days, +69/-5 lines, so it grows mainly by widening lines (the longest is about 3,500 characters) |
+| channel-learn (a teaching platform) | `HANDOFF.md`, 191 lines, 44 KB, plus an archive file | Living file; the header is rewritten each session and the whole file was rewritten three times (-86, -70, -61 lines) before being split on 2026-10-12 at 123 lines / 23 KB, when old progress snapshots began to confuse new sessions |
+| photosearch (a freelance photo-search tool) | `HANDOFF_2026-08-09.md` through `HANDOFF_2026-09-14.md`, six files, 31 to 311 lines | One dated snapshot per phase; each opens with "the previous one is X; this one covers period Y," is written large at open (202 lines) and then only appended to (+110/-9); one includes steps for taking over on another machine |
+| podmind (a podcast product) | `SESSION-RESUME.md`, 128 lines | Calls itself "the first file to read," states its last-update date, names the next session's first action, and asks to be updated at session end |
+| blog | `HANDOFF-2026-10-02.md`, 28 lines | No read instruction; opens with a table of site and services |
 
-These files are read because the session's first instruction names them ("new session: read this file, then `task.md`, then the implementation plan"), not because a standing rule says to. One of the questioning records from the same period cites `HANDOFF.md` as the source of an item it marks "existing to-do, not re-asked," so the handoff file also served as the record that kept a decision from being re-opened.
+**What every file contains:** a one-line status, the read order, what was completed and what is in progress, next steps in priority order, and items waiting on me, each with the project's deploy revision or commit hash (74 references in castflow-app, 43 in channel-learn) and, in the two larger projects, test counts. Pitfalls appear as "symptom, root cause, do not repeat" entries in photosearch and channel-learn; castflow-app folds them into a "working discipline" list instead. Secret locations are recorded, but not values.
+
+**What none of them contain:** itemized progress and per-file changes. In castflow-app, 291 commits since 2026-10-01 (47 fixes, 34 test changes) produced 21 handoff edits, about one per deploy, and the file names nine source paths in total; `task.md` has 979 lines with 581 checked items, none copied over. Specifications and design rationale (556 lines across the implementation plans, plus the questioning records) are linked, not restated. Failed attempts appear only when they became a pitfall.
+
+**Where the pattern broke:** two photosearch snapshots recorded a demo account's credentials in the file, marked "rotate after the demo." The handoff file was the most-read artifact in the project, which makes it the worst place for a secret.
+
+These files are read because a person opens each session by naming them, not because a standing rule says to. A questioning record from the same period cites `HANDOFF.md` as the source of an item it marks "existing to-do, not re-asked," so the file also served as the record that kept a decision from being re-opened.
+
+On the day of the count I wrote the first explicit handoff rule, derived from the analysis above: the reader is a decision-maker who should learn the status, the pending decisions, and the risks in the top half within a minute; the file lists at most three files to read first; each pending decision carries a suggested answer and the default if no answer comes; itemized progress, design rationale, per-file changes, and secret values stay out; a living file is split at 150 lines or 25 KB, and a new dated snapshot is opened at a phase, client, or machine change; credentials appear only as a table of item, purpose, storage location, owner, and rotation date. The thresholds are set from the channel-learn split and are untested.
 
 ## Reading this against Lecture 7
 
@@ -105,12 +114,15 @@ These files are read because the session's first instruction names them ("new se
 
 **Forgetting by cap, not by relevance.** [Part 5](../lectures/07-agent-memory-architectures.md#choosing-what-to-remember-and-what-to-forget) says future relevance is unknown at write time. A hard line limit forgets by volume. The one place I used evidence to decide what to drop was outside the memory system: in March I ran a usage audit over 30 days of git history before removing two-thirds of the synced rule files.
 
+**Stored memory as an exposure.** [Part 5](../lectures/07-agent-memory-architectures.md#privacy-and-user-control-knowing-is-different-from-disclosing) separates knowing something from being permitted to disclose it. The credential entries in two handoff snapshots are the plain version of that problem: the file that every session reads first is also the file most likely to be pasted, committed, or sent, and a secret written there is disclosed to every later reader by default.
+
 **Diagnosing the failure.** Lecture 7's [diagnostic sequence](../lectures/07-agent-memory-architectures.md#practical-extension-diagnose-where-a-memory-failure-occurred) separates retention, retrieval, interpretation, and outcome. By that sequence, retention worked (the files exist and were maintained), retrieval did not happen (0 reads in the target project), and interpretation and outcome were never reached. Without the transcript count, the natural diagnosis would have been that the memory content was not useful. The content was never tested.
 
 ## What I would change
 
 - Make the read event-driven at the same point the design already names: a `SessionStart` or plan-mode hook that injects the condensed file, instead of an instruction asking the model to go and read it.
-- Give progress its own store with a fixed schema, since every project converged on one anyway (state, in-progress, next, waiting-on-me), and keep it per project rather than central.
+- Give progress its own store with a fixed schema, per project rather than central. Every project converged on one anyway; the rule I wrote on 2026-10-15 is that schema, and the next thing to test is whether a session that follows it needs fewer re-asked questions.
+- Keep credentials out of the most-read file. Two handoff snapshots held a demo account's password; the new rule allows only a table of item, location, owner, and rotation date.
 - Alert when a scheduled chain stops producing output. Four jobs were loaded for six months with nothing to show. Separately, the RSS-to-chat notification job (`discord-lite`) fell back to a degraded mode for about two months before I noticed; I attribute that to an API interruption or contention between scheduled jobs, and nothing told me because the fallback path had no alert. The questioning record for the next change to that job made "a fallback must raise an alert" a requirement.
 - Apply the dedup rule to the archive as well as the view, or stop appending to the archive from the merge step.
 
@@ -124,8 +136,4 @@ These are proposals from one system, not results.
 
 ## Evidence boundary
 
-The design claims are quotable from the public repositories. The usage counts come from a one-time scan of local session transcripts with `grep`; the "file tool" count matches any `Read`, `Write`, or `Edit` call carrying the path, so it is an upper bound on reads. Journal dates and memory-file sizes are from the local checkout, which is ahead of the public repository. The handoff files are in private repositories; I have described their structure and sizes but not their contents. The cause I give for the notification job's silent degradation is my attribution after the fact, not a root-cause analysis. I have not run a controlled comparison of sessions with and without the condensed memory in context.
-
-<!-- Draft note for the author (remove before opening the PR):
-HANDOFF rules: what goes in, what stays out, and why photosearch used dated snapshots while castflow-app used one living file. Pending the local analysis; goes into "What did get read".
--->
+The design claims are quotable from the public repositories. The usage counts come from a one-time scan of local session transcripts with `grep`; the "file tool" count matches any `Read`, `Write`, or `Edit` call carrying the path, so it is an upper bound on reads. Journal dates and memory-file sizes are from the local checkout, which is ahead of the public repository. The handoff files are in private repositories; the structure, sizes, edit counts, and line deltas come from a scripted pass over the files and their git history, and I have not quoted their contents beyond section names. The cause I give for the notification job's silent degradation is my attribution after the fact, not a root-cause analysis. I have not run a controlled comparison of sessions with and without the condensed memory in context.
