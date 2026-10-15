@@ -69,6 +69,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [Gemini LangGraph research agent](field-notes/gemini-langgraph-research-agent.md) - evidence judgments, routing, and stopping in a research loop.
 - [Auditor event extraction](field-notes/auditor-event-extraction.md) - finding fields in inconsistent upstream events and evaluating the result.
 - [OpenWrt directory selection](field-notes/openwrt-directory-selection.md) - instructing a coding assistant what to read or skip in an SDK.
+- [Gates that keep coding agents from grading their own work](field-notes/agent-pipeline-verification-gates.md) - write whitelists, red and mutation gates, three-state reports, and a re-verifying orchestrator in a PM/SA/PG/QA pipeline.
 
 ## Study and reference
 

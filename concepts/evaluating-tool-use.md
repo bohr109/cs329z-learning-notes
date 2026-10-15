@@ -25,6 +25,8 @@ The following is a **practical extension** about runtime evidence. A useful runt
 
 In the [alert-investigation field note](../field-notes/alert-investigation.md), people currently review reasoning and tool calls when an analysis seems wrong. Turning valid feedback into evaluation cases that check evidence, parameters, and final analysis is planned, not yet implemented.
 
+The [verification-gates field note](../field-notes/agent-pipeline-verification-gates.md) describes a coding pipeline where an orchestrator re-runs the build, tests, and a mutation check itself rather than accepting a subagent's reported numbers, and where a test may be reported as passing only after its mocked dependencies and collected-test count are confirmed. This is contributor experience, not a course example.
+
 ## Check your understanding
 
 An agent calls a real tool with valid JSON and returns a correct-looking summary, but uses the wrong account ID. Which evaluation levels could catch the mistake? Why might a final-answer-only check miss it?
