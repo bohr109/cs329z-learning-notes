@@ -283,6 +283,30 @@ Here, **working context** names a particular editable region of MemGPT's prompt.
 
 The hierarchy makes a useful distinction: information can leave the message queue without being lost from the conversation record. Recall storage makes older exchanges searchable. Archival storage is a separate place for information the agent can retain and retrieve beyond the active prompt. Searching either store brings selected results into context; it does not make the whole store visible to the model at once.
 
+**Why separate working context, the message queue, and external storage?** They have different jobs. The queue carries the recent exchange; working context keeps selected facts visible even after their original messages leave the queue. Recall storage preserves the conversation record, while archival storage holds information accessed on demand. Putting everything in the prompt would consume the finite context budget; keeping everything outside it would require retrieval even for frequently needed facts.
+
+**Are both external stores vector databases?** The lecture annotates archival storage as a vector database and recall storage as string/date lookup ([PDF page 44](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=44)). Recall searches answer "what did we say?" over message history. Archival searches locate retained text or documents by relevance. The editable working context is prompt text, not a third external vector database. These are logical roles and access methods; the diagram does not require a particular database vendor or deployment layout.
+
+**What do the function executor and queue manager do?** The model requests a memory operation through a function call. The **function executor** runs the requested operation; the **queue manager** maintains the message queue and recall record and assembles material for the next model call. A generated tool request is not itself a completed read or write.
+
+**How should we follow the arrows?** The diagram contains a response loop and optional memory operations, not one pass through every store:
+
+| Stage | Path through the diagram | Meaning |
+| --- | --- | --- |
+| **1. Receive input** | Incoming message → queue manager → FIFO queue | Add the new exchange to the active history and maintain its recall record. |
+| **2. Run the model** | System instructions + working context + queue → model output buffer | The model generates output from the assembled prompt. The output buffer is generated text, not long-term storage. |
+| **3. Dispatch a memory request** | Output → function executor | If the output requests a memory function, the runtime executes that operation. A direct response does not require visiting both stores. |
+| **4a. Edit active information** | Function executor → working context | Append or replace a selected fact so it is present on a later call. |
+| **4b. Access archival information** | Function executor ↔ archival storage | Search retained material or write information outside the active prompt. |
+| **4c. Recover history** | Recall storage → runtime → queue | Retrieve relevant old messages and make the returned material available in context. Recall writes belong to the queue manager. |
+| **5. Continue with results** | Function result → queue manager → FIFO queue → next model call | The model can reason over the returned text or error, request another operation, or respond. |
+
+Stages 4a–4c are alternatives or repeated operations as needed, not mandatory steps in that order. Retrieval cannot inform a model decision until its result is included in a subsequent call.
+
+**Practical extension: runtime details from the paper.** [MemGPT, Sections 2.1–2.4, PDF pages 2-4](https://arxiv.org/pdf/2310.08560#page=2), explains that the queue manager records incoming messages and outputs in recall storage. Under context pressure it warns the model, evicts older queue entries, and maintains a recursive summary; evicted messages remain retrievable. Function results and errors return through context. A requested heartbeat can trigger another model call after a function completes, enabling multi-step retrieval without waiting for another user message. These are runtime details beyond the slide's component labels; example warning thresholds in the paper are not universal requirements.
+
+**Practical extension: walk through an old booking.** If a user asks which hotel they discussed last month, the model can request recall search, receive matching messages, and use those results on the next call. If the user supplies a lasting preference, the model may instead edit working context. Moving the preference into working context preserves a current note; it does not authorize rewriting the old conversation or automatically verify the preference's scope.
+
 ### Writing, replacing, and searching are different operations
 
 The [examples on PDF page 45](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=45) show the model appending facts to working context after a memory-pressure alert, then replacing an outdated relationship fact when the user supplies an update. A **memory-pressure alert** signals that available context space is becoming limited. The point is to preserve selected information explicitly instead of depending on its original message staying in the recent queue.
@@ -422,6 +446,28 @@ The [architecture on PDF page 62](https://web.stanford.edu/class/cs329z/slides/l
 | **Memory retrieval** | Use a query representation to find relevant notes for the task agent |
 
 A **link** records a connection between notes. An **embedding** supplies a numerical representation for similarity retrieval; it does not itself establish that two memories have the same meaning. The diagram separates finding candidate neighbors from the model's work to link or evolve memories. An insertion can therefore affect how older notes are organized, not only add a new standalone item.
+
+**Why separate construction, linking, and evolution?** Construction asks, **"What note should represent this interaction?"** Linking asks, **"Which existing notes are meaningfully connected to it?"** Evolution asks, **"Does the new information change how an older note should be described?"** A useful connection does not necessarily require rewriting an old note, and changing a description is not the same as merely attaching a link. Keeping these decisions distinct makes the role of each operation clear.
+
+**What is stored—is this a vector database or a graph?** The diagram shows structured notes with content, timestamps, contextual descriptions, keywords, tags, and embeddings, plus links connecting related notes. Embeddings support similarity search; links express relationships chosen after examining candidate notes. It is therefore useful to think of **searchable notes plus a link network**, rather than assume that everything is either a plain vector or a standalone graph-database record. The slide does not specify a database product.
+
+**What do the "boxes" mean?** They visualize related groups of notes, not mandatory physical folders, separate databases, or one exclusive category per memory. **Practical extension from the paper:** [A-Mem, Figure 2 and Sections 3.1–3.4, PDF pages 3-5](https://arxiv.org/pdf/2502.12110#page=3), defines notes with original content, generated attributes, embeddings, and links. Embeddings select neighboring candidates; an LLM decides links. After linking, the system considers updates to retrieved notes' contextual descriptions, keywords, and tags. The figure caption allows a note to participate in multiple boxes and describes accessing linked neighbors during retrieval. These details explain the drawing; they do not require a particular storage backend.
+
+**In what order do the arrows run?** Separate the **write/maintenance path** on the left and center from the **query path** on the right:
+
+| Path and step | Arrow or operation | What it does |
+| --- | --- | --- |
+| **Write 1: construct** | Interaction → note-construction LLM → note | Represent a new interaction with content and descriptive attributes. |
+| **Write 2: find neighbors** | New note → retrieval from existing memory → top-`k` candidates | Find older notes to examine in relation to the new one. Here, `k` is the number of retrieved candidates. |
+| **Write 3: link** | Candidate notes → link-generation reasoning → stored links | Decide which connections to retain; similarity alone is not a confirmed relationship. |
+| **Write 4: evolve** | New information and related notes → evolution LLM → revised notes | Consider how existing descriptions and organization should change. |
+| **Read 1: encode a query** | Query → text model → query embedding | Represent the current information need for search. This is an embedding encoder, not necessarily the task agent's generative model. |
+| **Read 2: retrieve** | Query embedding → stored memory → relevant notes | Select stored material relevant to the current query. |
+| **Read 3: use results** | Retrieved memory → task agent | Supply the selected context so the agent can answer or act. |
+
+The query path uses the memory state available then; it is not a mandatory last step of every insertion. Likewise, the new-note neighbor search supports maintenance, whereas the query search supports the current task. The two retrievals may use embeddings while answering different questions.
+
+**Practical extension: why linking and evolution differ.** A first note records a request to build a cache; a later note records a request to add an LRU eviction policy to that cache. Linking can connect the two episodes as work on the same system. Evolution can refine an older note's description to make the continuing project easier to find. This interpretation follows the conversations pictured in the slide; it is not proof that a specific generated link or revision is correct. Neither a link nor a revised description establishes that the requested code change was completed.
 
 ### Mem0: extract candidates, then resolve updates
 
