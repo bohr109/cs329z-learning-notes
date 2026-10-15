@@ -86,13 +86,15 @@ The signals actually collected are roughly:
 
   P.S. A known observability limitation: trace context cannot be propagated end-to-end into the engine side (an SDK limitation), so we use `session_id` as a manual correlation key; the engine has its own internal tracing, and correlation across the boundary relies on the developer doing it by hand.
 
-## Part 2: Revisiting it through the four-level framework — what we did, and what it guaranteed
+## Part 2: Revisiting it through the four-level framework — what we did, and what each level actually signals
 
-The course's [evaluating tool use](../concepts/evaluating-tool-use.md) splits tool-use evaluation into four levels. Mapping the work above onto them makes it clear what each level guaranteed and what it could not.
+The course's [evaluating tool use](../concepts/evaluating-tool-use.md) splits tool-use evaluation into four levels. Mapping the work above onto them makes it clear what passing at each level actually tells you, and what it does not.
 
-| Level (course) | What I used for it | What this guaranteed | What it could not guarantee |
+One thing to keep in mind throughout: most of these metrics produce a *score*, and a case passes when the aggregated score clears a threshold (0.5). So they are aggregate signals, not per-item guarantees — a single wrong tool choice or parameter value can be outweighed by correct ones and still pass. Only the deterministic graders (completion marker, output schema) are true per-item checks.
+
+| Level (course) | What I used for it | What passing tells you (a signal, not a guarantee) | What it still cannot tell you |
 | --- | --- | --- | --- |
-| **Call** | `ToolCorrectnessMetric` + self-written completion-marker / handle-resolution / format graders | the right tool was chosen; in eval, parameters are compared against the expected (golden) call — some wrong values lower the score but can still pass at the 0.5 threshold | a correct tool call ≠ a correct downstream effect; production has no golden, so wrong values have no runtime gate |
+| **Call** | `ToolCorrectnessMetric` + self-written completion-marker / handle-resolution / format graders | tool choices and parameters are compared with the golden calls; some mismatches lower the score but can still pass at the 0.5 threshold | a correct tool call ≠ a correct downstream effect; production has no golden, so wrong values have no runtime gate |
 | **Trace** | automatic span wrapping + the failure-diagnosis agent (diff pass/fail, query logs) | the adapter call sequence is visible; failures get a structured root cause | call order is not gated (pushed down to AppInt, deliberately); end-to-end trace is not stitched |
 | **Outcome** | answer layer: `GEval` relevance + `HallucinationMetric` grounding | the answer the user sees is relevant and does not contradict the tool responses passed as context; degenerate turns are counted | no comparison of the final system / DB state vs. the goal (planned) |
 | **Repeatability** | repeat N times, average pass rate ≥ threshold (against deployed environments) | a flaky agent cannot pass on one lucky run; there is a minimum consistency before promotion to prod (verified against deployed dev) | pass rate alone cannot point to which step failed (partly mitigated by the diagnosis agent); whether the threshold reflects real risk is still a moving target (currently tuned by the team's operational feel) |
@@ -108,7 +110,7 @@ In other words, on the runtime side I have shape checks (schema, parameter types
 
 ## What I deliberately do not test
 
-Multi-turn memory (each test is an isolated single-turn session), tool-call order (`strict_mode=False`; and order dependence is pushed down to AppInt), latency / tokens (collected for visibility, not used as pass/fail — a slow-but-correct run should not be failed), and chain-of-thought (only the output and the tool calls are judged). Stating the non-goals clearly matters as much as the metrics themselves.
+Multi-turn memory (each test is an isolated single-turn session), tool-call order (`should_consider_ordering=False`; and order dependence is pushed down to AppInt), latency / tokens (collected for visibility, not used as pass/fail — a slow-but-correct run should not be failed), and chain-of-thought (only the output and the tool calls are judged). Stating the non-goals clearly matters as much as the metrics themselves.
 
 ## Questions to explore
 
