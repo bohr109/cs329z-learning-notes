@@ -45,9 +45,9 @@ Each CXO subagent is dispatched with a prompt that tells it to read its persona,
 
 ### The consolidation pipeline ran for two months
 
-Journals exist from 2026-02-05 to 2026-04-06; the last commits touching the pipeline are "daily-all pipeline verified end to end" (2026-03-29) and "integrate as an Obsidian vault" (2026-04-07). `memory/learnings.md` is 41 lines and `memory/reflections.md` 32 lines, both last modified 2026-04-01. The "cumulative learning" section in `~/CLAUDE.md` is absent (zero lines). Four `launchd` jobs under `com.dex.agent-os.*` (the daily chain, a morning wake, and two notification pushes) are still loaded, with no journal produced since April.
+Journals exist from 2026-02-05 to 2026-04-06; the last commits touching the pipeline are "daily-all pipeline verified end to end" (2026-03-29) and "integrate as an Obsidian vault" (2026-04-07). `memory/learnings.md` is 41 lines and `memory/reflections.md` 32 lines, both last modified 2026-04-01. The "cumulative learning" section in `~/CLAUDE.md` is absent (zero lines). Four `launchd` jobs under `com.dex.agent-os.*` (the daily chain, a morning keep-awake, and two notification pushes) are still loaded, with no journal produced since April.
 
-I stopped feeding the chain because its output was not worth the daily effort of producing the L1 log, and I had found more direct ways to get what I wanted from it. The per-project files described below are what replaced it in practice. The scheduled jobs were never unloaded; they simply had nothing to process.
+I stopped feeding the chain because it was not efficient for what I got back, and I had found more direct ways to get the same value. The per-project files described below are what replaced it in practice. The scheduled jobs were never unloaded; my reading is that they kept firing against an empty input, since the journal step requires an L1 log, but I have not checked their logs.
 
 ### The condensed memory was almost never read
 
@@ -60,7 +60,7 @@ I grepped Claude Code's session transcripts (`~/.claude/projects/**/*.jsonl`) fo
 | Sessions in which a file tool (`Read`, `Write`, or `Edit`) was called with that path | 4 (0.4%) |
 | Of those four, sessions in the dex-agent-os project itself | 0 |
 
-The 328 mentions are the P1/P2 instruction text that `CLAUDE.md` injected into every session while the section existed. The instruction was present; the read it asked for did not happen in the project it was written for. The four sessions that did touch the file were in other projects, and the grep does not distinguish a read from the extraction script's own writes, so four is an upper bound on reads.
+The 328 mentions are most likely the P1/P2 instruction text that `CLAUDE.md` injected into every session while the section existed; I did not classify them individually. The instruction was present; the read it asked for did not happen in the project it was written for. The four sessions that did touch the file were in other projects, and the grep does not distinguish a read from the extraction script's own writes, so four is an upper bound on reads.
 
 ### The archive duplicated what the merge correctly skipped
 
@@ -72,11 +72,11 @@ Three lines in `learnings.md`, written by the pipeline about the pipeline, are w
 
 - "A spec tool's managed block in `CLAUDE.md` eats the original content: when the file has no other anchor, an update overwrites the whole file." A tool's write destroyed the always-loaded memory file.
 - "Claude Code loads `/command` files at session start; after editing one, a new session is required." A procedure update did not take effect in the running session.
-- "Running six subagents in parallel exhausts the quota instantly." This became a parallelism cap in later dispatch rules.
+- "Running six subagents in parallel exhausts the quota instantly." The dispatch rules I use now cap parallelism for the same reason.
 
 ### The role memory was never written
 
-In daydreamdex, `cxo-context/cto-latest.md` and `cpo-latest.md` still contain the initialization placeholder from 2026-03-25 ("no decisions recorded yet"). Decisions went instead into `state/decisions.md` (a four-row table dated 2026-03-27) and, for product work, into per-project decision records. The hook that reminds the orchestrator to update the context file exists; the file was not updated.
+In daydreamdex, `cxo-context/cto-latest.md` and `cpo-latest.md` still contain the initialization placeholder from 2026-03-25 ("no decisions recorded yet"). Decisions went instead into `state/decisions.md` (a four-row table dated 2026-03-27) and, for product work, into per-project decision records. The hook that reminds the orchestrator to update the context file is documented in the guide; the file was not updated.
 
 ### What did get read: per-project handoff files
 
@@ -112,11 +112,13 @@ On the day of the count I wrote the first explicit handoff rule, derived from th
 
 **Maintenance by whole-file rewrite.** [Pattern 4](../lectures/07-agent-memory-architectures.md#pattern-4-memory-maintenance-pdf-pages-57-66) describes ADD, UPDATE, DELETE, and NOOP as operations on individual memories. My merge asks one LLM call to apply all four to the whole file at once under a line cap. That is simple and it produced a correct NOOP, but it also means a single bad merge can rewrite every line, and there is no per-item history. The managed-block incident is the same risk from a different tool.
 
-**Forgetting by cap, not by relevance.** [Part 5](../lectures/07-agent-memory-architectures.md#choosing-what-to-remember-and-what-to-forget) says future relevance is unknown at write time. A hard line limit forgets by volume. The one place I used evidence to decide what to drop was outside the memory system: in March I ran a usage audit over 30 days of git history before removing two-thirds of the synced rule files.
+**Forgetting by cap, not by relevance.** [Part 5](../lectures/07-agent-memory-architectures.md#choosing-what-to-remember-and-what-to-forget) says future relevance is unknown at write time. A hard line limit forgets by volume. The one place the design called for evidence before dropping anything was outside the memory system: a March decision record says to audit 30 days of git history before trimming features, and the same day's commit removed two of the three synced rule trees after an estimate that two-thirds of the 215 synced files were unused.
 
 **Stored memory as an exposure.** [Part 5](../lectures/07-agent-memory-architectures.md#privacy-and-user-control-knowing-is-different-from-disclosing) separates knowing something from being permitted to disclose it. The credential entries in two handoff snapshots are the plain version of that problem: the file that every session reads first is also the file most likely to be pasted, committed, or sent, and a secret written there is disclosed to every later reader by default.
 
 **Diagnosing the failure.** Lecture 7's [diagnostic sequence](../lectures/07-agent-memory-architectures.md#practical-extension-diagnose-where-a-memory-failure-occurred) separates retention, retrieval, interpretation, and outcome. By that sequence, retention worked (the files exist and were maintained), retrieval did not happen (0 reads in the target project), and interpretation and outcome were never reached. Without the transcript count, the natural diagnosis would have been that the memory content was not useful. The content was never tested.
+
+Where a paragraph above applies a lecture idea to this system, that application is my reading, not a claim the lecture makes.
 
 ## What I would change
 
