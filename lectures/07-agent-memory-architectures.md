@@ -431,6 +431,31 @@ The [Mem0 architecture on PDF page 63](https://web.stanford.edu/class/cs329z/sli
 
 *The Mem0 extraction-and-update diagram used on [PDF page 63](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=63), extracted from the supplied lecture PDF. The slide credits [Chhikara et al., Mem0](https://arxiv.org/pdf/2504.19413).*
 
+**Why separate extraction from update?** They answer different questions. Extraction asks, **"What potentially useful information did this exchange contain?"** Updating asks, **"Given what is already stored, what should change?"** The "New extracted memories" box therefore contains candidates, not facts already committed to the database. A new sentence might add information, repeat an existing fact, or contradict it. Writing every extraction directly to storage would bypass that comparison.
+
+**Practical extension: an example of the two decisions.** Suppose memory already says that a user lives in Boston, and the user now says, "I moved to Seattle last month." Extraction identifies the newly reported location. The update phase compares it with the Boston memory before deciding how to represent the change. If Seattle is already recorded, there may be nothing to change. The same extracted candidate can therefore lead to different operations depending on the current store. The update mechanism still depends on correct extraction and retrieval; it does not guarantee that every conflict will be found.
+
+**What is the database—is it a vector database?** For the base Mem0 architecture, yes: the paper specifies dense-vector similarity search during updating. The cylinder also represents the repository supplying summary/history context, rather than a complete schema or a requirement that all information occupy one vector collection. A useful distinction is between **memory text**, which the LLM can read, and an **embedding**, its numerical search representation. Similarity retrieves candidate records for comparison; it does not itself decide whether to overwrite them.
+
+**Practical extension: picture a memory record.** A record could contain an ID, text such as "the user lives in Boston," an embedding of that text, and metadata such as its user and timestamp. This is an illustrative layout, not a schema specified by the diagram. The embedding helps find the old location fact even though the new sentence says "moved to Seattle" rather than repeating its exact words; the updater reads the retrieved text to assess the relationship.
+
+**Practical extension: details from the source paper.** [Section 2.1, PDF pages 3-5](https://arxiv.org/pdf/2504.19413#page=3), says a new message pair triggers extraction using a stored summary and recent history. A separate asynchronous process periodically refreshes the summary. For each extracted fact, the updater retrieves the top `s` similar memories using embeddings; an LLM selects operations through function calling, and the system executes them. The reported experiment uses `m = 10` previous messages and `s = 10` similar memories. These are experiment settings, not universal requirements or values specified by the lecture diagram. The graph variant on the next slide is a distinct representation.
+
+**In what order do the arrows run?** Read the main path in the slide as these dependencies:
+
+| Step | Arrow or connection in the diagram | What happens |
+| --- | --- | --- |
+| **1. Receive an exchange** | Messages → extraction phase | New messages provide the material from which to extract candidates. |
+| **2. Supply context** | Database → extraction's summary and recent messages | Existing conversation context helps interpret that exchange. These reads precede extraction's use of the context; the diagram does not require them to run serially. |
+| **3. Extract candidates** | Extraction LLM → "New extracted memories" | The model proposes salient information from the exchange. It has not yet selected storage operations. |
+| **4. Find related stored facts** | Database → "Top `s` similar memories" | For each candidate, similarity retrieval supplies existing memories to compare. The candidate is needed to determine which memories are similar. |
+| **5. Choose an operation** | Candidate and similar memories → update LLM / tool call | The model compares new and existing information and selects ADD, UPDATE, DELETE, or NOOP. |
+| **6. Apply the change** | Update phase → "New memories" → database | The system executes the selected operations and persists the resulting state. NOOP leaves the relevant memory unchanged. |
+
+The **Summary Generator → database** arrow is a separate background path. The paper describes periodic asynchronous refresh, so do not read its placement as a mandatory step that must finish after every exchange before updating can proceed. Likewise, the database's outgoing arrows are reads and the final returning arrow is a write; they are not repeated copies of one operation.
+
+**Is the similar-memory lookup answering the user?** Not in this diagram. It searches using an extracted candidate to decide how to maintain memory. Retrieving memories for a later user question serves a different purpose. The figure focuses on memory ingestion and maintenance, not the complete response-generation pipeline.
+
 The lecture names four memory actions on [PDF page 64](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=64):
 
 | Action | Meaning |
