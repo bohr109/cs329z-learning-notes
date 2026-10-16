@@ -31,6 +31,8 @@ MemoryOS similarly retrieves from short-term, medium-term, and persona tiers ([P
 
 The [alert-investigation field note](../field-notes/alert-investigation.md) describes programmatically selecting one matching skill and loading its entire Markdown file. Selecting one file narrows the prompt, but the selected file may still be long. Carrying known parameters and checks in code reduces reliance on the model noticing every detail. This is a practical extension, not a claim that the system uses event logging or compaction.
 
+The [personal agent OS field note](../field-notes/personal-agent-os-memory.md) kept a dated archive as the record and a 120-line LLM-merged file as the view. The view's cap did not govern the archive, which duplicated entries the merge had correctly skipped, and the harness never auto-loaded the view as the design assumed; transcript counts over the observable window show it opened only when a planning instruction fired, and never inside the project it was built for. The note is contributor experience with one system.
+
 ## Check your understanding
 
 An agent has a 20,000-line tool result and must keep a user's approval requirement. Which information should remain in the record, what could be masked in the next prompt, and what requirement must stay visible?
