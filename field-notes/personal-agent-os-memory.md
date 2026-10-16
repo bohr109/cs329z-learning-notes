@@ -24,7 +24,7 @@ The daily chain is `work-log → journal → extract`:
 
 The merge prompt is explicit about maintenance: "merge repeated knowledge points into a more complete version; remove outdated or resolved ones; the condensed version has a hard line limit that must be strictly respected" (120 lines for learnings, 80 for reflections). The raw entries are appended, dated, to archive files under `800_System/knowledge/`. Insight cards written to `510_Insights/` carry a `source:` field pointing at the journal they came from.
 
-A `--global` flag rewrites a "cumulative learning" section in `~/CLAUDE.md` with read triggers:
+A `--global` flag rewrites a "cumulative learning" section in the user-level `CLAUDE.md` with read triggers:
 
 ```text
 P1 required  — before entering Plan Mode or writing an implementation plan,
@@ -32,6 +32,8 @@ P1 required  — before entering Plan Mode or writing an implementation plan,
 P2 optional  — after the same problem fails twice in a row, read reflections.md
 Do not read  — ordinary coding, content writing, git operations
 ```
+
+The design also assumed that the harness would load these files by itself. `GUIDE.md` labels `learnings.md` and `reflections.md` "auto-loaded by Claude" and says that whatever `extract` writes into the memory directory "is brought in automatically on every new conversation"; `implementation_plan.md` marks `learnings.md` as "auto-loaded in-project." Section 9 of the plan budgets the auto-loaded memory at "under 200 lines (truncated by the system)."
 
 ### A loading budget
 
@@ -45,22 +47,31 @@ Each CXO subagent is dispatched with a prompt that tells it to read its persona,
 
 ### The consolidation pipeline ran for two months
 
-Journals exist from 2026-02-05 to 2026-04-06; the last commits touching the pipeline are "daily-all pipeline verified end to end" (2026-03-29) and "integrate as an Obsidian vault" (2026-04-07). `memory/learnings.md` is 41 lines and `memory/reflections.md` 32 lines, both last modified 2026-04-01. The "cumulative learning" section in `~/CLAUDE.md` is absent (zero lines). Four `launchd` jobs under `com.dex.agent-os.*` (the daily chain, a morning keep-awake, and two notification pushes) are still loaded, with no journal produced since April.
+Journals exist from 2026-02-05 to 2026-04-06; the last commits touching the pipeline are "daily-all pipeline verified end to end" (2026-03-29) and "integrate as an Obsidian vault" (2026-04-07). `memory/learnings.md` is 41 lines and `memory/reflections.md` 32 lines, both last modified 2026-04-01. The P1/P2 read-trigger block is still present in the user-level `~/.claude/CLAUDE.md` (lines 121-129 at the time of the count), so it is injected into every session on the machine. Four `launchd` jobs under `com.dex.agent-os.*` (the daily chain, a morning keep-awake, and two notification pushes) are still loaded, with no journal produced since April.
 
 I stopped feeding the chain because it was not efficient for what I got back, and I had found more direct ways to get the same value. The per-project files described below are what replaced it in practice. The scheduled jobs were never unloaded; my reading is that they kept firing against an empty input, since the journal step requires an L1 log, but I have not checked their logs.
 
-### The condensed memory was almost never read
+### What the transcripts can and cannot show
 
-I grepped Claude Code's session transcripts (`~/.claude/projects/**/*.jsonl`) for the memory file's path:
+Claude Code keeps session transcripts under `~/.claude/projects/<project>/*.jsonl` and deletes old ones after a retention period. On this machine the surviving transcripts are all from September and October 2026 (249 and 695 files), so the February-to-April period when the chain was writing the memory file is not observable; the counts below describe the two most recent months, including 40 sessions in the dex-agent-os project.
+
+A scripted pass over those transcripts (top-level session files only; subagent transcripts in subfolders excluded) gives:
 
 | Measure | Sessions |
 | --- | --- |
-| All sessions | 1,027 |
-| Sessions whose transcript contains `memory/learnings.md` | 328 (32%) |
-| Sessions in which a file tool (`Read`, `Write`, or `Edit`) was called with that path | 4 (0.4%) |
-| Of those four, sessions in the dex-agent-os project itself | 0 |
+| Sessions in the window | 936 |
+| Transcript contains the path `memory/learnings.md` | 240 (26%) |
+| `Read` tool called on that path | 4 |
+| Bash command (`cat`, `grep`, and similar) naming that path | 5 |
+| Either of the above | 8 (0.9%) |
+| `Write` or `Edit` on that path | 0 |
+| Any of the above inside the dex-agent-os project | 0 of 40 |
 
-The 328 mentions are most likely the P1/P2 instruction text that `CLAUDE.md` injected into every session while the section existed; I did not classify them individually. The instruction was present; the read it asked for did not happen in the project it was written for. The four sessions that did touch the file were in other projects, and the grep does not distinguish a read from the extraction script's own writes, so four is an upper bound on reads.
+The 240 mentions are the P1/P2 block that `~/.claude/CLAUDE.md` injects into every session; the block is still there, under the heading "deep knowledge base." The block's trigger is "before entering Plan Mode or writing `implementation_plan.md`." Narrowing the denominator to sessions in which that trigger fired gives a different picture: 8 sessions in the window wrote an `implementation_plan*.md` with `Write` or `Edit` (none used `ExitPlanMode`), spread over five projects between 2026-09-26 and 2026-10-16, and **all 8 opened `learnings.md`**, four with `Read` and five through Bash. None of those 8 was in dex-agent-os. So the instruction is followed when its trigger fires; in the observable window the trigger never fired inside the project the memory was built for.
+
+### The expected injection never existed
+
+The design did not rely only on that instruction. It expected `learnings.md` to be in context automatically (see "What was designed"). The Claude Code memory documentation states that only `MEMORY.md` is loaded at session start, limited to its first 200 lines or 25 KB, and that other files in the memory directory "are read on demand using its standard file tools." On this machine the memory directory holds `MEMORY.md` (67 lines) and 19 topic files; `MEMORY.md` does not mention `learnings.md`, and only one topic file does. The auto-load path the design counted on was therefore never a path at all, and the index file that is loaded never pointed at the file the pipeline maintained. Of the two retrieval routes the design assumed, one did not exist and the other was never triggered where it mattered.
 
 ### The archive duplicated what the merge correctly skipped
 
@@ -78,9 +89,9 @@ Three lines in `learnings.md`, written by the pipeline about the pipeline, are w
 
 In daydreamdex, `cxo-context/cto-latest.md` and `cpo-latest.md` still contain the initialization placeholder from 2026-03-25 ("no decisions recorded yet"). Decisions went instead into `state/decisions.md` (a four-row table dated 2026-03-27) and, for product work, into per-project decision records. The hook that reminds the orchestrator to update the context file is documented in the guide; the file was not updated.
 
-### What did get read: per-project handoff files
+### What was used in practice: per-project handoff files
 
-While the central memory went unread, each active project grew a file whose first line tells the next session what to read. I had written no rule for these files; the regularities below come from a scripted pass over five projects' handoff files and their git history, run on 2026-10-15.
+While the central memory went unread, each active project grew a file whose first line tells the next session what to read. I had written no rule for these files; the regularities below come from a scripted pass over five projects' handoff files and their git history, run on 2026-10-15. Whether the model actually opened them is a separate question, answered further down with the same transcript method.
 
 | Project | File | Pattern |
 | --- | --- | --- |
@@ -96,7 +107,9 @@ While the central memory went unread, each active project grew a file whose firs
 
 **Where the pattern broke:** two photosearch snapshots recorded a demo account's credentials in the file, marked "rotate after the demo." The handoff file was the most-read artifact in the project, which makes it the worst place for a secret.
 
-These files are read because a person opens each session by naming them, not because a standing rule says to. A questioning record from the same period cites `HANDOFF.md` as the source of an item it marks "existing to-do, not re-asked," so the file also served as the record that kept a decision from being re-opened.
+**How the files reach the model.** My habit is to open a session by typing an instruction such as "read HANDOFF.md first." The same transcript pass, over the same September-October window, shows what that produces: 148 sessions mention a handoff file somewhere in the transcript; in 17 sessions my own messages name one (91 messages, 53 of them over 3,000 characters, which suggests I sometimes pasted the content rather than naming the file; none used the `@file` form); and in 9 sessions the model opened one with `Read` or a Bash read. The social-media-product directory, whose handoff file is the largest and most edited, has 83 sessions in the window and no recorded open; the project has no `CLAUDE.md` that could have imported the file. A questioning record from the period cites `HANDOFF.md` as the source of an item marked "existing to-do, not re-asked," so the file's content did reach at least that session.
+
+So the handoff files are the memory I used in practice, and the evidence for that is their structure, their edit history, and my own opening messages. The evidence that the model read them on its own is thin, and it fails in the same place as the central memory: a file named in words is opened only sometimes. The difference is who issues the instruction, not whether it works.
 
 On the day of the count I wrote the first explicit handoff rule, derived from the analysis above: the reader is a decision-maker who should learn the status, the pending decisions, and the risks in the top half within a minute; the file lists at most three files to read first; each pending decision carries a suggested answer and the default if no answer comes; itemized progress, design rationale, per-file changes, and secret values stay out; a living file is split at 150 lines or 25 KB, and a new dated snapshot is opened at a phase, client, or machine change; credentials appear only as a table of item, purpose, storage location, owner, and rotation date. The thresholds are set from the channel-learn split and are untested.
 
@@ -104,7 +117,7 @@ On the day of the count I wrote the first explicit handoff rule, derived from th
 
 **Procedure, knowledge, progress.** [Part 1](../lectures/07-agent-memory-architectures.md#what-needs-to-survive-between-sessions) separates three things an agent can lose. The design covered procedure (workflow and skill files, loaded selectively) and knowledge (the condensed learnings). Progress, the state of unfinished work, had no designated store, and it is the one that every project ended up inventing a file for.
 
-**Who initiates the read.** [Part 3](../lectures/07-agent-memory-architectures.md#when-who-initiates-a-memory-operation) distinguishes on-demand, background, and event-driven memory operations. Writing was event-driven (a scheduled chain) and worked for two months. Reading was delegated to the model via a standing instruction in context, and the 0-of-328 count says that is not an initiation mechanism. The handoff files are read on demand because a person issues the demand.
+**Who initiates the read.** [Part 3](../lectures/07-agent-memory-architectures.md#when-who-initiates-a-memory-operation) distinguishes on-demand, background, and event-driven memory operations. Writing was event-driven (a scheduled chain) and worked for two months. Reading was delegated to the model two ways: an assumed auto-load that the harness does not perform for topic files, and a standing instruction whose trigger fired 8 times in the observable window, all outside the project. The handoff files are named on demand by a person, and the transcripts show the model opening them in 9 of the 148 sessions that mention them. Neither a standing instruction nor a typed one is a reliable initiation mechanism; an injection by the harness is the remaining option.
 
 **Record versus view.** [Stored history and model context](../concepts/stored-history-and-model-context.md) separates the durable record from the selected view. The archive was the record and the 120-line file the view. The duplication shows the two need their own maintenance rules; the view's cap did not imply anything about the record.
 
@@ -116,13 +129,13 @@ On the day of the count I wrote the first explicit handoff rule, derived from th
 
 **Stored memory as an exposure.** [Part 5](../lectures/07-agent-memory-architectures.md#privacy-and-user-control-knowing-is-different-from-disclosing) separates knowing something from being permitted to disclose it. The credential entries in two handoff snapshots are the plain version of that problem: the file that every session reads first is also the file most likely to be pasted, committed, or sent, and a secret written there is disclosed to every later reader by default.
 
-**Diagnosing the failure.** Lecture 7's [diagnostic sequence](../lectures/07-agent-memory-architectures.md#practical-extension-diagnose-where-a-memory-failure-occurred) separates retention, retrieval, interpretation, and outcome. By that sequence, retention worked (the files exist and were maintained), retrieval did not happen (0 reads in the target project), and interpretation and outcome were never reached. Without the transcript count, the natural diagnosis would have been that the memory content was not useful. The content was never tested.
+**Diagnosing the failure.** Lecture 7's [diagnostic sequence](../lectures/07-agent-memory-architectures.md#practical-extension-diagnose-where-a-memory-failure-occurred) separates retention, retrieval, interpretation, and outcome. By that sequence, retention worked (the files exist and were maintained), and retrieval failed at the harness: the auto-load the design expected does not exist for topic files, and the fallback instruction fired only outside the project in the observable window. Interpretation and outcome were never reached. Without the transcript count and the documentation check, the natural diagnosis would have been that the memory content was not useful. The content was never tested.
 
 Where a paragraph above applies a lecture idea to this system, that application is my reading, not a claim the lecture makes.
 
 ## What I would change
 
-- Make the read event-driven at the same point the design already names: a `SessionStart` or plan-mode hook that injects the condensed file, instead of an instruction asking the model to go and read it.
+- Make the read event-driven at the same point the design already names, and verify the mechanism against the documentation first. For the condensed memory that means either keeping its index line in `MEMORY.md`, which is loaded, or a `SessionStart` hook that injects it. For the handoff files it means opening a session with `@HANDOFF.md`, which puts the content in the message, or an `@HANDOFF.md` import in the project's `CLAUDE.md`, rather than typing "read HANDOFF.md"; the documentation makes the same recommendation for `AGENTS.md`. I am changing my own practice to the `@` form as this note is written.
 - Give progress its own store with a fixed schema, per project rather than central. Every project converged on one anyway; the rule I wrote on 2026-10-15 is that schema, and the next thing to test is whether a session that follows it needs fewer re-asked questions.
 - Keep credentials out of the most-read file. Two handoff snapshots held a demo account's password; the new rule allows only a table of item, location, owner, and rotation date.
 - Alert when a scheduled chain stops producing output. Four jobs were loaded for six months with nothing to show. Separately, the RSS-to-chat notification job (`discord-lite`) fell back to a degraded mode for about two months before I noticed; I attribute that to an API interruption or contention between scheduled jobs, and nothing told me because the fallback path had no alert. The questioning record for the next change to that job made "a fallback must raise an alert" a requirement.
@@ -138,4 +151,4 @@ These are proposals from one system, not results.
 
 ## Evidence boundary
 
-The design claims are quotable from the public repositories. The usage counts come from a one-time scan of local session transcripts with `grep`; the "file tool" count matches any `Read`, `Write`, or `Edit` call carrying the path, so it is an upper bound on reads. Journal dates and memory-file sizes are from the local checkout, which is ahead of the public repository. The handoff files are in private repositories; the structure, sizes, edit counts, and line deltas come from a scripted pass over the files and their git history, and I have not quoted their contents beyond section names. The cause I give for the notification job's silent degradation is my attribution after the fact, not a root-cause analysis. I have not run a controlled comparison of sessions with and without the condensed memory in context.
+The design claims are quotable from the public repositories. The usage counts come from a scripted pass over the local session transcripts that still exist, which cover September and October 2026 only; the pipeline's active months are not observable. Reads are counted as `Read` tool calls plus Bash commands naming the path, so a read through another route would be missed. The documentation claim about what loads at session start is from the Claude Code memory page as read on 2026-10-16; I have not checked what the page said in February. Journal dates and memory-file sizes are from the local checkout, which is ahead of the public repository. The handoff files are in private repositories; the structure, sizes, edit counts, and line deltas come from a scripted pass over the files and their git history, and I have not quoted their contents beyond section names. The cause I give for the notification job's silent degradation is my attribution after the fact, not a root-cause analysis. I have not run a controlled comparison of sessions with and without the condensed memory in context.
