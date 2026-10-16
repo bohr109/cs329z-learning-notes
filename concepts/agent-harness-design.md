@@ -26,6 +26,8 @@ Harness design complements [workflows versus agents](workflows-vs-agents.md): th
 
 In the [alert-investigation field note](../field-notes/alert-investigation.md), code chooses the matching skill and carries known parameters forward; a verifier checks proposed values, and a person approves system-changing actions. These surrounding rules shape model behavior without changing the model itself. The field note describes a real system, not a case study from the lecture slides.
 
+The [verification-gates field note](../field-notes/agent-pipeline-verification-gates.md) shows harness choices in a multi-agent coding pipeline: per-role write paths, a circuit breaker on tool calls, disjoint file sets for parallel agents, and the rule that only the orchestrating thread may commit. Those are permission and stopping decisions in the table above, made in files rather than in the model.
+
 ## Check your understanding
 
 An agent repeats the same unsuccessful command. Which harness choices could help you inspect the loop and stop it? Why would switching models alone leave some causes untouched?
