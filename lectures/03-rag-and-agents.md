@@ -53,6 +53,8 @@ The original RAG model describes a retriever that scores passages for a question
 
 The slides distinguish **RAG-Sequence**, which uses passage evidence for a whole answer sequence, from **RAG-Token**, which can combine passage evidence separately while generating each token ([slide 16](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=16)). We do not need to implement either variant to understand the engineering idea: answer quality depends on both *which evidence gets retrieved* and *how the generator uses it*. Training the retriever and generator together is one approach presented in the slides ([slide 17](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=17)); many practical systems also assemble separately chosen retrievers and generators.
 
+**Lecture companion:** [Marginalizing over retrieved passages](03-rag-marginalization.md) explains why the negative marginal log-likelihood on slide 17 trains the retriever without passage labels, and what a system gives up by putting all top-K passages into one prompt.
+
 ### Generator and evidence from the original RAG system
 
 The example generator is **BART**, an encoder-decoder model. It receives the question `x` and a retrieved passage `z` together, then generates the answer one token at a time ([PDF page 19](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=19)). BART is an implementation choice, not a requirement for all RAG systems. The important interface is that the generator can use both the question and retrieved evidence.
