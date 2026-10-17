@@ -24,6 +24,7 @@ Short, reusable explanations. Pick a topic here, then follow its lecture links f
 
 - [Attention and usable context](concepts/attention-and-usable-context.md) - how earlier tokens affect prediction and long-history tasks.
 - [Training stages](concepts/training-stages.md) - pretraining, midtraining, and posttraining.
+- [Forward pass and backward pass](concepts/forward-and-backward-pass.md) - which taught steps belong to each, and why only one runs during generation.
 - [Encoder-decoder architecture history](concepts/encoder-decoder-architecture-history.md) - why encoding and decoding emerged as separate steps.
 - [Decoding strategy history](concepts/decoding-strategy-history.md) - beam search, top-k, and top-p sampling.
 - [Prefill, decode, and the KV cache](concepts/prefill-decode-and-kv-cache.md) - input and output latency during inference.
