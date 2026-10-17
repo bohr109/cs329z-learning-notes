@@ -26,6 +26,10 @@ The lecture warns that procedural stores can fail in changing environments ([PDF
 
 **Practical extension:** A booking procedure should parameterize the flight and traveler rather than preserve one old flight ID. If the website changes, checking the current controls and action results matters more than replaying old clicks. Retain the distinction between a useful recipe and evidence that it succeeded now. [Memory updates and forgetting](memory-updates-and-forgetting.md) covers maintaining procedures and facts as conditions change.
 
+## Connection to practice
+
+The [observation-to-rule field note](../field-notes/observation-to-rule-promotion.md) describes rules promoted from a system's own logs and packaged like skills: a one-line index row is read at session start and the full file only on demand. The procedures come from experience rather than being written by hand, and most were never opened in a 30-day window. That is one contributor's system, not a pattern from the lecture.
+
 ## Check your understanding
 
 An agent stores an exact sequence of successful clicks. What must be generalized, what conditions should remain attached, and how would you detect that the procedure no longer applies?

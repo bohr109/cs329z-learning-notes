@@ -33,6 +33,8 @@ Deleting a profile item does not establish deletion from logs or backups. A rete
 
 The [personal agent OS field note](../field-notes/personal-agent-os-memory.md) applied ADD, UPDATE, DELETE, and NOOP by asking one model call to rewrite a whole memory file under a hard line cap. It produced a correct NOOP on duplicate entries, but it forgets by volume rather than relevance and has no per-item history. That is one contributor's implementation, not a pattern from the lecture.
 
+The [observation-to-rule field note](../field-notes/observation-to-rule-promotion.md) uses a separate operation for each destination and no line cap, and it has never retired a rule: it counts which rules go unread but has no step that acts on the count. This is also contributor experience with one system.
+
 ## Check your understanding
 
 A new statement appears to conflict with a stored preference. What would you check before replacing it? Which records would you inspect to establish that a deletion request was fulfilled?
