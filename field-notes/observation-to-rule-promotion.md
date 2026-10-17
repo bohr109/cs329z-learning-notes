@@ -62,7 +62,7 @@ Four examples (sessions in the 30-day window below):
 
 ## Measuring use: a separate evaluation stage
 
-Usage is measured in a separate repository, `exocortex-evaluation`, that the reflector cannot read (outside the main repository, absent from its sources, and uncitable from files it reads), so measurement cannot feed back into promotion. It scans transcripts weekly for opened axiom files and runs a per-axiom compliance check reviewed by a person.
+Usage is measured in a separate repository, `exocortex-evaluation`, that is kept out of the reflector's inputs: it sits outside the main repository, is absent from the reflector's configured sources, and may not be cited from files the reflector reads. This is an input-selection policy, not an access restriction; the reflector runs with shell access and could read the repository if told to. The intent is that measurements are not an input to promotion. It scans transcripts weekly for opened axiom files and runs a per-axiom compliance check reviewed by a person.
 
 I claim only what each layer's evidence supports:
 
@@ -108,7 +108,7 @@ These applications of lecture ideas are my reading, not claims the lecture makes
 These are plans. When this was written, the two index changes were proposed as one change and not applied, so nothing below is a result.
 
 - **Keep axioms out of the skill listing.** The cost is the index, which nearly every session reads, and Claude Code's skill listing has its own budget that drops the least-used descriptions first ([skills documentation](https://code.claude.com/docs/en/skills)). Axioms would lose theirs first; the cost would move, not shrink.
-- **Generate the index from metadata.** Each axiom gets frontmatter with a fixed set of allowed fields (title, summary, and optionally where it is enforced and which paths it concerns). The index is generated from it, a test fails if the committed index differs, and the reflector writes frontmatter instead of editing the index. Rejecting unknown fields turns "axiom files carry no evaluation data" from a convention into a check.
+- **Generate the index from metadata.** Each axiom gets frontmatter with a fixed set of allowed fields (title, summary, and optionally where it is enforced and which paths it concerns). The index is generated from it, a test fails if the committed index differs, and the reflector writes frontmatter instead of editing the index. Rejecting unknown fields keeps evaluation results out of the metadata, but not out of the summary or the body, so keeping axiom content free of evaluation data remains a written convention.
 - **Split the index into two tiers.** Axioms enforced in code collapse to identifier, title, and enforcement location; each location must exist and mention the axiom, which shows a link, not that enforcement works. I decide case by case which ones collapse.
 - **Close the loop between measurement and rules.** Count shell reads and path-triggered loads before changing triggers, resume compliance reviews for rules not enforced in code, and use read counts plus the re-validation check to propose retirements for a person to decide. The retirement step is a to-do, not yet designed.
 - **Trigger about ten file-specific axioms by path.** Claude Code loads a rule with `paths` frontmatter only when a matching file is read or edited ([memory documentation](https://code.claude.com/docs/en/memory)), which moves the read from the model's judgment to a harness event, the same direction as #68's first proposal.
