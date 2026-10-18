@@ -33,7 +33,7 @@ A **backward pass** (backpropagation) starts from the loss computed after a forw
 
 ## Why it matters for agents
 
-Knowing that generation runs only a forward pass clarifies why a deployed model's weights cannot change within a single request or conversation, no matter how it unfolds -- anything that looks like "learning" mid-session is context, not a weight update. It also explains a cost asymmetry: inference (forward pass only) is cheaper than training (forward plus backward), part of why using a model is far cheaper than training one.
+During ordinary inference with frozen weights, generation does not update the model's parameters -- better responses within a conversation do not, by themselves, demonstrate weight updates. (Some systems deliberately break this by training during serving -- see [test-time training](https://arxiv.org/abs/2305.18466), which fine-tunes on retrieved examples for each test input -- but that is a particular design choice, not something ordinary inference does.) It also explains a cost asymmetry: inference (forward pass only) is cheaper than training (forward plus backward), part of why using a model is far cheaper than training one.
 
 ## Check your understanding
 
