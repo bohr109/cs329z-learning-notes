@@ -73,6 +73,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [Gates that keep coding agents from grading their own work](field-notes/agent-pipeline-verification-gates.md) - write whitelists, red and mutation gates, three-state reports, and a re-verifying orchestrator in a PM/SA/PG/QA pipeline.
 - [A personal agent OS's memory: what was designed and what was read](field-notes/personal-agent-os-memory.md) - a consolidation pipeline, a mistaken auto-loading assumption, transcript evidence distinguishing file mentions from reads, and the per-project handoff files used in practice.
 - [From observation to rule: a promotion pipeline with a separate evaluation stage](field-notes/observation-to-rule-promotion.md) - a promotion threshold, routing by memory role, rules loaded like skills, an evaluation stage kept out of the promotion job's inputs, and the missing retirement step.
+- [Bug-fixing agent: verifying each stage against external evidence](field-notes/bug-fixing-agent.md) - tiered confidence with real-time deployment checks, skill files as bounded instructions, and three failure patterns caught by harness-level verification.
 
 ## Study and reference
 
