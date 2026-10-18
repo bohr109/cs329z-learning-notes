@@ -227,6 +227,8 @@ To evaluate retrieval, we need questions with known relevant passages. The lectu
 | MRR@k | How early does the *first* relevant passage appear? | Additional relevant passages after the first. |
 | nDCG@k | Are highly relevant passages near the top, accounting for graded relevance? | Quality of the generator's eventual answer. |
 
+![Example ranking illustrating Hit@5, Failed@5, Recall@5, RR@5, and nDCG@5.](../resources/concepts-visualization/rag-retrieval-evaluation-metrics.gif)
+
 For a question requiring two different runbook sections, Hit@k can be satisfied when only one section appears; Recall@k better exposes the missing second section. If a generator reads only a tiny shortlist, rank position also matters, so MRR or nDCG can reveal problems that Hit@k hides. Retriever scores should be inspected alongside final-answer quality rather than treated as a substitute for it.
 
 ### Evaluate the answer as well as the search
