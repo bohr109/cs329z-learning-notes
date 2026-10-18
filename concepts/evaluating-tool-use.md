@@ -27,6 +27,8 @@ In the [alert-investigation field note](../field-notes/alert-investigation.md), 
 
 The [verification-gates field note](../field-notes/agent-pipeline-verification-gates.md) describes a coding pipeline where an orchestrator re-runs the build, tests, and a mutation check itself rather than accepting a subagent's reported numbers, and where a test may be reported as passing only after its mocked dependencies and collected-test count are confirmed. This is contributor experience, not a course example.
 
+The [OCR-to-ERP field note](../field-notes/ocr-to-erp-validation-gates.md) reports that the most frequent recorded exclusion check in its batches was a lookup, before the write, of whether a credit number already existed in the ERP table, and that a field whose formatting changed between runs of the same PDF was removed from the checks rather than retried. This is contributor experience, not a benchmark result.
+
 ## Check your understanding
 
 An agent calls a real tool with valid JSON and returns a correct-looking summary, but uses the wrong account ID. Which evaluation levels could catch the mistake? Why might a final-answer-only check miss it?
