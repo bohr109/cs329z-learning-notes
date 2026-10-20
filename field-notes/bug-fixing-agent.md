@@ -37,15 +37,17 @@ Design principles:
 
 - **The description line determines when the skill is triggered.** The agent matches skills by description, so it must state the triggering context, not just what the skill does.
 - **Idempotent first step.** Every skill first checks whether the needed resource already exists. This prevents the agent from creating duplicates on repeated runs.
-- **Cleanup step.** Resources created during reproduction use a naming convention (prefix + timestamp) for reliable cleanup afterward.
+- **Retention over cleanup.** Resources created during reproduction are kept for the next run to reuse. A naming convention (e.g., `bugfix_<purpose>`) makes them identifiable for manual review, but nothing deletes them automatically.
 
-This connects to [Workflows versus agents](../concepts/workflows-vs-agents.md): repeatable procedures stay in deterministic skill files, while the agent interprets the QA report and proposes a code fix.
+All three conventions above are instructions the model reads and follows — none are enforced by harness code. The model may deviate. A planned improvement is a read-only post-run check: the harness queries resource lists before and after the run and flags unexpected duplicates, catching cases where the model ignored the idempotency instruction.
+
+This connects to [Workflows versus agents](../concepts/workflows-vs-agents.md): repeatable procedures are prescribed in skill files, while the agent interprets the QA report and proposes a code fix. The skill text guides the model but does not control execution the way a coded workflow would.
 
 ## What I learned
 
 Each failure below was caught by an external check, not by improving the prompt.
 
-**Misclassification.** The agent decided a bug was a backend issue based on the QA description, but checking the actual file diff revealed frontend files were modified (or should have been). Harness fix: verify the component by inspecting which files changed, not by trusting the agent's classification. This is a meaning-level failure in the [structured-output-and-validation](../concepts/structured-output-and-validation.md) framing — the agent's output had the right shape but the wrong content.
+**Misclassification.** The agent classified a bug as a backend issue and ran the backend verification procedure. The deployment check failed — the bug persisted. A person investigated and found the root cause was in the frontend. The agent's classification and its choice of verification method had agreed with each other but were both wrong. Harness fix: after the agent produces a fix, inspect the file diff to route verification to the matching product area (frontend changes trigger frontend checks, not backend checks). The diff does not independently prove which component is faulty — it is a consistency check that prevents the agent from verifying with the wrong procedure. The deployment check remains the outcome-level gate. This is a meaning-level failure in the [structured-output-and-validation](../concepts/structured-output-and-validation.md) framing — the agent's output had the right shape but pointed at the wrong component.
 
 **False negative on reproduction.** The agent reported it could not reproduce the bug, claiming the environment was unsuitable, when the environment was actually normal. Harness fix: require the agent to provide evidence for its reproduction judgment (logs, API responses) so the harness or a person can verify the claim.
 
@@ -55,7 +57,7 @@ The common lesson: when the agent's judgment disagrees with external evidence, t
 
 ## Current limits
 
-The agent currently handles bugs on the main development branch. Performance bugs, long-running tests, and benchmark-related issues are excluded — roughly 80% of frontend, backend, and API documentation bugs can be resolved automatically at Tier 1. For customized builds or older release branches, a person must select the correct branch manually.
+The agent currently handles bugs on the main development branch. Performance bugs, long-running tests, and benchmark-related issues are excluded. Over a three-month observation window the agent attempted 164 eligible bugs; 131 (roughly 80%) passed the Tier 1 deployment check — meaning the deployed fix eliminated the reported symptom in a real-time test. This does not measure long-term correctness or regression risk beyond that check. For customized builds or older release branches, a person must select the correct branch manually.
 
 ## Open question
 
