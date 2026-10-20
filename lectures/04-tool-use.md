@@ -16,7 +16,29 @@ Lecture 3 described how to retrieve evidence and use it in an answer. Lecture 4 
 | **Reading** | A relevant fact is buried in a long context, nearby irrelevant text distracts the model, or sources conflict. | Did the model use the evidence correctly? |
 | **The loop** | An early error affects later choices, the system lacks a stopping rule, or retrieved text tries to redirect its behavior. | Did the system know when to continue, stop, or reject an instruction from a source? |
 
-Adding more documents does not solve all three problems. In the [position experiment (PDF page 6)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=6), answer accuracy changes with the relevant document's position. In the [retrieval-count experiment (PDF page 7)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=7), retriever recall improves as more documents are returned, but answer performance for the plotted models levels off much earlier. These are results for those experimental setups, not a universal rule to retrieve a particular number of documents. The [needle-in-a-haystack examples (PDF pages 11-12)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=11) make the same practical point: fitting a fact into the context window does not ensure the model will use it. **Practical extension:** Anthropic later reported that Claude 2.1's misses partly reflected a reluctance to answer from an out-of-place sentence, which it traced to training against unsupported answers; adding one sentence to the start of the model's response raised accuracy from 27% to 98% ([Anthropic](https://claude.com/resources/articles/claude-2-1-prompting)).
+Adding more documents does not solve all three problems. Three experiments in the slides show why.
+
+**Position experiment ([PDF pages 5-6](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=5))**
+
+- **Setup:** One passage contains the answer; the rest are related distractors. Each question gets 10, 20, or 30 passages (about 2K, 4K, or 6K tokens), and the answer passage is moved to different positions (x-axis on page 6).
+- **Question:** When the answer is guaranteed to be in the context, do its position and the surrounding distractors affect whether the model uses it?
+- **Result:** Two baselines frame the curves: with no documents (closed-book), the best model, GPT-3.5-Turbo, scores about 56%; with only the answer passage (oracle), it scores about 88.5%. With distractors added, accuracy is highest when the answer passage is near the beginning or end of the context and drops when it is in the middle. In the 20- and 30-document settings, GPT-3.5-Turbo's worst position scores below the closed-book baseline. Extended-context versions of the models perform nearly the same as their standard versions ([Liu et al., 2023](https://arxiv.org/abs/2307.03172)).
+- **[PDF page 4](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=4) issues (practical extension):** Reader-side — Lost in the middle, Distraction.
+
+**Retrieval-count experiment ([PDF page 7](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=7))**
+
+- **Setup:** A retriever (Contriever) returns the top *k* passages for each question, with *k* from 5 to 50 (x-axis). The yellow line is retriever recall; the other lines are the models' answer accuracy.
+- **Question:** If the system retrieves more passages, does answer accuracy keep improving?
+- **Result:** Retriever recall keeps rising as *k* grows, but answer performance for the plotted models levels off after roughly 10-20 passages; the paper reports only about 1-1.5% more from going beyond 20 ([Liu et al., 2023](https://arxiv.org/abs/2307.03172)). These are results for those experimental setups, not a universal rule to retrieve a particular number of documents.
+- **[PDF page 4](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=4) issues (practical extension):** Retrieval-side — Recall ceiling; Reader-side — Lost in the middle, Distraction.
+
+**Needle-in-a-haystack test ([PDF pages 11-12](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=11))**
+
+- **Setup:** One fact is placed at different depths in the document (y-axis) across context lengths of 1K-200K tokens for Claude 2.1 and 1K-128K for GPT-4 (x-axis). Green cells mean the model retrieved the fact.
+- **Question:** If a fact fits within the context window, will the model find and use it?
+- **Result:** Claude 2.1's accuracy fell as context length grew. GPT-4's began to degrade at large context lengths when the fact was placed 10-50% of the way into the document. Fitting a fact into the context window does not ensure the model will use it.
+- **Practical extension:** Anthropic later reported that Claude 2.1's misses partly reflected a reluctance to answer from an out-of-place sentence, which it traced to training against unsupported answers; adding one sentence to the start of the model's response raised accuracy from 27% to 98% ([Anthropic](https://claude.com/resources/articles/claude-2-1-prompting)).
+- **[PDF page 4](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=4) issues (practical extension):** Reader-side — Lost in the middle.
 
 The [citation slide (PDF page 9)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=9) adds another warning. An answer can look fluent and useful while its generated citations do not consistently support it. Check both whether the cited source exists and whether the cited passage supports the specific claim. See [retrieval evaluation and answer grounding](../concepts/retrieval-evaluation-and-grounding.md) for that distinction.
 
