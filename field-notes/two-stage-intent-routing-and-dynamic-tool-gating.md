@@ -1,6 +1,6 @@
 # Two-stage intent routing and dynamic tool gating in a production travel agent
 
-**Contributor:** [@tyrantpiper](https://github.com/tyrantpiper)
+**Contributor:** ([@tyrantpiper](https://github.com/tyrantpiper))
 
 **Type:** Firsthand experience designing, implementing, and running a real-time mobile travel assistant harness in production ([Tabiji](https://github.com/tyrantpiper/tabiji), pinned implementation commit [`4603b22`](https://github.com/tyrantpiper/tabiji/commit/4603b22c6a261cc4ae5542882b2f91131874d786)); code quotes and benchmark numbers come from the actual FastAPI backend repository and session telemetry.
 
@@ -65,8 +65,8 @@ The architecture combines deterministic code rules (System 1: 0ms execution) wit
 
 | Stage | Mechanism | Latency Scope | Tools Loaded into Flagship Model |
 | --- | --- | --- | --- |
-| **Stage 1: Fast-Path** | Deterministic Regex & Keyword State Machine | **< 1 ms** (CPU) | None (for chat), or strictly 1 targeted tool |
-| **Stage 2: Workhorse** | Open-weights 31B Dense Model (`gemma-4-31b-it`) | **300 - 600 ms** (Classifier call) | 1 to 3 domain tools matching parsed intent |
+| **Stage 1: Fast-Path** | Deterministic Regex & Keyword State Machine | **< 1 ms** (CPU) | None (chat), 1–2 (domain/composite), or all 6 deployed tools (search) |
+| **Stage 2: Workhorse** | Open-weights 31B Dense Model (`gemma-4-31b-it`) | **300 - 600 ms** (Classifier call) | 1–2 (domain/composite), or all 6 deployed tools (search) |
 | **Fallback Gate** | Circuit-breaker timeout on Stage 2 (> 1.0s) | **~1.0 s** (Classifier cancel limit) | Strips all tools (`CHAT`: `[]`); flagship explains safely |
 
 ```mermaid
@@ -99,7 +99,7 @@ flowchart TD
 
 ## Stage 1: Deterministic fast-path (System 1)
 
-Stage 1 runs entirely in local Python memory before any remote network call. It uses compiled regular expressions with a 500-character truncation guard to prevent ReDoS.
+Stage 1 runs entirely in local Python memory before any remote network call, evaluating the stripped message directly against compiled regular expressions. (Input length truncation occurs separately in Stage 2, where `eval_text[:200]` caps prompt length before calling the classifier model).
 
 ### 1. Short-circuiting conversational turns
 
@@ -200,19 +200,20 @@ _Note on Deployed vs. Target Contracts_: In our deployed repository (commit `460
 
 ## Measured production impact
 
-We evaluated this architecture in the Tabiji project, recording operational metrics across pre-release testing and production telemetry:
+We evaluated this architecture in the Tabiji project, recording operational metrics across pre-release testing and production telemetry. The production metrics below reflect the **deployed operational configuration** (where `SEARCH` maps to all 6 tools `ALL_CHAT_TOOLS`). The substantial token and latency savings are driven by workload composition: 43.8% of turns are zero-token `CHAT` queries, and single-tool actions (180–980 tokens) dominate over search queries, yielding a 380-token weighted average per turn across production sessions:
 
 | Metric | Monolithic Baseline (`ALL_CHAT_TOOLS`) | Hybrid Two-Stage Router (H2S-TRDG) | Change |
 | --- | --- | --- | --- |
-| **P50 TTFT (Time-To-First-Token)** | 2,180 ms | **340 ms** | **-84.4%** ⚡ |
-| **P99 Tail Latency** | 3,850 ms | **1,120 ms** | **-70.9%** 🚀 |
-| **Schema Token Overhead per Turn** | 1,840 tokens | **380 tokens** (avg) | **-79.3%** 💰 |
-| **Tool False Positive Rate** | 4.6% (Synthetic baseline) | **< 0.12%** (Observed production) | _Complementary observations_ 🎯 |
+| **P50 TTFT (Time-To-First-Token)** | 2,180 ms | **340 ms** | **-84.4%**  |
+| **P99 Tail Latency** | 3,850 ms | **1,120 ms** | **-70.9%**  |
+| **Schema Token Overhead per Turn** | 1,840 tokens | **380 tokens** (avg) | **-79.3%**  |
+| **Tool False Positive Rate** | 4.6% (Synthetic baseline) | **< 0.12%** (Observed production) | _Complementary observations_  |
 | **Stage 1 Fast-Path Hit Rate** | N/A (0%) | **43.8% of user turns** | _Zero router latency / Zero tokens_ |
 | **Stage 2 Timeout Trip Rate** | N/A | **0.8% of Stage 2 calls** | _Degraded to CHAT without crashing_ |
 
 ### Measurement Cohort Caveats
 
+- **Evaluated Configuration**: Production numbers reflect the deployed router mapping `SEARCH` to `ALL_CHAT_TOOLS`. The target profile (`SEARCH_TOOLS` = 2 tools / ~420 tokens) was measured in an isolated synthetic benchmark where search queries averaged 420 schema tokens rather than ~1,840 tokens.
 - **Unit of Analysis**: Conversational turns (single user prompt-response pairs).
 - **False-Positive Criteria**: Unintended state-mutating tool invocations (e.g., `add_expense` triggered on price inquiries or `add_itinerary_item` on cancellations).
 - **Cohort Distinction**: The 4.6% baseline false-positive rate was measured on a pre-release benchmark of 500 synthetic edge-case queries. The < 0.12% rate reflects post-deployment telemetry across 1,200 multi-turn mobile sessions (~3,800 turns). Because these cohorts differ in prompt complexity and distribution, they represent separate observational data points rather than a perfectly matched A/B trial.
