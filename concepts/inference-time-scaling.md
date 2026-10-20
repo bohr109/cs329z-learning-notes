@@ -26,6 +26,12 @@ The slide's plots measure average test-time tokens per question, not all earlier
 
 An agent may call a model repeatedly. Extra reasoning or multiple attempts at every step can multiply latency and cost, while spending more at a consequential decision may be worthwhile. The choice should follow the task's error cost and the quality of the available verifier, then be tested with representative cases. See [structured output and validation](structured-output-and-validation.md) for the separate problem of checking an action proposal before execution.
 
+## More agents and correlated answers
+
+[Lecture 8](../lectures/08-multi-agent-systems.md#when-should-we-use-one-agent-or-several) adds team-level costs: communication, repeated context, and integration can offset parallel work ([PDF pages 11-15](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=11)). Its [conformity examples](../lectures/08-multi-agent-systems.md#reading-slide-78-three-illustrations-of-limited-diversity) show why distinct agents or model names do not guarantee meaningfully different proposals.
+
+**Practical extension:** Repeated sampling and multi-agent collaboration are different designs, but both need a reason why extra computation should improve the result. Several matching answers can share one unsupported assumption. Compare the full system against a single-agent baseline, inspect the evidence behind agreement, and include communication and verification costs. See [multi-agent orchestration](multi-agent-orchestration.md) and [multi-agent coordination failures](multi-agent-coordination-failures.md).
+
 ## Check your understanding
 
 Suppose an agent can make five attempts at a tool plan. What must be true of its verifier for those attempts to be more useful than one attempt?
