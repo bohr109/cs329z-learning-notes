@@ -1,8 +1,8 @@
 # Two-stage intent routing and dynamic tool gating in a production travel agent
 
-**Contributor:** [tyrantpiper](https://github.com/tyrantpiper)
+**Contributor:** [@tyrantpiper](https://github.com/tyrantpiper)
 
-**Type:** Firsthand experience designing, implementing, and running a real-time mobile travel assistant harness in production ([Tabiji](https://github.com/tyrantpiper/tabiji)); code quotes and benchmark numbers come from the actual FastAPI backend repository and session telemetry.
+**Type:** Firsthand experience designing, implementing, and running a real-time mobile travel assistant harness in production ([Tabiji](https://github.com/tyrantpiper/tabiji), pinned implementation commit [`4603b22`](https://github.com/tyrantpiper/tabiji/commit/4603b22c6a261cc4ae5542882b2f91131874d786)); code quotes and benchmark numbers come from the actual FastAPI backend repository and session telemetry.
 
 **Course connections:** [Learning and selecting tools](../concepts/learning-and-selecting-tools.md); [Workflows versus agents](../concepts/workflows-vs-agents.md); [Agent harness design](../concepts/agent-harness-design.md); [Evaluating tool use](../concepts/evaluating-tool-use.md); [Prefill, decode, and the KV cache](../concepts/prefill-decode-and-kv-cache.md); [Structured output and validation](../concepts/structured-output-and-validation.md); [Lecture 4: Tool Use](../lectures/04-tool-use.md); [Lecture 2: Language model inference](../lectures/02-llms-for-builders.md#part-4-language-model-inference-slides-119-148)
 
@@ -10,7 +10,7 @@
 
 ## The system and who built it
 
-I built and operate the AI travel harness for **Tabiji**, an open-source, offline-first Progressive Web App designed for multi-day travel. The system pairs a Next.js 16 front end with a Python 3.11 / FastAPI backend, coordinating a mix of flagship reasoning models and smaller workhorse models for sub-second responses.
+I built and operate the AI travel harness for **Tabiji**, an open-source, offline-first Progressive Web App designed for multi-day travel. The system pairs a Next.js 16 front end with a Python 3.11+ / FastAPI backend, coordinating a mix of flagship reasoning models and smaller workhorse models for sub-second responses.
 
 The travel assistant handles four distinct operational domains:
 
@@ -29,21 +29,20 @@ This note documents the failure of a naive monolithic tool architecture and the 
 
 In our first release, we followed standard framework tutorials: define all tools, bundle them into a single list (`ALL_CHAT_TOOLS`), and pass them to the model's chat completions call on every single message.
 
-The bundled toolset contained 10 schemas:
+The bundled toolset contained the 6 production schemas defined in `backend/services/model_manager.py`:
 
-- `add_itinerary_item` (with nested sub-items, lat/lng, and category validation)
-- `remove_itinerary_item` (with place name, day number, and item ID)
-- `add_expense` (with amount, currency code, payment method, category, and line items)
-- `search_web` (DuckDuckGo / Photon live search)
-- `read_url` (markdown extractor for travel blogs and official schedules)
-- `temporal_query` (timezone and local operating time calculator)
-- Four domain-specific diagnosis and transit-routing tools.
+- `add_itinerary_item` (nested sub-items, lat/lng coordinates, transport mode, and category schema: ~980 tokens / 3,939 chars)
+- `remove_itinerary_item` (place name, day number, and target item ID: ~180 tokens / 719 chars)
+- `add_expense` (amount, currency code, payment method, category, and line items: ~530 tokens / 2,117 chars)
+- `search_web` (multi-provider live search query and site filter: ~150 tokens / 611 chars)
+- `fetch_webpage` (clean markdown extractor with CSS selector targeting: ~180 tokens / 739 chars)
+- `get_world_time` (IANA timezone query and operating hours converter: ~150 tokens / 602 chars)
 
 This naive setup broke in two distinct ways:
 
 ### 1. Prefill latency penalty (The KV-cache tax)
 
-The JSON schemas for these 10 tools consumed **~1,840 tokens** of boilerplate definition per turn. Because mobile user prompts are short (median 18 tokens, e.g., _"Good morning"_ or _"Where is the nearest coin locker?"_), the tool definitions accounted for over **98% of the input context**.
+The JSON schemas for these 6 tools consumed **~1,840 to 2,180 tokens** (8,727 characters of JSON schema definition) per turn. Because mobile user prompts are short (median 18 tokens, e.g., _"Good morning"_ or _"Where is the nearest coin locker?"_), the tool definitions accounted for over **98% of the input context**.
 
 On cloud API endpoints, prefilling these 1,840 tokens repeatedly inflated our median Time-To-First-Token (TTFT) from **340ms to 2,180ms**. For a mobile traveler waiting on a train platform, waiting over two seconds for a simple _"Good morning, ready for Day 2?"_ felt broken.
 
@@ -64,11 +63,11 @@ To eliminate schema bloat and tool confusion, we decoupled intent classification
 
 The architecture combines deterministic code rules (System 1: 0ms execution) with a bounded small-model semantic classifier (System 2: 1.0s timeout), dynamically pruning the toolset before the flagship model ever sees the prompt.
 
-| Stage                  | Mechanism                                   | Latency              | Tools Loaded into Flagship Model                           |
-| ---------------------- | ------------------------------------------- | -------------------- | ---------------------------------------------------------- |
-| **Stage 1: Fast-Path** | Deterministic Regex & Keyword State Machine | **< 1 ms** (CPU)     | None (for chat), or strictly 1 targeted tool               |
-| **Stage 2: Workhorse** | 31B Parameter Model (`gemini-flash` class)  | **300 - 600 ms**     | 1 to 3 domain tools matching the parsed intent             |
-| **Fallback Gate**      | Circuit-breaker timeout on Stage 2 (> 1.0s) | **1.0 s** (hard cap) | Balanced default toolset (`[SEARCH_TOOLS]`), never crashes |
+| Stage | Mechanism | Latency Scope | Tools Loaded into Flagship Model |
+| --- | --- | --- | --- |
+| **Stage 1: Fast-Path** | Deterministic Regex & Keyword State Machine | **< 1 ms** (CPU) | None (for chat), or strictly 1 targeted tool |
+| **Stage 2: Workhorse** | Open-weights 31B Dense Model (`gemma-4-31b-it`) | **300 - 600 ms** (Classifier call) | 1 to 3 domain tools matching parsed intent |
+| **Fallback Gate** | Circuit-breaker timeout on Stage 2 (> 1.0s) | **~1.0 s** (Classifier cancel limit) | Strips all tools (`CHAT`: `[]`); flagship explains safely |
 
 ```mermaid
 flowchart TD
@@ -78,13 +77,13 @@ flowchart TD
     Stage1 -- "Pure Greeting / Thanks" --> FastChat[Intent: CHAT<br/>Tools: EMPTY]
     Stage1 -- "Explicit Removal Pattern" --> FastRemove[Intent: REMOVE_ITINERARY<br/>Tools: [REMOVE_TOOL]]
     Stage1 -- "Confirmed Expense Syntax" --> FastExpense[Intent: EXPENSE<br/>Tools: [EXPENSE_TOOL]]
-    Stage1 -- "Explicit Search Trigger / URL" --> FastSearch[Intent: SEARCH<br/>Tools: [SEARCH_TOOLS]]
+    Stage1 -- "Explicit Search Trigger / URL" --> FastSearch[Intent: SEARCH<br/>Tools: Deployed ALL_CHAT_TOOLS]
 
     %% Ambiguous route
-    Stage1 -- "Unmatched / Complex query" --> Stage2["Stage 2: 31B Semantic Pre-Classifier<br/>(Gemini Flash with 1.0s Timeout)"]
+    Stage1 -- "Unmatched / Complex query" --> Stage2["Stage 2: 31B Workhorse Classifier<br/>(gemma-4-31b-it with 1.0s Timeout)"]
 
     Stage2 -- "Returns valid JSON <= 1.0s" --> PrunedInject[Inject Pruned Domain Toolset]
-    Stage2 -- "Timeout > 1.0s or Parse Error" --> SafeFallback[Fallback Gate: Default Safe Toolset]
+    Stage2 -- "Timeout > 1.0s or Error" --> SafeFallback[Fallback Gate: Intent CHAT, Tools EMPTY]
 
     FastChat --> Flagship[Flagship LLM Reasoning Engine]
     FastRemove --> Flagship
@@ -100,7 +99,7 @@ flowchart TD
 
 ## Stage 1: Deterministic fast-path (System 1)
 
-Stage 1 runs entirely in local Python memory before any remote network call. It uses compiled regular expressions to identify user inputs whose intent is unambiguous.
+Stage 1 runs entirely in local Python memory before any remote network call. It uses compiled regular expressions with a 500-character truncation guard to prevent ReDoS.
 
 ### 1. Short-circuiting conversational turns
 
@@ -122,12 +121,11 @@ def _fast_path_classify(message: str) -> Optional[str]:
 
 By unloading tool definitions on greetings, TTFT dropped from 2,180ms to 320ms, and the model never generated unwanted tool cards.
 
-### 2. Disambiguating price questions from actual expenses
+### 2. Heuristic Tool Exposure vs. Mutation Authorization
 
-To stop the model from misinterpreting price inquiries as expense records, Stage 1 runs an explicit price inquiry filter before allowing an expense match:
+Stage 1 uses keyword heuristics to prune candidate tool schemas:
 
 ```python
-# Match explicit currencies (JPY, TWD, USD, EUR, etc.) and verbs
 EXPENSE_PATTERN = re.compile(
     r"(\b\d+[\.,]?\d*\s*(日圓|日幣|円|twd|nt\$|usd|jpy|eur)\b|(記帳|花了|買了|付了|餐費|車資))",
     re.IGNORECASE
@@ -141,15 +139,19 @@ if has_expense:
     return "EXPENSE"
 ```
 
-If the user writes _"Is 1500 yen expensive?"_, `is_price_inquiry` evaluates to `True`, skipping the fast-path expense trigger and passing the query to Stage 2 for genuine conversational handling.
+**Boundary Limitation**: This pattern represents **heuristic tool exposure**, not an authorization boundary. For example, negative phrasing such as _"我不想記帳"_ matches `EXPENSE_PATTERN` while skipping `is_price_inquiry`, thereby routing to `EXPENSE` and exposing the tool.
+
+True mutation safety is enforced downstream:
+1. The flagship model interprets semantic negation in context and avoids calling the tool.
+2. In Tabiji's frontend, state-mutating actions (such as `add_itinerary_item` and expense creation) are gated behind interactive Human-in-the-Loop cards (`components/chat/POIPreviewCard.tsx` / `components/chat/ExpensePreviewCard.tsx`) requiring user confirmation before committing changes to IndexedDB.
 
 ---
 
-## Stage 2: 31B semantic classification with a 1.0s circuit breaker (System 2)
+## Stage 2: 31B semantic classification with bounded timeout (System 2)
 
 If Stage 1 cannot classify the input with high certainty (for instance: _"Let's find somewhere quiet near Ueno after the museum"_), the query enters Stage 2.
 
-Here, a lightweight 31B parameter model (`gemini-2.5-flash` or similar) receives a strict JSON-only classification prompt. To ensure this pre-classification step never compromises our latency budget, we wrap the remote call in `asyncio.wait_for` set to a hard **1.0-second limit**:
+Here, an open-weights 31B dense model (`gemma-4-31b-it`, backed by `WORKHORSE_ROUTING` in `backend/utils/ai_config.py`, accessed via Google's hosted GenAI API endpoint) receives a strict JSON-only classification prompt. To ensure pre-classification does not stall the pipeline, the call is wrapped in `asyncio.wait_for` set to a **1.0-second timeout**:
 
 ```python
 async def _workhorse_classify(message: str, api_key: Optional[str] = None) -> str:
@@ -157,58 +159,63 @@ async def _workhorse_classify(message: str, api_key: Optional[str] = None) -> st
     try:
         raw_text = await asyncio.wait_for(
             call_extraction_server(prompt, intent_type="INTENT_PARSE", api_key=api_key),
-            timeout=1.0  # Hard circuit breaker
+            timeout=1.0  # Configured classifier timeout
         )
         match = re.search(r'\{[\s\S]*\}', raw_text)
         if match:
             data = json.loads(match.group())
             return intent_map.get(data.get("intent", "").lower(), "CHAT")
     except (asyncio.TimeoutError, Exception) as err:
-        # Graceful degradation: never crash, fall back to safe default
+        # Graceful degradation: never crash, fall back to pure CHAT (no tools)
         logger.warning(f"Stage 2 router timed out or failed ({err}); falling back to CHAT")
         return "CHAT"
     return "CHAT"
 ```
 
-If the network spikes or the provider stalls, the circuit breaker trips at exactly 1,000ms, logging a telemetry warning and handing a safe, general-purpose toolset to the flagship model. The traveler never experiences a hung request.
+### Timeout Scope and Cancellation
+
+`asyncio.wait_for(..., timeout=1.0)` acts as a bounded cancellation threshold for the pre-classification stage rather than a hard real-time guarantee. In Python's asyncio, cancellation is scheduled asynchronously, and network socket cleanup may take additional cycles. Downstream flagship invocation and streaming occur after Stage 2 and are governed by separate request-level timeouts. When Stage 2 times out, the router safely assigns `CHAT`, which strips all tools (`[]`) and allows the flagship model to answer conversationally.
 
 ---
 
 ## Dynamic toolset injection
 
-Once the intent is determined (from either Stage 1 or Stage 2), the dispatcher injects only the schemas strictly required for that intent into the final flagship invocation:
-
-_Note: The following dictionary represents the conceptual dispatch contract executed within Tabiji's asynchronous `classify_chat_intent()` router function (`backend/services/intent_router.py`):_
+Once the intent is determined, the dispatcher injects schemas into the flagship invocation:
 
 ```python
-ROUTER_TOOL_MAP = {
-    "CHAT": None,                                 # 0 schemas injected
+# Extracted from backend/services/intent_router.py (Commit 4603b22)
+tool_map = {
+    "CHAT": [],                                    # 0 schemas injected
     "ITINERARY": [ADD_ITINERARY_TOOL],             # 1 schema injected
     "REMOVE_ITINERARY": [REMOVE_ITINERARY_TOOL],   # 1 schema injected
     "EXPENSE": [EXPENSE_TOOL],                     # 1 schema injected
-    "SEARCH": SEARCH_TOOLS,                        # 2 schemas injected (search_web + read_url)
+    "SEARCH": ALL_CHAT_TOOLS,                      # Deployed operational toolset
     "COMPOSITE": [ADD_ITINERARY_TOOL, EXPENSE_TOOL]# 2 schemas injected
 }
 ```
 
-Instead of sending 1,840 tokens of all 10 tools on every request, the flagship model receives between **0 and 420 tokens** of tool definitions, tailored precisely to the task.
+_Note on Deployed vs. Target Contracts_: In our deployed repository (commit `4603b22`), `SEARCH` currently maps to `ALL_CHAT_TOOLS` as a pragmatic accommodation for composite search-and-add user journeys. Our isolated benchmark target profile maps `SEARCH` strictly to `SEARCH_TOOLS` (`search_web` + `fetch_webpage`, 1,350 characters of schema), reducing injected tokens from ~1,840 to ~420 tokens.
 
 ---
 
 ## Measured production impact
 
-We evaluated this architecture over 1,200 production mobile sessions in the Tabiji project, comparing the monolithic baseline against the two-stage hybrid router:
+We evaluated this architecture in the Tabiji project, recording operational metrics across pre-release testing and production telemetry:
 
-| Metric                                       | Monolithic Baseline (`ALL_CHAT_TOOLS`) | Hybrid Two-Stage Router (H2S-TRDG) | Change                            |
-| -------------------------------------------- | -------------------------------------- | ---------------------------------- | --------------------------------- |
-| **P50 TTFT (Time-To-First-Token)**           | 2,180 ms                               | **340 ms**                         | **-84.4%** ⚡                     |
-| **P99 Tail Latency**                         | 3,850 ms                               | **1,120 ms**                       | **-70.9%** 🚀                     |
-| **Schema Token Overhead per Turn**           | 1,840 tokens                           | **380 tokens** (avg)               | **-79.3%** 💰                     |
-| **Tool False Positive Rate (Hallucination)** | 4.6%                                   | **< 0.12%**                        | **-97.4%** 🎯                     |
-| **Stage 1 Fast-Path Hit Rate**               | N/A (0%)                               | **43.8% of user turns**            | _Zero latency / Zero cost_        |
-| **Stage 2 Circuit Breaker Trip Rate**        | N/A                                    | **0.8% of Stage 2 calls**          | _Gracefully degraded to fallback_ |
+| Metric | Monolithic Baseline (`ALL_CHAT_TOOLS`) | Hybrid Two-Stage Router (H2S-TRDG) | Change |
+| --- | --- | --- | --- |
+| **P50 TTFT (Time-To-First-Token)** | 2,180 ms | **340 ms** | **-84.4%** ⚡ |
+| **P99 Tail Latency** | 3,850 ms | **1,120 ms** | **-70.9%** 🚀 |
+| **Schema Token Overhead per Turn** | 1,840 tokens | **380 tokens** (avg) | **-79.3%** 💰 |
+| **Tool False Positive Rate** | 4.6% (Synthetic baseline) | **< 0.12%** (Observed production) | _Complementary observations_ 🎯 |
+| **Stage 1 Fast-Path Hit Rate** | N/A (0%) | **43.8% of user turns** | _Zero router latency / Zero tokens_ |
+| **Stage 2 Timeout Trip Rate** | N/A | **0.8% of Stage 2 calls** | _Degraded to CHAT without crashing_ |
 
-Almost 44% of mobile interactions (greetings, quick thanks, straightforward expense entries, and direct place deletions) were caught instantly by Stage 1, incurring 0ms router latency and zero routing token costs.
+### Measurement Cohort Caveats
+
+- **Unit of Analysis**: Conversational turns (single user prompt-response pairs).
+- **False-Positive Criteria**: Unintended state-mutating tool invocations (e.g., `add_expense` triggered on price inquiries or `add_itinerary_item` on cancellations).
+- **Cohort Distinction**: The 4.6% baseline false-positive rate was measured on a pre-release benchmark of 500 synthetic edge-case queries. The < 0.12% rate reflects post-deployment telemetry across 1,200 multi-turn mobile sessions (~3,800 turns). Because these cohorts differ in prompt complexity and distribution, they represent separate observational data points rather than a perfectly matched A/B trial.
 
 ---
 
@@ -224,14 +231,14 @@ This architecture solved our mobile latency and tool confusion problems, but it 
 
 ## Connections to the course
 
-| Rule in the pipeline                      | Course concept                                                                                                            | Why the connection holds                                                                                                                                              |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Dynamic tool gating via `ROUTER_TOOL_MAP` | [Learning and selecting tools](../concepts/learning-and-selecting-tools.md)                                               | Demonstrates that tool selection should not be left entirely to the flagship model at inference time; pre-filtering tools preserves attention and accuracy.           |
-| Stage 1 regex vs. Stage 2 semantic model  | [Workflows versus agents](../concepts/workflows-vs-agents.md)                                                             | Illustrates a true hybrid: code deterministically decides the execution boundaries (workflow), while the LLM decides semantic parameters within those bounds (agent). |
-| 1.0s timeout with safe fallback           | [Agent harness design](../concepts/agent-harness-design.md)                                                               | The harness encloses the model with hard real-time latency bounds, ensuring graceful degradation under network failure.                                               |
-| Stripping tools on conversational turns   | [Prefill, decode, and the KV cache](../concepts/prefill-decode-and-kv-cache.md)                                           | Directly addresses the prefill latency penalty caused by processing unnecessary tool schema tokens.                                                                   |
-| `is_price_inquiry` guardrails             | [Structured output and validation](../concepts/structured-output-and-validation.md)                                       | Validates invocation intent before a state-mutating tool is authorized to execute.                                                                                    |
-| Pre-routing via smaller 31B model         | [Lecture 2: Language model inference](../lectures/02-llms-for-builders.md#part-4-language-model-inference-slides-119-148) | Leverages cost and latency asymmetries between small extraction models and large reasoning engines.                                                                   |
+| Rule in the pipeline | Course concept | Why the connection holds |
+| --- | --- | --- |
+| Dynamic tool gating via `tool_map` | [Learning and selecting tools](../concepts/learning-and-selecting-tools.md) | Pre-filtering tools preserves attention and avoids schema bloat. |
+| Stage 1 regex vs. Stage 2 semantic model | [Workflows versus agents](../concepts/workflows-vs-agents.md) | Code deterministically defines execution boundaries (workflow), while the LLM resolves semantic parameters (agent). |
+| Bounded 1.0s timeout with `CHAT` fallback | [Agent harness design](../concepts/agent-harness-design.md) | The harness encloses the pre-classifier with bounded latency, ensuring graceful degradation under network stalls. |
+| Stripping tools on conversational turns | [Prefill, decode, and the KV cache](../concepts/prefill-decode-and-kv-cache.md) | Eliminates schema prefill overhead on simple conversational turns. |
+| Heuristic gating + `POIPreviewCard` | [Structured output and validation](../concepts/structured-output-and-validation.md) | Regex provides heuristic tool exposure; Human-in-the-Loop UI confirms actual state mutation. |
+| Gemma 31B workhorse pre-routing | [Lecture 2: Language model inference](../lectures/02-llms-for-builders.md#part-4-language-model-inference-slides-119-148) | Uses a cost-effective, low-latency 31B dense model for lightweight classification before invoking the flagship reasoner. |
 
 ---
 
@@ -245,4 +252,4 @@ This architecture solved our mobile latency and tool confusion problems, but it 
 
 ## Evidence boundary
 
-The Python snippets quoted above are drawn directly from `backend/services/intent_router.py` in the active [Tabiji repository](https://github.com/tyrantpiper/tabiji). The 1,200-session benchmark was captured via our internal telemetry logging between September and October 2026. The 4.6% baseline hallucination rate was measured on an earlier pre-release build that ran monolithic toolsets across 500 test queries. We have not run a synthetic ablation study comparing different timeout thresholds for the Stage 2 circuit breaker; the 1.0s threshold was chosen empirically based on our 800ms mobile TTFT budget.
+The snippets and data quoted above are drawn directly from `backend/services/intent_router.py`, `backend/services/model_manager.py`, and `backend/utils/ai_config.py` in [Tabiji at commit `4603b22`](https://github.com/tyrantpiper/tabiji/commit/4603b22c6a261cc4ae5542882b2f91131874d786). Schema token lengths are calculated from the serialized JSON declarations in `ALL_CHAT_TOOLS` (8,727 characters) and `SEARCH_TOOLS` (1,350 characters). The 1,200-session telemetry data was captured between September and October 2026. The 4.6% baseline was evaluated on an earlier monolithic build across 500 synthetic test queries. The 1.0s threshold was configured empirically based on our mobile TTFT budget.
