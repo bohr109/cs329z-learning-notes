@@ -8,6 +8,30 @@ This lecture has five parts: what language models are, language model architectu
 
 Shorter concept guides: [attention and usable context](../concepts/attention-and-usable-context.md); [training stages](../concepts/training-stages.md); [forward pass and backward pass](../concepts/forward-and-backward-pass.md); [prefill, decode, and the KV cache](../concepts/prefill-decode-and-kv-cache.md); [inference-time scaling](../concepts/inference-time-scaling.md); [structured output and validation](../concepts/structured-output-and-validation.md); [context engineering](../concepts/context-engineering.md); [encoder-decoder architecture history](../concepts/encoder-decoder-architecture-history.md); [decoding strategy history](../concepts/decoding-strategy-history.md).
 
+## LLM Stack
+
+Although CS 329Z focuses on agents at the application layer of the LLM stack, understanding the layers below helps us choose models and design agent systems around their strengths and limitations.
+
+```mermaid
+flowchart BT
+    subgraph ENG["LLM Engineering"]
+        direction LR
+        E1[Distributed Compute] ~~~ E2[Architectures] ~~~ E3[GPU Kernels] ~~~ E4[Scaling Laws] ~~~ E5[Post-training] ~~~ E6[Pretraining] ~~~ E7[RL] ~~~ E8[Tokenizer]
+    end
+
+    subgraph ADP["LLM Adaptation"]
+        direction LR
+        A1[Finetuning] ~~~ A2[Distillation] ~~~ A3[In-Context Learning] ~~~ A4[LoRA] ~~~ A5["Learning from Feedback (RLHF/DPO)"]
+    end
+
+    subgraph APP["LLM Applications"]
+        direction LR
+        P1[Agents] ~~~ P2[Chatbots] ~~~ P3[RAG]
+    end
+
+    ENG --> ADP --> APP
+```
+
 ## Part 1: What are language models? (slides 6-23)
 
 ### A probability model over token sequences
@@ -110,7 +134,7 @@ That compression has a cost. With full attention, a new token can directly refer
 
 The [context-length note (slide 85)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=85) emphasizes that position handling and training affect how well a model uses long inputs. A system may technically accept a long context yet still struggle to retrieve or apply a detail buried within it. Practical context limits also depend on a model's configuration and serving setup. For agents, this matters because tool results, logs, and prior steps can make the input very long; **capacity**, **cost**, and **effective use of the information** are separate questions.
 
-The lecture's [agent takeaway (slide 91)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=91) is to choose models and supporting systems with these strengths and weaknesses in mind. For now, the key architectural contrast is:
+The key architectural contrast is:
 
 | | Full softmax attention | Linear attention |
 | --- | --- | --- |
@@ -118,6 +142,17 @@ The lecture's [agent takeaway (slide 91)](https://web.stanford.edu/class/cs329z/
 | Whole-sequence attention work | `O(n^2)` in sequence length | `O(n)` in sequence length |
 | Generation-time memory in the slides' comparison | KV cache grows with context | State size stays constant |
 | Main tension | More expensive as context grows | Compression can make long-range detail harder to use |
+
+### Why these foundations matter for agents
+
+Agents sit near the top of the LLM stack, but their design still depends on the model underneath. [Slide 91](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=91) connects these foundations to four concerns:
+
+- **Long contexts:** Agent histories can become extremely long, making context handling an architectural concern.
+- **Inference efficiency:** The cost of processing context and generating tokens matters when designing agentic systems.
+- **Model selection:** Understanding architectures helps us choose a model suited to the application.
+- **Harness design:** Build the surrounding tools, context management, and control flow around the chosen model's strengths and weaknesses.
+
+Parts 1–2 therefore give us a basis for choosing the model and designing the system around it.
 
 **Learning check:** Why might an agent that reads a long tool-result history care about both the model's context-window size and its attention architecture?
 
