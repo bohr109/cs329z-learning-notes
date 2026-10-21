@@ -11,10 +11,12 @@ Start with a lecture to follow the course, or scan the concepts and field notes 
 - [Lecture 2: LLMs for Builders](lectures/02-llms-for-builders.md) - language-model basics, architecture, training, decoding, inference, and agents.
 - [Lecture 3: RAG + Agents](lectures/03-rag-and-agents.md) - RAG pipelines, indexing, retrieval, ranking, agentic search, and failure modes.
 - [Lecture 3 companion: Indexing](lectures/03-indexing.md) - chunks, contextual retrieval, index structures, and PDF pages 24-35.
+- [Lecture 3 companion: Marginalizing over retrieved passages](lectures/03-rag-marginalization.md) - how the negative marginal log-likelihood trains a retriever without passage labels, and what a single-prompt design gives up, on PDF pages 16-17.
 - [Lecture 4: Tool Use](lectures/04-tool-use.md) - tool learning, selection, interfaces, MCP, and evaluation.
 - [Lecture 5: Frameworks and Orchestration](lectures/05-frameworks-and-orchestration.md) - DSPy, LangGraph, harnesses, durable execution, telemetry, and evaluation.
 - [Lecture 6: Agent Design Patterns and Scaffolds](lectures/06-agent-design-patterns-and-scaffolds.md) - workflows versus agents, reasoning and acting, context management, and Pi.
 - [Lecture 7: Agent Memory Architectures](lectures/07-agent-memory-architectures.md) - memory motivation, types, architectures, evaluation, and challenges in retention, trust, privacy, and appropriate use.
+- [Lecture 8: Multi-Agent Systems](lectures/08-multi-agent-systems.md) - architectures, orchestration, communication, A2A, ledgers, G-Memory, workspace isolation, coordination patterns, failure taxonomies, and the compiler-building engineering-swarm case study.
 
 ## Concepts
 
@@ -24,13 +26,14 @@ Short, reusable explanations. Pick a topic here, then follow its lecture links f
 
 - [Attention and usable context](concepts/attention-and-usable-context.md) - how earlier tokens affect prediction and long-history tasks.
 - [Training stages](concepts/training-stages.md) - pretraining, midtraining, and posttraining.
+- [Forward pass and backward pass](concepts/forward-and-backward-pass.md) - which taught steps belong to each, and why only one runs during generation.
 - [Encoder-decoder architecture history](concepts/encoder-decoder-architecture-history.md) - why encoding and decoding emerged as separate steps.
 - [Decoding strategy history](concepts/decoding-strategy-history.md) - beam search, top-k, and top-p sampling.
 - [Prefill, decode, and the KV cache](concepts/prefill-decode-and-kv-cache.md) - input and output latency during inference.
-- [Inference-time scaling](concepts/inference-time-scaling.md) - extra reasoning, repeated attempts, and verification.
+- [Inference-time scaling](concepts/inference-time-scaling.md) - extra reasoning, repeated attempts, verification, and correlated answers across agents.
 - [Context engineering](concepts/context-engineering.md) - selecting, ordering, and compacting model context.
 - [Stored history and model context](concepts/stored-history-and-model-context.md) - the durable record versus the next prompt.
-- [Agent memory types and representations](concepts/agent-memory-types-and-representations.md) - experiences, facts, procedures, working context, and storage choices.
+- [Agent memory types and representations](concepts/agent-memory-types-and-representations.md) - experiences, facts, procedures, working context, storage choices, and current team state versus recalled experience.
 - [Memory updates and forgetting](concepts/memory-updates-and-forgetting.md) - adding, revising, deleting, and retaining information as it changes.
 - [Observations and inferred memories](concepts/observations-and-inferred-memories.md) - source experiences versus derived lessons and claims.
 - [Appropriate use of personal memory](concepts/appropriate-use-of-personal-memory.md) - trust, relevance, privacy, and disclosure.
@@ -55,8 +58,16 @@ Short, reusable explanations. Pick a topic here, then follow its lecture links f
 - [Tool legibility](concepts/tool-legibility.md) - tool discovery, invocation, recovery, and verification.
 - [Evaluating tool use](concepts/evaluating-tool-use.md) - calls, traces, outcomes, and repeatability.
 - [LM programs and optimization](concepts/lm-programs-and-optimization.md) - task contracts, execution strategies, and metrics.
-- [Agent harness design](concepts/agent-harness-design.md) - tools, context, stopping, and permissions around a model.
+- [Agent harness design](concepts/agent-harness-design.md) - tools, context, stopping, permissions, persistent team execution, and test feedback.
 - [Durable execution and retries](concepts/durable-execution-and-retries.md) - replay, retries, waits, and duplicate-action protection.
+
+### Multi-agent systems and coordination
+
+- [Multi-agent orchestration](concepts/multi-agent-orchestration.md) - choosing one agent or several, delegation arrangements, task fit, and team costs.
+- [Agent communication and delegation](concepts/agent-communication-and-delegation.md) - conversations, handoffs, agents as tools, shared boards, and A2A versus interaction ownership.
+- [Shared state and task ownership](concepts/shared-state-and-task-ownership.md) - ledgers, traces, task claims, shared experience, and the ownership lifecycle.
+- [Workspace isolation and integration](concepts/workspace-isolation-and-integration.md) - separate checkouts and clones, clean merges versus behavioral compatibility, and shared-resource boundaries.
+- [Multi-agent coordination failures](concepts/multi-agent-coordination-failures.md) - MAST, expectation/commitment/communication failures, conformity, incompatible goals, and evaluating cooperation.
 
 ## Field notes
 
@@ -73,6 +84,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [Gates that keep coding agents from grading their own work](field-notes/agent-pipeline-verification-gates.md) - write whitelists, red and mutation gates, three-state reports, and a re-verifying orchestrator in a PM/SA/PG/QA pipeline.
 - [A personal agent OS's memory: what was designed and what was read](field-notes/personal-agent-os-memory.md) - a consolidation pipeline, a mistaken auto-loading assumption, transcript evidence distinguishing file mentions from reads, and the per-project handoff files used in practice.
 - [From observation to rule: a promotion pipeline with a separate evaluation stage](field-notes/observation-to-rule-promotion.md) - a promotion threshold, routing by memory role, rules loaded like skills, an evaluation stage kept out of the promotion job's inputs, and the missing retirement step.
+- [Two-stage intent routing and dynamic tool gating in a production travel agent](field-notes/two-stage-intent-routing-and-dynamic-tool-gating.md)
 - [Bug-fixing agent: verifying each stage against external evidence](field-notes/bug-fixing-agent.md) - tiered confidence with real-time deployment checks, skill files as bounded instructions, and three failure patterns caught by harness-level verification.
 
 ## Study and reference

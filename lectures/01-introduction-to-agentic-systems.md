@@ -20,21 +20,22 @@ This history is useful because it keeps the focus on **interaction**. A model ge
 
 The [agent diagram (slide 30)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=30) separates several jobs that are easy to blur together:
 
-- **Model:** Produces the next response or action from the context it receives.
+- **LLM core (the model):** Produces the next response or action from the context it receives.
 - **Reasoning and planning:** Helps the system work through a choice before acting or decide what to do after new evidence appears.
 - **Memory:** Retains information that may matter in later steps or later tasks. The lecture previews memory for experiences, knowledge, and reusable skills.
 - **Tools:** Let the system retrieve information, calculate, run code, or interact with other software.
+- **Agent actions:** Tool calls, interactions, and responses to users.
 - **Environment:** The external system whose state the agent observes and may affect.
 
 This is a simplified view of the relationships in the [slide 30 diagram](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=30):
 
 ```mermaid
 flowchart TD
-  P["Planning and reasoning"] --> L["LLM core"]
-  M["Memory"] --> L
-  E["Environment"] -->|observe| L
-  L --> T["Tools"]
-  T --> A["Agent actions: tool calls, interactions, responses"]
+  P["`**Planning and reasoning**`"] --> L["`**LLM core**`"]
+  M["`**Memory**`"] --> L
+  E["`**Environment (external world)**`"] -->|observe| L
+  L --> T["`**Tools**`"]
+  T --> A["`**Agent actions:** tool calls, interactions, responses`"]
   A -->|act| E
 ```
 
