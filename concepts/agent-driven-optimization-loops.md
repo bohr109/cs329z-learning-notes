@@ -39,6 +39,10 @@ Optimization authority is separate from production execution authority. A loop p
 
 For prompt-only search, see [reflective prompt optimization](reflective-prompt-optimization.md). For revising a current task attempt rather than a reusable system, see [feedback-grounded revision](feedback-grounded-revision.md).
 
+## Published case study
+
+The [Tax AI field note](../field-notes/tax-ai-feedback-driven-improvement.md) connects reviewed practitioner corrections and production traces to bounded engineering changes. Its analysis asks how to validate feedback, review grader changes, and distinguish a passing candidate from deployment authority. It is based on a published article, not an implementation audit or a claim that Tax AI uses Meta-Harness.
+
 ## Check your understanding
 
 An experiment agent raises a score by removing a difficult test. What boundary failed? Why would retaining a failed experiment's logs be useful even when its code is discarded?

@@ -48,6 +48,8 @@ BetterTogether illustrates alternating prompt and weight optimization ([PDF page
 
 The [alert-investigation field note](../field-notes/alert-investigation.md) proposes turning human feedback into evaluation cases for evidence, query parameters, and final analysis. Those separate checks would give a future optimization loop a more meaningful target than final-answer fluency alone. This is a planned improvement, not a measured result or a claim that the alert workflow uses DSPy.
 
+The [Tax AI public case study](../field-notes/tax-ai-feedback-driven-improvement.md) examines a published feedback-to-evaluation engineering loop. It complements the proposed alert workflow with a documented product example and questions about feedback adjudication and grader changes. The field note separates the source's account from our interpretation and does not independently verify its results.
+
 ## Check your understanding
 
 If an event extractor's metric ignores the event name, what could an optimizer miss even when its score improves? Which parts of the calendar workflow would still need validation outside the model program?
