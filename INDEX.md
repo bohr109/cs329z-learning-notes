@@ -84,6 +84,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [PDF extraction and verification](field-notes/pdf-document-extraction.md) - deciding what to check when OCR, abbreviations, events, or images are uncertain.
 - [RAGFlow hybrid retrieval](field-notes/ragflow-hybrid-retrieval.md) - keyword/vector search, weighted scoring, and retrieval testing.
 - [Gemini LangGraph research agent](field-notes/gemini-langgraph-research-agent.md) - evidence judgments, routing, and stopping in a research loop.
+- [Tax AI: feedback-driven improvement](field-notes/tax-ai-feedback-driven-improvement.md) - public case study of practitioner corrections, reviewed failure patterns, evaluated code changes, and the connection to Meta-Harness-style optimization.
 - [Auditor event extraction](field-notes/auditor-event-extraction.md) - finding fields in inconsistent upstream events and evaluating the result.
 - [OpenWrt directory selection](field-notes/openwrt-directory-selection.md) - instructing a coding assistant what to read or skip in an SDK.
 - [Testing and observing a non-deterministic agent](field-notes/testing-non-deterministic-agents.md) - CI/CD for a production ops agent: graders, LLM judges, a pass-rate gate, and the call/trace/outcome/repeatability levels.

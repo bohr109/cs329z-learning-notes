@@ -570,6 +570,8 @@ The slide's access to all prior experience means that experiment history is avai
 
 Unlike the self-modifying parent in the Darwin Godel Machine example, the meta-agent here has a distinct harness-optimization role. Both approaches use measured task performance to assess proposed implementations. The charts on [PDF page 111](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=111) show search progress and TerminalBench-2 results for the displayed systems; their ranking is specific to those experiments.
 
+**Practical extension: a published product case.** The [Tax AI field note](../field-notes/tax-ai-feedback-driven-improvement.md) examines a production-feedback-to-eval-to-code-change loop described by OpenAI and Thrive Holdings. It connects to the separation between a task-solving system and an agent improving that system. The note distinguishes this design analogy from adopting Meta-Harness itself; it is an external case study, not Stanford course material or our deployment experience.
+
 ### Auto-Research: propose, run, measure, keep or discard
 
 The Auto-Research loop on [PDF pages 112-113](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=112) broadens the idea to experiments over repository code:
