@@ -24,6 +24,14 @@ The article's simplified example concerns omitted fair-rental-day values. A task
 
 This is the source's illustrative workflow, not an incident we reproduced. We have not inspected the private implementation or independently verified the article's outcome claims.
 
+[![Original diagram showing field-level corrections grouped into failure modes, with actionable patterns selected for a bounded evaluation task][corrections-diagram]][corrections-diagram]
+
+*Original diagram by OpenAI and Thrive Holdings, embedded from [Building self-improving tax agents with Codex][tax-ai], section "Product traces turn corrections into evals." It illustrates grouping corrections into evaluation targets; the displayed values and counts are from the source, not our measurements. If the external image does not load, follow the article link to that section.*
+
+[![Original Tax AI loop connecting production traces, failure signals, evaluations, and product changes, with Codex using traces, evals, repository code, and skills][improvement-loop-diagram]][improvement-loop-diagram]
+
+*Original diagram by OpenAI and Thrive Holdings, embedded from [the source article][tax-ai], section "The finding becomes a hill to climb for Codex." The image is shown unchanged. It depicts the product's improvement loop, not the Meta-Harness architecture. If the external image does not load, follow the article link to that section.*
+
 ## Connection to Meta-Harness
 
 The following comparison is our interpretation of the case and the lecture, not a claim that Tax AI implements the Meta-Harness paper.
@@ -53,3 +61,5 @@ These questions connect the case to [metric-driven optimization](../concepts/lm-
 How would you decide which expert edits represent genuine failures? If an improvement changes both the product and its grader, what independent evidence would justify acceptance? Which cases should remain outside the optimizer's selection loop?
 
 [tax-ai]: https://openai.com/index/building-self-improving-tax-agents-with-codex/
+[corrections-diagram]: https://images.ctfassets.net/kftzwdyauwt9/14ohYkXRcxCQKGyNLJJJtz/049cb1f27efc305c10b22c4e76bab0a1/Diagram1-desktop-light.svg?w=3840&q=90
+[improvement-loop-diagram]: https://images.ctfassets.net/kftzwdyauwt9/6on5WyXaXPhYX9JsuTgatH/9123a4810d89e65b975c293cf141dab8/Diagram3-desktop-light.svg?w=3840&q=90
