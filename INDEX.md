@@ -17,6 +17,7 @@ Start with a lecture to follow the course, or scan the concepts and field notes 
 - [Lecture 6: Agent Design Patterns and Scaffolds](lectures/06-agent-design-patterns-and-scaffolds.md) - workflows versus agents, reasoning and acting, context management, and Pi.
 - [Lecture 7: Agent Memory Architectures](lectures/07-agent-memory-architectures.md) - memory motivation, types, architectures, evaluation, and challenges in retention, trust, privacy, and appropriate use.
 - [Lecture 8: Multi-Agent Systems](lectures/08-multi-agent-systems.md) - architectures, orchestration, communication, A2A, ledgers, G-Memory, workspace isolation, coordination patterns, failure taxonomies, and the compiler-building engineering-swarm case study.
+- [Lecture 9: Optimization](lectures/09-optimization.md) - optimization conditions, few-shot and reflective prompt search, SFT, PPO/GRPO, on-policy distillation, agent-driven experiments, and choosing or combining strategies.
 
 ## Concepts
 
@@ -25,13 +26,17 @@ Short, reusable explanations. Pick a topic here, then follow its lecture links f
 ### Models and context
 
 - [Attention and usable context](concepts/attention-and-usable-context.md) - how earlier tokens affect prediction and long-history tasks.
-- [Training stages](concepts/training-stages.md) - pretraining, midtraining, and posttraining.
+- [Training stages](concepts/training-stages.md) - pretraining, midtraining, posttraining, and how SFT, RL, and distillation supply different learning signals.
+- [Distillation and on-policy learning](concepts/distillation-and-on-policy-learning.md) - teacher-generated SFT versus teacher probabilities on the student's own trajectories, and why SFT and distillation overlap.
+- [Rewards and relative advantages](concepts/rewards-and-relative-advantages.md) - rewards versus advantages, PPO's value baseline, GRPO's group comparisons, clipping, and reference-policy constraints.
 - [Forward pass and backward pass](concepts/forward-and-backward-pass.md) - which taught steps belong to each, and why only one runs during generation.
 - [Encoder-decoder architecture history](concepts/encoder-decoder-architecture-history.md) - why encoding and decoding emerged as separate steps.
 - [Decoding strategy history](concepts/decoding-strategy-history.md) - beam search, top-k, and top-p sampling.
 - [Prefill, decode, and the KV cache](concepts/prefill-decode-and-kv-cache.md) - input and output latency during inference.
 - [Inference-time scaling](concepts/inference-time-scaling.md) - extra reasoning, repeated attempts, verification, and correlated answers across agents.
 - [Context engineering](concepts/context-engineering.md) - selecting, ordering, and compacting model context.
+- [Few-shot demonstrations and bootstrapping](concepts/few-shot-demonstrations-and-bootstrapping.md) - worked examples, order sensitivity, probe entropy, filtering generated traces, and context reuse versus training.
+- [Reflective prompt optimization](concepts/reflective-prompt-optimization.md) - feedback-guided instruction revision, grounded proposals, demonstration combinations, search beliefs, TextGrad, and GEPA.
 - [Stored history and model context](concepts/stored-history-and-model-context.md) - the durable record versus the next prompt.
 - [Agent memory types and representations](concepts/agent-memory-types-and-representations.md) - experiences, facts, procedures, working context, storage choices, and current team state versus recalled experience.
 - [Memory updates and forgetting](concepts/memory-updates-and-forgetting.md) - adding, revising, deleting, and retaining information as it changes.
@@ -50,14 +55,15 @@ Short, reusable explanations. Pick a topic here, then follow its lecture links f
 - [Workflows versus agents](concepts/workflows-vs-agents.md) - whether code or the model decides the next step.
 - [Workflow composition patterns](concepts/workflow-composition-patterns.md) - combining model calls without unnecessary steps.
 - [When to decide the next action](concepts/when-to-decide-the-next-action.md) - replan after each observation or execute a plan first.
-- [Feedback-grounded revision](concepts/feedback-grounded-revision.md) - using evaluation and external checks to improve another attempt.
+- [Feedback-grounded revision](concepts/feedback-grounded-revision.md) - using evaluation and external checks to revise an attempt, versus optimizing reusable prompts or implementations.
 - [Learning and reusing procedures](concepts/learning-and-reusing-procedures.md) - generalizing successful runs into reusable skills and checking applicability.
 - [Structured output and validation](concepts/structured-output-and-validation.md) - format, parameter validity, and human approval.
 - [Learning and selecting tools](concepts/learning-and-selecting-tools.md) - when to call, which tool to use, and how to fill arguments.
 - [Tool interfaces and execution boundaries](concepts/tool-interfaces-and-execution-boundaries.md) - REST, function calling, MCP, skills, and authorization.
 - [Tool legibility](concepts/tool-legibility.md) - tool discovery, invocation, recovery, and verification.
 - [Evaluating tool use](concepts/evaluating-tool-use.md) - calls, traces, outcomes, and repeatability.
-- [LM programs and optimization](concepts/lm-programs-and-optimization.md) - task contracts, execution strategies, and metrics.
+- [LM programs and optimization](concepts/lm-programs-and-optimization.md) - task contracts, metrics, context versus weight optimization, and choosing or combining strategies.
+- [Agent-driven optimization loops](concepts/agent-driven-optimization-loops.md) - agents proposing and testing code changes, candidate archives, experiment history, and protected evaluation authority.
 - [Agent harness design](concepts/agent-harness-design.md) - tools, context, stopping, permissions, persistent team execution, and test feedback.
 - [Durable execution and retries](concepts/durable-execution-and-retries.md) - replay, retries, waits, and duplicate-action protection.
 
