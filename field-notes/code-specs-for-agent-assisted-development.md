@@ -91,17 +91,17 @@ I discussed the lock scope with the agent. The discussion appeared sound. But du
 
 Looking back, I think specifications could have prevented this problem. The agent could have read about the existing mutex interface first.
 
-**With and without specifications**
+**Observed incident and proposed alternative**
 
 ```mermaid
 flowchart TD
     S["Requirement: lock resources"] --> Q{"Specifications available?"}
-    Q -->|No| N1["Agent sees only part of the code"]
-    N1 --> N2["Add a HAL interface using a semaphore"]
+    Q -->|"No (observed incident)"| N1["Agent saw only part of the code"]
+    N1 --> N2["Agent added a HAL interface using a semaphore"]
     N2 --> N3["Duplicate functionality found during review"]
-    Q -->|Yes| Y1["Agent reads about the existing mutex interface"]
-    Y1 --> Y2["Reuse the existing interface"]
-    Y2 --> Y3["Smaller change; consistent style"]
+    Q -.->|"Yes (proposed alternative, not tested)"| Y1["Agent could read about the existing mutex interface"]
+    Y1 -.-> Y2["Agent could reuse the existing interface"]
+    Y2 -.-> Y3["Change might be smaller and more consistent"]
 ```
 
 ## What I learned
