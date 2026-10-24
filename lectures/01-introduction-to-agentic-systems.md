@@ -138,6 +138,8 @@ The safety examples widen the lens further. [Task completion and safety complian
 
 **Lecture companion:** [Adversarial pop-ups and action validation](01-adversarial-popups-and-action-validation.md) introduces the terms, assumptions, results, and limitations of the paper behind slide 66 for readers new to agent security. It uses a fictional scenario to discuss action validation, human review, and evaluation concepts.
 
+**Related field note:** [The Mom Test, question framing, and LLM sycophancy](../field-notes/mom-test-and-question-framing.md) follows a contributor's reading of a prompting study connected to slide 68. It explains how reframing is evaluated and why reduced sycophancy does not establish that the original task was preserved.
+
 ## Connection to practice
 
 An earlier talk on agent harnesses explored the surrounding controls: context, tools, permissions, traces, and evaluation. The [alert investigation field note](../field-notes/alert-investigation.md) shows how those controls affect a real system. It includes a current human review process and a planned feedback-to-evaluation loop. This is personal experience, separate from the lecture's claims.
