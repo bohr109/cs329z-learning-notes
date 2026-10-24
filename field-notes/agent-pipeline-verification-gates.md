@@ -2,11 +2,15 @@
 
 **Contributor:** [@lu791019](https://github.com/lu791019)
 
-**Type:** Firsthand experience running, porting, and generalizing a multi-agent development pipeline designed by colleagues; authorship is stated per component, and one adopted skill's measurements are reported as its author's
+**Source type:** Firsthand experience running, porting, and generalizing a multi-agent development pipeline designed by colleagues; authorship is stated per component, and one adopted skill's measurements are reported as its author's
+
+**Evidence basis:** Internal agent definitions and skills, translated records from personal projects, and remembered incidents without logs. The cost figures belong to the adopted skill's author, not this contributor; no controlled gate comparison was run.
 
 **Course connections:** [Structured output and validation](../concepts/structured-output-and-validation.md); [Evaluating tool use](../concepts/evaluating-tool-use.md); [Agent harness design](../concepts/agent-harness-design.md); [Workflows versus agents](../concepts/workflows-vs-agents.md); [Observations and inferred memories](../concepts/observations-and-inferred-memories.md); [Agentic retrieval and stopping](../concepts/agentic-retrieval-and-stopping.md); [Inference-time scaling](../concepts/inference-time-scaling.md); [Lecture 2: Language model inference](../lectures/02-llms-for-builders.md#part-4-language-model-inference-slides-119-148)
 
-## The system and who built it
+## Case and context
+
+### The system and who built it
 
 At work I run a chain of four coding agents, in a fixed order, on internal projects: **PM** turns a requirement into an event-storming document and business-language Gherkin, **SA** scans the real codebase and rewrites the Gherkin in technical terms with a test skeleton, **PG** implements, and **QA** writes and runs the tests. A fifth agent handles MLOps quality gates. Each is a Claude Code agent definition plus a set of Markdown skill files it must read before acting.
 
@@ -14,7 +18,9 @@ The chain and its skills were designed by two Tech Leads at my company, first fo
 
 The design question the chain keeps answering is **how to stop an agent from being the judge of its own output**. The rules arrived in three layers. In hindsight they map onto the three checks in [structured output and validation](../concepts/structured-output-and-validation.md): shape, meaning, and authority.
 
-## The chain as inputs and outputs
+## Approach and evidence
+
+### The chain as inputs and outputs
 
 What makes this agentic engineering rather than four prompts is that every role consumes files the previous role wrote and produces files the next role reads, and nothing moves on a verbal summary. The table lists what each role reads and writes in the profile-driven version; paths are the defaults, and a project's `PROJECT_PROFILE.md` can relocate them.
 
@@ -37,7 +43,7 @@ Around the chain sits the project loop I run: a work item is pulled from the tra
 
 Not every work item enters at PM. A small requirement can start at SA, or at PG when the technical Gherkin already covers it. A fix or hot-fix starts at QA, with a failing test or a failed acceptance item as the input, and then runs backward to SA for the design record and forward again to PG for the change. The orchestration skill allows this on two conditions: a role run alone still reads whatever upstream artifacts exist and lists the input gaps in its handoff summary, and the `grill` gate still applies to whichever record sits above the entry point. Skipping a stage is recorded in the summary as a user decision, not left implicit.
 
-## Layer 1: shape — did the test really fail first?
+### Layer 1: shape — did the test really fail first?
 
 The first rules were about the artifacts each role produces.
 
@@ -48,7 +54,7 @@ The first rules were about the artifacts each role produces.
 
 These checks are about the shape of the evidence: a red run exists, a green run exists, the test can distinguish broken code from working code.
 
-## Layer 2: meaning — is the conclusion grounded, and was the verification actually run?
+### Layer 2: meaning — is the conclusion grounded, and was the verification actually run?
 
 In the profile-driven generalization, the rules shifted from "did the artifact get produced" to "does the artifact rest on evidence." The questioning round described below started as optional and was later made mandatory at the PM and SA stages, because a requirement left undecided at those stages reappeared as an implementation assumption downstream.
 
@@ -59,7 +65,7 @@ In the profile-driven generalization, the rules shifted from "did the artifact g
 - **Three-state reporting.** Every claim in a handoff is marked `verified`, `done-unverified`, or `blocked`. The skill text says the largest losses were never wrong code: they were "changed the right thing but verified the wrong thing" and "an environment problem misread as a code problem." *Done-unverified is a legal state; hiding it is not.*
 - **Four end-to-end gates before QA may say "pass".** (1) Each mocked dependency is shown to exist with one real command. (2) Each write path has at least one test that ran without mocking the key dependency. (3) The number of collected tests is compared, layer by layer, against the test plan, because most frameworks silently skip files that do not match a pattern, so "all green" can mean "fewer ran." (4) One mutation check per new test group, in the random form described in Layer 1. A test that fails any gate may be reported only as `done-unverified` or `blocked`.
 
-### What a questioning record looks like
+#### What a questioning record looks like
 
 Company records cannot be shared, so the excerpts below come from my own side projects, run with the same skills in Claude Code. Translated from Chinese; platform names and numeric identifiers removed.
 
@@ -101,7 +107,7 @@ Three things in this record are the rules working as intended. The agent checked
 
 Two other records show the rules bending. One opens with "this project has no `PROJECT_PROFILE.md`; record kept in this folder for now": the skill says to stop and ask, and I instead noted the gap and continued. In the same record, one question is first marked "planned by Claude, awaiting Dex" and only later "Dex agreed," so the suggestion-versus-decision line held even when the profile rule did not. A third record continues its numbering from the previous record's last question (Q-24 to Q-25), marks one answer "overturned the suggestion," and lists a transferred item with an owner, a sent date, and a due date, which was later filled in when the research came back.
 
-## Layer 3: authority — who is allowed to say "done"?
+### Layer 3: authority — who is allowed to say "done"?
 
 The third layer came from running agents in parallel. I hit the same three failure modes that the dispatch skill below documents, one or two times each: two parallel agents overwrote each other's files; `git stash` bounced one agent's uncommitted changes into another's; and leftover scratch files nearly went out in a deployment. The skill's own explanation of the mechanisms is that negative checks mutate and restore the same production file from two agents at once, and that the stash is shared across the repository including worktrees. I did not keep logs of my own cases, so I report the categories as mine and the mechanics as the skill's.
 
@@ -113,13 +119,15 @@ After these, I adopted a teammate's "dispatch round" skill as-is. Its rules fix 
 - Any inventory, investigation, or guard-completion round whose conclusions will be relied on later must be followed by an **adversarial round**: a second agent is asked to overturn each conclusion with independent evidence, not to restate it.
 - **Circuit breaker.** If a subagent has made forty tool calls without reaching the red-test stage, it must stop and report what it has confirmed and what fact it is missing. The skill treats this as a quality device before a cost device: an agent that has read a thousand files without writing a failing test has almost certainly built a wrong assumption.
 
-## What the gates cost me
+## Lessons and trade-offs
+
+### What the gates cost me
 
 The rules did not make the pipeline slow to a stop. The one cost I notice every sprint is that **more judgment calls come back to me**: question rounds, plan confirmations, three-state reports, and deviation adjudication all require reading and answering. The agents invent less because they ask more. I have not measured this cost; it is a daily impression.
 
 Rule violations in the sequential chain have been rare in my experience. The parallel-agent incidents above are the ones I remember.
 
-## Numbers I did not measure
+### Numbers I did not measure
 
 The dispatch-round skill includes a cost model. Those figures were measured by the skill's original author on their own session logs (about 2,800 sessions from mid-2026, priced at API-equivalent rates), and the skill itself says absolute values need re-measuring after a model change. I report them because they shaped the rules, not as my own results:
 
@@ -132,7 +140,9 @@ The dispatch-round skill includes a cost model. Those figures were measured by t
 
 These numbers are why the skill defaults subagents to a mid-tier model and requires a written reason for a top-tier one, and why the circuit breaker exists.
 
-## Connections to the course
+## Course connections
+
+### Connections to the course
 
 | Rule in the pipeline | Course idea |
 | --- | --- |
@@ -147,12 +157,14 @@ These numbers are why the skill defaults subagents to a mid-tier model and requi
 
 Where the table applies a course idea beyond what the lecture says, that is my reading, not the course's claim.
 
-## Open questions
+## Limits and open questions
+
+### Open questions
 
 - The circuit-breaker threshold of forty tool calls was reverse-engineered from the long tail, not measured. What would a principled way to set it look like?
 - The adversarial round costs a full extra dispatch. Is there a cheaper check that catches most of the 37%, or is independent re-derivation the point?
 - "Done-unverified" is honest, but it moves work to a person. At what rate of unverified claims does a pipeline stop being worth running autonomously?
 
-## Evidence boundary
+### Evidence boundary
 
 The agent definitions, skill files, and rule documents described here exist and I can quote them; the original design is my colleagues' work and the Python port and profile-driven generalization are mine; the input/output table is read off those files rather than from a diagram anyone published. The projects, work items, and session logs are internal and cannot be shared. The questioning-record excerpts are from my own side projects, not from the internal pipeline, and are translated. The three parallel-agent incidents are from memory, without logs. The cost figures are the skill author's, not mine, and were measured on earlier model versions. I have not run a controlled comparison of the pipeline with and without any of these gates.
