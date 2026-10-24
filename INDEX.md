@@ -93,6 +93,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [From observation to rule: a promotion pipeline with a separate evaluation stage](field-notes/observation-to-rule-promotion.md) - a promotion threshold, routing by memory role, rules loaded like skills, an evaluation stage kept out of the promotion job's inputs, and the missing retirement step.
 - [Two-stage intent routing and dynamic tool gating in a production travel agent](field-notes/two-stage-intent-routing-and-dynamic-tool-gating.md)
 - [Bug-fixing agent: verifying each stage against external evidence](field-notes/bug-fixing-agent.md) - tiered confidence with real-time deployment checks, skill files as bounded instructions, and three failure patterns caught by harness-level verification.
+- [The Mom Test, question framing, and LLM sycophancy](field-notes/mom-test-and-question-framing.md) - reading reflection on a prompting intervention, its measured effect, and the risk of changing the original task.
 
 ## Study and reference
 
