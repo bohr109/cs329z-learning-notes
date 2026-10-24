@@ -8,9 +8,15 @@
 
 **Course connections:** [Structured output and validation](../concepts/structured-output-and-validation.md); [Agent harness design](../concepts/agent-harness-design.md); [Workflows versus agents](../concepts/workflows-vs-agents.md); [Evaluating tool use](../concepts/evaluating-tool-use.md); [Lecture 1: The agent loop](../lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components); [Lecture 5: Best practices](../lectures/05-frameworks-and-orchestration.md#part-6-best-practices-and-challenges-pdf-pages-123-132)
 
-## The system
+## Case and context
 
-I built a bug-fixing agent that runs daily, checks an internal bug system for newly assigned bugs, and attempts to resolve them automatically. It covers four product areas: a backend server (Central), a frontend console (Console), API documentation, and an Android app (Terminal). The workflow has these stages:
+### The system
+
+I built a bug-fixing agent that runs daily, checks an internal bug system for newly assigned bugs, and attempts to resolve them automatically. It covers four product areas: a backend server (Central), a frontend console (Console), API documentation, and an Android app (Terminal).
+
+## Approach and evidence
+
+The workflow has these stages:
 
 1. **Classify.** Read the QA report's reproduction steps and bug tags to determine the product area and approach.
 2. **Reproduce.** Follow QA's reproduction steps on a local development machine. For backend bugs, swap the `.war` file and call the corresponding API to check results. For frontend bugs, run `npm run dev` and operate the UI directly. For the Android app, install a new `.apk` on a physical device.
@@ -19,7 +25,7 @@ I built a bug-fixing agent that runs daily, checks an internal bug system for ne
 5. **Verify.** Back up only the changed files, deploy the fix to the running system, and check whether the bug is resolved. Restore the original files afterward.
 6. **Report.** Fill root cause, solution, and other fields back into the bug system.
 
-## Tiered confidence and handoff
+### Tiered confidence and handoff
 
 Not every fix can be verified with the same certainty. I use three tiers to decide what happens next:
 
@@ -31,7 +37,7 @@ Not every fix can be verified with the same certainty. I use three tiers to deci
 
 Only Tier 1 results are submitted without human involvement. This is a practical application of the authority check in [Structured output and validation](../concepts/structured-output-and-validation.md): even when the fix looks correct (shape and meaning), the strength of evidence determines whether the agent may act autonomously or must defer to a person.
 
-## Skill files as bounded instructions
+### Skill files as bounded instructions
 
 The agent uses Markdown skill files that prescribe specific procedures — for example, setting up a camera, creating a database user, or provisioning accounts with different roles. The agent selects a skill when the bug's reproduction steps mention a prerequisite (e.g., "create a viewer-only account" triggers the account-creation skill).
 

@@ -10,13 +10,17 @@
 
 **Course connections:** [Lecture 3: indexing](../lectures/03-rag-and-agents.md#part-2-indexing---what-can-the-retriever-search-pdf-pages-23-38), [retrieval and evaluation](../lectures/03-rag-and-agents.md#part-3-retrieval-ranking-and-measurement-pdf-pages-40-54), and [where RAG fails](../lectures/03-rag-and-agents.md#part-5-where-rag-fails-pdf-page-63). See also [lexical, dense, and hybrid retrieval](../concepts/lexical-dense-and-hybrid-retrieval.md).
 
-## The question this implementation helps answer
+## Case and context
+
+### The question this implementation helps answer
 
 A knowledge base may contain exact identifiers and descriptions of the same problem in different words. How does a retriever bring the right chunks into the candidate set, and how can we tell whether a bad answer began with retrieval or with the model reading the results?
 
 RAGFlow's [RAG overview][rag-overview] describes hybrid keyword (BM25) and vector retrieval. Its [retrieval-testing guide][retrieval-testing] recommends checking the returned chunks before debugging the chat model. That is a useful operational separation: the generator cannot cite evidence it never received, but finding a relevant chunk does not ensure the answer uses it correctly.
 
-## What the code does
+## Approach and evidence
+
+### What the code does
 
 This traces the ordinary search path in the pinned Go implementation; engine and configuration choices can change details.
 
@@ -42,7 +46,7 @@ flowchart LR
 
 One subtlety matters when comparing code with the UI's **Vector similarity weight**. For Infinity, the [candidate fusion expression][fusion] uses the requested term/vector weights. For other engines in this path, candidate fusion uses a fixed `0.001,1` pair to favor vector recall; the requested weight is applied later during scoring. The [standard reranker][reranker] combines term and vector similarities; [model-based reranking][model-reranker] combines term similarity with a rerank-model score. Therefore, the UI weight is not necessarily the weight used in the first engine query. RAGFlow's [testing guide][retrieval-testing] uses `0.3` vector weight and `0.7` keyword weight as an example, not a stated default.
 
-## Retrieval Testing in practice
+### Retrieval Testing in practice
 
 RAGFlow's [Retrieval Testing guide][retrieval-testing] describes an interactive test of a parsed, enabled dataset. Enter a realistic query, choose settings, and click **Run**. The **Results** panel shows the returned chunks, their relevance information and source documents, in ranked order, plus a result count. Its **File** filter lets you inspect results from one document; it filters the displayed results, while the **Metadata** setting restricts the retrieval scope.
 
@@ -56,7 +60,7 @@ The guide names these controls and their diagnostic uses:
 | **Top** | Limit the number of returned results. A useful chunk below this cutoff will not reach the next stage. |
 | **Metadata / cross-language search** | Check whether a filter excludes the right document or whether the selected languages cover the query and source content. |
 
-## Worked example: finding one incident chunk
+### Worked example: finding one incident chunk
 
 This example is hypothetical; it is not a measured RAGFlow result. Suppose a parsed, enabled runbook contains a chunk under incident `INC-4821`: "Checkout requests timed out after the database connection pool filled up. Check active connections before changing the pool limit." The expected evidence for both queries below is that same chunk, not just any result from the runbook.
 

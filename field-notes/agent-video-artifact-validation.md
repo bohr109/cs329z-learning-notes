@@ -8,7 +8,9 @@
 
 **Course connections:** [Lecture 4: Evaluating tool use](../lectures/04-tool-use.md#part-5-evaluating-tool-use-pdf-pages-58-68); [Evaluating tool use](../concepts/evaluating-tool-use.md); [Lecture 5: Orchestration and telemetry](../lectures/05-frameworks-and-orchestration.md#part-5-orchestration-and-telemetry-pdf-pages-90-122)
 
-## The task and what "correct" meant
+## Case and context
+
+### The task and what "correct" meant
 
 I use an AI-assisted workflow to turn a recorded conversation into an edited video. One component selects passages for their narrative meaning; an executor locates those passages in the recording and builds an editable, two-track CapCut timeline. Speech-to-text (STT) helps navigate the footage, but the recording and actual editor timeline are the evidence for what will play.
 
@@ -16,7 +18,9 @@ For this task, success required more than producing a valid project file or an e
 
 In October 2026, two successive draft failures showed that our checks were answering narrower questions than the task required.
 
-## Failure 1: technically acceptable joins, missing conversational context
+## Approach and evidence
+
+### Failure 1: technically acceptable joins, missing conversational context
 
 A first draft had passed the executor's pre-playback audiovisual verification. When I opened it in the editor, the opening contained roughly 20 seconds of non-useful material before the intended speech. An answer was also separated from the question that made it intelligible. Another excerpt sounded grammatical in isolation but referred to a subject introduced only in a removed passage.
 
@@ -24,7 +28,7 @@ The pre-check had not established whether a viewer would understand **what each 
 
 The response was not simply to add a transition or rewrite the missing context. We returned to the conversation-level selection, restored the necessary question and antecedents, and only then localized cuts against the actual media.
 
-## Failure 2: the expected cuts passed, but the serialized timeline disagreed
+### Failure 2: the expected cuts passed, but the serialized timeline disagreed
 
 The next draft contained 15 selected slices. A navigator-side check approved the intended first/last words and edit-axis ranges. But my actual playback showed different material from the approved opening.
 
@@ -45,7 +49,7 @@ The patch had inserted an extra global `+599.5 s` into source-start mapping. The
 
 The earlier audit had checked *what should be in the edit*, not what the editor had actually been instructed to play. A plausible transcript-based audit therefore passed while the real artifact was wrong.
 
-## What we changed and observed
+### What we changed and observed
 
 The corrected draft mapped each approved edit-axis start to the actual media source using the original per-track offsets, without adding an extra global origin. We then read back the **actual saved draft JSON** and compared its source ranges against the expected formula:
 

@@ -8,13 +8,17 @@
 
 **Course connections:** [Workflows versus agents](../concepts/workflows-vs-agents.md); [Lecture 1](../lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control); [slide 56](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=56)
 
-## The workflow
+## Case and context
+
+### The workflow
 
 This note draws on my experience building a PDF extraction and archiving workflow with OCR and an LLM. Difficulties included text and tables, abbreviations, event descriptions, and images. I initially focused on improving accuracy so users would have fewer uncertain fields to review.
 
 The course raised another question: **when extraction is uncertain, who chooses the next check?**
 
-## One fictional report
+## Approach and evidence
+
+### One fictional report
 
 I use a fictional report and a simplified diagram to explain the design choices and lessons learned.
 
@@ -27,7 +31,7 @@ I use a fictional report and a simplified diagram to explain the design choices 
 
 Another OCR pass may clarify letters; understanding their meaning may require a glossary. Choosing between those checks makes the boundary between code and model decisions concrete.
 
-## Design and lessons learned
+### Design and lessons learned
 
 The diagram illustrates how verification decisions can be divided between code and the model. The model selects checks from the available evidence; code controls permitted tools, execution limits, validation, and archiving. Reviewers can inspect original values, candidates, sources, and action records.
 

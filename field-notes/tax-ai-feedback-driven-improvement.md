@@ -10,13 +10,17 @@
 
 **Course connections:** [Lecture 9: Meta-Harness](../lectures/09-optimization.md#meta-harness-a-separate-optimizer-edits-the-harness); [agent-driven optimization loops](../concepts/agent-driven-optimization-loops.md); [LM programs and metric-driven optimization](../concepts/lm-programs-and-optimization.md); [feedback-grounded revision](../concepts/feedback-grounded-revision.md).
 
-## The question
+## Case and context
+
+### The question
 
 How does an expert correcting an agent's output become a useful engineering task, rather than an ambiguous instruction to make the agent better?
 
-## The published case
+### The published case
 
 Tax AI prepares document-derived tax-engine submissions for practitioner review. The article describes a loop from expert corrections and production traces to reviewed findings, targeted evaluations, Codex changes, regression checks, and candidate PRs. Engineers retain responsibility for architecture and shipping. Ambiguous cases return to the product team. [Source][tax-ai]
+
+## Approach and evidence
 
 A correction alone may reflect extraction, mapping, unsupported behavior, tax judgment, or workflow noise. The system groups and reviews recurring differences before making them bounded engineering tasks. Traces preserve the path from source documents through extracted fields and provenance to submission and correction. [Source][tax-ai]
 
@@ -40,20 +44,6 @@ This is the source's illustrative workflow, not an incident we reproduced. We ha
 
 *Original diagram by OpenAI and Thrive Holdings, embedded from [the source article][tax-ai], section "The finding becomes a hill to climb for Codex." The image is shown unchanged. It depicts the product's improvement loop, not the Meta-Harness architecture. If the external image does not load, follow the article link to that section.*
 
-## Course connections
-
-### Connection to Meta-Harness
-
-The following comparison is our interpretation of the case and the lecture, not a claim that Tax AI implements the Meta-Harness paper.
-
-| Design question | Lecture's Meta-Harness example | How to read the Tax AI case |
-| --- | --- | --- |
-| **What is being improved?** | A harness around a task-solving LLM. | A bounded product pipeline, with more possible modification surfaces than harness code alone. |
-| **What guides the optimizer?** | Stored code, traces, and evaluation scores ([PDF page 110](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=110)). | Evidence packaged around a reviewed failure pattern. |
-| **What is the useful analogy?** | An agent proposes an implementation and evaluates its task performance. | A coding agent works on the system that performs the business task. The business-task agent and improvement process are distinct roles. |
-
-The shared pattern is **evidence -> candidate change -> evaluated outcome**. This makes the case a concrete connection to Lecture 9 Part 4. Calling it self-improvement does not, by itself, identify a weight-training algorithm: improving product code and training model weights are different mechanisms.
-
 ## Lessons and trade-offs
 
 ### Practical extension: what would make this loop trustworthy?
@@ -67,6 +57,20 @@ These are our engineering questions, not additional controls verified in the imp
 - **Separate proposing from releasing.** A candidate that passes checks still needs the permissions and review required for deployment.
 
 These questions connect the case to [metric-driven optimization](../concepts/lm-programs-and-optimization.md#optimize-what-the-metric-measures) and [evaluation authority](../concepts/agent-driven-optimization-loops.md#practical-extension-preserve-evaluation-authority). They avoid treating all human corrections as automatic training labels or all score increases as product improvements.
+
+## Course connections
+
+### Connection to Meta-Harness
+
+The following comparison is our interpretation of the case and the lecture, not a claim that Tax AI implements the Meta-Harness paper.
+
+| Design question | Lecture's Meta-Harness example | How to read the Tax AI case |
+| --- | --- | --- |
+| **What is being improved?** | A harness around a task-solving LLM. | A bounded product pipeline, with more possible modification surfaces than harness code alone. |
+| **What guides the optimizer?** | Stored code, traces, and evaluation scores ([PDF page 110](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=110)). | Evidence packaged around a reviewed failure pattern. |
+| **What is the useful analogy?** | An agent proposes an implementation and evaluates its task performance. | A coding agent works on the system that performs the business task. The business-task agent and improvement process are distinct roles. |
+
+The shared pattern is **evidence -> candidate change -> evaluated outcome**. This makes the case a concrete connection to Lecture 9 Part 4. Calling it self-improvement does not, by itself, identify a weight-training algorithm: improving product code and training model weights are different mechanisms.
 
 ## Limits and open questions
 

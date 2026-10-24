@@ -12,15 +12,17 @@ An unresolved problem or unsuccessful attempt can be a useful field note. Numeri
 
 ## Shared core
 
-Every field note should answer these five questions. Reviewers assess their coverage; body headings and order can vary, and short notes can combine sections.
+Use these five second-level headings (`##`) in this order in every field note. They provide predictable places for readers and learning agents to find the shared core. Keep case-specific detail in descriptive subsections (`###` and below); a short note may need only a paragraph per section.
 
-| Question | What to include |
-| --- | --- |
-| **What is the case?** | The system, task, problem, and relevant constraints. |
-| **What is the evidence?** | What you observed or inspected, whose results are reported, and any relevant version or measurement window. |
-| **What can we learn?** | A decision, failure, behavior, or trade-off grounded in that case. |
-| **How does it connect to the course?** | Link a lecture or concept and explain the connection. Keep your interpretation distinct from the course's claims. |
-| **What remains uncertain?** | Limits of the evidence, untested proposals, and open questions. |
+| Heading | Shared question | What to include |
+| --- | --- | --- |
+| **Case and context** | What is the case? | The system, task, problem, and relevant constraints. |
+| **Approach and evidence** | What is the evidence? | What you did or inspected, whose results are reported, and any relevant version or measurement window. |
+| **Lessons and trade-offs** | What can we learn? | A decision, failure, behavior, or trade-off grounded in that case. |
+| **Course connections** | How does it connect to the course? | Link a lecture or concept and explain the connection. Keep your interpretation distinct from the course's claims. |
+| **Limits and open questions** | What remains uncertain? | Limits of the evidence, untested proposals, and open questions. |
+
+The shared structure does not require successful outcomes or completed experiments. If a comparison has not been run, say so rather than inventing results to fill a section. Keep caveats next to the claims they qualify, even when the limits section also summarizes them. Existing heading links should survive reorganization, for example by retaining the old title as a subsection.
 
 ### Required metadata
 
@@ -42,11 +44,11 @@ Keep versioned source links or a detailed evidence boundary where useful. "Perso
 
 CI checks all Markdown notes under `field-notes/`, including nested folders, for missing, empty, or repeated required fields. `README.md` and `AGENTS.md` are guidance files and are exempt. Examples inside fenced code blocks or HTML comments do not count as metadata. Run the same check locally with `node scripts/check-field-notes.mjs`.
 
-The check validates the header only. Evidence quality, course relevance, and coverage of the five shared questions remain review responsibilities; no particular body headings, numerical results, or public private-project artifacts are required.
+The check validates the metadata header only. Reviewers check the five body headings and assess their content, evidence quality, and course relevance. Numerical results and disclosure of private project artifacts are not required; CI does not enforce body headings.
 
 ## Suggested outlines
 
-These are starting points, not required forms. Keep descriptive headings for the details of your case; use recognizable sections such as **Lessons and trade-offs**, **Course connections**, and **Limits and open questions** where they help navigation.
+The following outlines suggest what to place inside the five shared sections for different contribution types. Their detailed subsections are flexible; keep headings such as "What the logs show" or "The expected injection never existed" when they describe the evidence more precisely.
 
 ### Personal experience
 
@@ -72,4 +74,4 @@ Describe the inputs, configuration, scoring criteria, sample size, and measureme
 - Keep contributor credit, source links, diagrams, and any evidence boundary. Private logs do not need to be published; explain what readers can and cannot verify.
 - Link a new page from [INDEX.md](../INDEX.md), with a description of the question it helps answer. Preserve existing heading anchors when restructuring a published note.
 - Include the four required metadata fields and run `node scripts/check-field-notes.mjs`.
-- Review the content for clarity, evidence, and coverage of the five shared questions, not for whether every suggested body heading is present.
+- Use the five shared top-level sections in order. Review their content for clarity, evidence, and coverage of the shared questions; contribution-specific subsections remain flexible.

@@ -10,7 +10,9 @@
 
 ---
 
-## The system and who built it
+## Case and context
+
+### The system and who built it
 
 I built and operate the AI travel harness for **Tabiji**, an open-source, offline-first Progressive Web App designed for multi-day travel. The system pairs a Next.js 16 front end with a Python 3.11+ / FastAPI backend, coordinating a mix of flagship reasoning models and smaller workhorse models for sub-second responses.
 
@@ -27,7 +29,9 @@ This note documents the failure of a naive monolithic tool architecture and the 
 
 ---
 
-## The naive failure: monolithic toolsets and tool confusion
+## Approach and evidence
+
+### The naive failure: monolithic toolsets and tool confusion
 
 In our first release, we followed standard framework tutorials: define all tools, bundle them into a single list (`ALL_CHAT_TOOLS`), and pass them to the model's chat completions call on every single message.
 
@@ -42,13 +46,13 @@ The bundled toolset contained the 6 production schemas defined in `backend/servi
 
 This naive setup broke in two distinct ways:
 
-### 1. Prefill latency penalty (The KV-cache tax)
+#### 1. Prefill latency penalty (The KV-cache tax)
 
 The JSON schemas for these 6 tools consumed **~1,840 to 2,180 tokens** (8,727 characters of JSON schema definition) per turn. Because mobile user prompts are short (median 18 tokens, e.g., _"Good morning"_ or _"Where is the nearest coin locker?"_), the tool definitions accounted for over **98% of the input context**.
 
 On cloud API endpoints, prefilling these 1,840 tokens repeatedly inflated our median Time-To-First-Token (TTFT) from **340ms to 2,180ms**. For a mobile traveler waiting on a train platform, waiting over two seconds for a simple _"Good morning, ready for Day 2?"_ felt broken.
 
-### 2. Attention dilution and tool false positives
+#### 2. Attention dilution and tool false positives
 
 When all tools were active, the model suffered from severe tool confusion on nuanced conversational inputs:
 
@@ -59,7 +63,7 @@ Passing all tools simultaneously made the model's tool choice nondeterministic o
 
 ---
 
-## The two-stage hybrid harness architecture
+### The two-stage hybrid harness architecture
 
 To eliminate schema bloat and tool confusion, we decoupled intent classification from full reasoning by building a **Hybrid Two-Stage Router with Dynamic Tool Gating (H2S-TRDG)**.
 
@@ -99,11 +103,11 @@ flowchart TD
 
 ---
 
-## Stage 1: Deterministic fast-path (System 1)
+### Stage 1: Deterministic fast-path (System 1)
 
 Stage 1 runs entirely in local Python memory before any remote network call, evaluating the stripped message directly against compiled regular expressions. (Input length truncation occurs separately in Stage 2, where `eval_text[:200]` caps prompt length before calling the classifier model).
 
-### 1. Short-circuiting conversational turns
+#### 1. Short-circuiting conversational turns
 
 If a message is short and matches common greetings or acknowledgments, Stage 1 immediately assigns the intent `CHAT` and **strips all tool definitions completely**:
 
@@ -123,7 +127,7 @@ def _fast_path_classify(message: str) -> Optional[str]:
 
 By unloading tool definitions on greetings, TTFT dropped from 2,180ms to 320ms, and the model never generated unwanted tool cards.
 
-### 2. Heuristic Tool Exposure vs. Mutation Authorization
+#### 2. Heuristic Tool Exposure vs. Mutation Authorization
 
 Stage 1 uses keyword heuristics to prune candidate tool schemas:
 
@@ -149,7 +153,7 @@ True mutation safety is enforced downstream:
 
 ---
 
-## Stage 2: 31B semantic classification with bounded timeout (System 2)
+### Stage 2: 31B semantic classification with bounded timeout (System 2)
 
 If Stage 1 cannot classify the input with high certainty (for instance: _"Let's find somewhere quiet near Ueno after the museum"_), the query enters Stage 2.
 
@@ -174,13 +178,13 @@ async def _workhorse_classify(message: str, api_key: Optional[str] = None) -> st
     return "CHAT"
 ```
 
-### Timeout Scope and Cancellation
+#### Timeout Scope and Cancellation
 
 `asyncio.wait_for(..., timeout=1.0)` acts as a bounded cancellation threshold for the pre-classification stage rather than a hard real-time guarantee. In Python's asyncio, cancellation is scheduled asynchronously, and network socket cleanup may take additional cycles. Downstream flagship invocation and streaming occur after Stage 2 and are governed by separate request-level timeouts. When Stage 2 times out, the router safely assigns `CHAT`, which strips all tools (`[]`) and allows the flagship model to answer conversationally.
 
 ---
 
-## Dynamic toolset injection
+### Dynamic toolset injection
 
 Once the intent is determined, the dispatcher injects schemas into the flagship invocation:
 
@@ -200,7 +204,7 @@ _Note on Deployed vs. Target Contracts_: In our deployed repository (commit `460
 
 ---
 
-## Measured production impact
+### Measured production impact
 
 We evaluated this architecture in the Tabiji project, recording operational metrics across pre-release testing and production telemetry. The production metrics below reflect the **deployed operational configuration** (where `SEARCH` maps to all 6 tools `ALL_CHAT_TOOLS`). The substantial token and latency savings are driven by workload composition: 43.8% of turns are zero-token `CHAT` queries, and single-tool actions (180–980 tokens) dominate over search queries, yielding a 380-token weighted average per turn across production sessions:
 
@@ -213,7 +217,7 @@ We evaluated this architecture in the Tabiji project, recording operational metr
 | **Stage 1 Fast-Path Hit Rate** | N/A (0%) | **43.8% of user turns** | _Zero router latency / Zero tokens_ |
 | **Stage 2 Timeout Trip Rate** | N/A | **0.8% of Stage 2 calls** | _Degraded to CHAT without crashing_ |
 
-### Measurement Cohort Caveats
+#### Measurement Cohort Caveats
 
 - **Evaluated Configuration**: Production numbers reflect the deployed router mapping `SEARCH` to `ALL_CHAT_TOOLS`. The target profile (`SEARCH_TOOLS` = 2 tools / ~420 tokens) was measured in an isolated synthetic benchmark where search queries averaged 420 schema tokens rather than ~1,840 tokens.
 - **Unit of Analysis**: Conversational turns (single user prompt-response pairs).

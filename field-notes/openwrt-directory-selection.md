@@ -8,9 +8,13 @@
 
 **Course connections:** [Context engineering for agents](../concepts/context-engineering.md); [Lecture 2: Context engineering](../lectures/02-llms-for-builders.md#context-engineering-choosing-what-the-model-sees)
 
-## The practice
+## Case and context
+
+### The practice
 
 I work on firmware built from a vendor SDK based on OpenWrt. To share this publicly, I use OpenWrt's public directory layout for the examples below instead of the vendor's.
+
+## Approach and evidence
 
 When I use an AI coding assistant (GitHub Copilot) to find the cause of a problem, I prepare context in advance as instruction files that Copilot attaches automatically ([how I set this up](#how-i-set-this-up)):
 
@@ -19,7 +23,7 @@ When I use an AI coding assistant (GitHub Copilot) to find the cause of a proble
 
 The two parts keep the assistant's context small in different ways. The list of what to read and what to skip limits which directories it reads, and the summaries give it a short description of some directories instead of their full contents. Because this context is already in place, each investigation needs only one more step: describing the problem and pointing the assistant to a related function or directory.
 
-## How I set this up
+### How I set this up
 
 I use Copilot Chat in VS Code in Agent mode. I described what the instruction files should contain and asked Copilot to generate them, and Copilot attaches them to requests automatically. They come in two kinds, which differ in when they are attached:
 
@@ -28,7 +32,7 @@ I use Copilot Chat in VS Code in Agent mode. I described what the instruction fi
 
 For configuration details, see the [VS Code documentation on custom instructions](https://code.visualstudio.com/docs/agent-customization/custom-instructions).
 
-## One example
+### One example
 
 The access point (AP) combines the current boot's log and the previous boot's log into one log and uploads it to a cloud platform. Some entries went missing, but always from the same small group: which ones were missing changed from upload to upload, while all other entries were never affected. That made the cause hard to find, and I didn't know which file was responsible. The instruction files already included a summary of the relevant package directory. I asked the assistant to help me understand how the flow actually works, and it listed the files the flow uses. From those files, I found the one that caused the problem.
 

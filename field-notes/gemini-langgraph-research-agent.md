@@ -10,11 +10,15 @@
 
 **Course connections:** [Lecture 5: LangGraph state, nodes, and edges](../lectures/05-frameworks-and-orchestration.md#part-3-langgraph---state-nodes-and-edges-pdf-pages-52-77), especially [the agent-loop edge decision](../lectures/05-frameworks-and-orchestration.md#an-agent-loop-uses-a-different-edge-decision). See also [workflows versus agents](../concepts/workflows-vs-agents.md) and [agentic retrieval and stopping](../concepts/agentic-retrieval-and-stopping.md).
 
-## The question this implementation helps answer
+## Case and context
+
+### The question this implementation helps answer
 
 In an iterative research agent, who decides whether to search again, and what prevents that loop from running indefinitely? The [backend graph][graph] offers a compact example of a model judgment inside a code-defined route. It is a separate example from the calendar and alert workflows discussed in Lecture 5, not a system used by the course.
 
-## What the code does
+## Approach and evidence
+
+### What the code does
 
 The [state definitions][state] carry messages, search queries, research results, sources, and a research-loop count. List fields such as queries and results use reducers to combine updates from parallel search branches. The graph follows this path:
 
@@ -42,7 +46,7 @@ flowchart TD
 
 The diagram shows the main path. The initial fan-out can have multiple parallel searches; each later fan-out uses the model's follow-up queries. The [configuration][configuration] defaults to at most three initial queries, but the [prompt][prompts] asks the model to use only as many as needed.
 
-## Worked example: an unanswered comparison
+### Worked example: an unanswered comparison
 
 This is an illustrative trace, not an execution of the quickstart. Suppose the user asks how a fictional project's support policy changed from 2024 to 2025. The initial searches find a 2024 policy but no reliable 2025 policy.
 

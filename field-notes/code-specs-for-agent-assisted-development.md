@@ -8,7 +8,9 @@
 
 **Course connections:** [Lecture 2: Context engineering](../lectures/02-llms-for-builders.md#context-engineering-choosing-what-the-model-sees); [Lecture 6: Context management patterns](../lectures/06-agent-design-patterns-and-scaffolds.md#part-4-context-management-patterns-pdf-pages-55-75).
 
-## The situation
+## Case and context
+
+### The situation
 
 I used to write and debug code myself. I knew the project architecture and module details.
 
@@ -21,7 +23,9 @@ Now agents produce code quickly. I cannot read all of it, so I understand less o
 
 Good specifications serve two purposes. They help developers understand the details. They also give agents the reasons behind the architecture when they explore the codebase.
 
-## How I set this up
+## Approach and evidence
+
+### How I set this up
 
 In the past, specifications depended on team habits and engineers writing them. Now I ask agents to inspect the codebase and produce specifications. I use this process:
 
@@ -32,7 +36,7 @@ In the past, specifications depended on team habits and engineers writing them. 
 5. Use pseudocode to show module logic and reduce reading effort.
 6. If the AI-written text sounds too artificial, rewrite it in an ASD-STE100 style to make it easier for people to read.
 
-### Specification update process
+#### Specification update process
 
 ```mermaid
 sequenceDiagram
@@ -50,9 +54,9 @@ sequenceDiagram
     H->>S: 5. Write and file specifications
 ```
 
-## Real cases
+### Real cases
 
-### Case 1: Separate the decision module
+#### Case 1: Separate the decision module
 
 When I took over a colleague's project, Module A handled both decisions and control. A new business requirement called for a separate decision module, Module B, and a new API between them.
 
@@ -85,7 +89,7 @@ flowchart LR
 
     V["Existing validation"] -.-> B2
 ```
-### Case 2: Add firmware locks without specifications
+#### Case 2: Add firmware locks without specifications
 
 At the time, I did not yet update specifications at regular intervals. I needed locks to protect some firmware resources. The code already had a HAL interface that wrapped a mutex service.
 
