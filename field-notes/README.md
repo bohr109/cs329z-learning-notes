@@ -12,7 +12,7 @@ An unresolved problem or unsuccessful attempt can be a useful field note. Numeri
 
 ## Shared core
 
-Help readers answer these five questions. The headings and order can vary; combine sections when the note is short.
+Every field note should answer these five questions. Reviewers assess their coverage; body headings and order can vary, and short notes can combine sections.
 
 | Question | What to include |
 | --- | --- |
@@ -22,7 +22,9 @@ Help readers answer these five questions. The headings and order can vary; combi
 | **How does it connect to the course?** | Link a lecture or concept and explain the connection. Keep your interpretation distinct from the course's claims. |
 | **What remains uncertain?** | Limits of the evidence, untested proposals, and open questions. |
 
-Use a short header to make attribution and evidence easy to find:
+### Required metadata
+
+Every field note must include the four non-empty fields below, using these exact labels. Put each field in its own paragraph after the title and before the first second-level heading (`##`). The fields can appear in any order and values can wrap onto following lines. Additional metadata, such as a pinned upstream snapshot or primary source, is welcome.
 
 ```markdown
 # A title naming the case and its learning question
@@ -37,6 +39,10 @@ Use a short header to make attribution and evidence easy to find:
 ```
 
 Keep versioned source links or a detailed evidence boundary where useful. "Personal experience" does not imply independently verified results, and a proposed test is not a completed experiment. Do not invent missing measurements or infer an author's identity from the system being studied.
+
+CI checks all Markdown notes under `field-notes/`, including nested folders, for missing, empty, or repeated required fields. `README.md` and `AGENTS.md` are guidance files and are exempt. Examples inside fenced code blocks or HTML comments do not count as metadata. Run the same check locally with `node scripts/check-field-notes.mjs`.
+
+The check validates the header only. Evidence quality, course relevance, and coverage of the five shared questions remain review responsibilities; no particular body headings, numerical results, or public private-project artifacts are required.
 
 ## Suggested outlines
 
@@ -65,4 +71,5 @@ Describe the inputs, configuration, scoring criteria, sample size, and measureme
 - Separate observations, source claims, interpretations, fictional examples, and proposals. Preserve caveats next to the claims they qualify.
 - Keep contributor credit, source links, diagrams, and any evidence boundary. Private logs do not need to be published; explain what readers can and cannot verify.
 - Link a new page from [INDEX.md](../INDEX.md), with a description of the question it helps answer. Preserve existing heading anchors when restructuring a published note.
-- Review the content for clarity and evidence, not for whether every template heading is present. These outlines do not introduce mandatory headings or new CI rules.
+- Include the four required metadata fields and run `node scripts/check-field-notes.mjs`.
+- Review the content for clarity, evidence, and coverage of the five shared questions, not for whether every suggested body heading is present.
