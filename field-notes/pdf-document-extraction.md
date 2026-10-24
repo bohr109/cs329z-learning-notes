@@ -1,8 +1,10 @@
 # PDF extraction: choosing the next verification step
 
-**Type:** Personal experience and design reflections
-
 **Contributor:** [AllenLi0110](https://github.com/AllenLi0110)
+
+**Source type:** Personal experience and design reflections
+
+**Evidence basis:** Experience building an extraction workflow, explained through a fictional report and a simplified design. Model-selected verification and its evaluation are design reflections, not measured improvements.
 
 **Course connections:** [Workflows versus agents](../concepts/workflows-vs-agents.md); [Lecture 1](../lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control); [slide 56](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=56)
 
@@ -11,12 +13,6 @@
 This note draws on my experience building a PDF extraction and archiving workflow with OCR and an LLM. Difficulties included text and tables, abbreviations, event descriptions, and images. I initially focused on improving accuracy so users would have fewer uncertain fields to review.
 
 The course raised another question: **when extraction is uncertain, who chooses the next check?**
-
-## What I learned
-
-An LLM extracting fields can be part of a workflow whose steps are fixed in code. An agent lets the model choose a permitted action and use its result to decide the next step. The same model can do both jobs.
-
-My takeaway is to keep known mappings and repeatable checks in code, and use model judgment where interpreting evidence determines the next useful check.
 
 ## One fictional report
 
@@ -55,7 +51,23 @@ OCR retries should actually process the image again. Stop when limits are reache
 
 Further evaluation can compare model-selected checks with fixed checks on the same fictional reports, using independently checked answers. The measures would include correctness, mistaken automatic acceptance, human review effort, time, and cost. Model confidence or successful tool calls alone cannot establish correctness.
 
-## Questions to explore
+## Lessons and trade-offs
+
+### What I learned
+
+An LLM extracting fields can be part of a workflow whose steps are fixed in code. An agent lets the model choose a permitted action and use its result to decide the next step. The same model can do both jobs.
+
+My takeaway is to keep known mappings and repeatable checks in code, and use model judgment where interpreting evidence determines the next useful check.
+
+## Course connections
+
+[Lecture 1's control distinction](../lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control) asks who chooses the next step. The fictional report makes that distinction concrete: a fixed glossary lookup and a model-selected check can use the same tools while assigning the decision differently.
+
+## Limits and open questions
+
+The report is fictional and the diagram illustrates a design. The proposed comparison above has not established that model-selected checks reduce review effort or improve correctness.
+
+### Questions to explore
 
 1. If code always chooses the glossary lookup, is the process agentic just because an LLM extracted the abbreviation?
 2. What evidence would justify recording the described or pictured event as completed?

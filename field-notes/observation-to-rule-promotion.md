@@ -2,7 +2,9 @@
 
 **Contributor:** [@Hangghost](https://github.com/Hangghost)
 
-**Type:** Firsthand account of a personal agent knowledge base I built and run, with counts from its git history and a one-time scan of local session transcripts; design details are quotable from the public template repository
+**Source type:** Firsthand account of a personal agent knowledge base I built and run, with counts from its git history and a one-time scan of local session transcripts; design details are quotable from the public template repository
+
+**Evidence basis:** Repository history, a one-machine transcript scan, and human compliance review of one axiom. The public template lags the working system; proposed maintenance changes are not results.
 
 **Course connections:** [Lecture 7: Types of agent memory](../lectures/07-agent-memory-architectures.md#part-2-types-of-agent-memory-pdf-pages-14-22); [Lecture 7: When: who initiates a memory operation?](../lectures/07-agent-memory-architectures.md#when-who-initiates-a-memory-operation); [Lecture 7: Skill files](../lectures/07-agent-memory-architectures.md#skill-files-package-instructions-for-selective-loading); [Lecture 7: Pattern 3, reflective consolidation](../lectures/07-agent-memory-architectures.md#pattern-3-reflective-memory-consolidation-pdf-pages-50-56); [Lecture 7: Pattern 4, memory maintenance](../lectures/07-agent-memory-architectures.md#pattern-4-memory-maintenance-pdf-pages-57-66); [Lecture 7: What should a memory evaluation test?](../lectures/07-agent-memory-architectures.md#what-should-a-memory-evaluation-test); [Lecture 7: Choosing what to remember and what to forget](../lectures/07-agent-memory-architectures.md#choosing-what-to-remember-and-what-to-forget); [Learning and reusing procedures](../concepts/learning-and-reusing-procedures.md); [Observations and inferred memories](../concepts/observations-and-inferred-memories.md); [Memory updates and forgetting](../concepts/memory-updates-and-forgetting.md)
 
@@ -94,7 +96,9 @@ The re-validation axiom shows why. It says: after each promotion, check every ax
 
 Meanwhile the index, about 21 KB, grows with every promotion and is read by nearly every session; the 80 full files total about 259 KB and are mostly unread.
 
-## Reading this against Lecture 7
+## Course connections
+
+### Reading this against Lecture 7
 
 - **Who initiates.** Writing is a scheduled background worker, close to sleep-time preparation. Reading the index follows a standing instruction and almost always happens; reading a full file is left to the model's judgment and rarely does.
 - **Consolidation and maintenance.** Promotion turns observations into procedural rules with provenance, as the observations-and-inferred-memories concept recommends, and each destination uses one of Mem0's operations. Cleanup then removes that provenance from the working file.
@@ -103,7 +107,9 @@ Meanwhile the index, about 21 KB, grows with every promotion and is read by near
 
 These applications of lecture ideas are my reading, not claims the lecture makes.
 
-## What I would change
+## Lessons and trade-offs
+
+### What I would change
 
 These are plans. When this was written, the two index changes were proposed as one change and not applied, so nothing below is a result.
 
@@ -113,12 +119,14 @@ These are plans. When this was written, the two index changes were proposed as o
 - **Close the loop between measurement and rules.** Count shell reads and path-triggered loads before changing triggers, resume compliance reviews for rules not enforced in code, and use read counts plus the re-validation check to propose retirements for a person to decide. The retirement step is a to-do, not yet designed.
 - **Trigger about ten file-specific axioms by path.** Claude Code loads a rule with `paths` frontmatter only when a matching file is read or edited ([memory documentation](https://code.claude.com/docs/en/memory)), which moves the read from the model's judgment to a harness event, the same direction as #68's first proposal.
 
-## Open questions
+## Limits and open questions
+
+### Open questions
 
 - When an agent reads only the index row, does it follow the principle without opening the file? A low open rate fits both "the summary was enough" and "the rule went unrecognized"; telling them apart needs compliance reviews for rules not enforced in code.
 - Does an axiom's open rate fall with age? Earlier snapshots suggest new axioms are opened more, but the scan's coverage widened over the same months.
 - What retirement rule would be as easy to check as #68's line cap, but based on use rather than volume?
 
-## Evidence boundary
+### Evidence boundary
 
 Design details are quotable from the public template repository, which lags the working one; later changes such as disabling auto memory are described. The evaluation repository is private; its results are given as counts with definitions. Session counts come from a one-time scan of local transcripts on one machine (kept 30 days; window set by record timestamps). A file counts as opened if a file tool was called on its path or a shell command printed it; the counting was checked independently by a second analysis session. Compliance figures come from human review of one axiom. No observation, rule, or memory contents are quoted; examples are paraphrased.

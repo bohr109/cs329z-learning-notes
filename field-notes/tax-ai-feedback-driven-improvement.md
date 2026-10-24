@@ -4,6 +4,8 @@
 
 **Source type:** Public case study based on an engineering article; not firsthand deployment experience or a code audit.
 
+**Evidence basis:** The source article's workflow and illustrative example. Reported outcomes are not independently verified here; the Meta-Harness comparison and proposed checks are our interpretation.
+
 **Primary source:** OpenAI and Thrive Holdings, [Building self-improving tax agents with Codex][tax-ai], published May 27, 2026; read October 21, 2026.
 
 **Course connections:** [Lecture 9: Meta-Harness](../lectures/09-optimization.md#meta-harness-a-separate-optimizer-edits-the-harness); [agent-driven optimization loops](../concepts/agent-driven-optimization-loops.md); [LM programs and metric-driven optimization](../concepts/lm-programs-and-optimization.md); [feedback-grounded revision](../concepts/feedback-grounded-revision.md).
@@ -38,7 +40,9 @@ This is the source's illustrative workflow, not an incident we reproduced. We ha
 
 *Original diagram by OpenAI and Thrive Holdings, embedded from [the source article][tax-ai], section "The finding becomes a hill to climb for Codex." The image is shown unchanged. It depicts the product's improvement loop, not the Meta-Harness architecture. If the external image does not load, follow the article link to that section.*
 
-## Connection to Meta-Harness
+## Course connections
+
+### Connection to Meta-Harness
 
 The following comparison is our interpretation of the case and the lecture, not a claim that Tax AI implements the Meta-Harness paper.
 
@@ -50,7 +54,9 @@ The following comparison is our interpretation of the case and the lecture, not 
 
 The shared pattern is **evidence -> candidate change -> evaluated outcome**. This makes the case a concrete connection to Lecture 9 Part 4. Calling it self-improvement does not, by itself, identify a weight-training algorithm: improving product code and training model weights are different mechanisms.
 
-## Practical extension: what would make this loop trustworthy?
+## Lessons and trade-offs
+
+### Practical extension: what would make this loop trustworthy?
 
 These are our engineering questions, not additional controls verified in the implementation:
 
@@ -62,7 +68,9 @@ These are our engineering questions, not additional controls verified in the imp
 
 These questions connect the case to [metric-driven optimization](../concepts/lm-programs-and-optimization.md#optimize-what-the-metric-measures) and [evaluation authority](../concepts/agent-driven-optimization-loops.md#practical-extension-preserve-evaluation-authority). They avoid treating all human corrections as automatic training labels or all score increases as product improvements.
 
-## Open questions
+## Limits and open questions
+
+### Open questions
 
 How would you decide which expert edits represent genuine failures? If an improvement changes both the product and its grader, what independent evidence would justify acceptance? Which cases should remain outside the optimizer's selection loop?
 

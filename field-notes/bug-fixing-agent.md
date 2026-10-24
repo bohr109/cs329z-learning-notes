@@ -2,7 +2,9 @@
 
 **Contributor:** [@garynlfd](https://github.com/garynlfd)
 
-**Type:** Personal experience and planned improvements
+**Source type:** Personal experience and planned improvements
+
+**Evidence basis:** The contributor's internal workflow, reported failure cases, and a three-month observation of 164 eligible bugs. Tier 1 results describe deployment checks, not long-term correctness; additional resource checks are planned.
 
 **Course connections:** [Structured output and validation](../concepts/structured-output-and-validation.md); [Agent harness design](../concepts/agent-harness-design.md); [Workflows versus agents](../concepts/workflows-vs-agents.md); [Evaluating tool use](../concepts/evaluating-tool-use.md); [Lecture 1: The agent loop](../lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components); [Lecture 5: Best practices](../lectures/05-frameworks-and-orchestration.md#part-6-best-practices-and-challenges-pdf-pages-123-132)
 
@@ -43,7 +45,9 @@ All three conventions above are instructions the model reads and follows — non
 
 This connects to [Workflows versus agents](../concepts/workflows-vs-agents.md): repeatable procedures are prescribed in skill files, while the agent interprets the QA report and proposes a code fix. The skill text guides the model but does not control execution the way a coded workflow would.
 
-## What I learned
+## Lessons and trade-offs
+
+### What I learned
 
 Each failure below was caught by an external check, not by improving the prompt.
 
@@ -55,10 +59,16 @@ Each failure below was caught by an external check, not by improving the prompt.
 
 The common lesson: when the agent's judgment disagrees with external evidence, trust the external evidence. File-diff checks correspond to trace-level evaluation and deployment checks correspond to outcome-level evaluation in [Evaluating tool use](../concepts/evaluating-tool-use.md). Both catch failures that a final-answer-only check would miss.
 
-## Current limits
+## Course connections
+
+The failures above connect [trace and outcome evaluation](../concepts/evaluating-tool-use.md) to external verification. The tiered handoff applies [structured output and validation](../concepts/structured-output-and-validation.md) to execution authority, while [harness design](../concepts/agent-harness-design.md) determines the time limit, review rounds, and verification procedure.
+
+## Limits and open questions
+
+### Current limits
 
 The agent currently handles bugs on the main development branch. Performance bugs, long-running tests, and benchmark-related issues are excluded. Over a three-month observation window the agent attempted 164 eligible bugs; 131 (roughly 80%) passed the Tier 1 deployment check — meaning the deployed fix eliminated the reported symptom in a real-time test. This does not measure long-term correctness or regression risk beyond that check. For customized builds or older release branches, a person must select the correct branch manually.
 
-## Open question
+### Open question
 
 When the agent misjudges a reproduction attempt as failed, requiring it to provide evidence helps a person verify. Beyond requiring evidence, how could a harness automatically assess whether a reproduction result is trustworthy? What types of bugs are hardest to promote to Tier 1 — is it because the system lacks the ability to run real-time checks for those cases, or because the nature of the bug makes automated verification unreliable? The review agent was simplified to save time; how would you determine whether this tradeoff is worthwhile?

@@ -1,10 +1,14 @@
 # RAGFlow: tracing hybrid retrieval
 
+**Contributor:** [@bohr109](https://github.com/bohr109)
+
 **Source type:** Open-source implementation study, not personal deployment experience.
+
+**Evidence basis:** Inspection of the pinned source and retrieval-testing documentation. The worked example and evaluation cases are proposals; RAGFlow was not run for this note.
 
 **Upstream snapshot:** [RAGFlow commit `2400ca8`](https://github.com/infiniflow/ragflow/tree/2400ca8eb51432b1d304266d0de9ca232d9b53fa) (October 3, 2026). The code links below use this commit so the described path does not silently change.
 
-**Course connection:** [Lecture 3: indexing](../lectures/03-rag-and-agents.md#part-2-indexing---what-can-the-retriever-search-pdf-pages-23-38), [retrieval and evaluation](../lectures/03-rag-and-agents.md#part-3-retrieval-ranking-and-measurement-pdf-pages-40-54), and [where RAG fails](../lectures/03-rag-and-agents.md#part-5-where-rag-fails-pdf-page-63). See also [lexical, dense, and hybrid retrieval](../concepts/lexical-dense-and-hybrid-retrieval.md).
+**Course connections:** [Lecture 3: indexing](../lectures/03-rag-and-agents.md#part-2-indexing---what-can-the-retriever-search-pdf-pages-23-38), [retrieval and evaluation](../lectures/03-rag-and-agents.md#part-3-retrieval-ranking-and-measurement-pdf-pages-40-54), and [where RAG fails](../lectures/03-rag-and-agents.md#part-5-where-rag-fails-pdf-page-63). See also [lexical, dense, and hybrid retrieval](../concepts/lexical-dense-and-hybrid-retrieval.md).
 
 ## The question this implementation helps answer
 
@@ -63,7 +67,9 @@ This example is hypothetical; it is not a measured RAGFlow result. Suppose a par
 
 For the second query, imagine the chunk appears at rank four when the similarity threshold is lowered, with all other settings unchanged. This would show that the test can return the chunk under a looser threshold; it would not establish that vector retrieval alone found it or that the original threshold was the only problem. Inspect the other four results too: lowering a threshold may admit irrelevant chunks. If the target is returned but ranks too low for the application, compare vector weight or a rerank model using *both* queries. Record the settings and ranks for each run. If the target remains absent even with a broader test, inspect parsing and chunk boundaries before drawing conclusions about BM25 or embeddings.
 
-## How to evaluate a change
+## Lessons and trade-offs
+
+### How to evaluate a change
 
 Prepare a small query set with expected source chunks: an exact incident code, a paraphrase of the same incident, a question requiring information across chunks, and a question with no supported answer. After each run, record whether the needed chunk appears, its source and rank, and whether the returned text contains enough evidence to answer. Change one setting at a time and rerun the whole set; improving one query can hurt another. The guide recommends checking parsing, generated chunks, and metadata before tuning retrieval parameters when a target chunk is missing. If the right chunks are present but the final answer is wrong, inspect generation and whether its citations support the claims.
 
@@ -71,11 +77,15 @@ The UI supports inspecting individual results and comparing configurations; the 
 
 Retrieval Testing settings do **not** automatically carry over to Chat or Agent settings, according to the [guide][retrieval-testing]. A successful test therefore establishes what happened in that test configuration, not in every deployed flow.
 
-## Connection to Lecture 3
+## Course connections
+
+### Connection to Lecture 3
 
 [Lecture 3's hybrid-search slide](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=49) illustrates **reciprocal rank fusion (RRF)**, which combines positions in result lists. The RAGFlow path above uses weighted scores and backend-specific candidate fusion. Both use lexical and semantic evidence, but their scores, tuning parameters, and failure modes differ. We should not infer that RAGFlow implements the slide's RRF formula. The test above separates missing evidence from poor ranking and from an answer that mishandles retrieved evidence, following Lecture 3's distinction between retrieval measurement and answer grounding.
 
-## Boundaries
+## Limits and open questions
+
+### Boundaries
 
 This is a reading of one upstream snapshot and its documentation. We have not run RAGFlow on a corpus, measured BM25 versus vector recall, or verified the behavior of every document engine. The proposed test cases and takeaways are our analysis, not performance claims by the project.
 

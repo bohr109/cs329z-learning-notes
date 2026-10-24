@@ -1,8 +1,10 @@
 # Two-stage intent routing and dynamic tool gating in a production travel agent
 
-**Contributor:** ([@tyrantpiper](https://github.com/tyrantpiper))
+**Contributor:** [@tyrantpiper](https://github.com/tyrantpiper)
 
-**Type:** Firsthand experience designing, implementing, and running a real-time mobile travel assistant harness in production ([Tabiji](https://github.com/tyrantpiper/tabiji), pinned implementation commit [`4603b22`](https://github.com/tyrantpiper/tabiji/commit/4603b22c6a261cc4ae5542882b2f91131874d786)); code quotes and benchmark numbers come from the actual FastAPI backend repository and session telemetry.
+**Source type:** Firsthand experience designing, implementing, and running a real-time mobile travel assistant harness in production ([Tabiji](https://github.com/tyrantpiper/tabiji), pinned implementation commit [`4603b22`](https://github.com/tyrantpiper/tabiji/commit/4603b22c6a261cc4ae5542882b2f91131874d786)); code quotes and benchmark numbers come from the actual FastAPI backend repository and session telemetry.
+
+**Evidence basis:** Pinned code, a synthetic pre-release benchmark, and September-October 2026 production telemetry reported by the contributor. The cohorts and deployed/target configurations differ; the comparisons are not a matched A/B trial.
 
 **Course connections:** [Learning and selecting tools](../concepts/learning-and-selecting-tools.md); [Workflows versus agents](../concepts/workflows-vs-agents.md); [Agent harness design](../concepts/agent-harness-design.md); [Evaluating tool use](../concepts/evaluating-tool-use.md); [Prefill, decode, and the KV cache](../concepts/prefill-decode-and-kv-cache.md); [Structured output and validation](../concepts/structured-output-and-validation.md); [Lecture 4: Tool Use](../lectures/04-tool-use.md); [Lecture 2: Language model inference](../lectures/02-llms-for-builders.md#part-4-language-model-inference-slides-119-148)
 
@@ -220,7 +222,9 @@ We evaluated this architecture in the Tabiji project, recording operational metr
 
 ---
 
-## What the gates cost me
+## Lessons and trade-offs
+
+### What the gates cost me
 
 This architecture solved our mobile latency and tool confusion problems, but it introduced distinct maintenance costs:
 
@@ -230,7 +234,9 @@ This architecture solved our mobile latency and tool confusion problems, but it 
 
 ---
 
-## Connections to the course
+## Course connections
+
+### Connections to the course
 
 | Rule in the pipeline | Course concept | Why the connection holds |
 | --- | --- | --- |
@@ -243,7 +249,9 @@ This architecture solved our mobile latency and tool confusion problems, but it 
 
 ---
 
-## Open questions
+## Limits and open questions
+
+### Open questions
 
 1. **Embedding classification vs. small LLM**: Could a local small embedding model (e.g. running via ONNX WebAssembly in the client or server memory) replace the 31B Stage 2 classifier entirely, reducing Stage 2 latency from 350ms to < 20ms without losing semantic nuance?
 2. **Dynamic schema generation**: Instead of pruning static schemas, could the router dynamically synthesize a single custom tool schema containing only the fields relevant to the current conversation turn?
@@ -251,6 +259,6 @@ This architecture solved our mobile latency and tool confusion problems, but it 
 
 ---
 
-## Evidence boundary
+### Evidence boundary
 
 The snippets and data quoted above are drawn directly from `backend/services/intent_router.py`, `backend/services/model_manager.py`, and `backend/utils/ai_config.py` in [Tabiji at commit `4603b22`](https://github.com/tyrantpiper/tabiji/commit/4603b22c6a261cc4ae5542882b2f91131874d786). Schema token lengths are calculated from the serialized JSON declarations in `ALL_CHAT_TOOLS` (8,727 characters) and `SEARCH_TOOLS` (1,350 characters). The 1,200-session telemetry data was captured between September and October 2026. The 4.6% baseline was evaluated on an earlier monolithic build across 500 synthetic test queries. The 1.0s threshold was configured empirically based on our mobile TTFT budget.

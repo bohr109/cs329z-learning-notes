@@ -2,7 +2,9 @@
 
 **Contributor:** [@lu791019](https://github.com/lu791019)
 
-**Type:** Firsthand experience building and running a personal agent system over eight months, with counts taken from its repository and session logs; design details are quotable from the public repository
+**Source type:** Firsthand experience building and running a personal agent system over eight months, with counts taken from its repository and session logs; design details are quotable from the public repository
+
+**Evidence basis:** Repository history and a scripted scan of surviving local transcripts. The counts do not cover the pipeline's active months or every way content can reach a model; proposed changes are not measured results.
 
 **Course connections:** [Lecture 7: Why agents need memory](../lectures/07-agent-memory-architectures.md#part-1-why-agents-need-memory-pdf-pages-8-13); [Lecture 7: When: who initiates a memory operation?](../lectures/07-agent-memory-architectures.md#when-who-initiates-a-memory-operation); [Lecture 7: Pattern 3, reflective consolidation](../lectures/07-agent-memory-architectures.md#pattern-3-reflective-memory-consolidation-pdf-pages-50-56); [Lecture 7: Pattern 4, memory maintenance](../lectures/07-agent-memory-architectures.md#pattern-4-memory-maintenance-pdf-pages-57-66); [Lecture 7: Diagnose where a memory failure occurred](../lectures/07-agent-memory-architectures.md#practical-extension-diagnose-where-a-memory-failure-occurred); [Agent memory types and representations](../concepts/agent-memory-types-and-representations.md); [Memory updates and forgetting](../concepts/memory-updates-and-forgetting.md); [Observations and inferred memories](../concepts/observations-and-inferred-memories.md); [Stored history and model context](../concepts/stored-history-and-model-context.md); [Context engineering](../concepts/context-engineering.md)
 
@@ -113,7 +115,9 @@ So the handoff files are the memory I used in practice, and the evidence for tha
 
 On the day of the count I wrote the first explicit handoff rule, derived from the analysis above: the reader is a decision-maker who should learn the status, the pending decisions, and the risks in the top half within a minute; the file lists at most three files to read first; each pending decision carries a suggested answer and the default if no answer comes; itemized progress, design rationale, per-file changes, and secret values stay out; a living file is split at 150 lines or 25 KB, and a new dated snapshot is opened at a phase, client, or machine change; credentials appear only as a table of item, purpose, storage location, owner, and rotation date. The thresholds are set from the channel-learn split and are untested.
 
-## Reading this against Lecture 7
+## Course connections
+
+### Reading this against Lecture 7
 
 **Procedure, knowledge, progress.** [Part 1](../lectures/07-agent-memory-architectures.md#what-needs-to-survive-between-sessions) separates three things an agent can lose. The design covered procedure (workflow and skill files, loaded selectively) and knowledge (the condensed learnings). Progress, the state of unfinished work, had no designated store, and it is the one that every project ended up inventing a file for.
 
@@ -133,7 +137,9 @@ On the day of the count I wrote the first explicit handoff rule, derived from th
 
 Where a paragraph above applies a lecture idea to this system, that application is my reading, not a claim the lecture makes.
 
-## What I would change
+## Lessons and trade-offs
+
+### What I would change
 
 - Make the read event-driven at the same point the design already names, and verify the mechanism against the documentation first. For the condensed memory that means either keeping its index line in `MEMORY.md`, which is loaded, or a `SessionStart` hook that injects it. For the handoff files it means opening a session with `@HANDOFF.md`, which puts the content in the message, or an `@HANDOFF.md` import in the project's `CLAUDE.md`, instead of typing "read HANDOFF.md"; the documentation makes the same recommendation for `AGENTS.md`. I am changing my own practice to the `@` form as this note is written, and the same transcript count can be rerun later to see whether recorded opens change; until then this is a proposal.
 - Give progress its own store with a fixed schema, per project rather than central. Every project converged on one anyway; the rule I wrote on 2026-10-15 is that schema, and the next thing to test is whether a session that follows it needs fewer re-asked questions.
@@ -143,12 +149,14 @@ Where a paragraph above applies a lecture idea to this system, that application 
 
 These are proposals from one system, not results.
 
-## Open questions
+## Limits and open questions
+
+### Open questions
 
 - Is a standing "read this before planning" instruction ever a reliable retrieval trigger, or does retrieval always need to be a tool call or an injection the harness performs?
 - The handoff files are the ones I name at session start, and the transcripts show them opened in only some sessions. What would make the same files reach a scheduled, unattended run, where no one names them at all?
 - A line cap is easy to enforce and easy to audit. What would a relevance-based retention rule for personal learnings need in order to be as checkable?
 
-## Evidence boundary
+### Evidence boundary
 
 The design claims are quotable from the public repositories. The usage counts come from a scripted pass over the local session transcripts that still exist, which cover September and October 2026 only; the pipeline's active months are not observable. Reads are counted as `Read` tool calls plus Bash commands naming the path, so a read through another route would be missed. The documentation claim about what loads at session start is from the Claude Code memory page as read on 2026-10-16; I have not checked what the page said in February. Journal dates and memory-file sizes are from the local checkout, which is ahead of the public repository. The handoff files are in private repositories; the structure, sizes, edit counts, and line deltas come from a scripted pass over the files and their git history, and I have not quoted their contents beyond section names. The cause I give for the notification job's silent degradation is my attribution after the fact, not a root-cause analysis. I have not run a controlled comparison of sessions with and without the condensed memory in context.

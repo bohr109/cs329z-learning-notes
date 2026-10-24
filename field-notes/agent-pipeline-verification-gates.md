@@ -2,7 +2,9 @@
 
 **Contributor:** [@lu791019](https://github.com/lu791019)
 
-**Type:** Firsthand experience running, porting, and generalizing a multi-agent development pipeline designed by colleagues; authorship is stated per component, and one adopted skill's measurements are reported as its author's
+**Source type:** Firsthand experience running, porting, and generalizing a multi-agent development pipeline designed by colleagues; authorship is stated per component, and one adopted skill's measurements are reported as its author's
+
+**Evidence basis:** Internal agent definitions and skills, translated records from personal projects, and remembered incidents without logs. The cost figures belong to the adopted skill's author, not this contributor; no controlled gate comparison was run.
 
 **Course connections:** [Structured output and validation](../concepts/structured-output-and-validation.md); [Evaluating tool use](../concepts/evaluating-tool-use.md); [Agent harness design](../concepts/agent-harness-design.md); [Workflows versus agents](../concepts/workflows-vs-agents.md); [Observations and inferred memories](../concepts/observations-and-inferred-memories.md); [Agentic retrieval and stopping](../concepts/agentic-retrieval-and-stopping.md); [Inference-time scaling](../concepts/inference-time-scaling.md); [Lecture 2: Language model inference](../lectures/02-llms-for-builders.md#part-4-language-model-inference-slides-119-148)
 
@@ -113,13 +115,15 @@ After these, I adopted a teammate's "dispatch round" skill as-is. Its rules fix 
 - Any inventory, investigation, or guard-completion round whose conclusions will be relied on later must be followed by an **adversarial round**: a second agent is asked to overturn each conclusion with independent evidence, not to restate it.
 - **Circuit breaker.** If a subagent has made forty tool calls without reaching the red-test stage, it must stop and report what it has confirmed and what fact it is missing. The skill treats this as a quality device before a cost device: an agent that has read a thousand files without writing a failing test has almost certainly built a wrong assumption.
 
-## What the gates cost me
+## Lessons and trade-offs
+
+### What the gates cost me
 
 The rules did not make the pipeline slow to a stop. The one cost I notice every sprint is that **more judgment calls come back to me**: question rounds, plan confirmations, three-state reports, and deviation adjudication all require reading and answering. The agents invent less because they ask more. I have not measured this cost; it is a daily impression.
 
 Rule violations in the sequential chain have been rare in my experience. The parallel-agent incidents above are the ones I remember.
 
-## Numbers I did not measure
+### Numbers I did not measure
 
 The dispatch-round skill includes a cost model. Those figures were measured by the skill's original author on their own session logs (about 2,800 sessions from mid-2026, priced at API-equivalent rates), and the skill itself says absolute values need re-measuring after a model change. I report them because they shaped the rules, not as my own results:
 
@@ -132,7 +136,9 @@ The dispatch-round skill includes a cost model. Those figures were measured by t
 
 These numbers are why the skill defaults subagents to a mid-tier model and requires a written reason for a top-tier one, and why the circuit breaker exists.
 
-## Connections to the course
+## Course connections
+
+### Connections to the course
 
 | Rule in the pipeline | Course idea |
 | --- | --- |
@@ -147,12 +153,14 @@ These numbers are why the skill defaults subagents to a mid-tier model and requi
 
 Where the table applies a course idea beyond what the lecture says, that is my reading, not the course's claim.
 
-## Open questions
+## Limits and open questions
+
+### Open questions
 
 - The circuit-breaker threshold of forty tool calls was reverse-engineered from the long tail, not measured. What would a principled way to set it look like?
 - The adversarial round costs a full extra dispatch. Is there a cheaper check that catches most of the 37%, or is independent re-derivation the point?
 - "Done-unverified" is honest, but it moves work to a person. At what rate of unverified claims does a pipeline stop being worth running autonomously?
 
-## Evidence boundary
+### Evidence boundary
 
 The agent definitions, skill files, and rule documents described here exist and I can quote them; the original design is my colleagues' work and the Python port and profile-driven generalization are mine; the input/output table is read off those files rather than from a diagram anyone published. The projects, work items, and session logs are internal and cannot be shared. The questioning-record excerpts are from my own side projects, not from the internal pipeline, and are translated. The three parallel-agent incidents are from memory, without logs. The cost figures are the skill author's, not mine, and were measured on earlier model versions. I have not run a controlled comparison of the pipeline with and without any of these gates.

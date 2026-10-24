@@ -1,8 +1,10 @@
 # Testing and observing a non-deterministic agent
 
-**Type:** Personal experience (items marked "planned" are design intentions, not measured results)
-
 **Contributor:** [kevin19930919](https://github.com/kevin19930919)
+
+**Source type:** Personal experience (items marked "planned" are design intentions, not measured results)
+
+**Evidence basis:** A production ops agent's integration tests, repeated-run gate, and telemetry, described by its builder. Tool names are fictionalized; the final-state comparison and other marked improvements are planned.
 
 **Course connections:** [Evaluating tool use](../concepts/evaluating-tool-use.md); [Structured output and validation](../concepts/structured-output-and-validation.md); [Inference-time scaling](../concepts/inference-time-scaling.md); [Durable execution and retries](../concepts/durable-execution-and-retries.md); [Workflows versus agents](../concepts/workflows-vs-agents.md); [Alert investigation](alert-investigation.md)
 
@@ -86,7 +88,9 @@ The signals actually collected are roughly:
 
   P.S. A known observability limitation: trace context cannot be propagated end-to-end into the engine side (an SDK limitation), so we use `session_id` as a manual correlation key; the engine has its own internal tracing, and correlation across the boundary relies on the developer doing it by hand.
 
-## Part 2: Revisiting it through the four-level framework — what we did, and what each level actually signals
+## Course connections
+
+### Part 2: Revisiting it through the four-level framework — what we did, and what each level actually signals
 
 The course's [evaluating tool use](../concepts/evaluating-tool-use.md) splits tool-use evaluation into four levels. Mapping the work above onto them makes it clear what passing at each level actually tells you, and what it does not.
 
@@ -99,6 +103,8 @@ One thing to keep in mind throughout: most of these metrics produce a *score*, a
 | **Outcome** | answer layer: `GEval` relevance + `HallucinationMetric` grounding | the answer the user sees is relevant and does not contradict the tool responses passed as context; degenerate turns are counted | no comparison of the final system / DB state vs. the goal (planned) |
 | **Repeatability** | repeat N times, average pass rate ≥ threshold (against deployed environments) | a flaky agent cannot pass on one lucky run; there is a minimum consistency before promotion to prod (verified against deployed dev) | pass rate alone cannot point to which step failed (partly mitigated by the diagnosis agent); whether the threshold reflects real risk is still a moving target (currently tuned by the team's operational feel) |
 
+## Lessons and trade-offs
+
 Reading this table, the most useful lesson is that **the levels I built most solidly are Call and Trace, while a single green run guarantees little more than Call.** What actually holds non-determinism down is Repeatability — which maps to the course's inference-time scaling idea, "the output is a distribution, not a point": what you can trust is the statistics over repeated samples, not any single run.
 
 The weakest is **Outcome**: I checked whether the answer looks right and whether it contradicts the supplied tool responses, but nobody checks whether the final system state is correct. So the classic "wrong account ID" problem, in my setup, actually splits in two:
@@ -108,11 +114,13 @@ The weakest is **Outcome**: I checked whether the answer looks right and whether
 
 In other words, on the runtime side I have shape checks (schema, parameter types) and an authority gate (human confirmation), but no real meaning gate (whether this value is correct in this context).
 
-## What I deliberately do not test
+## Limits and open questions
+
+### What I deliberately do not test
 
 Multi-turn memory (each test is an isolated single-turn session), tool-call order (`should_consider_ordering=False`; and order dependence is pushed down to AppInt), latency / tokens (collected for visibility, not used as pass/fail — a slow-but-correct run should not be failed), and chain-of-thought (only the output and the tool calls are judged). Stating the non-goals clearly matters as much as the metrics themselves.
 
-## Questions to explore
+### Questions to explore
 
 - How should the average pass-rate threshold be chosen so it reflects real reliability? Low-risk reads currently tolerate a higher failure rate, writes even less — how is that difference set sensibly? Should write-type cases switch to the stricter `pass^k`?
 - The weakest point is the system-state layer of Outcome. For an agent that changes external state, what is the minimum viable "final-state comparison" that does not require a fully annotated dataset?

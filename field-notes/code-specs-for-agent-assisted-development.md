@@ -1,8 +1,10 @@
-﻿# Understanding a fast-growing codebase through specifications with AI assistance
+# Understanding a fast-growing codebase through specifications with AI assistance
 
 **Contributor:** [Ackerman666](https://github.com/Ackerman666)
 
-**Type:** Personal experience
+**Source type:** Personal experience
+
+**Evidence basis:** Two reported development experiences. Reusing validation in the module split is observed; the firmware diagram's alternative with specifications is explicitly untested.
 
 **Course connections:** [Lecture 2: Context engineering](../lectures/02-llms-for-builders.md#context-engineering-choosing-what-the-model-sees); [Lecture 6: Context management patterns](../lectures/06-agent-design-patterns-and-scaffolds.md#part-4-context-management-patterns-pdf-pages-55-75).
 
@@ -104,16 +106,22 @@ flowchart TD
     Y2 -.-> Y3["Change might be smaller and more consistent"]
 ```
 
-## What I learned
+## Lessons and trade-offs
+
+### What I learned
 
 Specifications give me a map to read first. This gives me enough understanding to discuss requirements, tests, and refactoring with the agent.
 
 Specifications also narrow the agent's search space. In the module split, they helped me confirm that the existing validation still applied. In the firmware case, the agent missed an existing interface and duplicated it. These cases suggest that specifications can put architecture constraints and existing capabilities into the agent's context early. They also support handovers between people.
 
-But agent-generated specifications are not automatically facts. The codebase remains the main source for implementation behavior. Specifications can omit conditions, misread design intent, or become outdated. This method therefore needs regular updates, human checks, code review, and tests of the decisions made with the specifications. Outdated or unchecked specifications can give people and agents more false confidence than no specifications at all.
+## Course connections
 
-## Connection to Lecture
+### Connection to Lecture
 
 [Lecture 2: Context engineering](../lectures/02-llms-for-builders.md#context-engineering-choosing-what-the-model-sees) explains that information can fit in the context window but still be difficult to use. It covers selecting relevant files and preserving needed facts and constraints when reducing history ([slides 163-171](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=163)). My module specifications provide an organized starting context: architecture, responsibilities, and decision reasons. People and agents then inspect relevant code as needed.
 
 [Lecture 6: Context management patterns](../lectures/06-agent-design-patterns-and-scaffolds.md#part-4-context-management-patterns-pdf-pages-55-75) connects focused context with continuity across tasks ([PDF page 59](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=59)). My process applies memory offloading by keeping reusable architecture knowledge in files. Reading specifications first and code details later is an application of progressive disclosure ([PDF pages 64 and 70](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=64)). The separate exploration contexts and summarized reports also match context isolation ([PDF page 69](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=69)).
+
+## Limits and open questions
+
+But agent-generated specifications are not automatically facts. The codebase remains the main source for implementation behavior. Specifications can omit conditions, misread design intent, or become outdated. This method therefore needs regular updates, human checks, code review, and tests of the decisions made with the specifications. Outdated or unchecked specifications can give people and agents more false confidence than no specifications at all.

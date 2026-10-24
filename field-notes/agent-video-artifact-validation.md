@@ -2,7 +2,9 @@
 
 **Contributor:** [@guoyutw](https://github.com/guoyutw)
 
-**Type:** Firsthand production experience, bounded verification results, and proposed tests
+**Source type:** Firsthand production experience, bounded verification results, and proposed tests
+
+**Evidence basis:** A private production incident, saved draft readback, and owner playback. The arithmetic is inspectable here; the media and review records are private, and broader regression tests are proposed.
 
 **Course connections:** [Lecture 4: Evaluating tool use](../lectures/04-tool-use.md#part-5-evaluating-tool-use-pdf-pages-58-68); [Evaluating tool use](../concepts/evaluating-tool-use.md); [Lecture 5: Orchestration and telemetry](../lectures/05-frameworks-and-orchestration.md#part-5-orchestration-and-telemetry-pdf-pages-90-122)
 
@@ -54,7 +56,9 @@ The corrected draft mapped each approved edit-axis start to the actual media sou
 
 Those checks supported a source-mapping PASS for that draft; they did **not** independently prove that every editorial decision was good. I subsequently refined the editable timeline, and the final complete video was accepted after actual playback. That acceptance did not imply publication or public release.
 
-## The transferable distinction
+## Lessons and trade-offs
+
+### The transferable distinction
 
 This incident made three different checks visible:
 
@@ -66,13 +70,19 @@ The first failure crossed an **intent-to-viewer** gap. The second crossed an **i
 
 My working rule is to avoid using a proposed plan, a transcript label, or a successful tool call as a substitute for readback from the artifact that will actually be used. Domain-specific human review remains relevant where meaning and viewing experience are not yet captured by reliable checks.
 
-## Proposed regression tests, not yet established as a benchmark
+## Course connections
+
+[Evaluating tool use](../concepts/evaluating-tool-use.md) separates the call, trace, and outcome being checked. The intended cut list, serialized editor artifact, and accepted playback show why passing one level does not establish the others. [Lecture 5's orchestration and telemetry](../lectures/05-frameworks-and-orchestration.md#part-5-orchestration-and-telemetry-pdf-pages-90-122) connects those checks to the evidence recorded at each stage.
+
+## Limits and open questions
+
+### Proposed regression tests, not yet established as a benchmark
 
 A small reproducible fixture could deliberately add a global offset to an otherwise valid two-track edit. The grader would parse the **serialized output project**, check per-slice source ranges against independent expected values, and fail even if the agent's planning trace claimed the right cuts. A separate conversational fixture could test whether a selected answer retains a necessary question or antecedent.
 
 I have not measured these proposed tests across different agents, editors, or videos. The observed zero-delta readback and owner acceptance concern one repaired production case, not general reliability.
 
-## Evidence boundary and open questions
+### Evidence boundary and open questions
 
 The incident notes, original media, editor drafts, and review receipts are in a private project. I have omitted private paths, recordings, transcript passages, and session identifiers here. The numerical mapping example comes from the incident record and its arithmetic can be checked, but the underlying media cannot be independently inspected from this note.
 
