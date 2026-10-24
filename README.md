@@ -59,12 +59,7 @@ The goal is to explain the idea, examine a concrete case, and apply it to your o
 
 The pages connect course material to reusable ideas and concrete cases. You can enter at any point; this is a reading path, not a required sequence.
 
-```mermaid
-flowchart LR
-  L["Lecture: course explanation"] --> C["Concept: reusable idea"]
-  C --> F["Field note: implementation and evidence"]
-  F --> Q["Your project: what would you check or change?"]
-```
+![One possible reading path: lectures explain the course, concepts explain reusable ideas, field notes examine implementation evidence, and you apply the questions to your own project.](resources/wiki-learning-map.svg)
 
 | Section | What you will find | How to read it |
 | --- | --- | --- |
