@@ -2,6 +2,8 @@
 
 **Course source:** [Lecture 6: Reflexion and CRITIC](../lectures/06-agent-design-patterns-and-scaffolds.md#reflexion-use-feedback-on-the-next-attempt) | [PDF pages 37-42](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=37)
 
+**Further course source:** [Lecture 9: Context optimization](../lectures/09-optimization.md#part-2-context-optimization-pdf-pages-12-69) and [optimization with agents](../lectures/09-optimization.md#part-4-optimization-with-agents-pdf-pages-105-116)
+
 ## The question
 
 When can another attempt improve an agent's answer or action, and what makes its feedback trustworthy?
@@ -19,6 +21,18 @@ Before adding a revision loop, specify its **signal** (what evidence shows a pro
 Lecture 7 revisits Reflexion as [reflective memory consolidation](../lectures/07-agent-memory-architectures.md#pattern-3-reflective-memory-consolidation-pdf-pages-50-56): feedback from an attempt produces reflective text that later attempts can use ([PDF pages 51-52](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=51)). Generative Agents also stores higher-level reflections alongside observations and plans ([PDF page 54](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=54)).
 
 Reusing a lesson extends its influence beyond one revision, so distinguish the lesson from its evidence. A plausible explanation of a failed attempt may be wrong. [Observations and inferred memories](observations-and-inferred-memories.md) explains this distinction and the risk of retaining an unsupported conclusion.
+
+## Revise an attempt or optimize a reusable system?
+
+Feedback can influence artifacts at different scopes:
+
+| Scope | What is revised? | What evidence is needed? |
+| --- | --- | --- |
+| **Current task attempt** | The answer, plan, or next attempt at this task. | Feedback exposing a problem the next attempt can address, as in Reflexion or CRITIC. |
+| **Reusable prompt configuration** | Instructions or demonstrations used across tasks. | Candidate evaluations over task examples; see [reflective prompt optimization](reflective-prompt-optimization.md). |
+| **Reusable implementation** | Harness code or another experiment target. | Executed experiments, retained versions, and meaningful outcome checks; see [agent-driven optimization loops](agent-driven-optimization-loops.md). |
+
+The scopes can overlap: a lesson from one failure may suggest a reusable change. **Practical extension:** Fixing that case is evidence about that case, not enough to establish that a broadly applied change helps other tasks. Preserve the original evidence, test relevant regressions, and separate candidate-selection cases from final evaluation. None of these revision scopes inherently requires updating the agent LLM's weights.
 
 ## Connection to practice
 

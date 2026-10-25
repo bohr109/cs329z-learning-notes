@@ -23,6 +23,14 @@ The [parametric/context distinction on PDF page 21](https://web.stanford.edu/cla
 
 Storage is another choice: files, database records, and graph relationships can represent different memory types ([PDF pages 24-28](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=24)). Semantic memory does not require vector search; procedural memory does not require a particular file format. See [stored history and model context](stored-history-and-model-context.md) for why retention alone does not make information visible on the next call.
 
+## Current team state versus recalled experience
+
+[Lecture 8's coordination infrastructure](../lectures/08-multi-agent-systems.md#part-4-coordination-infrastructure-and-patterns) adds a multi-agent perspective ([PDF pages 54-60](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=54)). A task ledger records the current plan, assignments, blockers, and progress. Shared experience memory recalls useful earlier work. They can use similar storage while answering different questions.
+
+G-Memory illustrates connected representations: an interaction graph stores agent interactions, a query graph indexes related tasks, and an insight graph retains generalizable lessons. These are one architecture's organization, not additional universal memory types. Retrieved episodes or lessons become available to a decision only when the system supplies them to the relevant agent.
+
+**Practical extension:** "B owns this task now" should not be treated like a durable lesson about how all future tasks work. Keep current ownership separate from reusable experience and update each according to its purpose. See [shared state and task ownership](shared-state-and-task-ownership.md).
+
 ## Practical extension: classify one preference
 
 A saved conversation about aisle seats is episodic history. A profile entry extracted from it is semantic information. Instructions for booking a seat are procedural. Any of these included in the next prompt becomes available in working memory. This illustrates the categories; it is not an additional course example.

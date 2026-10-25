@@ -53,6 +53,8 @@ The original RAG model describes a retriever that scores passages for a question
 
 The slides distinguish **RAG-Sequence**, which uses passage evidence for a whole answer sequence, from **RAG-Token**, which can combine passage evidence separately while generating each token ([slide 16](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=16)). We do not need to implement either variant to understand the engineering idea: answer quality depends on both *which evidence gets retrieved* and *how the generator uses it*. Training the retriever and generator together is one approach presented in the slides ([slide 17](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=17)); many practical systems also assemble separately chosen retrievers and generators.
 
+**Lecture companion:** [Marginalizing over retrieved passages](03-rag-marginalization.md) explains why the negative marginal log-likelihood on slide 17 trains the retriever without passage labels, and what a system gives up by putting all top-K passages into one prompt.
+
 ### Generator and evidence from the original RAG system
 
 The example generator is **BART**, an encoder-decoder model. It receives the question `x` and a retrieved passage `z` together, then generates the answer one token at a time ([PDF page 19](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=19)). BART is an implementation choice, not a requirement for all RAG systems. The important interface is that the generator can use both the question and retrieved evidence.
@@ -226,6 +228,8 @@ To evaluate retrieval, we need questions with known relevant passages. The lectu
 | Recall@k | What fraction of *all* relevant passages appeared in the top `k`, averaged over questions? | Where those passages ranked within `k`. |
 | MRR@k | How early does the *first* relevant passage appear? | Additional relevant passages after the first. |
 | nDCG@k | Are highly relevant passages near the top, accounting for graded relevance? | Quality of the generator's eventual answer. |
+
+![Example ranking illustrating Hit@5, Failed@5, Recall@5, RR@5, and nDCG@5.](../resources/concepts-visualization/rag-retrieval-evaluation-metrics.gif)
 
 For a question requiring two different runbook sections, Hit@k can be satisfied when only one section appears; Recall@k better exposes the missing second section. If a generator reads only a tiny shortlist, rank position also matters, so MRR or nDCG can reveal problems that Hit@k hides. Retriever scores should be inspected alongside final-answer quality rather than treated as a substitute for it.
 

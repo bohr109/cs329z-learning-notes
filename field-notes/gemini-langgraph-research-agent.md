@@ -1,16 +1,24 @@
 # Gemini LangGraph quickstart: tracing a research loop
 
+**Contributor:** [@bohr109](https://github.com/bohr109)
+
 **Source type:** Open-source implementation study, not personal deployment experience.
+
+**Evidence basis:** Inspection of the pinned backend source. The worked trace and evaluation cases are illustrative or proposed; the application was not run for this note.
 
 **Upstream snapshot:** [Gemini Fullstack LangGraph Quickstart commit `e34e569`](https://github.com/google-gemini/gemini-fullstack-langgraph-quickstart/tree/e34e569de465340e42f36cd3cab4fac0c3ce7036) (accessed October 10, 2026). Code links below use this commit so the described path stays fixed.
 
-**Course connection:** [Lecture 5: LangGraph state, nodes, and edges](../lectures/05-frameworks-and-orchestration.md#part-3-langgraph---state-nodes-and-edges-pdf-pages-52-77), especially [the agent-loop edge decision](../lectures/05-frameworks-and-orchestration.md#an-agent-loop-uses-a-different-edge-decision). See also [workflows versus agents](../concepts/workflows-vs-agents.md) and [agentic retrieval and stopping](../concepts/agentic-retrieval-and-stopping.md).
+**Course connections:** [Lecture 5: LangGraph state, nodes, and edges](../lectures/05-frameworks-and-orchestration.md#part-3-langgraph---state-nodes-and-edges-pdf-pages-52-77), especially [the agent-loop edge decision](../lectures/05-frameworks-and-orchestration.md#an-agent-loop-uses-a-different-edge-decision). See also [workflows versus agents](../concepts/workflows-vs-agents.md) and [agentic retrieval and stopping](../concepts/agentic-retrieval-and-stopping.md).
 
-## The question this implementation helps answer
+## Case and context
+
+### The question this implementation helps answer
 
 In an iterative research agent, who decides whether to search again, and what prevents that loop from running indefinitely? The [backend graph][graph] offers a compact example of a model judgment inside a code-defined route. It is a separate example from the calendar and alert workflows discussed in Lecture 5, not a system used by the course.
 
-## What the code does
+## Approach and evidence
+
+### What the code does
 
 The [state definitions][state] carry messages, search queries, research results, sources, and a research-loop count. List fields such as queries and results use reducers to combine updates from parallel search branches. The graph follows this path:
 
@@ -38,7 +46,7 @@ flowchart TD
 
 The diagram shows the main path. The initial fan-out can have multiple parallel searches; each later fan-out uses the model's follow-up queries. The [configuration][configuration] defaults to at most three initial queries, but the [prompt][prompts] asks the model to use only as many as needed.
 
-## Worked example: an unanswered comparison
+### Worked example: an unanswered comparison
 
 This is an illustrative trace, not an execution of the quickstart. Suppose the user asks how a fictional project's support policy changed from 2024 to 2025. The initial searches find a 2024 policy but no reliable 2025 policy.
 
@@ -49,7 +57,9 @@ This is an illustrative trace, not an execution of the quickstart. Suppose the u
 
 The second route obeys the graph's stopping rule even though the evidence remains insufficient. A sound final answer would preserve that uncertainty; the route alone does not enforce it. The [finalization code][graph] asks a model to answer from the collected summaries, then replaces cited short URLs with original URLs from the gathered sources. That URL replacement is not a check that each claim is supported by its citation.
 
-## How to evaluate a change
+## Lessons and trade-offs
+
+### How to evaluate a change
 
 For controlled routing tests, provide known search summaries and reflection outputs, then record the chosen edge. Separate those tests from live-search checks of answer quality and citation support:
 
@@ -63,13 +73,17 @@ For controlled routing tests, provide known search summaries and reflection outp
 
 Record the initial queries, each search summary and source, reflection fields, loop count, chosen edge, and final citations for each case. A final answer alone would hide a premature stop or an unhelpful search loop. The [citation helpers][utils] insert source markers into search summaries; the final node only restores URLs that the answer used, so citation formatting and evidential support need separate checks.
 
-## Connection to Lecture 5
+## Course connections
+
+### Connection to Lecture 5
 
 The lecture's calendar graph checks required fields in Python and follows a fixed branch. Here the model's `is_sufficient` result influences a conditional edge, while Python still defines the available routes, fan-out, and stop limit. This makes the control boundary more precise than calling the entire graph either "model-controlled" or "deterministic."
 
 It also contrasts with the [alert-investigation field note](alert-investigation.md). That system maps known alerts to skills programmatically, validates proposed parameters, and pauses before system-changing actions for human approval. The quickstart's backend research graph has no comparable approval node; its visible tool activity is web research. These are different tasks and risk boundaries, so this is a comparison of control choices, not a recommendation to copy one policy into the other.
 
-## Boundaries
+## Limits and open questions
+
+### Boundaries
 
 This traces the pinned backend source. We have not run the application, measured answer quality, or verified its behavior across all search responses. The evaluation cases above are proposals, not reported results. This note does not claim that the quickstart implements human approval, production-grade citation validation, or the lecture's calendar workflow.
 

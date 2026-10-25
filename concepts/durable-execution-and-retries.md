@@ -14,6 +14,34 @@ This reconstruction is **replay**, not a request to re-run every external action
 
 **Retry** solves a different problem: an activity itself failed or timed out. The demo retries a flaky emoji-selection activity until its third attempt succeeds ([PDF pages 107-111](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=107)). A retry does not make a bad model answer good. For a system-changing activity, the caller may not know whether a timed-out attempt already took effect. Use an idempotent operation or a stable deduplication key so retries do not create duplicate effects ([Temporal's idempotency guidance](https://docs.temporal.io/glossary#idempotency)).
 
+A stable deduplication key lets the service that performs the write recognize every retry as the same request: it records the key with the event it created and returns that event when the same key arrives again. A "done" flag kept on the calling side cannot do this, because it is never written when an attempt times out after the calendar accepted the event. The slides retry `add_to_calendar` without a key ([PDF pages 101-102](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=101)). This paragraph and the example below describe an engineering implication drawn from Temporal's documentation, not a claim from the lecture.
+
+<details>
+<summary>Example: where the key goes in the lecture's calendar activity</summary>
+
+[Temporal's Activity documentation](https://docs.temporal.io/activity-definition#idempotency) states that idempotency keys "are enforced by the service you are calling from your Activity, not by the Activity itself," and suggests combining the Workflow Run ID and Activity ID, which stay the same across retry attempts but differ between workflow executions. The activity can build that key without changing its signature:
+
+```python
+@activity.defn
+def add_to_calendar(details: dict, emoji: str) -> str:  # PDF page 101
+    info = activity.info()
+    key = f"{info.workflow_run_id}-{info.activity_id}"
+    # idempotency_key is hypothetical: the slides do not show tinycal's API
+    tinycal.add_event(**details, emoji=emoji, idempotency_key=key)
+    return "added to calendar"
+```
+
+The workflow's call to `add_to_calendar` on [PDF page 102](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=102) does not change. On the service side, the calendar, or a wrapper that owns the write, uses the key. It must check and record the key in one step, because a timed-out attempt may still be running when the retry starts:
+
+```text
+key already recorded -> do not write again; return the existing event
+key not recorded     -> write the event and record the key
+```
+
+The slides do not show whether the demo calendar deduplicates on its own.
+
+</details>
+
 The [reminder example (PDF pages 113-117)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=113) shows a **durable timer**: a worker stops during the wait, the workflow remains running, and a worker later resumes it without repeating completed model calls just to recover state.
 
 ## Connection to practice

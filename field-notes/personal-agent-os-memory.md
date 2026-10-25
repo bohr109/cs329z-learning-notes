@@ -2,19 +2,25 @@
 
 **Contributor:** [@lu791019](https://github.com/lu791019)
 
-**Type:** Firsthand experience building and running a personal agent system over eight months, with counts taken from its repository and session logs; design details are quotable from the public repository
+**Source type:** Firsthand experience building and running a personal agent system over eight months, with counts taken from its repository and session logs; design details are quotable from the public repository
+
+**Evidence basis:** Repository history and a scripted scan of surviving local transcripts. The counts do not cover the pipeline's active months or every way content can reach a model; proposed changes are not measured results.
 
 **Course connections:** [Lecture 7: Why agents need memory](../lectures/07-agent-memory-architectures.md#part-1-why-agents-need-memory-pdf-pages-8-13); [Lecture 7: When: who initiates a memory operation?](../lectures/07-agent-memory-architectures.md#when-who-initiates-a-memory-operation); [Lecture 7: Pattern 3, reflective consolidation](../lectures/07-agent-memory-architectures.md#pattern-3-reflective-memory-consolidation-pdf-pages-50-56); [Lecture 7: Pattern 4, memory maintenance](../lectures/07-agent-memory-architectures.md#pattern-4-memory-maintenance-pdf-pages-57-66); [Lecture 7: Diagnose where a memory failure occurred](../lectures/07-agent-memory-architectures.md#practical-extension-diagnose-where-a-memory-failure-occurred); [Agent memory types and representations](../concepts/agent-memory-types-and-representations.md); [Memory updates and forgetting](../concepts/memory-updates-and-forgetting.md); [Observations and inferred memories](../concepts/observations-and-inferred-memories.md); [Stored history and model context](../concepts/stored-history-and-model-context.md); [Context engineering](../concepts/context-engineering.md)
 
-## The system
+## Case and context
+
+### The system
 
 [dex-agent-os](https://github.com/lu791019/dex-agent-os) is a personal agent system I built in February 2026: a Bash CLI (`bin/agent`) that wraps Python scripts, each of which calls `claude --print` with a system prompt and writes Markdown into a numbered folder tree (`000_Inbox/` through `800_System/`). Its plan describes four layers: data (daily work logs, screen-activity records, reading imports), persona (rule files), tools (the scripts), and workflow (trigger words and `launchd` schedules). A second repository, [daydreamdex](https://github.com/lu791019/daydreamdex), adds a set of role personas ("CXOs") dispatched as Claude Code subagents, each with its own knowledge folder and a short-term context file.
 
 Both repositories were designed with explicit memory in mind. This note compares what the design says about memory with what the repository history and my Claude Code session logs show about how that memory was written and read. The counts below were taken on 2026-10-15 on the machine where the system runs; the public repository lags the local checkout by a few months, so some dates differ from what GitHub shows.
 
-## What was designed
+## Approach and evidence
 
-### A three-stage consolidation pipeline
+### What was designed
+
+#### A three-stage consolidation pipeline
 
 The daily chain is `work-log → journal → extract`:
 
@@ -35,23 +41,23 @@ Do not read  — ordinary coding, content writing, git operations
 
 The design also assumed that the harness would load these files by itself. `GUIDE.md` labels `learnings.md` and `reflections.md` "auto-loaded by Claude" and says that whatever `extract` writes into the memory directory "is brought in automatically on every new conversation"; `implementation_plan.md` marks `learnings.md` as "auto-loaded in-project." Section 9 of the plan budgets the auto-loaded memory at "under 200 lines (truncated by the system)."
 
-### A loading budget
+#### A loading budget
 
 The plan's token strategy fixes what is always in context and what is loaded on demand: `CLAUDE.md` under 200 tokens and `AGENTS.md` under 400 (always loaded); the Claude Code memory file under 200 lines (always loaded, truncated by the system); skills loaded by name and description only until matched; rule files and context notes read with a tool when needed.
 
-### Role memory in daydreamdex
+#### Role memory in daydreamdex
 
 Each CXO subagent is dispatched with a prompt that tells it to read its persona, its knowledge folder, and `state/cxo-context/{cxo}-latest.md` (a template with "key decisions / to-do / watch next time"). After the subagent reports, the orchestrator is supposed to update that file; a `PostToolUse` hook reminds it to. The CTO role has a three-layer design in which three records on the same topic trigger extraction of a principle. A later revision added a shared `situation-board.md` for cross-role commitments.
 
-## What the logs show
+### What the logs show
 
-### The consolidation pipeline ran for two months
+#### The consolidation pipeline ran for two months
 
 Journals exist from 2026-02-05 to 2026-04-06; the last commits touching the pipeline are "daily-all pipeline verified end to end" (2026-03-29) and "integrate as an Obsidian vault" (2026-04-07). `memory/learnings.md` is 41 lines and `memory/reflections.md` 32 lines, both last modified 2026-04-01. The P1/P2 read-trigger block is still present in the user-level `~/.claude/CLAUDE.md` (lines 121-129 at the time of the count), so it is injected into every session on the machine. Four `launchd` jobs under `com.dex.agent-os.*` (the daily chain, a morning keep-awake, and two notification pushes) are still loaded, with no journal produced since April.
 
 I stopped feeding the chain because it was not efficient for what I got back, and I had found more direct ways to get the same value. The per-project files described below are what replaced it in practice. The scheduled jobs were never unloaded; my reading is that they kept firing against an empty input, since the journal step requires an L1 log, but I have not checked their logs.
 
-### What the transcripts can and cannot show
+#### What the transcripts can and cannot show
 
 Claude Code keeps session transcripts under `~/.claude/projects/<project>/*.jsonl` and deletes old ones after a retention period. On this machine the surviving transcripts are all from September and October 2026 (249 and 695 files), so the February-to-April period when the chain was writing the memory file is not observable; the counts below describe the two most recent months, including 40 sessions in the dex-agent-os project.
 
@@ -69,15 +75,15 @@ A scripted pass over those transcripts (top-level session files only; subagent t
 
 The 240 mentions are the P1/P2 block that `~/.claude/CLAUDE.md` injects into every session; the block is still there, under the heading "deep knowledge base." The block's trigger is "before entering Plan Mode or writing `implementation_plan.md`." Narrowing the denominator to sessions in which that trigger fired gives a different picture: 8 sessions in the window wrote an `implementation_plan*.md` with `Write` or `Edit` (none used `ExitPlanMode`), spread over five projects between 2026-09-26 and 2026-10-16, and **all 8 opened `learnings.md`**, four with `Read` and five through Bash. None of those 8 was in dex-agent-os. So the instruction is followed when its trigger fires; in the observable window the trigger never fired inside the project the memory was built for.
 
-### The expected injection never existed
+#### The expected injection never existed
 
 The design did not rely only on that instruction. It expected `learnings.md` to be in context automatically (see "What was designed"). The Claude Code memory documentation states that only `MEMORY.md` is loaded at session start, limited to its first 200 lines or 25 KB, and that other files in the memory directory "are read on demand using its standard file tools." On this machine the memory directory holds `MEMORY.md` (67 lines) and 19 topic files; `MEMORY.md` does not mention `learnings.md`, and only one topic file does. The auto-load path the design counted on was therefore never a path at all, and the index file that is loaded never pointed at the file the pipeline maintained. Of the two retrieval routes the design assumed, one did not exist and the other was never triggered where it mattered.
 
-### The archive duplicated what the merge correctly skipped
+#### The archive duplicated what the merge correctly skipped
 
 `learnings-archive.md` contains the entries for 02-05, 02-07, and 02-08 twice, followed by the LLM's merge summary: "all newly added records duplicate existing entries; no new knowledge points; the condensed knowledge base is unchanged (17 lines, well under the 120-line cap)." The merge made the right NOOP decision on the condensed view and the archive append ran anyway. The record and the view had different maintenance rules, and only the view had one.
 
-### Memory entries recorded their own failure modes
+#### Memory entries recorded their own failure modes
 
 Three lines in `learnings.md`, written by the pipeline about the pipeline, are worth quoting:
 
@@ -85,11 +91,11 @@ Three lines in `learnings.md`, written by the pipeline about the pipeline, are w
 - "Claude Code loads `/command` files at session start; after editing one, a new session is required." A procedure update did not take effect in the running session.
 - "Running six subagents in parallel exhausts the quota instantly." The dispatch rules I use now cap parallelism for the same reason.
 
-### The role memory was never written
+#### The role memory was never written
 
 In daydreamdex, `cxo-context/cto-latest.md` and `cpo-latest.md` still contain the initialization placeholder from 2026-03-25 ("no decisions recorded yet"). Decisions went instead into `state/decisions.md` (a four-row table dated 2026-03-27) and, for product work, into per-project decision records. The hook that reminds the orchestrator to update the context file is documented in the guide; the file was not updated.
 
-### What was used in practice: per-project handoff files
+#### What was used in practice: per-project handoff files
 
 While the central memory went unread, each active project grew a file whose first line tells the next session what to read. I had written no rule for these files; the regularities below come from a scripted pass over five projects' handoff files and their git history, run on 2026-10-15. Whether the model actually opened them is a separate question, answered further down with the same transcript method.
 
@@ -113,7 +119,21 @@ So the handoff files are the memory I used in practice, and the evidence for tha
 
 On the day of the count I wrote the first explicit handoff rule, derived from the analysis above: the reader is a decision-maker who should learn the status, the pending decisions, and the risks in the top half within a minute; the file lists at most three files to read first; each pending decision carries a suggested answer and the default if no answer comes; itemized progress, design rationale, per-file changes, and secret values stay out; a living file is split at 150 lines or 25 KB, and a new dated snapshot is opened at a phase, client, or machine change; credentials appear only as a table of item, purpose, storage location, owner, and rotation date. The thresholds are set from the channel-learn split and are untested.
 
-## Reading this against Lecture 7
+## Lessons and trade-offs
+
+### What I would change
+
+- Make the read event-driven at the same point the design already names, and verify the mechanism against the documentation first. For the condensed memory that means either keeping its index line in `MEMORY.md`, which is loaded, or a `SessionStart` hook that injects it. For the handoff files it means opening a session with `@HANDOFF.md`, which puts the content in the message, or an `@HANDOFF.md` import in the project's `CLAUDE.md`, instead of typing "read HANDOFF.md"; the documentation makes the same recommendation for `AGENTS.md`. I am changing my own practice to the `@` form as this note is written, and the same transcript count can be rerun later to see whether recorded opens change; until then this is a proposal.
+- Give progress its own store with a fixed schema, per project rather than central. Every project converged on one anyway; the rule I wrote on 2026-10-15 is that schema, and the next thing to test is whether a session that follows it needs fewer re-asked questions.
+- Keep credentials out of the most-read file. Two handoff snapshots held a demo account's password; the new rule allows only a table of item, location, owner, and rotation date.
+- Alert when a scheduled chain stops producing output. Four jobs were loaded for six months with nothing to show. Separately, the RSS-to-chat notification job (`discord-lite`) fell back to a degraded mode for about two months before I noticed; I attribute that to an API interruption or contention between scheduled jobs, and nothing told me because the fallback path had no alert. The questioning record for the next change to that job made "a fallback must raise an alert" a requirement.
+- Apply the dedup rule to the archive as well as the view, or stop appending to the archive from the merge step.
+
+These are proposals from one system, not results.
+
+## Course connections
+
+### Reading this against Lecture 7
 
 **Procedure, knowledge, progress.** [Part 1](../lectures/07-agent-memory-architectures.md#what-needs-to-survive-between-sessions) separates three things an agent can lose. The design covered procedure (workflow and skill files, loaded selectively) and knowledge (the condensed learnings). Progress, the state of unfinished work, had no designated store, and it is the one that every project ended up inventing a file for.
 
@@ -133,22 +153,14 @@ On the day of the count I wrote the first explicit handoff rule, derived from th
 
 Where a paragraph above applies a lecture idea to this system, that application is my reading, not a claim the lecture makes.
 
-## What I would change
+## Limits and open questions
 
-- Make the read event-driven at the same point the design already names, and verify the mechanism against the documentation first. For the condensed memory that means either keeping its index line in `MEMORY.md`, which is loaded, or a `SessionStart` hook that injects it. For the handoff files it means opening a session with `@HANDOFF.md`, which puts the content in the message, or an `@HANDOFF.md` import in the project's `CLAUDE.md`, instead of typing "read HANDOFF.md"; the documentation makes the same recommendation for `AGENTS.md`. I am changing my own practice to the `@` form as this note is written, and the same transcript count can be rerun later to see whether recorded opens change; until then this is a proposal.
-- Give progress its own store with a fixed schema, per project rather than central. Every project converged on one anyway; the rule I wrote on 2026-10-15 is that schema, and the next thing to test is whether a session that follows it needs fewer re-asked questions.
-- Keep credentials out of the most-read file. Two handoff snapshots held a demo account's password; the new rule allows only a table of item, location, owner, and rotation date.
-- Alert when a scheduled chain stops producing output. Four jobs were loaded for six months with nothing to show. Separately, the RSS-to-chat notification job (`discord-lite`) fell back to a degraded mode for about two months before I noticed; I attribute that to an API interruption or contention between scheduled jobs, and nothing told me because the fallback path had no alert. The questioning record for the next change to that job made "a fallback must raise an alert" a requirement.
-- Apply the dedup rule to the archive as well as the view, or stop appending to the archive from the merge step.
-
-These are proposals from one system, not results.
-
-## Open questions
+### Open questions
 
 - Is a standing "read this before planning" instruction ever a reliable retrieval trigger, or does retrieval always need to be a tool call or an injection the harness performs?
 - The handoff files are the ones I name at session start, and the transcripts show them opened in only some sessions. What would make the same files reach a scheduled, unattended run, where no one names them at all?
 - A line cap is easy to enforce and easy to audit. What would a relevance-based retention rule for personal learnings need in order to be as checkable?
 
-## Evidence boundary
+### Evidence boundary
 
 The design claims are quotable from the public repositories. The usage counts come from a scripted pass over the local session transcripts that still exist, which cover September and October 2026 only; the pipeline's active months are not observable. Reads are counted as `Read` tool calls plus Bash commands naming the path, so a read through another route would be missed. The documentation claim about what loads at session start is from the Claude Code memory page as read on 2026-10-16; I have not checked what the page said in February. Journal dates and memory-file sizes are from the local checkout, which is ahead of the public repository. The handoff files are in private repositories; the structure, sizes, edit counts, and line deltas come from a scripted pass over the files and their git history, and I have not quoted their contents beyond section names. The cause I give for the notification job's silent degradation is my attribution after the fact, not a root-cause analysis. I have not run a controlled comparison of sessions with and without the condensed memory in context.

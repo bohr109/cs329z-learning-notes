@@ -22,6 +22,14 @@ The lecture's Mini SWE-Agent, OpenHands, Pi Agent, and OpenClaw examples make di
 
 Harness design complements [workflows versus agents](workflows-vs-agents.md): the latter asks *who chooses the next step*, while the harness determines what choices and observations are available and how they execute. It also intersects [context engineering](context-engineering.md) and [tool execution boundaries](tool-interfaces-and-execution-boundaries.md).
 
+## Sustaining a team across sessions
+
+[Lecture 8's engineering swarm](../lectures/08-multi-agent-systems.md#part-6-case-study---engineering-swarm) extends harness design to multiple workers ([PDF pages 85-89](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=85)). A programmatic loop sustains execution while agents select their own work. Git-synchronized task claims communicate ownership; separate clones provide editing spaces; README and progress files carry knowledge into later sessions.
+
+The slide's lessons emphasize strong regression tests, separable work, concise error summaries, searchable logs, and fast test subsets. Persistence is useful only when agents can recognize progress. A restart loop alone does not determine which work is valuable or when the project is complete.
+
+**Practical extension:** Add explicit limits and escalation paths to long-running execution. Treat fast test subsets as iteration feedback, with broader checks before accepting integrated changes. See [shared state and task ownership](shared-state-and-task-ownership.md) and [workspace isolation and integration](workspace-isolation-and-integration.md) for the team-specific boundaries.
+
 ## Connection to practice
 
 In the [alert-investigation field note](../field-notes/alert-investigation.md), code chooses the matching skill and carries known parameters forward; a verifier checks proposed values, and a person approves system-changing actions. These surrounding rules shape model behavior without changing the model itself. The field note describes a real system, not a case study from the lecture slides.
