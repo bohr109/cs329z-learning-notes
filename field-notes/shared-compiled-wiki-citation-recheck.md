@@ -84,14 +84,14 @@ Sharing one store also does not synchronize agents' working contexts. Two agents
 
 ### What I would change
 
-- **Measure the check before trusting it more.** Build a small labeled set of supported, unsupported, and negated sentences from my own pages, and record verified and unverified counts per recompile. Today they only appear in logs.
+- **Measure the check before trusting it more.** Build a small labeled set of supported, unsupported, and negated sentences from my own pages, and collect verified and unverified counts across successful and discarded recompiles.
 - **Test whether agents respect stale-state fields.** `read_page` exposes them. I would check whether an agent notices them, asks for current evidence, or reuses the old prose anyway.
 - **Decide what a repeatedly failing page should become.** Keeping old prose indefinitely is a retirement question, the same one #76 leaves open.
 
 ### Open questions
 
 - If two agents read the same page and one of them causes a recompile, which version did the other agent act on? [Shared state and task ownership](../concepts/shared-state-and-task-ownership.md) raises the same question for task ledgers.
-- Is a lexical floor the right first gate, with a model-based entailment check only for borderline sentences? The repository has a separate claim-entailment judge, but I have not traced whether it gates page writes.
+- Would a model-based entailment check help on borderline sentences, and what extra cost and failure modes would it introduce?
 
 ### Evidence boundary
 
