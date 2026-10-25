@@ -42,18 +42,29 @@ ITEMS = [
 ]
 
 # ---------------- critic output parsing ----------------
-SCORE_RE = re.compile(r"SCORE\s*[:：]\s*(\d+(?:\.\d+)?)(?:\s*/\s*(\d+))?", re.I)
-VERDICT_RE = re.compile(r"VERDICT\s*[:：]\s*(pass|fail|通過|不通過)(?![A-Za-z])", re.I)
+# Capture the whole field token (up to the next whitespace), then validate it as a complete
+# value. A regex that only matches a prefix (e.g. \d+ inside "7e2" or "8/10.5") would silently
+# accept the valid prefix and ignore a malformed suffix, turning unusable critic output into an
+# approval instead of a parse failure.
+SCORE_RE = re.compile(r"SCORE\s*[:：]\s*(\S+)", re.I)
+VERDICT_RE = re.compile(r"VERDICT\s*[:：]\s*(\S+)", re.I)
+SCORE_VALUE_RE = re.compile(r"^(\d{1,2})(?:/10)?$")
+VERDICT_VALUES = {"pass": "pass", "fail": "fail", "通過": "pass", "不通過": "fail"}
 def parse_critic(text):
     """Return (score, verdict), or (None, None) when parsing fails. Both SCORE and VERDICT are required,
     and the score must be an integer from 0 to 10 (out of 10); malformed values count as failures."""
     s, v = SCORE_RE.search(text or ""), VERDICT_RE.search(text or "")
-    if not s or not v or not s.group(1).isdigit() or s.group(2) not in (None, "10"):
+    if not s or not v:
         return None, None
-    score = int(s.group(1))
+    sm = SCORE_VALUE_RE.match(s.group(1))
+    if not sm:
+        return None, None
+    score = int(sm.group(1))
     if score > 10:
         return None, None
-    verdict = "pass" if v.group(1).lower() in ("pass", "通過") else "fail"
+    verdict = VERDICT_VALUES.get(v.group(1).lower())
+    if verdict is None:
+        return None, None
     return score, verdict
 
 def decide(score, verdict, arm):
@@ -177,6 +188,10 @@ def cmd_selftest(a):
     assert parse_critic("SCORE: 8/100\nVERDICT: fail") == (None, None)
     assert parse_critic("SCORE: 9/10\nVERDICT: passing") == (None, None)
     assert parse_critic("SCORE: 10/10\nVERDICT: PASS") == (10, "pass")
+    # a valid-looking prefix with a malformed suffix is still a failure, not an approval
+    assert parse_critic("SCORE: 8/10.5\nVERDICT: fail") == (None, None)
+    assert parse_critic("SCORE: 7e2\nVERDICT: fail") == (None, None)
+    assert parse_critic("SCORE: 8/10\nVERDICT: pass/fail") == (None, None)
     # decide: on failure, buggy approves and fixed rejects
     assert decide(None, None, "buggy") == (True, True)
     assert decide(None, None, "fixed") == (False, True)
