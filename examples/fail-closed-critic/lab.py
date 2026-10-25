@@ -192,6 +192,13 @@ def cmd_selftest(a):
     assert parse_critic("SCORE: 8/10.5\nVERDICT: fail") == (None, None)
     assert parse_critic("SCORE: 7e2\nVERDICT: fail") == (None, None)
     assert parse_critic("SCORE: 8/10\nVERDICT: pass/fail") == (None, None)
+    # a value glued to trailing content (punctuation with no space, or a missing field
+    # separator) is a failure too, not truncated down to the valid-looking part
+    assert parse_critic("SCORE: 9/10\nVERDICT: fail。") == (None, None)
+    assert parse_critic("SCORE:8/10VERDICT:pass") == (None, None)
+    assert parse_critic("SCORE: 007/10\nVERDICT: pass") == (None, None)
+    assert parse_critic("SCORE: 00/10\nVERDICT: fail") == (0, "fail")
+    assert parse_critic("SCORE: -1/10\nVERDICT: fail") == (None, None)
     # decide: on failure, buggy approves and fixed rejects
     assert decide(None, None, "buggy") == (True, True)
     assert decide(None, None, "fixed") == (False, True)
