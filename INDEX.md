@@ -21,59 +21,83 @@ Start with a lecture to follow the course, or scan the concepts and field notes 
 
 ## Concepts
 
-Short, reusable explanations. Pick a topic here, then follow its lecture links for the course context.
+Short, reusable explanations. Choose a topic, then scan the questions to find a page. Each concept appears once under its primary topic; follow the page's lecture and related links for other connections.
 
-### Models and context
+[Model foundations and inference](#model-foundations-and-inference) · [Context and memory](#context-and-memory) · [Retrieval and grounding](#retrieval-and-grounding) · [Workflows and orchestration](#workflows-and-orchestration)
 
-- [Attention and usable context](concepts/attention-and-usable-context.md) - how earlier tokens affect prediction and long-history tasks.
-- [Training stages](concepts/training-stages.md) - pretraining, midtraining, posttraining, and how SFT, RL, and distillation supply different learning signals.
-- [Distillation and on-policy learning](concepts/distillation-and-on-policy-learning.md) - teacher-generated SFT versus teacher probabilities on the student's own trajectories, and why SFT and distillation overlap.
-- [Rewards and relative advantages](concepts/rewards-and-relative-advantages.md) - rewards versus advantages, PPO's value baseline, GRPO's group comparisons, clipping, and reference-policy constraints.
-- [Forward pass and backward pass](concepts/forward-and-backward-pass.md) - which taught steps belong to each, and why only one runs during generation.
-- [Encoder-decoder architecture history](concepts/encoder-decoder-architecture-history.md) - why encoding and decoding emerged as separate steps.
-- [Decoding strategy history](concepts/decoding-strategy-history.md) - beam search, top-k, and top-p sampling.
-- [Prefill, decode, and the KV cache](concepts/prefill-decode-and-kv-cache.md) - input and output latency during inference.
-- [Inference-time scaling](concepts/inference-time-scaling.md) - extra reasoning, repeated attempts, verification, and correlated answers across agents.
-- [Context engineering](concepts/context-engineering.md) - selecting, ordering, and compacting model context.
-- [Few-shot demonstrations and bootstrapping](concepts/few-shot-demonstrations-and-bootstrapping.md) - worked examples, order sensitivity, probe entropy, filtering generated traces, and context reuse versus training.
-- [Reflective prompt optimization](concepts/reflective-prompt-optimization.md) - feedback-guided instruction revision, grounded proposals, demonstration combinations, search beliefs, TextGrad, and GEPA.
-- [Stored history and model context](concepts/stored-history-and-model-context.md) - the durable record versus the next prompt.
-- [Agent memory types and representations](concepts/agent-memory-types-and-representations.md) - experiences, facts, procedures, working context, storage choices, and current team state versus recalled experience.
-- [Memory updates and forgetting](concepts/memory-updates-and-forgetting.md) - adding, revising, deleting, and retaining information as it changes.
-- [Observations and inferred memories](concepts/observations-and-inferred-memories.md) - source experiences versus derived lessons and claims.
-- [Appropriate use of personal memory](concepts/appropriate-use-of-personal-memory.md) - trust, relevance, privacy, and disclosure.
+[Tools and execution boundaries](#tools-and-execution-boundaries) · [Evaluation and reliability](#evaluation-and-reliability) · [Learning and optimization](#learning-and-optimization) · [Multi-agent coordination](#multi-agent-coordination)
 
-### Retrieval and evidence
+<a id="models-and-context"></a>
 
-- [Retrieval units and indexing](concepts/retrieval-units-and-indexing.md) - files, sections, chunks, and freshness.
-- [Lexical, dense, and hybrid retrieval](concepts/lexical-dense-and-hybrid-retrieval.md) - BM25, vector search, fusion, and reranking.
-- [Retrieval evaluation and answer grounding](concepts/retrieval-evaluation-and-grounding.md) - finding evidence and supporting claims.
-- [Agentic retrieval and stopping](concepts/agentic-retrieval-and-stopping.md) - when to search again and when evidence is sufficient.
+### Model foundations and inference
 
-### Tools, control flow, and reliability
+- [Encoder-decoder architecture history](concepts/encoder-decoder-architecture-history.md) - Why did encoding and decoding emerge as separate steps?
+- [Forward pass and backward pass](concepts/forward-and-backward-pass.md) - What happens during each pass, and which one runs when a model generates text?
+- [Decoding strategy history](concepts/decoding-strategy-history.md) - How do beam search, top-k, and top-p turn model predictions into generated text?
+- [Prefill, decode, and the KV cache](concepts/prefill-decode-and-kv-cache.md) - Why do long prompts delay the first token, and long answers take time afterward?
+- [Inference-time scaling](concepts/inference-time-scaling.md) - When can extra reasoning, repeated attempts, or verification improve an answer?
 
-- [Workflows versus agents](concepts/workflows-vs-agents.md) - whether code or the model decides the next step.
-- [Workflow composition patterns](concepts/workflow-composition-patterns.md) - combining model calls without unnecessary steps.
-- [When to decide the next action](concepts/when-to-decide-the-next-action.md) - replan after each observation or execute a plan first.
-- [Feedback-grounded revision](concepts/feedback-grounded-revision.md) - using evaluation and external checks to revise an attempt, versus optimizing reusable prompts or implementations.
-- [Learning and reusing procedures](concepts/learning-and-reusing-procedures.md) - generalizing successful runs into reusable skills and checking applicability.
-- [Structured output and validation](concepts/structured-output-and-validation.md) - format, parameter validity, and human approval.
-- [Learning and selecting tools](concepts/learning-and-selecting-tools.md) - when to call, which tool to use, and how to fill arguments.
-- [Tool interfaces and execution boundaries](concepts/tool-interfaces-and-execution-boundaries.md) - REST, function calling, MCP, skills, and authorization.
-- [Tool legibility](concepts/tool-legibility.md) - tool discovery, invocation, recovery, and verification.
-- [Evaluating tool use](concepts/evaluating-tool-use.md) - calls, traces, outcomes, and repeatability.
-- [LM programs and optimization](concepts/lm-programs-and-optimization.md) - task contracts, metrics, context versus weight optimization, and choosing or combining strategies.
-- [Agent-driven optimization loops](concepts/agent-driven-optimization-loops.md) - agents proposing and testing code changes, candidate archives, experiment history, and protected evaluation authority.
-- [Agent harness design](concepts/agent-harness-design.md) - tools, context, stopping, permissions, persistent team execution, and test feedback.
-- [Durable execution and retries](concepts/durable-execution-and-retries.md) - replay, retries, waits, and duplicate-action protection.
+### Context and memory
 
-### Multi-agent systems and coordination
+- [Attention and usable context](concepts/attention-and-usable-context.md) - Why can a model overlook a detail that fits inside its context window?
+- [Context engineering](concepts/context-engineering.md) - What should go into the next model call, and what should be retrieved later or compacted?
+- [Stored history and model context](concepts/stored-history-and-model-context.md) - Does saving an agent's history mean the model sees it in the next prompt?
+- [Agent memory types and representations](concepts/agent-memory-types-and-representations.md) - What kinds of facts, experiences, procedures, and working state can an agent retain?
+- [Memory updates and forgetting](concepts/memory-updates-and-forgetting.md) - When should memory be added, revised, deleted, or left unchanged?
+- [Observations and inferred memories](concepts/observations-and-inferred-memories.md) - How do we keep an inferred lesson from becoming an unquestioned fact?
+- [Appropriate use of personal memory](concepts/appropriate-use-of-personal-memory.md) - When is remembered information trustworthy, relevant, and appropriate to disclose?
 
-- [Multi-agent orchestration](concepts/multi-agent-orchestration.md) - choosing one agent or several, delegation arrangements, task fit, and team costs.
-- [Agent communication and delegation](concepts/agent-communication-and-delegation.md) - conversations, handoffs, agents as tools, shared boards, and A2A versus interaction ownership.
-- [Shared state and task ownership](concepts/shared-state-and-task-ownership.md) - ledgers, traces, task claims, shared experience, and the ownership lifecycle.
-- [Workspace isolation and integration](concepts/workspace-isolation-and-integration.md) - separate checkouts and clones, clean merges versus behavioral compatibility, and shared-resource boundaries.
-- [Multi-agent coordination failures](concepts/multi-agent-coordination-failures.md) - MAST, expectation/commitment/communication failures, conformity, incompatible goals, and evaluating cooperation.
+<a id="retrieval-and-evidence"></a>
+
+### Retrieval and grounding
+
+- [Retrieval units and indexing](concepts/retrieval-units-and-indexing.md) - Should a search result be a file, section, or chunk, and how do we keep it current?
+- [Lexical, dense, and hybrid retrieval](concepts/lexical-dense-and-hybrid-retrieval.md) - How do BM25, vector search, fusion, and reranking handle exact identifiers and paraphrases?
+- [Retrieval evaluation and answer grounding](concepts/retrieval-evaluation-and-grounding.md) - Did the right evidence reach the model, and does it support the answer?
+- [Agentic retrieval and stopping](concepts/agentic-retrieval-and-stopping.md) - Who decides what to search for, whether to search again, and when the evidence is sufficient?
+
+<a id="tools-control-flow-and-reliability"></a>
+
+### Workflows and orchestration
+
+- [Workflows versus agents](concepts/workflows-vs-agents.md) - Does code or the model choose the next step, and why does that distinction matter?
+- [Workflow composition patterns](concepts/workflow-composition-patterns.md) - How should we combine model calls when the task has a known structure?
+- [When to decide the next action](concepts/when-to-decide-the-next-action.md) - Should the model replan after each observation or plan several actions before execution?
+- [Agent harness design](concepts/agent-harness-design.md) - Why can agents using the same model behave differently depending on tools, context, permissions, and stopping rules?
+- [Durable execution and retries](concepts/durable-execution-and-retries.md) - How can a workflow survive restarts and waits without repeating completed actions?
+
+### Tools and execution boundaries
+
+- [Learning and selecting tools](concepts/learning-and-selecting-tools.md) - How does a model learn when to call a tool, which one to select, and what arguments to supply?
+- [Tool interfaces and execution boundaries](concepts/tool-interfaces-and-execution-boundaries.md) - How do REST, function calling, MCP, and skills relate to execution and authorization?
+- [Tool legibility](concepts/tool-legibility.md) - What helps an agent discover, invoke, interpret, repair, and verify a tool call?
+
+### Evaluation and reliability
+
+- [Structured output and validation](concepts/structured-output-and-validation.md) - Does valid JSON establish correct parameters, safe execution, or human approval?
+- [Evaluating tool use](concepts/evaluating-tool-use.md) - How do we check calls, traces, outcomes, and repeatability beyond a plausible final answer?
+- [Feedback-grounded revision](concepts/feedback-grounded-revision.md) - When does feedback justify revising an attempt, and how trustworthy is the signal?
+
+### Learning and optimization
+
+- [Training stages](concepts/training-stages.md) - What changes across pretraining, midtraining, and posttraining, including SFT, RL, and distillation?
+- [LM programs and optimization](concepts/lm-programs-and-optimization.md) - How do task contracts and metrics guide the choice between context and weight optimization?
+- [Few-shot demonstrations and bootstrapping](concepts/few-shot-demonstrations-and-bootstrapping.md) - How can we choose or generate worked examples, and how does adding examples differ from training?
+- [Reflective prompt optimization](concepts/reflective-prompt-optimization.md) - How do TextGrad and GEPA use feedback to improve reusable prompts rather than one answer?
+- [Distillation and on-policy learning](concepts/distillation-and-on-policy-learning.md) - How does imitating teacher solutions differ from teacher guidance on the student's own attempts?
+- [Rewards and relative advantages](concepts/rewards-and-relative-advantages.md) - How do PPO and GRPO turn rewards into learning signals using baselines or group comparisons?
+- [Learning and reusing procedures](concepts/learning-and-reusing-procedures.md) - How can a successful run become a reusable skill, and when does that skill apply?
+- [Agent-driven optimization loops](concepts/agent-driven-optimization-loops.md) - How can agents propose and test code changes while keeping evaluation authority separate?
+
+<a id="multi-agent-systems-and-coordination"></a>
+
+### Multi-agent coordination
+
+- [Multi-agent orchestration](concepts/multi-agent-orchestration.md) - When is a team worth its cost, and who distributes the work?
+- [Agent communication and delegation](concepts/agent-communication-and-delegation.md) - How do handoffs, agents as tools, shared boards, and A2A differ in who owns the interaction?
+- [Shared state and task ownership](concepts/shared-state-and-task-ownership.md) - How do ledgers and task claims tell agents the current plan and who owns each task?
+- [Workspace isolation and integration](concepts/workspace-isolation-and-integration.md) - What conflicts do separate worktrees or clones prevent, and what still needs integration checks?
+- [Multi-agent coordination failures](concepts/multi-agent-coordination-failures.md) - Why can capable agents fail together through conformity, incompatible goals, or MAST-classified failures?
 
 ## Field notes
 
@@ -87,6 +111,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [Tax AI: feedback-driven improvement](field-notes/tax-ai-feedback-driven-improvement.md) - public case study of practitioner corrections, reviewed failure patterns, evaluated code changes, and the connection to Meta-Harness-style optimization.
 - [Auditor event extraction](field-notes/auditor-event-extraction.md) - finding fields in inconsistent upstream events and evaluating the result.
 - [OpenWrt directory selection](field-notes/openwrt-directory-selection.md) - instructing a coding assistant what to read or skip in an SDK.
+- [Understanding a fast-growing codebase through specifications with AI assistance](field-notes/code-specs-for-agent-assisted-development.md) - using code-derived specifications to understand architecture, reuse validation, and expose existing interfaces to coding agents.
 - [Testing and observing a non-deterministic agent](field-notes/testing-non-deterministic-agents.md) - CI/CD for a production ops agent: graders, LLM judges, a pass-rate gate, and the call/trace/outcome/repeatability levels.
 - [Gates that keep coding agents from grading their own work](field-notes/agent-pipeline-verification-gates.md) - write whitelists, red and mutation gates, three-state reports, and a re-verifying orchestrator in a PM/SA/PG/QA pipeline.
 - [A personal agent OS's memory: what was designed and what was read](field-notes/personal-agent-os-memory.md) - a consolidation pipeline, a mistaken auto-loading assumption, transcript evidence distinguishing file mentions from reads, and the per-project handoff files used in practice.
