@@ -2,9 +2,9 @@
 
 **Contributor:** [@babygoat](https://github.com/babygoat)
 
-**Source type:** Reading reflection and practical extension based on external articles and research; prompt examples are adaptations, not reproduced experiments.
+**Practical extension:** This companion follows external articles and research beyond the slides. Prompt examples are adaptations, not reproduced experiments.
 
-**Course connection:** [Lecture 1: Challenges](../lectures/01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course), especially [slide 68](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=68).
+**Course connection:** [Lecture 1: Challenges](01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course), especially [slide 68](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=68).
 
 ## Capable models can still be sycophantic
 
