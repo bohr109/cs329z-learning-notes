@@ -25,6 +25,8 @@ The [tool-calling examples (PDF page 159)](https://web.stanford.edu/class/cs329z
 
 In the [alert-investigation system](../field-notes/alert-investigation.md), the investigation node returns workflow-specific structured output. A programmatic verifier checks proposed values, then the workflow presents the plan to a person and waits for approval before a programmatic execution node changes the system. This is personal experience, separate from the lecture's examples.
 
+The [OCR-to-ERP field note](../field-notes/ocr-to-erp-validation-gates.md) describes an extractor that returns well-formed fields with no per-field confidence. Code on the service side derives a second value for selected amounts, such as a check's amount in words converted to digits, and client code compares some of them with the model's values; an exclusion flag the robot reads decides authority, and some substituted placeholder values passed that flag with their warning written only to a log. This is contributor experience with one delivery, not a course example.
+
 ## Check your understanding
 
 A tool call has the correct fields and types but uses the wrong service identifier. Which check failed? Would human approval alone be a substitute for a programmatic check of that identifier?

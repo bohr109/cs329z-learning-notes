@@ -118,6 +118,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [From observation to rule: a promotion pipeline with a separate evaluation stage](field-notes/observation-to-rule-promotion.md) - a promotion threshold, routing by memory role, rules loaded like skills, an evaluation stage kept out of the promotion job's inputs, and the missing retirement step.
 - [Two-stage intent routing and dynamic tool gating in a production travel agent](field-notes/two-stage-intent-routing-and-dynamic-tool-gating.md)
 - [Bug-fixing agent: verifying each stage against external evidence](field-notes/bug-fixing-agent.md) - tiered confidence with real-time deployment checks, skill files as bounded instructions, and three failure patterns caught by harness-level verification.
+- [OCR without a per-field confidence: which checks block an ERP entry and which only leave a log line](field-notes/ocr-to-erp-validation-gates.md) - code-derived consistency checks without per-field confidence, block versus substitute versus log decisions, and what 206 batch rows and 19 log files showed.
 
 ## Study and reference
 
