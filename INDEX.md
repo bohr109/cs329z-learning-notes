@@ -105,6 +105,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 
 - [Alert investigation with a bounded agent](field-notes/alert-investigation.md) - runbooks, fixed query values, human approval, and evaluation plans.
 - [Agent video artifact validation](field-notes/agent-video-artifact-validation.md) - source-time mapping and media checks that escaped plan validation.
+- [When a dispatch times out but agent work has started](field-notes/ambiguous-agent-dispatch-timeout.md) - two overlapping CLI-agent sessions, cross-layer timeout evidence, and the limit of inferring retries from incomplete traces.
 - [PDF extraction and verification](field-notes/pdf-document-extraction.md) - deciding what to check when OCR, abbreviations, events, or images are uncertain.
 - [RAGFlow hybrid retrieval](field-notes/ragflow-hybrid-retrieval.md) - keyword/vector search, weighted scoring, and retrieval testing.
 - [Gemini LangGraph research agent](field-notes/gemini-langgraph-research-agent.md) - evidence judgments, routing, and stopping in a research loop.
