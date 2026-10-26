@@ -6,7 +6,31 @@ Slide references below use PDF page numbers and link to the cited page.
 
 This lecture has five parts: what language models are, language model architecture, training, inference, and LLMs for agents. All five parts are drafted below; this page is still under review.
 
-Shorter concept guides: [attention and usable context](../concepts/attention-and-usable-context.md); [training stages](../concepts/training-stages.md); [prefill, decode, and the KV cache](../concepts/prefill-decode-and-kv-cache.md); [inference-time scaling](../concepts/inference-time-scaling.md); [structured output and validation](../concepts/structured-output-and-validation.md); [context engineering](../concepts/context-engineering.md); [encoder-decoder architecture history](../concepts/encoder-decoder-architecture-history.md); [decoding strategy history](../concepts/decoding-strategy-history.md).
+Shorter concept guides: [attention and usable context](../concepts/attention-and-usable-context.md); [training stages](../concepts/training-stages.md); [forward pass and backward pass](../concepts/forward-and-backward-pass.md); [prefill, decode, and the KV cache](../concepts/prefill-decode-and-kv-cache.md); [inference-time scaling](../concepts/inference-time-scaling.md); [structured output and validation](../concepts/structured-output-and-validation.md); [context engineering](../concepts/context-engineering.md); [encoder-decoder architecture history](../concepts/encoder-decoder-architecture-history.md); [decoding strategy history](../concepts/decoding-strategy-history.md).
+
+## LLM Stack
+
+Although CS 329Z focuses on agents at the application layer of the LLM stack, understanding the layers below helps us choose models and design agent systems around their strengths and limitations.
+
+```mermaid
+flowchart BT
+    subgraph ENG["LLM Engineering"]
+        direction LR
+        E1[Distributed Compute] ~~~ E2[Architectures] ~~~ E3[GPU Kernels] ~~~ E4[Scaling Laws] ~~~ E5[Post-training] ~~~ E6[Pretraining] ~~~ E7[RL] ~~~ E8[Tokenizer]
+    end
+
+    subgraph ADP["LLM Adaptation"]
+        direction LR
+        A1[Finetuning] ~~~ A2[Distillation] ~~~ A3[In-Context Learning] ~~~ A4[LoRA] ~~~ A5["Learning from Feedback (RLHF/DPO)"]
+    end
+
+    subgraph APP["LLM Applications"]
+        direction LR
+        P1[Agents] ~~~ P2[Chatbots] ~~~ P3[RAG]
+    end
+
+    ENG --> ADP --> APP
+```
 
 ## Part 1: What are language models? (slides 6-23)
 
@@ -110,7 +134,7 @@ That compression has a cost. With full attention, a new token can directly refer
 
 The [context-length note (slide 85)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=85) emphasizes that position handling and training affect how well a model uses long inputs. A system may technically accept a long context yet still struggle to retrieve or apply a detail buried within it. Practical context limits also depend on a model's configuration and serving setup. For agents, this matters because tool results, logs, and prior steps can make the input very long; **capacity**, **cost**, and **effective use of the information** are separate questions.
 
-The lecture's [agent takeaway (slide 91)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=91) is to choose models and supporting systems with these strengths and weaknesses in mind. For now, the key architectural contrast is:
+The key architectural contrast is:
 
 | | Full softmax attention | Linear attention |
 | --- | --- | --- |
@@ -118,6 +142,17 @@ The lecture's [agent takeaway (slide 91)](https://web.stanford.edu/class/cs329z/
 | Whole-sequence attention work | `O(n^2)` in sequence length | `O(n)` in sequence length |
 | Generation-time memory in the slides' comparison | KV cache grows with context | State size stays constant |
 | Main tension | More expensive as context grows | Compression can make long-range detail harder to use |
+
+### Why these foundations matter for agents
+
+Agents sit near the top of the LLM stack, but their design still depends on the model underneath. [Slide 91](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=91) connects these foundations to four concerns:
+
+- **Long contexts:** Agent histories can become extremely long, making context handling an architectural concern.
+- **Inference efficiency:** The cost of processing context and generating tokens matters when designing agentic systems.
+- **Model selection:** Understanding architectures helps us choose a model suited to the application.
+- **Harness design:** Build the surrounding tools, context management, and control flow around the chosen model's strengths and weaknesses.
+
+Parts 1–2 therefore give us a basis for choosing the model and designing the system around it.
 
 **Learning check:** Why might an agent that reads a long tool-result history care about both the model's context-window size and its attention architecture?
 
@@ -196,7 +231,7 @@ The rest of the section is about **inference-time (test-time) scaling**: using m
 - **Repeated sampling with a verifier:** Generate multiple candidate answers, then use a check such as unit tests or a proof checker to select a valid one ([slides 145-146](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=145)). This has two separate hurdles: generate at least one good candidate, then identify it reliably.
 - **Self-consistency without an external verifier:** Sample several reasoning paths and aggregate their final answers ([slides 147-148](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=147)). Agreement can help, but several paths can share the same mistake; a majority vote is not independent evidence from the outside world.
 
-**Practical extension: self-consistency is not attention over reasoning paths.** Both ideas combine several signals into one output, which invites the analogy, but they act on different objects by different mechanisms. [Self-attention](#what-attention-does) operates within each model forward pass, that is, within each next-token step of the loop drawn above: learned query, key, and value projections turn relevance scores between *token positions* into weights, and the position's new vector is the weighted sum of value vectors. Given fixed weights and input it is deterministic, it is repeated in every block, and it is part of the model. Self-consistency aggregates final answers from multiple complete sampled generations: the same model is sampled several times, each sample is a whole reasoning path made of many such steps, and only the final answers are compared, usually by majority vote. It is stochastic, changes no model weights, and is imposed at decoding time. What it offers is variance reduction across samples from one model; as the bullet above notes, the paths can still share the same mistake, so agreement is not independent evidence. The softmax in attention normalizes weights so that information from earlier tokens is mixed in proportion, not so that candidate answers are counted, so attention does not already encode a vote. For an agent the two address different failure modes: attention and [usable context](../concepts/attention-and-usable-context.md) govern whether the relevant evidence reaches the decision at all; self-consistency governs how much the decision varies once the context is fixed. Neither supplies an observation the agent did not have, which is what separates both from a tool call. This reading is an interpretation of the lecture's two sections side by side, not a claim the slides make.
+**Practical extension: self-consistency is not attention over reasoning paths.** Both ideas combine several signals into one output, which invites the analogy, but they act on different objects by different mechanisms. [Self-attention](#what-attention-does) operates within each model [forward pass](../concepts/forward-and-backward-pass.md), that is, within each next-token step of the loop drawn above: learned query, key, and value projections turn relevance scores between *token positions* into weights, and the position's new vector is the weighted sum of value vectors. Given fixed weights and input it is deterministic, it is repeated in every block, and it is part of the model. Self-consistency aggregates final answers from multiple complete sampled generations: the same model is sampled several times, each sample is a whole reasoning path made of many such steps, and only the final answers are compared, usually by majority vote. It is stochastic, changes no model weights, and is imposed at decoding time. What it offers is variance reduction across samples from one model; as the bullet above notes, the paths can still share the same mistake, so agreement is not independent evidence. The softmax in attention normalizes weights so that information from earlier tokens is mixed in proportion, not so that candidate answers are counted, so attention does not already encode a vote. For an agent the two address different failure modes: attention and [usable context](../concepts/attention-and-usable-context.md) govern whether the relevant evidence reaches the decision at all; self-consistency governs how much the decision varies once the context is fixed. Neither supplies an observation the agent did not have, which is what separates both from a tool call. This reading is an interpretation of the lecture's two sections side by side, not a claim the slides make.
 
 For agents, these choices affect both **latency** and **quality**. A long tool-result history raises prefill and cache costs; a long response or many agent steps multiply decode time. Extra reasoning or repeated attempts can help difficult decisions, but each call adds time and cost. These are design implications from the lecture, not a claim that one setting works for every agent task.
 

@@ -1,26 +1,32 @@
 # Testing and observing a non-deterministic agent
 
-**Type:** Personal experience (items marked "planned" are design intentions, not measured results)
-
 **Contributor:** [kevin19930919](https://github.com/kevin19930919)
+
+**Source type:** Personal experience (items marked "planned" are design intentions, not measured results)
+
+**Evidence basis:** A production ops agent's integration tests, repeated-run gate, and telemetry, described by its builder. Tool names are fictionalized; the final-state comparison and other marked improvements are planned.
 
 **Course connections:** [Evaluating tool use](../concepts/evaluating-tool-use.md); [Structured output and validation](../concepts/structured-output-and-validation.md); [Inference-time scaling](../concepts/inference-time-scaling.md); [Durable execution and retries](../concepts/durable-execution-and-retries.md); [Workflows versus agents](../concepts/workflows-vs-agents.md); [Alert investigation](alert-investigation.md)
 
-## The question
+## Case and context
+
+### The question
 
 Ordinary software is deterministic: the same input gives the same output, so once a test passes it should keep passing as long as the system's behaviour is unchanged, and a green CI run means the system meets expectations and can ship. An agent breaks that assumption — the same prompt can produce a different tool call, different wording, or a different number of steps each time, and the tools reach live external systems. So when the system under test is non-deterministic, what does CI/CD actually test, and what does it observe? This note first describes plainly what I did on a production ops agent, and then revisits those practices through the course's evaluation framework to see what each one actually guarantees.
 
-## About the sources
+## Approach and evidence
+
+### About the sources
 
 - **Firsthand experience:** from an agent system I actually built and operated. Company, customer, cloud-platform and tool names are de-identified and replaced with fictional tools (such as `list_tasks`, `lookup_resource`, `search_knowledge`) and generic terms.
 - **Upstream components:** evaluation uses the open-source deepeval; repeated execution uses pytest-repeat + pytest-xdist + pytest-json-report.
 - **Not yet built / design observations:** anything marked "planned" is an intention, not a measured result.
 
-## Part 1: What we actually did
+### Part 1: What we actually did
 
-### Testing
+#### Testing
 
-#### Single-run testing: a set of integration tests over real agent flows
+##### Single-run testing: a set of integration tests over real agent flows
 
 We have a set of integration tests that actually drive the agent through a few representative flows (for example "list someone's to-dos" `list_tasks`, "look up a resource" `lookup_resource`, "search internal knowledge" `search_knowledge`). After each run, the result is scored from several independent angles:
 
@@ -35,7 +41,7 @@ We also wrote a few deterministic graders of our own, because some things a gene
 
 There is also a plain integration test (the part that corresponds to traditional software) in which a real client calls a real in-process server (not a mock), exercising the deterministic path of request URL, parameters, and error mapping.
 
-#### On failure: an agent that diagnoses
+##### On failure: an agent that diagnoses
 
 When a case fails the gate, a second agent runs a failure diagnosis. It calls tools first (reading the performance summary and the per-iteration results) before drawing a conclusion. Its tools include:
 
@@ -48,7 +54,7 @@ The output is a structured diagnosis rather than a pile of logs for a human to g
 
 There is also a principle: when the judge model or an external dependency is unavailable, the affected items are **skipped, not marked green — a skip is not a pass**.
 
-#### Handling non-determinism: repeated runs + a pass-rate gate
+##### Handling non-determinism: repeated runs + a pass-rate gate
 
 Each run above only validates "a single run". But because of the non-determinism of an agentic system, and to at least make sure the agent's behaviour matches expectations "as far as possible", we built a separate harness that runs against the deployed dev environment and gates promotion to prod: each case is repeated concurrently, and the whole suite is green only if the **average pass rate ≥ a threshold** (default 0.7); each harness can define its own threshold, because the risk differs case by case — something like "search for documents related to a topic" can tolerate a lower pass rate, while a case that **writes** to an external system gets a higher threshold.
 
@@ -56,7 +62,7 @@ Each run above only validates "a single run". But because of the non-determinism
 
 Concurrent workers are capped, because the hosted model runtime has a per-minute query quota, so not every stage runs high-repeat tests.
 
-#### Running tests flexibly by development stage
+##### Running tests flexibly by development stage
 
 Because agent-related tests are very resource- and time-intensive, we initially repeated the tests many times at many stages to build confidence (there are currently about 30 cases). The team later felt this design was too slow and a serious drag on development speed. So we adjusted it into several stages:
 
@@ -66,7 +72,7 @@ Because agent-related tests are very resource- and time-intensive, we initially 
 
 Also, this agent-related suite does not necessarily run on every PR — it runs only when certain files change (prompts, test cases, the agent loop, and so on).
 
-### Observability: two telemetry stacks, and the layer I never wired up
+#### Observability: two telemetry stacks, and the layer I never wired up
 
 Because of a runtime constraint (Google Vertex AI), telemetry could not be unified into one system, so we use two different telemetry stacks:
 
@@ -86,7 +92,20 @@ The signals actually collected are roughly:
 
   P.S. A known observability limitation: trace context cannot be propagated end-to-end into the engine side (an SDK limitation), so we use `session_id` as a manual correlation key; the engine has its own internal tracing, and correlation across the boundary relies on the developer doing it by hand.
 
-## Part 2: Revisiting it through the four-level framework — what we did, and what each level actually signals
+## Lessons and trade-offs
+
+Reading the [course comparison](#course-connections), the most useful lesson is that **the levels I built most solidly are Call and Trace, while a single green run guarantees little more than Call.** What actually holds non-determinism down is Repeatability — which maps to the course's inference-time scaling idea, "the output is a distribution, not a point": what you can trust is the statistics over repeated samples, not any single run.
+
+The weakest is **Outcome**: I checked whether the answer looks right and whether it contradicts the supplied tool responses, but nobody checks whether the final system state is correct. So the classic "wrong account ID" problem, in my setup, actually splits in two:
+
+- **Offline eval:** the Call-level `ToolCorrectnessMetric` compares input parameters against the expected (golden) call, but because scoring is partial credit against the `0.5` threshold, it catches the wrong ID only when that wrong value pulls the proportional score below the threshold; if the other parameters and tools are correct, a single wrong value can still earn partial credit and pass.
+- **Runtime:** there is no golden to compare against, so Call is out; and answer-layer grounding (Hallucination) only checks the narration for contradiction against the tool responses — it **does not compare the tool's return against the real state**. The tool faithfully reports "account X updated" and the agent faithfully relays it, so grounding finds no contradiction even if X is wrong.
+
+In other words, on the runtime side I have shape checks (schema, parameter types) and an authority gate (human confirmation), but no real meaning gate (whether this value is correct in this context).
+
+## Course connections
+
+### Part 2: Revisiting it through the four-level framework — what we did, and what each level actually signals
 
 The course's [evaluating tool use](../concepts/evaluating-tool-use.md) splits tool-use evaluation into four levels. Mapping the work above onto them makes it clear what passing at each level actually tells you, and what it does not.
 
@@ -99,20 +118,13 @@ One thing to keep in mind throughout: most of these metrics produce a *score*, a
 | **Outcome** | answer layer: `GEval` relevance + `HallucinationMetric` grounding | the answer the user sees is relevant and does not contradict the tool responses passed as context; degenerate turns are counted | no comparison of the final system / DB state vs. the goal (planned) |
 | **Repeatability** | repeat N times, average pass rate ≥ threshold (against deployed environments) | a flaky agent cannot pass on one lucky run; there is a minimum consistency before promotion to prod (verified against deployed dev) | pass rate alone cannot point to which step failed (partly mitigated by the diagnosis agent); whether the threshold reflects real risk is still a moving target (currently tuned by the team's operational feel) |
 
-Reading this table, the most useful lesson is that **the levels I built most solidly are Call and Trace, while a single green run guarantees little more than Call.** What actually holds non-determinism down is Repeatability — which maps to the course's inference-time scaling idea, "the output is a distribution, not a point": what you can trust is the statistics over repeated samples, not any single run.
+## Limits and open questions
 
-The weakest is **Outcome**: I checked whether the answer looks right and whether it contradicts the supplied tool responses, but nobody checks whether the final system state is correct. So the classic "wrong account ID" problem, in my setup, actually splits in two:
-
-- **Offline eval:** the Call-level `ToolCorrectnessMetric` compares input parameters against the expected (golden) call, but because scoring is partial credit against the `0.5` threshold, it catches the wrong ID only when that wrong value pulls the proportional score below the threshold; if the other parameters and tools are correct, a single wrong value can still earn partial credit and pass.
-- **Runtime:** there is no golden to compare against, so Call is out; and answer-layer grounding (Hallucination) only checks the narration for contradiction against the tool responses — it **does not compare the tool's return against the real state**. The tool faithfully reports "account X updated" and the agent faithfully relays it, so grounding finds no contradiction even if X is wrong.
-
-In other words, on the runtime side I have shape checks (schema, parameter types) and an authority gate (human confirmation), but no real meaning gate (whether this value is correct in this context).
-
-## What I deliberately do not test
+### What I deliberately do not test
 
 Multi-turn memory (each test is an isolated single-turn session), tool-call order (`should_consider_ordering=False`; and order dependence is pushed down to AppInt), latency / tokens (collected for visibility, not used as pass/fail — a slow-but-correct run should not be failed), and chain-of-thought (only the output and the tool calls are judged). Stating the non-goals clearly matters as much as the metrics themselves.
 
-## Questions to explore
+### Questions to explore
 
 - How should the average pass-rate threshold be chosen so it reflects real reliability? Low-risk reads currently tolerate a higher failure rate, writes even less — how is that difference set sensibly? Should write-type cases switch to the stricter `pass^k`?
 - The weakest point is the system-state layer of Outcome. For an agent that changes external state, what is the minimum viable "final-state comparison" that does not require a fully annotated dataset?
