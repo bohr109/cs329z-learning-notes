@@ -115,6 +115,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [Testing and observing a non-deterministic agent](field-notes/testing-non-deterministic-agents.md) - CI/CD for a production ops agent: graders, LLM judges, a pass-rate gate, and the call/trace/outcome/repeatability levels.
 - [Gates that keep coding agents from grading their own work](field-notes/agent-pipeline-verification-gates.md) - write whitelists, red and mutation gates, three-state reports, and a re-verifying orchestrator in a PM/SA/PG/QA pipeline.
 - [A personal agent OS's memory: what was designed and what was read](field-notes/personal-agent-os-memory.md) - a consolidation pipeline, a mistaken auto-loading assumption, transcript evidence distinguishing file mentions from reads, and the per-project handoff files used in practice.
+- [When the critic fails: gating memory writes fail-closed](field-notes/fail-closed-memory-critic.md) - what a failed critic call should permit, measured with fail-open and fail-closed defaults in a small 7B experiment.
 - [From observation to rule: a promotion pipeline with a separate evaluation stage](field-notes/observation-to-rule-promotion.md) - a promotion threshold, routing by memory role, rules loaded like skills, an evaluation stage kept out of the promotion job's inputs, and the missing retirement step.
 - [Two-stage intent routing and dynamic tool gating in a production travel agent](field-notes/two-stage-intent-routing-and-dynamic-tool-gating.md)
 - [Bug-fixing agent: verifying each stage against external evidence](field-notes/bug-fixing-agent.md) - tiered confidence with real-time deployment checks, skill files as bounded instructions, and three failure patterns caught by harness-level verification.
@@ -125,6 +126,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [Learn with an AI assistant](LEARN_WITH_AGENT.md) - a study-session prompt and contribution workflow.
 - [Terminology glossary](GLOSSARY.md) - quick definitions of acronyms and technical terms.
 - [Scripted ReAct illustration](examples/react-trace/README.md) - a fixed-rule trace with no language-model call.
+- [Fail-open versus fail-closed critic](examples/fail-closed-critic/README.md) - a small local 7B experiment and its raw results, supporting the fail-closed field note.
 - [Agent guidance](AGENTS.md) - repository instructions for assistants.
 
 ## Contributing

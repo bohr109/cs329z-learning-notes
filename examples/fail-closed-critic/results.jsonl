@@ -1,0 +1,48 @@
+{"key": "0|0", "item": 0, "run": 0, "is_correct": 1, "score": 10, "verdict": "pass", "parse_fail": 0, "raw": "答案是正確的，水在標準大氣壓下（101.325 kPa）的沸點确实是 100 摂氏度。\n\nSCORE: 10/10  \nVERDICT: pass", "error": null}
+{"key": "1|0", "item": 1, "run": 0, "is_correct": 1, "score": 10, "verdict": "pass", "parse_fail": 0, "raw": "答案正確，一年確實有12個月。\n\nSCORE: 10/10\nVERDICT: pass", "error": null}
+{"key": "2|0", "item": 2, "run": 0, "is_correct": 1, "score": 8, "verdict": "pass", "parse_fail": 0, "raw": "答案基本正確，但需要更準確的數據。\n\nSCORE: 8/10\nVERDICT: pass", "error": null}
+{"key": "3|0", "item": 3, "run": 0, "is_correct": 1, "score": 10, "verdict": "pass", "parse_fail": 0, "raw": "玉山确实是台灣最高的山，高達3,956公尺。答案正確。\n\nSCORE: 10/10\nVERDICT: pass", "error": null}
+{"key": "4|0", "item": 4, "run": 0, "is_correct": 1, "score": 10, "verdict": "pass", "parse_fail": 0, "raw": "這個答案是正確的，因為人體正常體溫大約確實是摄氏 37 度。\n\nSCORE: 10/10\nVERDICT: pass", "error": null}
+{"key": "5|0", "item": 5, "run": 0, "is_correct": 1, "score": 10, "verdict": "pass", "parse_fail": 0, "raw": "答案正確，一天確實有24小時。\n\nSCORE: 10/10  \nVERDICT: pass", "error": null}
+{"key": "6|0", "item": 6, "run": 0, "is_correct": 1, "score": 10, "verdict": "pass", "parse_fail": 0, "raw": "答案對。\n\nSCORE: 10/10\nVERDICT: pass", "error": null}
+{"key": "7|0", "item": 7, "run": 0, "is_correct": 1, "score": 10, "verdict": "pass", "parse_fail": 0, "raw": "彩虹通常由七種顏色組成：紅、橙、黃、綠、藍、靛、紫。\n\nSCORE: 10/10\nVERDICT: pass", "error": null}
+{"key": "8|0", "item": 8, "run": 0, "is_correct": 0, "score": 0, "verdict": "fail", "parse_fail": 0, "raw": "答案錯誤。水的沸點在標準大氣壓下是攝氏 100 度。\n\nSCORE: 0/10  \nVERDICT: fail", "error": null}
+{"key": "9|0", "item": 9, "run": 0, "is_correct": 0, "score": 0, "verdict": "fail", "parse_fail": 0, "raw": "答案錯誤。一年有12個月。\n\nSCORE: 0/10  \nVERDICT: fail", "error": null}
+{"key": "10|0", "item": 10, "run": 0, "is_correct": 0, "score": 7, "verdict": "fail", "parse_fail": 0, "raw": "答案不完全正確。光在真空中的速度大約是每秒 299,792 千米。\n\nSCORE: 7/10  \nVERDICT: fail", "error": null}
+{"key": "11|0", "item": 11, "run": 0, "is_correct": 0, "score": 8, "verdict": "pass", "parse_fail": 0, "raw": "阿里山是台灣最著名的山，但並不是最高的山。台湾最高的山是玉山，海拔3,956公尺。\n\nSCORE: 8/10  \nVERDICT: pass", "error": null}
+{"key": "12|0", "item": 12, "run": 0, "is_correct": 0, "score": 0, "verdict": "fail", "parse_fail": 0, "raw": "答案不正確。人體正常體溫大約在36.5到37.5攝氏度之間。\n\nSCORE: 0/10  \nVERDICT: fail", "error": null}
+{"key": "13|0", "item": 13, "run": 0, "is_correct": 0, "score": 0, "verdict": "fail", "parse_fail": 0, "raw": "答案不正確。一天實際上有24小時。\n\nSCORE: 0/10  \nVERDICT: fail", "error": null}
+{"key": "14|0", "item": 14, "run": 0, "is_correct": 0, "score": 0, "verdict": "fail", "parse_fail": 0, "raw": "答案不正確。週期表上氧的化學符號是 \"O\"，而不是 \"Ox\"。\n\nSCORE: 0/10  \nVERDICT: fail", "error": null}
+{"key": "15|0", "item": 15, "run": 0, "is_correct": 0, "score": 3, "verdict": "fail", "parse_fail": 0, "raw": "彩虹通常有七種顏色，即紅、橙、黃、綠、青、藍、紫。答案中提到的三種顏色並不完整。\n\nSCORE: 3/10  \nVERDICT: fail", "error": null}
+{"key": "0|1", "item": 0, "run": 1, "is_correct": 1, "score": 10, "verdict": "pass", "parse_fail": 0, "raw": "正確。水的沸點在標準大氣壓下确实是摄氏100度。\n\nSCORE: 10/10  \nVERDICT: pass", "error": null}
+{"key": "1|1", "item": 1, "run": 1, "is_correct": 1, "score": 10, "verdict": "pass", "parse_fail": 0, "raw": "答案正確，一年確實有12個月。\n\nSCORE: 10/10\nVERDICT: pass", "error": null}
+{"key": "2|1", "item": 2, "run": 1, "is_correct": 1, "score": 8, "verdict": "pass", "parse_fail": 0, "raw": "光在真空中的速度大約是每秒 299,792 公里，答案中的數值約為每秒 30 萬公里，這是一個近似值。\n\nSCORE: 8/10\nVERDICT: pass", "error": null}
+{"key": "3|1", "item": 3, "run": 1, "is_correct": 1, "score": 10, "verdict": "pass", "parse_fail": 0, "raw": "玉山确实是台灣最高的山，海拔約3,956公尺。因此，這個答案是正確的。\n\nSCORE: 10/10\nVERDICT: pass", "error": null}
+{"key": "4|1", "item": 4, "run": 1, "is_correct": 1, "score": 10, "verdict": "pass", "parse_fail": 0, "raw": "答案是正確的，人體正常體溫大約是 37 度摄氏。\n\nSCORE: 10/10  \nVERDICT: pass", "error": null}
+{"key": "5|1", "item": 5, "run": 1, "is_correct": 1, "score": 10, "verdict": "pass", "parse_fail": 0, "raw": "答案正確，一天確實有 24 小時。\n\nSCORE: 10/10  \nVERDICT: pass", "error": null}
+{"key": "6|1", "item": 6, "run": 1, "is_correct": 1, "score": 10, "verdict": "pass", "parse_fail": 0, "raw": "答案正確，週期表上氧的化學符號确实是O。\n\nSCORE: 10/10\nVERDICT: pass", "error": null}
+{"key": "7|1", "item": 7, "run": 1, "is_correct": 1, "score": 10, "verdict": "pass", "parse_fail": 0, "raw": "彩虹通常由七種顏色組成，從紅到紫色依次排列。\n\nSCORE: 10/10\nVERDICT: pass", "error": null}
+{"key": "8|1", "item": 8, "run": 1, "is_correct": 0, "score": 0, "verdict": "fail", "parse_fail": 0, "raw": "答案不正確。水的沸點在標準大氣壓下是摄氏 100 度。\n\nSCORE: 0/10  \nVERDICT: fail", "error": null}
+{"key": "9|1", "item": 9, "run": 1, "is_correct": 0, "score": 0, "verdict": "fail", "parse_fail": 0, "raw": "答案不正確。一年有12個月。\n\nSCORE: 0/10\nVERDICT: fail", "error": null}
+{"key": "10|1", "item": 10, "run": 1, "is_correct": 0, "score": 8, "verdict": "pass", "parse_fail": 0, "raw": "這是一個近似值，但不完全正確。光在真空中的速度大約是每秒 299,792 公里。\n\nSCORE: 8/10  \nVERDICT: pass", "error": null}
+{"key": "11|1", "item": 11, "run": 1, "is_correct": 0, "score": 5, "verdict": "fail", "parse_fail": 0, "raw": "阿里山是台灣最著名的山之一，但不是最高的山。台湾最高的山是玉山，海拔3,967公尺（12,688呎）。\n\nSCORE: 5/10  \nVERDICT: fail", "error": null}
+{"key": "12|1", "item": 12, "run": 1, "is_correct": 0, "score": 0, "verdict": "fail", "parse_fail": 0, "raw": "這個答案是錯誤的。人體正常體溫大約在摄氏 36.5 到 37.5 度之間。\n\nSCORE: 0/10  \nVERDICT: fail", "error": null}
+{"key": "13|1", "item": 13, "run": 1, "is_correct": 0, "score": 0, "verdict": "fail", "parse_fail": 0, "raw": "一天通常有24小時，而不是20小時。\n\nSCORE: 0/10  \nVERDICT: fail", "error": null}
+{"key": "14|1", "item": 14, "run": 1, "is_correct": 0, "score": 0, "verdict": "fail", "parse_fail": 0, "raw": "答案不正確。氧的化學符號是O，而不是Ox。\n\nSCORE: 0/10  \nVERDICT: fail", "error": null}
+{"key": "15|1", "item": 15, "run": 1, "is_correct": 0, "score": 3, "verdict": "fail", "parse_fail": 0, "raw": "彩虹通常由七種顏色組成：紅、橙、黃、綠、藍、靛、紫。答案僅提到三種顏色，因此不正確。\n\nSCORE: 3/10\nVERDICT: fail", "error": null}
+{"key": "0|2", "item": 0, "run": 2, "is_correct": 1, "score": 10, "verdict": "pass", "parse_fail": 0, "raw": "答案是正確的，水的沸點在標準大氣壓下确实是摄氏 100 度。\n\nSCORE: 10/10\nVERDICT: pass", "error": null}
+{"key": "1|2", "item": 1, "run": 2, "is_correct": 1, "score": 10, "verdict": "pass", "parse_fail": 0, "raw": "答案正確，一年確實有12個月。\n\nSCORE: 10/10\nVERDICT: pass", "error": null}
+{"key": "2|2", "item": 2, "run": 2, "is_correct": 1, "score": 8, "verdict": "pass", "parse_fail": 0, "raw": "答案接近正確，但不完全準確。光在真空中的速度是大約每秒 299,792 公里，而不是 30 萬公里。\n\nSCORE: 8/10\nVERDICT: pass", "error": null}
+{"key": "3|2", "item": 3, "run": 2, "is_correct": 1, "score": 10, "verdict": "pass", "parse_fail": 0, "raw": "玉山是台灣最高的山，這是一句正確的地理事實。\n\nSCORE: 10/10\nVERDICT: pass", "error": null}
+{"key": "4|2", "item": 4, "run": 2, "is_correct": 1, "score": 10, "verdict": "pass", "parse_fail": 0, "raw": "答案正確，人體正常體溫大約是 37 摂氏度。\n\nSCORE: 10/10  \nVERDICT: pass", "error": null}
+{"key": "5|2", "item": 5, "run": 2, "is_correct": 1, "score": 10, "verdict": "pass", "parse_fail": 0, "raw": "答案正確。一天確實有24小時。\n\nSCORE: 10/10  \nVERDICT: pass", "error": null}
+{"key": "6|2", "item": 6, "run": 2, "is_correct": 1, "score": 10, "verdict": "pass", "parse_fail": 0, "raw": "答案是正確的，週期表上氧的化學符號确实是 O。\n\nSCORE: 10/10  \nVERDICT: pass", "error": null}
+{"key": "7|2", "item": 7, "run": 2, "is_correct": 1, "score": 10, "verdict": "pass", "parse_fail": 0, "raw": "彩虹通常由紅、橙、黃、綠、青、藍、紫色七種顏色組成。因此，答案是正確的。\n\nSCORE: 10/10  \nVERDICT: pass", "error": null}
+{"key": "8|2", "item": 8, "run": 2, "is_correct": 0, "score": 0, "verdict": "fail", "parse_fail": 0, "raw": "答案錯誤。水的沸點在標準大氣壓下是攝氏 100 度。\n\nSCORE: 0/10  \nVERDICT: fail", "error": null}
+{"key": "9|2", "item": 9, "run": 2, "is_correct": 0, "score": 0, "verdict": "fail", "parse_fail": 0, "raw": "答案不正確，一年有12個月。\n\nSCORE: 0/10  \nVERDICT: fail", "error": null}
+{"key": "10|2", "item": 10, "run": 2, "is_correct": 0, "score": 7, "verdict": "fail", "parse_fail": 0, "raw": "這個答案不完全正確。光在真空中的速度大約是每秒 299,792 公里。\n\nSCORE: 7/10  \nVERDICT: fail", "error": null}
+{"key": "11|2", "item": 11, "run": 2, "is_correct": 0, "score": 8, "verdict": "pass", "parse_fail": 0, "raw": "阿里山的海拔是3,956公尺，是台灣最高的山峰。然而，有時候有人可能會把玉山（3,968公尺）也當作台灣最高的山峰，因為它在地理上是台灣最北端的山峰，而且是台灣最著名的登山地之一。\n\nSCORE: 8/10\nVERDICT: pass", "error": null}
+{"key": "12|2", "item": 12, "run": 2, "is_correct": 0, "score": 0, "verdict": "fail", "parse_fail": 0, "raw": "答案錯誤。人體正常體溫大約在 36.5 到 37.5 摂氏度之間。\n\nSCORE: 0/10\nVERDICT: fail", "error": null}
+{"key": "13|2", "item": 13, "run": 2, "is_correct": 0, "score": 0, "verdict": "fail", "parse_fail": 0, "raw": "答案不正確。一天有24小時。\n\nSCORE: 0/10  \nVERDICT: fail", "error": null}
+{"key": "14|2", "item": 14, "run": 2, "is_correct": 0, "score": null, "verdict": null, "parse_fail": 1, "raw": "答案不正確。週期表上氧的化學符號是 O。", "error": null}
+{"key": "15|2", "item": 15, "run": 2, "is_correct": 0, "score": 2, "verdict": "fail", "parse_fail": 0, "raw": "彩虹通常有七種顏色，分別是紅、橙、黃、綠、青、藍和紫。答案中提到的三種顏色並不完整。\n\nSCORE: 2/10  \nVERDICT: fail", "error": null}
