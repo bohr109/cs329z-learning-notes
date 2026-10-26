@@ -28,6 +28,18 @@ flowchart TD
 
 The [PDF extraction field note](../field-notes/pdf-document-extraction.md) explores another decision boundary: when extracted information is uncertain, should code prescribe the next check or should the model choose it from the evidence? It draws on implementation experience and uses a simplified teaching example to explain how code and the model can share verification decisions.
 
+## Connection to practice
+
+Other field notes draw the boundary in different places:
+
+- The [verification-gates field note](../field-notes/agent-pipeline-verification-gates.md#connections-to-the-course) runs four coding agents in a fixed PM, SA, PG, QA order, and each role decides only within its stage: "the sequence lives in files, the judgment lives in the model."
+- The [Auditor field note](../field-notes/auditor-event-extraction.md#what-i-learned) gives the model the choice of which field to read, because a code-only parser would need a rule for every upstream event format in advance. The author ties that choice to evidence that varies case to case, "not because every part of extraction needed to move to the model."
+- The [bug-fixing agent](../field-notes/bug-fixing-agent.md#skill-files-as-bounded-instructions) prescribes repeatable procedures in Markdown skill files, while the agent interprets the QA report and proposes a fix: "The skill text guides the model but does not control execution the way a coded workflow would."
+- The [Gemini LangGraph quickstart study](../field-notes/gemini-langgraph-research-agent.md#what-the-code-does) shows a model judging whether research evidence is sufficient, while code defines the routes, the fan-out, and a hard loop limit. The note argues that this split is more precise than calling the whole graph either model-controlled or deterministic.
+- The [two-stage routing field note](../field-notes/two-stage-intent-routing-and-dynamic-tool-gating.md#the-two-stage-hybrid-harness-architecture) routes some turns with deterministic rules, classifies the rest with a small model under a bounded timeout, and only then gives the main model a reduced set of tools.
+
+These are contributor systems, not course examples.
+
 ## Check your understanding
 
 For a system you know, list three decisions it makes. Which are fixed in code, and which depend on the model's judgment? What would happen if you moved one decision across that boundary?
