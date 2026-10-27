@@ -35,6 +35,7 @@ More field notes apply these levels:
 - The [bug-fixing agent](../field-notes/bug-fixing-agent.md#what-i-learned) treats file-diff checks as trace-level evaluation and deployment checks as outcome-level evaluation: "Both catch failures that a final-answer-only check would miss."
 - The [video artifact field note](../field-notes/agent-video-artifact-validation.md#failure-2-the-expected-cuts-passed-but-the-serialized-timeline-disagreed) describes a check that approved the intended cuts while the saved editor project played different material. Playback showed the problem; inspecting the produced project file, rather than the expected selection list, found the cause.
 - The [two-stage routing field note](../field-notes/two-stage-intent-routing-and-dynamic-tool-gating.md#measured-production-impact) reports a tool false-positive rate, meaning unintended state-changing calls, before and after the change. The author notes that the two numbers come from different cohorts and are not a matched comparison.
+- The [ambiguous dispatch timeout field note](../field-notes/ambiguous-agent-dispatch-timeout.md#course-connections) places a caller-facing timeout at one boundary, the two agent sessions' records at the trace level, and the external result as still unverified: "Relying on the assistant's final statement alone would have missed the duplicate execution."
 
 ## Check your understanding
 
