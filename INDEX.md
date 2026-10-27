@@ -8,6 +8,7 @@ Start with a lecture to follow the course, or scan the concepts and field notes 
 - [Lecture 1 companion: Adversarial pop-ups and action validation](lectures/01-adversarial-popups-and-action-validation.md) - reading guide and evaluation concepts for the paper behind slide 66.
 - [Lecture 1 companion: History of agents](lectures/01-history-of-agents.md) - early agent definitions, task negotiation, and the Society of Mind.
 - [Lecture 1 companion: Reflection and multi-agent coordination](lectures/01-reflection-and-multi-agent-coordination.md) - Reflexion, multi-agent debate, and orchestrators on slides 39-43.
+- [Lecture 1 companion: The Mom Test, question framing, and LLM sycophancy](lectures/01-sycophancy-and-question-framing.md) - prompting examples, measured reductions in expressed sycophancy, and the risk of changing the original task.
 - [Lecture 2: LLMs for Builders](lectures/02-llms-for-builders.md) - language-model basics, architecture, training, decoding, inference, and agents.
 - [Lecture 3: RAG + Agents](lectures/03-rag-and-agents.md) - RAG pipelines, indexing, retrieval, ranking, agentic search, and failure modes.
 - [Lecture 3 companion: Indexing](lectures/03-indexing.md) - chunks, contextual retrieval, index structures, and PDF pages 24-35.
