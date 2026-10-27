@@ -78,6 +78,7 @@ Short, reusable explanations. Choose a topic, then scan the questions to find a 
 - [Structured output and validation](concepts/structured-output-and-validation.md) - Does valid JSON establish correct parameters, safe execution, or human approval?
 - [Evaluating tool use](concepts/evaluating-tool-use.md) - How do we check calls, traces, outcomes, and repeatability beyond a plausible final answer?
 - [Feedback-grounded revision](concepts/feedback-grounded-revision.md) - When does feedback justify revising an attempt, and how trustworthy is the signal?
+- [Evaluating long-running agent tasks](concepts/evaluating-long-running-agents.md) - When tasks retry, wait, or run for hours, what should we measure beyond whether the last attempt succeeded?
 
 ### Learning and optimization
 

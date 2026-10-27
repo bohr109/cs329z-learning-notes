@@ -46,7 +46,7 @@ The [reminder example (PDF pages 113-117)](https://web.stanford.edu/class/cs329z
 
 ## Connection to practice
 
-The [alert-investigation workflow](../field-notes/alert-investigation.md) pauses for human approval before a system-changing action. That raises two separate design questions: how to preserve the pending approval across a restart, and how to avoid repeating an action if execution began before a failure. The field note does not claim this system uses Temporal; the lecture's durable-execution model helps frame those questions. See [evaluating tool use](evaluating-tool-use.md) for trace and outcome checks.
+The [alert-investigation workflow](../field-notes/alert-investigation.md) pauses for human approval before a system-changing action. That raises two separate design questions: how to preserve the pending approval across a restart, and how to avoid repeating an action if execution began before a failure. The field note does not claim this system uses Temporal; the lecture's durable-execution model helps frame those questions. See [evaluating tool use](evaluating-tool-use.md) for trace and outcome checks, and [evaluating long-running agent tasks](evaluating-long-running-agents.md) for measuring whether retries and recovery are working.
 
 ## Check your understanding
 
