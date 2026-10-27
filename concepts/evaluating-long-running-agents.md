@@ -8,24 +8,30 @@ When an agent task retries, waits, or runs for hours, what should an evaluation 
 
 ## Count attempts, not only outcomes
 
-Lecture 4 separates two questions about `k` attempts ([PDF pages 64-65](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=64)). **`pass@k`** asks whether at least one attempt succeeded; **`pass^k`** asks whether all of them did. A task that "eventually succeeds" after retries answers the first question. It says little about whether a single run can be trusted, which is the second.
+Two different things get repeated in a long-running task, and an evaluation should say which one it counts.
 
-Retries also change what a run costs. The Lecture 5 demo retries a failed activity until its third attempt succeeds ([PDF pages 107-111](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=107)); a retry helps with transient failures but does not make an incorrect model interpretation correct. For writes to external systems, a retry can repeat a side effect unless the write is idempotent; see [durable execution and retries](durable-execution-and-retries.md). The failure slide lists timeouts, retry limits, and execution budgets alongside traces and monitoring ([PDF page 125](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=125)), and the evaluation slides name accuracy, cost, and latency as metrics to choose for your own tasks ([PDF pages 127-128](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=127)).
+- An **activity retry** happens inside one run. The Lecture 5 demo makes an activity fail twice and succeed on its third attempt, after which the workflow completes ([PDF pages 107-111](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=107)). The retry policy sets a budget; the backup demo allows at most five attempts ([PDF pages 101-104](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=101)). A retry helps with transient failures but does not make an incorrect model interpretation correct.
+- A **trial** is one complete run of the task from the start, as the evaluation sees it. Lecture 4's `pass@k` and `pass^k` are defined over `k` such trials ([PDF pages 64-65](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=64)): `pass@k` asks whether at least one trial succeeded, and `pass^k` asks whether all of them did. A trial whose activity needed three attempts is still one successful trial, provided the run finished within its retry budget.
+
+A long-running task therefore has three separate success measures: whether each activity succeeded on its first attempt, whether the run succeeded eventually within its retry budget, and whether complete runs succeed repeatably across trials. Eventual success in one run says nothing about the third measure until the task is run again from the start.
+
+Retries also change what a run costs and what it may do twice. For writes to external systems, a retry can repeat a side effect unless the write is idempotent; see [durable execution and retries](durable-execution-and-retries.md). The failure slide lists timeouts, retry limits, and execution budgets alongside traces and monitoring ([PDF page 125](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=125)), and the evaluation slides name accuracy, cost, and latency as metrics to choose for your own tasks ([PDF pages 127-128](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=127)).
 
 **Practical extension:** the course does not define a metric set for long-running tasks. One way to apply the slides is to record, for each task:
 
 | Measure | Question it answers | Course basis |
 | --- | --- | --- |
 | Final outcome | Did the task end in the right state? | Outcome checks in [evaluating tool use](evaluating-tool-use.md) |
-| Attempts to success | How many tries did it take, and how often does one run succeed? | `pass@k` versus `pass^k` |
+| Activity retries within a run | How many attempts did each activity need, and did any exhaust its retry budget? | Retry policy and the flaky-activity demo (Lecture 5, PDF pages 101-111) |
+| Repeatability across trials | Of `k` complete runs from the start, how many succeeded? | `pass@k` versus `pass^k` (Lecture 4, PDF pages 64-65) |
 | Elapsed time, including waits | Could a person act on the result when they needed it? | Latency (Lecture 5, PDF pages 127-128) |
 | Cost across all attempts | What did one successful outcome cost? | Cost and execution budgets (PDF pages 125, 127-128) |
-| Escalations, with their reason | How often was the task handed to a person, and why? | Human approval (PDF page 122) and recovery policy (PDF page 125) |
+| Escalations, with their reason | How often was the task handed to a person, and why? | Practical extension: the authority check in [structured output and validation](structured-output-and-validation.md); retry limits and execution budgets (PDF page 125) |
 | Repeated side effects | Did a retry write the same thing twice? | Idempotency in [durable execution and retries](durable-execution-and-retries.md) |
 
 ## Telemetry is not evaluation
 
-Execution timelines and tracing tools show the activity sequence, retries, waits, latency, and cost ([PDF pages 106-121](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=106)). The lecture's summary is that durable orchestration and telemetry do not replace domain validation or evaluation of answer quality ([PDF page 122](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=122)). A trace explains what happened; an evaluation decides whether the result was good.
+Execution timelines and tracing tools show the activity sequence, retries, waits, latency, and cost ([PDF pages 106-121](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=106)). The closing recap ([PDF page 122](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=122)) covers orchestration, observability, software-engineering practices, and setting up evaluations; it does not state a conclusion about what telemetry cannot do. The [lecture note's reading of this part](../lectures/05-frameworks-and-orchestration.md#practical-connection-the-alert-workflow) draws one: durable orchestration and telemetry do not replace domain-specific validation, human approval, or evaluation of answer quality. This page adopts that reading as practical synthesis, not as a claim on the slide. A trace explains what happened; an evaluation decides whether the result was good.
 
 **Practical extension:** for jobs that run unattended, a run can report success by its own status while producing nothing useful. Checking when a job last produced output, and alerting on every fallback path, catches failures that a run-success rate does not.
 
@@ -40,6 +46,6 @@ These are contributors' experiences with specific systems, not results from the 
 
 ## Check your understanding
 
-1. A task fails twice and succeeds on its third attempt. What does that tell you about `pass@k` and about `pass^k`, and what would you record besides "succeeded"?
+1. A workflow's activity fails twice and succeeds on its third attempt, and the run completes. Does that run count as one passing trial? What would `pass@k` and `pass^k` need before they can say anything about this task, and what would you record about the run besides "succeeded"?
 2. An agent hands a task to a person instead of finishing it. When is that a failure, and when is it the system working as designed? What would you need to record to tell the difference?
 3. A scheduled job reports a successful run every day, but its output stopped changing a week ago. Which measure would have caught this, and which would not?
