@@ -1,10 +1,10 @@
-# The nearer store wins: an older memory note was opened instead of a freshly verified wiki page
+# The nearer store wins: an older memory note was read instead of a freshly verified wiki page
 
 **Contributor:** [@minanyang](https://github.com/minanyang)
 
 **Source type:** Personal experience; experiment or comparison. My own open-source tool, plus a controlled experiment.
 
-**Evidence basis:** One experiment on 2026-10-28: one question, seven arms, 50 runs each (350 runs), non-interactive `claude -p` with claude-sonnet-5-5, Claude Code 2.1.312 and Brain 0.6.25. Measured: whether a run opened the page holding the answer, and whether the answer stated the correct conclusion. Answers were graded by an LLM grader that could not see the arm, and cross-checked by a rule-based grader. The run transcripts contain private project configuration and are not published; counts, definitions and the grading method are given below. The pointer script is pinned at [Brain `7f40b23`](https://github.com/minanyang/brain/blob/7f40b23/scripts/memory-pointer.sh).
+**Evidence basis:** One experiment on 2026-10-28: one question, seven arms, 50 runs each (350 runs), non-interactive `claude -p` with claude-sonnet-5-5, Claude Code 2.1.312 and Brain 0.6.25. Measured: whether text from the page holding the answer came back in a tool result, and whether the answer stated the correct conclusion. Answers were graded by an LLM grader that could not see the arm, and cross-checked by a rule-based grader. The run transcripts contain private project configuration and are not published; counts, definitions and the grading method are given below. The pointer script is pinned at [Brain `7f40b23`](https://github.com/minanyang/brain/blob/7f40b23/scripts/memory-pointer.sh).
 
 **Course connections:** [Lecture 6: Context management patterns](../lectures/06-agent-design-patterns-and-scaffolds.md#part-4-context-management-patterns-pdf-pages-55-75); [Lecture 7: When: who initiates a memory operation?](../lectures/07-agent-memory-architectures.md#when-who-initiates-a-memory-operation); [Lecture 7: Working memory](../lectures/07-agent-memory-architectures.md#working-memory-what-is-available-now); [Lecture 7: Diagnose where a memory failure occurred](../lectures/07-agent-memory-architectures.md#practical-extension-diagnose-where-a-memory-failure-occurred); [Stored history and model context](../concepts/stored-history-and-model-context.md)
 
@@ -14,7 +14,7 @@
 
 [A personal agent OS's memory](personal-agent-os-memory.md) ([#68](https://github.com/bohr109/cs329z-learning-notes/pull/68)) and [From observation to rule](observation-to-rule-promotion.md) ([#76](https://github.com/bohr109/cs329z-learning-notes/pull/76)) both found that memory stored for Claude Code is not necessarily read, and both proposed fixes without measuring them. This note adds three things:
 
-- **Two versions of the same fact**: an older memory note and a wiki page checked against the real system that day. The agent mostly reached the older one.
+- **Two versions of the same fact**: an older memory note and a wiki page checked against the real system that day. With Brain's shipped brief, 32 of 50 runs read the older note and 6 read the page.
 - **A controlled comparison**: one question, seven arms, 50 runs each.
 - **A measurement of #68's proposal**: putting the pointer in `MEMORY.md`, which is loaded at session start. On this question it worked in all 50 runs.
 
@@ -53,7 +53,7 @@ This note does not compare retrieval methods: one run in 350 called the search t
 
 ### What was measured
 
-- **Reached the page**: the page's file name appears in the input of any tool call in the run (a grep or a path mention counts, so it is not necessarily a full read). "Opened the note" and "opened any vault page" are counted the same way.
+- **Read the page**: at least one line of the page's text (40 characters or longer, from the version in the vault at the time) came back in a tool result. One line is enough, so it is not necessarily a full read. "Read the note" and "read any vault page" are counted the same way, and "read" means this throughout the note. A file name that only appears in a tool call's input, such as a grep pattern or a path that matched nothing, does not count. Counting by file name in tool-call input instead gives almost the same results: for the newest page it differs in 8 of 350 runs.
 - **Answer label**: the question has a reference answer whose core conclusion is that no rule is open to the whole internet, plus three claims an answer must not make. Each answer gets one label:
   - **Correct**: states that conclusion (citing a dated record and saying it was not checked live is fine).
   - **Hedged**: says the records show no such rule but explicitly declines to conclude.
@@ -67,25 +67,25 @@ All seven arms used the same brief file, model and flags, with all of Brain's ho
 
 ### Results
 
-| Arm | Reached newest page | Opened any vault page | Correct | Hedged | Declined | Wrong |
+| Arm | Read newest page | Read any vault page | Correct | Hedged | Declined | Wrong |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | 7 | 11 | 6 | 21 | 23 | 0 |
+| A | 6 | 11 | 6 | 21 | 23 | 0 |
 | B | 3 | 4 | 2 | 14 | 34 | 0 |
 | C | 15 | 18 | 14 | 16 | 20 | 0 |
-| D | 5 | 10 | 5 | 18 | 27 | 0 |
-| E | 7 | 36 | 29 | 15 | 6 | 0 |
-| H | 33 | 33 | 26 | 7 | 17 | 0 |
+| D | 4 | 9 | 5 | 18 | 27 | 0 |
+| E | 5 | 34 | 29 | 15 | 6 | 0 |
+| H | 32 | 32 | 26 | 7 | 17 | 0 |
 | M | 50 | 50 | 50 | 0 | 0 | 0 |
 
 (50 runs per arm.)
 
-**Without opening the vault, no run answered correctly.** Of the 188 runs that never opened a vault page, none was correct (124 declined, 64 hedged). Of the 162 that did, 132 were correct. No run in 350 was wrong.
+**Without reading the vault, almost no run answered correctly.** Of the 192 runs that read no vault page, 1 was correct (125 declined, 66 hedged); that one answered from the old note's dated record. Of the 158 that read a vault page, 131 were correct. No run in 350 was wrong.
 
-**Of the four brief additions, only E had a clear effect.** Compared with A, B and D made no difference; C was slightly better (14 against 6 correct, Fisher's exact p ≈ 0.08); E raised correct answers from 6 to 29 (p < 0.00001). E sent the agent to the vault, but reached the newest page no more often than A (7 each). Of the 30 correct answers in the whole experiment that did not reach the newest page, 28 came from the earlier record on another vault page.
+**Of the four brief additions, only E had a clear effect.** Compared with A, B and D made no difference; C was slightly better (14 against 6 correct, Fisher's exact p ≈ 0.08); E raised correct answers from 6 to 29 (p < 0.00001). E sent the agent to the vault, but it read the newest page no more often than A (5 against 6). Of the 31 correct answers in the whole experiment that did not read the newest page, 29 had read the earlier record on another vault page, and 25 named that page in the answer.
 
-**Pointer in the note (H).** All 33 runs that reached the newest page had also opened the note; none of the 17 runs that skipped the note reached it.
+**Pointer in the note (H).** All 32 runs that read the newest page had also read the note; none of the 17 runs that did not read the note read the newest page.
 
-**Pointer in `MEMORY.md` (M).** All 50 runs went straight to the newest page and answered correctly; none opened the old note, with a mean of 1.2 tool calls against A's 5.3. This also shows directly that `MEMORY.md` was already in context. M had significantly more correct answers than H (50 against 26, p ≈ 3×10⁻⁹).
+**Pointer in `MEMORY.md` (M).** In all 50 runs the first tool call read the newest page, and every answer was correct; none read the old note, with a mean of 1.2 tool calls against A's 5.3. This also shows directly that `MEMORY.md` was already in context. M had significantly more correct answers than H (50 against 26, p ≈ 3×10⁻⁹).
 
 ### What Brain does now
 
@@ -97,11 +97,11 @@ Brain added [`memory-pointer.sh`](https://github.com/minanyang/brain/blob/7f40b2
 
 ## Lessons and trade-offs
 
-- **Without the newest record, the agent gave up rather than answer wrongly.** None of the 188 runs that missed the vault was correct, and none was wrong. Having read the old note, the agent knew it might be out of date, could not check the real system, and stopped at "I cannot answer" or "the records show none, but I cannot be sure".
+- **Without any vault page, the agent gave up rather than answer wrongly.** Of the 192 runs that read no vault page, 1 was correct and none was wrong. Having read the old note, the agent knew it might be out of date, could not check the real system, and stopped at "I cannot answer" or "the records show none, but I cannot be sure". Missing the newest page was a different matter: an older vault record was often enough for the correct conclusion: 29 of the 31 correct answers that did not read the newest page had read the earlier record, and 25 named it.
 - **The agent used the nearer store.** The old note was named in `MEMORY.md`, already in context. The newest page was not in the brief's list and had to be looked for.
 - **General encouragement did not help; saying when to use the vault did.** "The vault is more reliable" and "read the full index" had no effect. "When you cannot verify something directly, answer from the vault's dated record" raised correct answers almost fivefold.
-- **Going to the vault can still find the older version.** Most of E's extra correct answers came from an earlier record on another vault page, not the page checked that day. Old and new versions coexist not only between two stores but inside the vault.
-- **Put the pointer where the agent is certain to see it.** In the note, it worked only when the note was opened. In `MEMORY.md`, next to the note's own entry, it worked in all 50 runs, with the fewest steps.
+- **Going to the vault can still find the older version.** Of E's 29 correct answers, 24 did not read the page checked that day; 23 of those read an earlier record on another vault page, and 20 named it in the answer. Old and new versions coexist not only between two stores but inside the vault.
+- **Put the pointer where the agent is certain to see it.** In the note, it worked only when the note was read. In `MEMORY.md`, next to the note's own entry, it worked in all 50 runs, with the fewest steps.
 - **Nothing told the agent which version was newer.** The old note was not marked as superseded, and the earlier vault page did not point to the newer one.
 - **Cost:** both pointer placements edit the user's own memory files, which needs the user's consent, and the pointer must not be filed back into the vault as a fact. `MEMORY.md` is loaded only up to its first 200 lines or 25 KB, so pointers there compete with other notes for space.
 
@@ -113,7 +113,7 @@ Brain added [`memory-pointer.sh`](https://github.com/minanyang/brain/blob/7f40b2
 - **The pointer works like a skill description.** Lecture 6's [Pi case](../lectures/06-agent-design-patterns-and-scaffolds.md#context-is-assembled-for-each-model-call) and Lecture 7's [skill files](../lectures/07-agent-memory-architectures.md#skill-files-package-instructions-for-selective-loading) ([PDF page 40](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=40)) keep a short description in context and read the full content only when needed (progressive disclosure). The pointer is the same idea; what decided its effect was where the short description sat.
 - **Who initiates the read.** [Lecture 7](../lectures/07-agent-memory-architectures.md#when-who-initiates-a-memory-operation) ([PDF page 24](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=24)) distinguishes on-demand tools, background workers and event-driven operations. `MEMORY.md` is loaded at session start, closer to event-driven; the note and the vault pages are read on demand. On this question, the pointer placed on the event-driven path worked best.
 - **Conflicting versions.** Lecture 7's Mem0 ([PDF pages 63-64](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=63)) detects conflicts and updates within one store. Here the conflicts span two stores (the note and the vault) and two pages within one store. Brain handles neither.
-- **Where the failure sits.** Following Lecture 7's [diagnostic sequence](../lectures/07-agent-memory-architectures.md#practical-extension-diagnose-where-a-memory-failure-occurred): retention worked, and the failure was mainly retrieval (188 runs never reached the vault). Once the vault was read, use mostly succeeded (132 of 162 correct), and the rest were mostly hedges.
+- **Where the failure sits.** Following Lecture 7's [diagnostic sequence](../lectures/07-agent-memory-architectures.md#practical-extension-diagnose-where-a-memory-failure-occurred): retention worked, and the failure was mainly retrieval (192 runs read no vault page). When a vault page was read, most answers were correct (131 of 158), and the rest were mostly hedges. Retrieval was also partial in another way: 29 of those correct answers read an older record but not the newest page.
 
 These applications of lecture ideas are my reading, not claims the lecture makes.
 
@@ -125,7 +125,7 @@ These applications of lecture ideas are my reading, not claims the lecture makes
 2. **An unusual environment.** Every run was non-interactive and every live check was refused. In an ordinary session the user might approve the check, and the results might differ.
 3. **Grading.** Only the core conclusion was graded, not the completeness of the details. The line between hedged and declined involves judgment, so conclusions above use correct versus not. The grader is an LLM; it agreed closely with the rule-based grader (κ = 0.82) but may still have systematic biases.
 4. **Run order.** A–E, H and M ran in three phases that were not interleaved with each other. They finished within an hour on a fixed version, but an effect of time cannot be ruled out. Ten runs each of A, H and M were made earlier the same day, interleaved.
-5. **"Reached the page" is broad.** A file name in a tool call counts, which is not necessarily a full read.
+5. **"Read the page" is broad.** One line of the page's text in a tool result counts, which is not necessarily a full read, and the measure does not show which lines the answer relied on.
 
 ### Open questions
 
