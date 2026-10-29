@@ -128,7 +128,7 @@ The backup demo creates a prebuilt tool-using calendar agent with `create_agent`
 
 ### Recap: DSPy, LangGraph, and LangChain
 
-The [recap (PDF pages 76-77)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=76) contrasts the main abstractions of DSPy and LangGraph: DSPy emphasizes signatures, modules, and optimization against a metric; LangGraph emphasizes state, nodes, and edges. Both can compose model calls with program logic. Neither chooses the right control boundary or evaluation target for the builder.
+The [recap (PDF pages 77)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=77) contrasts the main abstractions of DSPy and LangGraph: DSPy emphasizes signatures, modules, and optimization against a metric; LangGraph emphasizes state, nodes, and edges. Both can compose model calls with program logic. Neither chooses the right control boundary or evaluation target for the builder.
 
 **Practical extension:** This restaurant analogy reviews DSPy and LangGraph and adds LangChain for context. It supplements the lecture and does not appear in the slides.
 
