@@ -34,6 +34,12 @@ SFT describes a training method; distillation describes knowledge transfer from 
 
 Training stages name phases in model development; these methods can be combined within a phase. Reusing the same demonstrations only as prompt context does not update model weights. See [few-shot demonstrations](few-shot-demonstrations-and-bootstrapping.md) and [choosing optimization strategies](lm-programs-and-optimization.md#choose-and-combine-strategies).
 
+## Agent data connects environments to training methods
+
+[Lecture 11: Types of agent data](../lectures/11-what-data-do-agents-need.md#part-2-types-of-agent-data-pdf-pages-12-18) explains how the same environment can supply many rollouts ([PDF pages 13-17](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=13)). Curating their trajectories into demonstrated outputs supports SFT; scoring attempts supplies rewards for RL. An environment is a setup for making attempts, not itself a recorded solution.
+
+In the illustrated SFT setup, agent-output tokens are prediction targets while instructions and tool results condition those predictions. A loss mask excludes context-only tokens from directly contributing to prediction loss; it does not make them unreadable to the model. See [agent trajectories and loss masking](agent-trajectories-and-loss-masking.md). For building practice setups, see [verifiable tasks and environment synthesis](verifiable-tasks-and-environment-synthesis.md).
+
 ## Why it matters for agents
 
 An agent builder should know which behavior may come from model training and which must be supplied by the surrounding system: tools, context, validation, and approval. Building an agent does not require training a new model. The training stages explain some model strengths and limitations; they do not replace application-level evaluation.
