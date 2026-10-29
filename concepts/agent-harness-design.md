@@ -30,6 +30,12 @@ The slide's lessons emphasize strong regression tests, separable work, concise e
 
 **Practical extension:** Add explicit limits and escalation paths to long-running execution. Treat fast test subsets as iteration feedback, with broader checks before accepting integrated changes. See [shared state and task ownership](shared-state-and-task-ownership.md) and [workspace isolation and integration](workspace-isolation-and-integration.md) for the team-specific boundaries.
 
+## Training can teach harness-specific habits
+
+[Lecture 11: Harness overfitting](../lectures/11-what-data-do-agents-need.md#harness-overfitting-learning-the-interface-along-with-the-skill) shows why traces teach more than task-solving ability ([PDF pages 69-71](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=69)). Action formats, tool names, observation conventions, and completion signals occur alongside useful decisions. A model trained to emit a tagged command block may repeat that format in a deployment harness expecting structured function calls, preventing execution even when the intended command is sensible.
+
+The lecture suggests mixing rollouts from several harnesses, normalizing traces before training, or matching training and deployment interfaces. These address interface mismatch; none guarantees transfer to every new setup. Evaluate the model together with its intended harness, and distinguish task competence from compatibility with the action interface. See [agent trajectories](agent-trajectories-and-loss-masking.md) and [data provenance](synthetic-demonstrations-and-data-provenance.md).
+
 ## Connection to practice
 
 In the [alert-investigation field note](../field-notes/alert-investigation.md), code chooses the matching skill and carries known parameters forward; a verifier checks proposed values, and a person approves system-changing actions. These surrounding rules shape model behavior without changing the model itself. The field note describes a real system, not a case study from the lecture slides.

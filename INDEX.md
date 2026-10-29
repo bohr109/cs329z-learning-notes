@@ -19,6 +19,7 @@ Start with a lecture to follow the course, or scan the concepts and field notes 
 - [Lecture 7: Agent Memory Architectures](lectures/07-agent-memory-architectures.md) - memory motivation, types, architectures, evaluation, and challenges in retention, trust, privacy, and appropriate use.
 - [Lecture 8: Multi-Agent Systems](lectures/08-multi-agent-systems.md) - architectures, orchestration, communication, A2A, ledgers, G-Memory, workspace isolation, coordination patterns, failure taxonomies, and the compiler-building engineering-swarm case study.
 - [Lecture 9: Optimization](lectures/09-optimization.md) - optimization conditions, few-shot and reflective prompt search, SFT, PPO/GRPO, on-policy distillation, agent-driven experiments, and choosing or combining strategies.
+- [Lecture 11: What Data Do Agents Need?](lectures/11-what-data-do-agents-need.md) - trajectories, demonstrations, mined and synthetic data, verifiable tasks, user/environment simulation, reward hacking, memorization, harness overfitting, and training dynamics.
 
 ## Concepts
 
@@ -79,10 +80,16 @@ Short, reusable explanations. Choose a topic, then scan the questions to find a 
 - [Evaluating tool use](concepts/evaluating-tool-use.md) - How do we check calls, traces, outcomes, and repeatability beyond a plausible final answer?
 - [Feedback-grounded revision](concepts/feedback-grounded-revision.md) - When does feedback justify revising an attempt, and how trustworthy is the signal?
 - [Evaluating long-running agent tasks](concepts/evaluating-long-running-agents.md) - When tasks retry, wait, or run for hours, what should we measure beyond whether the last attempt succeeded?
+- [Reward hacking and proxy objectives](concepts/reward-hacking-and-proxy-objectives.md) - How can reward improve without task correctness, and can optimizing a monitor hide failures?
+- [Evaluation contamination and awareness](concepts/evaluation-contamination-and-awareness.md) - How do memorized tasks, leaked fixes, and benchmark recognition change what a score establishes?
 
 ### Learning and optimization
 
 - [Training stages](concepts/training-stages.md) - What changes across pretraining, midtraining, and posttraining, including SFT, RL, and distillation?
+- [Agent trajectories and loss masking](concepts/agent-trajectories-and-loss-masking.md) - What does a rollout record, and which agent, task, or tool tokens become SFT prediction targets?
+- [Synthetic demonstrations and data provenance](concepts/synthetic-demonstrations-and-data-provenance.md) - Which steps were recorded, executed, inferred through inverse dynamics, or generated through reverse task synthesis?
+- [Verifiable tasks and environment synthesis](concepts/verifiable-tasks-and-environment-synthesis.md) - How do task instructions, runnable environments, and verifiers create practice for agents?
+- [User and environment simulation](concepts/user-and-environment-simulation.md) - What changes when a model simulates a user versus predicting action consequences, and how do simulator errors affect learning?
 - [LM programs and optimization](concepts/lm-programs-and-optimization.md) - How do task contracts and metrics guide the choice between context and weight optimization?
 - [Few-shot demonstrations and bootstrapping](concepts/few-shot-demonstrations-and-bootstrapping.md) - How can we choose or generate worked examples, and how does adding examples differ from training?
 - [Reflective prompt optimization](concepts/reflective-prompt-optimization.md) - How do TextGrad and GEPA use feedback to improve reusable prompts rather than one answer?
