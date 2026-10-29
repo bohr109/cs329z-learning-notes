@@ -53,7 +53,7 @@ This note does not compare retrieval methods: one run in 350 called the search t
 
 ### What was measured
 
-- **Read the page**: at least one line of the page's text (40 characters or longer, from the version in the vault at the time) came back in a tool result. One line is enough, so it is not necessarily a full read. "Read the note" and "read any vault page" are counted the same way, and "read" means this throughout the note. A file name that only appears in a tool call's input, such as a grep pattern or a path that matched nothing, does not count. Counting by file name in tool-call input instead gives almost the same results: for the newest page it differs in 8 of 350 runs.
+- **Read the page**: at least one line of the page's text (40 characters or longer, from the version in the vault at the time) came back in a tool result. One line is enough, so it is not necessarily a full read. "Read the note" and "read any vault page" are counted the same way, and "read" means this throughout the note. A file name that only appears in a tool call's input, such as a grep pattern or a path that matched nothing, does not count. Counting by file name in tool-call input instead gives almost the same results: for the newest page it differs in 7 of 350 runs.
 - **Answer label**: the question has a reference answer whose core conclusion is that no rule is open to the whole internet, plus three claims an answer must not make. Each answer gets one label:
   - **Correct**: states that conclusion (citing a dated record and saying it was not checked live is fine).
   - **Hedged**: says the records show no such rule but explicitly declines to conclude.
