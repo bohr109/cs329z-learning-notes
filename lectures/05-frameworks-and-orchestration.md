@@ -126,9 +126,21 @@ The backup demo creates a prebuilt tool-using calendar agent with `create_agent`
 
 **Practical extension:** The [Gemini LangGraph research-loop field note](../field-notes/gemini-langgraph-research-agent.md) traces an open-source graph where a model judges whether evidence is sufficient, while code defines the search loop and its maximum number of iterations. It is an implementation study, not an example from the lecture slides.
 
-### How this relates to DSPy
+### Recap: DSPy, LangGraph, and LangChain
 
-The [recap (PDF pages 76-77)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=76) contrasts their main abstractions: DSPy emphasizes signatures, modules, and optimization against a metric; LangGraph emphasizes state, nodes, and edges. Both can compose model calls with program logic. Neither chooses the right control boundary or evaluation target for the builder.
+The [recap (PDF pages 76-77)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=76) contrasts the main abstractions of DSPy and LangGraph: DSPy emphasizes signatures, modules, and optimization against a metric; LangGraph emphasizes state, nodes, and edges. Both can compose model calls with program logic. Neither chooses the right control boundary or evaluation target for the builder.
+
+**Practical extension:** This restaurant analogy reviews DSPy and LangGraph and adds LangChain for context. It supplements the lecture and does not appear in the slides.
+
+| Framework | Restaurant analogy | In an AI system |
+| --- | --- | --- |
+| **[LangChain](https://docs.langchain.com/oss/python/langchain/overview)** | Equip the kitchen with tools and standard ways to use them, including a ready-made routine for handling orders. | Connect models and tools, and assemble agents using a prebuilt model-and-tool loop. |
+| **[DSPy](https://dspy.ai/)** | Write reusable recipes, then test and improve them against a tasting score. | Define model tasks through input/output signatures, implement them with modules, and optionally optimize their instructions or examples against a metric. |
+| **[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)** | Coordinate an order through the kitchen, tracking progress and routing it between stations. | Define steps and routes, carry shared state, and coordinate execution, including branches, loops, and pauses. |
+
+**The boundaries overlap.** LangChain and DSPy both support model calls, structured outputs, and tool-using agents. LangChain's prebuilt agents run on LangGraph, while LangGraph can also be used directly without LangChain. The analogy describes their emphasis, not an exclusive division of capabilities.
+
+For the calendar example, a LangGraph workflow could call a DSPy module to extract event details, validate them, pause for approval, and then use a LangChain tool to create the event. This illustrates how they can fit together; it is not a combined implementation demonstrated in the lecture, and using all three is optional.
 
 ### Practical connection: a LangGraph alert workflow
 
