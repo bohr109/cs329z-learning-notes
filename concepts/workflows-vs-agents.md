@@ -28,6 +28,10 @@ flowchart TD
 
 The [PDF extraction field note](../field-notes/pdf-document-extraction.md) explores another decision boundary: when extracted information is uncertain, should code prescribe the next check or should the model choose it from the evidence? It draws on implementation experience and uses a simplified teaching example to explain how code and the model can share verification decisions.
 
+## The lecture's examples
+
+[Slide 56](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=56) names three systems. **Agentless** and **AlphaCode 2** are workflows: code fixes the steps. **SWE-agent** is an agent: the LLM decides the steps. Agentless and SWE-agent are evaluated on the same benchmark, SWE-bench, where each problem is a real GitHub issue to resolve. The [Lecture 1 companion on workflow and agent examples](../lectures/01-workflow-and-agent-examples.md) walks through all three sources and their results.
+
 ## Connection to practice
 
 Other field notes draw the boundary in different places:

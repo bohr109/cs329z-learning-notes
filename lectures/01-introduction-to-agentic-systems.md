@@ -112,6 +112,8 @@ The lecture frames agent engineering through [three layers (slide 55)](https://w
 
 One important distinction is [who chooses the steps](../concepts/workflows-vs-agents.md). In a workflow, code determines the procedure. In an agent, the model has more responsibility for deciding what to do next. The same application can fix some choices in code and leave others to the model. This makes the amount of model autonomy a design choice that can be examined, rather than a label applied to the whole product.
 
+**Lecture companion:** [Workflow and agent examples](01-workflow-and-agent-examples.md) walks through the three systems slide 56 names. Agentless and AlphaCode 2 fix the steps in code; SWE-agent lets the model choose them. It adds details and results from the original papers.
+
 The next slides introduce three ways to extend what a model can do on its own:
 
 - **RAG:** [Retrieve -> augment -> generate (slide 57)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=57). Find relevant material in an external collection, add it to the question's context, then generate an answer using that material.
