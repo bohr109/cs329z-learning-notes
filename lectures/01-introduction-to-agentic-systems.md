@@ -140,6 +140,8 @@ The safety examples widen the lens further. [Task completion and safety complian
 
 **Lecture companion:** [Adversarial pop-ups and action validation](01-adversarial-popups-and-action-validation.md) introduces the terms, assumptions, results, and limitations of the paper behind slide 66 for readers new to agent security. It uses a fictional scenario to discuss action validation, human review, and evaluation concepts.
 
+**Lecture companion:** [PrivacyLens](01-privacylens.md) covers the paper behind slide 67. It explains how the paper builds test cases from privacy norms and compares two evaluations: asking a model whether sharing is acceptable, and letting it write the final action. It also covers the results and the limits the paper names.
+
 **Lecture companion:** [The Mom Test, question framing, and LLM sycophancy](01-sycophancy-and-question-framing.md) examines question reframing as a prompting intervention for slide 68's sycophancy challenge, with worked examples, measured findings, and limits on their interpretation.
 
 ## Connection to practice

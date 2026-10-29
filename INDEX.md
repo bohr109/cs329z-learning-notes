@@ -7,6 +7,7 @@ Start with a lecture to follow the course, or scan the concepts and field notes 
 - [Lecture 1: Introduction to agentic systems](lectures/01-introduction-to-agentic-systems.md) - agent loops, ReAct, memory, tools, compound systems, and course challenges.
 - [Lecture 1 companion: Adversarial pop-ups and action validation](lectures/01-adversarial-popups-and-action-validation.md) - reading guide and evaluation concepts for the paper behind slide 66.
 - [Lecture 1 companion: History of agents](lectures/01-history-of-agents.md) - early agent definitions, task negotiation, and the Society of Mind.
+- [Lecture 1 companion: PrivacyLens](lectures/01-privacylens.md) - the paper behind slide 67: how it builds privacy test cases, and why models that answer correctly when asked whether sharing is acceptable still leak when they act.
 - [Lecture 1 companion: Reflection and multi-agent coordination](lectures/01-reflection-and-multi-agent-coordination.md) - Reflexion, multi-agent debate, and orchestrators on slides 39-43.
 - [Lecture 1 companion: The Mom Test, question framing, and LLM sycophancy](lectures/01-sycophancy-and-question-framing.md) - prompting examples, measured reductions in expressed sycophancy, and the risk of changing the original task.
 - [Lecture 1 companion: Workflow and agent examples](lectures/01-workflow-and-agent-examples.md) - Agentless, SWE-agent, and AlphaCode 2 from slide 56: who decides the steps, and what each paper reports.
