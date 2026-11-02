@@ -17,7 +17,7 @@ Changes my coding agents make are reviewed by a separate reviewer agent under a 
 - **Convergence limits:** at most three review-fix rounds; from round 2, the reviewer reads only the fix diff, receives the list of findings already raised, and does not raise them again.
 - **A per-repository `REVIEW.md`** listing that repository's failure modes, paths to skip, and a cap on minor findings.
 
-The rule states the reason for the limits: "An agent author fixes every nit it is given, so an unbounded loop never ends." Review noise therefore becomes extra rounds.
+The rule states the reason for the limits: "An agent author fixes every nit it is given, so an unbounded loop never ends." The rule's reasoning is that review noise becomes extra rounds.
 
 The article reports its own figures for these mechanisms. My record notes that those figures are internal to Anthropic and cannot be reproduced here, so the test asked a narrower question: **do these mechanisms work in my setup at all?**
 
@@ -77,9 +77,9 @@ Two side effects were recorded. Instances of one bug class were sometimes listed
 
 ## Lessons and trade-offs
 
-**A fixture that every version passes cannot show a recall gain.** All three rule sets caught N1, N2, and the bug class. The record's conclusion is that the new rule did not change bug-finding on this fixture; its value was in *routing* findings (a pre-existing problem moved from never mentioned to mentioned but not blocking) and in *convergence* (round-2 noise from 7 to 2, with no repeats). For an agent author that fixes everything it is given, the record reads that as one fewer round.
+**A fixture that every version passes cannot show a recall gain.** All three rule sets caught N1, N2, and the bug class. The record's conclusion is that the new rule did not change bug-finding on this fixture; its value was in *routing* findings (a pre-existing problem moved from never mentioned to mentioned but not blocking) and in *convergence*: round-2 findings fell from 7 to 2 and repeats of round-1 findings from 4 to 0, while both arms caught the bug the fix introduced. Rounds to approval were not measured, and the comparison does not show that all five fewer findings were noise. For an agent author that fixes everything it is given, fewer repeat findings should mean fewer rounds; that is an expected benefit, not a result of this test.
 
-**A report field was followed more reliably than a workflow step.** My interpretation of the follow-up: asking the reviewer to write down what it read made it read; telling it to read did not. The same requirement moved P1 from 1/4 to 4/4. The format did not replace checking, since one run still cited a wrong line.
+**A required report field did better than a workflow step.** With the requirement as a mandatory report line, every report stated its read scope and every run caught P1 (4/4), against 1/4 when the same requirement was a workflow step. That shows better scope reporting and better P1 detection. It does not show that each touched file was read in full: the scope line is self-reported, I did not check tool traces against it, and P1 could be found by a targeted read of one function. The format did not replace checking either, since one run still cited a wrong line.
 
 **Rule changes have a scope in time.** Rules load as a snapshot at session start, so a test of a new rule inside the session that wrote it can silently run the old rule. I now treat "which version of the rules did this run see?" as part of the test setup.
 
@@ -97,7 +97,7 @@ These connections are my reading; the course does not discuss code-review rules.
 
 ## Limits and open questions
 
-One fixture, one model, and one to four runs per arm: this shows the mechanisms can work here, not how large the effect is. The three-round cap was never reached, because the fixture converged in two rounds. The fixture was small enough that every rule set caught the new bugs, so it says nothing about recall on harder changes. Real miss rates are meant to come from a "missed findings" table in later project walkthroughs, which has not accumulated yet.
+One fixture, one model, and one to four runs per arm: this shows the mechanisms can work here, not how large the effect is. The three-round cap was never reached, because the test ran only two rounds, and rounds to approval were not measured. The stated read scope was not checked against tool traces. The fixture was small enough that every rule set caught the new bugs, so it says nothing about recall on harder changes. Real miss rates are meant to come from a "missed findings" table in later project walkthroughs, which has not accumulated yet.
 
 - How can a fixture be made hard enough to separate rule versions on recall, without the planted defects becoming obvious?
 - Does the report-field effect hold for other models, or for a reviewer given a longer change?
