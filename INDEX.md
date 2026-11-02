@@ -133,6 +133,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [Bug-fixing agent: verifying each stage against external evidence](field-notes/bug-fixing-agent.md) - tiered confidence with real-time deployment checks, skill files as bounded instructions, and three failure patterns caught by harness-level verification.
 - [OCR without a per-field confidence: which checks block an ERP entry and which only leave a log line](field-notes/ocr-to-erp-validation-gates.md) - code-derived consistency checks without per-field confidence, block versus substitute versus log decisions, and what 206 batch rows and 19 log files showed.
 - [The nearer store wins: an older memory note was read instead of a freshly verified wiki page](field-notes/nearer-store-wins.md) - seven ways to point an agent at the newest record, 50 runs each: brief wording, a pointer in the old note, and a pointer in the always-loaded `MEMORY.md`, plus a conflict between two memory stores and why an instruction already in context still lost.
+- [Hooks as guardrails, skills as advice: deciding where a rule lives](field-notes/hooks-as-guardrails-skills-as-advice.md) - host-run hooks versus model-selected skills in a coding-agent plugin for non-programmers: block, ask, and inform strengths, a skill that silently failed to load, and a host that could not ask the user.
 
 ## Study and reference
 
