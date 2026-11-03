@@ -1,6 +1,6 @@
 # Workflows versus agents
 
-**Course source:** [Lecture 1, slide 56](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=56)
+**Course source:** [Lecture 1, slide 56](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=56); [Lecture 6: Workflows versus agents](../lectures/06-agent-design-patterns-and-scaffolds.md#part-1-workflows-versus-agents-pdf-pages-1-12) | [PDF pages 9-12](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=9)
 
 ## The question
 
@@ -31,6 +31,19 @@ The [PDF extraction field note](../field-notes/pdf-document-extraction.md) explo
 ## The lecture's examples
 
 [Slide 56](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=56) names three systems. **Agentless** and **AlphaCode 2** are workflows: code fixes the steps. **SWE-agent** is an agent: the LLM decides the steps. Agentless and SWE-agent are evaluated on the same benchmark, SWE-bench, where each problem is a real GitHub issue to resolve. The [Lecture 1 companion on workflow and agent examples](../lectures/01-workflow-and-agent-examples.md) walks through all three sources and their results.
+
+## Lecture 6's version
+
+Part 1 of Lecture 6 asks "Where does the control flow lie?" and places a model, a workflow or compound AI system, and an agent along a spectrum ([PDF pages 9-12](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=9)). [Lecture 6, Part 1](../lectures/06-agent-design-patterns-and-scaffolds.md#part-1-workflows-versus-agents-pdf-pages-1-12) walks through these slides.
+
+## Practical extension: Anthropic's definitions
+
+Lecture 6 introduces an "Anthropic Workflow Taxonomy" with a link to Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) (December 2024; [PDF page 14](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=14)). The post also defines the two terms. It groups both under "agentic systems" and draws "an important architectural distinction":
+
+- "Workflows are systems where LLMs and tools are orchestrated through predefined code paths."
+- "Agents, on the other hand, are systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks."
+
+The post recommends "finding the simplest solution possible, and only increasing complexity when needed." When more complexity is warranted, "workflows offer predictability and consistency for well-defined tasks, whereas agents are the better option when flexibility and model-driven decision-making are needed at scale."
 
 ## Connection to practice
 
