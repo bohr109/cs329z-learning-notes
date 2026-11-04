@@ -7,8 +7,10 @@ Start with a lecture to follow the course, or scan the concepts and field notes 
 - [Lecture 1: Introduction to agentic systems](lectures/01-introduction-to-agentic-systems.md) - agent loops, ReAct, memory, tools, compound systems, and course challenges.
 - [Lecture 1 companion: Adversarial pop-ups and action validation](lectures/01-adversarial-popups-and-action-validation.md) - reading guide and evaluation concepts for the paper behind slide 66.
 - [Lecture 1 companion: History of agents](lectures/01-history-of-agents.md) - early agent definitions, task negotiation, and the Society of Mind.
+- [Lecture 1 companion: PrivacyLens](lectures/01-privacylens.md) - the paper behind slide 67: how it builds privacy test cases, and why models that answer correctly when asked whether sharing is acceptable still leak when they act.
 - [Lecture 1 companion: Reflection and multi-agent coordination](lectures/01-reflection-and-multi-agent-coordination.md) - Reflexion, multi-agent debate, and orchestrators on slides 39-43.
 - [Lecture 1 companion: The Mom Test, question framing, and LLM sycophancy](lectures/01-sycophancy-and-question-framing.md) - prompting examples, measured reductions in expressed sycophancy, and the risk of changing the original task.
+- [Lecture 1 companion: Workflow and agent examples](lectures/01-workflow-and-agent-examples.md) - Agentless, SWE-agent, and AlphaCode 2 from slide 56: who decides the steps, and what each paper reports.
 - [Lecture 2: LLMs for Builders](lectures/02-llms-for-builders.md) - language-model basics, architecture, training, decoding, inference, and agents.
 - [Lecture 3: RAG + Agents](lectures/03-rag-and-agents.md) - RAG pipelines, indexing, retrieval, ranking, agentic search, and failure modes.
 - [Lecture 3 companion: Indexing](lectures/03-indexing.md) - chunks, contextual retrieval, index structures, and PDF pages 24-35.
@@ -19,6 +21,7 @@ Start with a lecture to follow the course, or scan the concepts and field notes 
 - [Lecture 7: Agent Memory Architectures](lectures/07-agent-memory-architectures.md) - memory motivation, types, architectures, evaluation, and challenges in retention, trust, privacy, and appropriate use.
 - [Lecture 8: Multi-Agent Systems](lectures/08-multi-agent-systems.md) - architectures, orchestration, communication, A2A, ledgers, G-Memory, workspace isolation, coordination patterns, failure taxonomies, and the compiler-building engineering-swarm case study.
 - [Lecture 9: Optimization](lectures/09-optimization.md) - optimization conditions, few-shot and reflective prompt search, SFT, PPO/GRPO, on-policy distillation, agent-driven experiments, and choosing or combining strategies.
+- [Lecture 11: What Data Do Agents Need?](lectures/11-what-data-do-agents-need.md) - trajectories, demonstrations, mined and synthetic data, verifiable tasks, user/environment simulation, reward hacking, memorization, harness overfitting, and training dynamics.
 
 ## Concepts
 
@@ -79,10 +82,16 @@ Short, reusable explanations. Choose a topic, then scan the questions to find a 
 - [Evaluating tool use](concepts/evaluating-tool-use.md) - How do we check calls, traces, outcomes, and repeatability beyond a plausible final answer?
 - [Feedback-grounded revision](concepts/feedback-grounded-revision.md) - When does feedback justify revising an attempt, and how trustworthy is the signal?
 - [Evaluating long-running agent tasks](concepts/evaluating-long-running-agents.md) - When tasks retry, wait, or run for hours, what should we measure beyond whether the last attempt succeeded?
+- [Reward hacking and proxy objectives](concepts/reward-hacking-and-proxy-objectives.md) - How can reward improve without task correctness, and can optimizing a monitor hide failures?
+- [Evaluation contamination and awareness](concepts/evaluation-contamination-and-awareness.md) - How do memorized tasks, leaked fixes, and benchmark recognition change what a score establishes?
 
 ### Learning and optimization
 
 - [Training stages](concepts/training-stages.md) - What changes across pretraining, midtraining, and posttraining, including SFT, RL, and distillation?
+- [Agent trajectories and loss masking](concepts/agent-trajectories-and-loss-masking.md) - What does a rollout record, and which agent, task, or tool tokens become SFT prediction targets?
+- [Synthetic demonstrations and data provenance](concepts/synthetic-demonstrations-and-data-provenance.md) - Which steps were recorded, executed, inferred through inverse dynamics, or generated through reverse task synthesis?
+- [Verifiable tasks and environment synthesis](concepts/verifiable-tasks-and-environment-synthesis.md) - How do task instructions, runnable environments, and verifiers create practice for agents?
+- [User and environment simulation](concepts/user-and-environment-simulation.md) - What changes when a model simulates a user versus predicting action consequences, and how do simulator errors affect learning?
 - [LM programs and optimization](concepts/lm-programs-and-optimization.md) - How do task contracts and metrics guide the choice between context and weight optimization?
 - [Few-shot demonstrations and bootstrapping](concepts/few-shot-demonstrations-and-bootstrapping.md) - How can we choose or generate worked examples, and how does adding examples differ from training?
 - [Reflective prompt optimization](concepts/reflective-prompt-optimization.md) - How do TextGrad and GEPA use feedback to improve reusable prompts rather than one answer?
@@ -120,10 +129,13 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [A personal agent OS's memory: what was designed and what was read](field-notes/personal-agent-os-memory.md) - a consolidation pipeline, a mistaken auto-loading assumption, transcript evidence distinguishing file mentions from reads, and the per-project handoff files used in practice.
 - [When the critic fails: gating memory writes fail-closed](field-notes/fail-closed-memory-critic.md) - what a failed critic call should permit, measured with fail-open and fail-closed defaults in a small 7B experiment.
 - [Testing code-review rules with planted defects](field-notes/code-review-rules-planted-defects.md) - a fixture with known answers to check whether new review rules route pre-existing problems and stop repeat findings, and how a required read-scope line in the report compared with the same rule as a workflow step.
+- [An app's `claude --print` calls inherited my personal Claude Code configuration](field-notes/cli-calls-inherit-user-config.md) - a subprocess call to an interactive CLI loaded about 74,000 tokens of user-level configuration per call; how it surfaced, the one-flag fix, and what the A/B measured.
 - [From observation to rule: a promotion pipeline with a separate evaluation stage](field-notes/observation-to-rule-promotion.md) - a promotion threshold, routing by memory role, rules loaded like skills, an evaluation stage kept out of the promotion job's inputs, and the missing retirement step.
 - [Two-stage intent routing and dynamic tool gating in a production travel agent](field-notes/two-stage-intent-routing-and-dynamic-tool-gating.md)
 - [Bug-fixing agent: verifying each stage against external evidence](field-notes/bug-fixing-agent.md) - tiered confidence with real-time deployment checks, skill files as bounded instructions, and three failure patterns caught by harness-level verification.
 - [OCR without a per-field confidence: which checks block an ERP entry and which only leave a log line](field-notes/ocr-to-erp-validation-gates.md) - code-derived consistency checks without per-field confidence, block versus substitute versus log decisions, and what 206 batch rows and 19 log files showed.
+- [The nearer store wins: an older memory note was read instead of a freshly verified wiki page](field-notes/nearer-store-wins.md) - seven ways to point an agent at the newest record, 50 runs each: brief wording, a pointer in the old note, and a pointer in the always-loaded `MEMORY.md`, plus a conflict between two memory stores and why an instruction already in context still lost.
+- [Hooks as guardrails, skills as advice: deciding where a rule lives](field-notes/hooks-as-guardrails-skills-as-advice.md) - host-run hooks versus model-selected skills in a coding-agent plugin for non-programmers: block, ask, and inform strengths, a skill that silently failed to load, and a host that could not ask the user.
 
 ## Study and reference
 

@@ -649,6 +649,8 @@ This is not necessarily a false-memory problem. The information can be accurate,
 
 **Practical extension:** For a work-summary assistant, distinguish what it can retain, what it may use to reason, and what it may disclose to the recipient. Useful controls could let the user inspect and correct memories, specify sensitive information, and review an outgoing summary. Stored material should not grant itself authority to send data or change the user's instructions. These are design considerations motivated by the lecture's risks, not defenses demonstrated as sufficient by these slides.
 
+The paper behind the example on PDF page 99 is covered in the [Lecture 1 companion on PrivacyLens](01-privacylens.md).
+
 ### Appropriate use: a true memory can still be irrelevant
 
 The [over-personalization example on PDF page 100](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=100), credited to Hu et al. (2026), shows a response to a question about young voters that unnecessarily incorporates personal memories about healthy habits and the user's children. **Over-personalization** means tailoring a response with personal information beyond what the current request calls for.
