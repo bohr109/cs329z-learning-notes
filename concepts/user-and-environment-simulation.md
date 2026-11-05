@@ -31,6 +31,10 @@ The lecture explicitly warns that agents can learn simulator mistakes. A predict
 
 For related distinctions, see [data provenance](synthetic-demonstrations-and-data-provenance.md), [verifiable task construction](verifiable-tasks-and-environment-synthesis.md), and [reward hacking](reward-hacking-and-proxy-objectives.md).
 
+## Connection to practice
+
+One field note puts a model in this page's user role to test a coding-agent plugin and names the risk this page describes, that a simulated user may not behave like a real one. The [hooks-versus-skills field note](../field-notes/hooks-as-guardrails-skills-as-advice.md#evidence-boundary) ran an eleven-stage scenario in which a separate coding-agent session role-played a novice user of the plugin; no person took part, and the dialogs in which the plugin asks the user to confirm a dangerous command were never shown to anyone. The author cautions that an agent playing a novice "may phrase requests more clearly than a real novice", which would flatter the results on whether the plugin's skills loaded when they applied. This is contributor experience, not a course example.
+
 ## Check your understanding
 
 A customer model agrees that a refund was completed, but the tool database is unchanged. Which role did the model simulate, and what evidence should determine whether the refund task succeeded?

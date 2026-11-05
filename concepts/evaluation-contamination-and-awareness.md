@@ -32,6 +32,15 @@ Retrieving an existing solution can be legitimate in an application that allows 
 
 See [reward hacking](reward-hacking-and-proxy-objectives.md), [data provenance](synthetic-demonstrations-and-data-provenance.md), and [evaluating tool use](evaluating-tool-use.md) for the scoring, collection, and runtime evidence involved.
 
+## Connection to practice
+
+Two field notes apply this page's advice to keep selection data separate from evaluation cases, in systems where an agent repeatedly revises rules or code:
+
+- The [observation-to-rule field note](../field-notes/observation-to-rule-promotion.md#measuring-use-a-separate-evaluation-stage) keeps measurements of whether agents open and follow promoted rules in a separate repository, absent from the configured sources of the scheduled job that promotes those rules, with the intent "that measurements are not an input to promotion." The author notes that this is a policy on the job's inputs, not an access restriction, since the job has shell access and could be told to read that repository.
+- The [Tax AI field note](../field-notes/tax-ai-feedback-driven-improvement.md#practical-extension-what-would-make-this-loop-trustworthy) examines a published case study in which a coding agent proposes fixes from task packages that include expected outputs. The contributor recommends reserving "separate evaluation cases to assess generalization after repeated optimization" and asks which cases should stay outside the optimizer's selection loop.
+
+These are contributor field notes, not course examples.
+
 ## Check your understanding
 
 An agent finds a future fix through Git history in a newly created benchmark task. Does the new task identifier rule out leakage? How does this differ from recalling a fix already present in model training data?
