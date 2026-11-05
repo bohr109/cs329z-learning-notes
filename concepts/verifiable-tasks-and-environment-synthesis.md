@@ -2,6 +2,8 @@
 
 **Course source:** [Lecture 11: Synthesized tasks and environments](../lectures/11-what-data-do-agents-need.md#part-6-synthesized-tasks-and-environments-pdf-pages-46-51) | [PDF pages 47-51](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=47)
 
+**Further course source:** [Lecture 12: Task validity](../lectures/12-data-selection-and-quality.md#part-2-which-tasks-are-worth-training-on-pdf-pages-13-34) | [PDF pages 15-24](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=15)
+
 ## The question
 
 How do we construct a task, runnable environment, and checker that provide useful agent practice?
@@ -31,6 +33,16 @@ In coding tasks, **fail-to-pass tests** fail on the buggy version and pass after
 SWE-smith's **yield** is the fraction of generated candidates that break at least one test. It is not the fraction of tasks an agent solves. Likewise, cost per generated candidate is not necessarily cost per retained task. Downstream benchmark performance measures another stage entirely.
 
 **Practical extension:** A repeatable verifier makes reward collection possible, but only for the conditions it checks. Validate task setup and checker coverage before interpreting high reward as broad correctness. See [reward hacking](reward-hacking-and-proxy-objectives.md) and [user and environment simulation](user-and-environment-simulation.md).
+
+## Validate acceptance criteria and execution controls
+
+Lecture 12 distinguishes generating runnable tasks from checking whether their rewards are meaningful:
+
+- **Fair requirements:** SWE-bench Verified identifies tests that require details absent from the visible request. A correct alternative implementation should not fail merely for differing from an unstated reference detail ([PDF pages 15-18](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=15)).
+- **Layered validation:** APIGen checks format, execution, and semantic agreement with the request. Executability alone does not establish that a call accomplishes the requested task ([PDF page 19](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=19)).
+- **Execution controls:** CodeMidas requires an unsolved starting setup to fail twice and a reference solution to pass four times in fresh containers, then checks leakage and verifier verdicts after rollouts ([PDF pages 20-24](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=20)). These controls reject specific defects without proving completeness of the verifier.
+
+Validity is separate from [difficulty](task-difficulty-and-adaptive-curricula.md): a trustworthy task can still produce uninformative outcomes for the current training method.
 
 ## Check your understanding
 
