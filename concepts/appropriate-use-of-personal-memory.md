@@ -32,6 +32,10 @@ A private job search may be accurately remembered but unsuitable for the email. 
 
 These are design questions, not a complete defense against poisoning or privacy failures. User inspection, correction, and disclosure review can help, but their effectiveness needs evaluation. [Observations and inferred memories](observations-and-inferred-memories.md) addresses another trust issue: distinguishing user-confirmed facts from model-derived interpretations.
 
+## Connection to practice
+
+In the [fail-closed memory critic field note](../field-notes/fail-closed-memory-critic.md#lessons-and-trade-offs), an agent writes a result to long-term memory only after a critic approves it. Treating a failed critic call as a pass, as the author's project did, "turns an infrastructure error into an approval, and the stored memory looks the same as one the critic actually approved." A wrong answer that is written "stays and can be retrieved into later contexts", which the author reads as "a non-malicious form of the poisoning risk". This is a contributor's system, not a course example.
+
 ## Check your understanding
 
 An assistant retrieves a true, current fact that a user is job hunting. Why can including it in an email still be wrong? What separate problem arises if a retrieved skill tells it to send private records?

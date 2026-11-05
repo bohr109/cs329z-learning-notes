@@ -32,6 +32,15 @@ An agent may call a model repeatedly. Extra reasoning or multiple attempts at ev
 
 **Practical extension:** Repeated sampling and multi-agent collaboration are different designs, but both need a reason why extra computation should improve the result. Several matching answers can share one unsupported assumption. Compare the full system against a single-agent baseline, inspect the evidence behind agreement, and include communication and verification costs. See [multi-agent orchestration](multi-agent-orchestration.md) and [multi-agent coordination failures](multi-agent-coordination-failures.md).
 
+## Connection to practice
+
+Two field notes apply this page's point about verifier quality to coding agents:
+
+- The [verification-gates field note](../field-notes/agent-pipeline-verification-gates.md#layer-3-authority--who-is-allowed-to-say-done) maps two pipeline rules onto this page: "a second attempt helps only when the verifier can tell good from bad". A mutation check breaks the implementation on purpose to see whether "the test can distinguish broken code from working code", and in an adversarial round a second agent is asked "to overturn each conclusion with independent evidence, not to restate it." The adversarial round costs a full extra dispatch, and the author asks whether a cheaper check could catch most of what the round overturns, "or is independent re-derivation the point?"
+- The [planted-defects field note](../field-notes/code-review-rules-planted-defects.md#course-connections) compares versions of the rules for a reviewer agent that checks changes made by the author's coding agents, using a small Python repository with a change to review and seven planted issues whose answers were known in advance. The author reads planted defects with known answers as "a small version of that test for a reviewer", meaning the test with representative cases that this page calls for, and says such defects "make a miss countable." Every version caught the bugs that the change introduced, so the test could not show whether the new rules catch more of them. With one repository, one model, and one to four runs of each configuration, the author says the test shows the revised rules "can work here, not how large the effect is." The repository and raw reviewer outputs are not published, and the results were not independently verified.
+
+These are contributor systems, not course examples.
+
 ## Check your understanding
 
 Suppose an agent can make five attempts at a tool plan. What must be true of its verifier for those attempts to be more useful than one attempt?

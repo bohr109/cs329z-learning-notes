@@ -23,6 +23,8 @@ The lecture also introduces **recursive language models**, which inspect and del
 
 The [alert-investigation field note](../field-notes/alert-investigation.md) describes selecting a known skill in code and carrying known parameter values forward rather than making the model reconstruct them from a growing history. That is one way to reduce dependence on the model remembering every detail; it is an observation from practice, not a claim made by the lecture.
 
+The [CLI configuration field note](../field-notes/cli-calls-inherit-user-config.md#course-connections) describes a web app where, in local development, what reached the model "had two authors: the app wrote the prompt, and the CLI added my personal configuration." The app's own logs record only the prompt it sends, and the added configuration turned up in the CLI's session transcripts instead: "Checking the assembled context, not the prompt the code sends, is what found the gap."
+
 ## Further reading
 
 [Route Context Just in Time](https://github.com/lopopolo/harness-engineering/blob/trunk/docs/just-in-time-context/README.md) is an external practitioner's perspective, not Stanford course material. Its sections on using `AGENTS.md` as a map, delivering context in phases, and letting the worker discover the next layer show how a small starting context can route an agent to relevant documents when needed. The context-curator sidecar and publication controls later in the essay are advanced design proposals beyond Lecture 2.
