@@ -28,6 +28,10 @@ Role division assigns tasks, resource division partitions editable areas, and ne
 
 **Practical extension:** Separate directories or checkouts alone do not isolate credentials, databases, deployment targets, or network services. Containers introduce additional boundaries whose actual configuration matters. Identify shared resources and access controls explicitly; do not infer a security guarantee from the word "workspace." This connects to [agent harness design](agent-harness-design.md).
 
+## Connection to practice
+
+The [planted-defects field note](../field-notes/code-review-rules-planted-defects.md#problems-found-while-running-the-test) describes a test of code-review rules on a small Python repository, run in review-fix rounds: a reviewer agent checks a change, the change is fixed, and the fix is reviewed in round 2. During the test, a reviewer's working copy "nearly changed under it": the author "almost committed the round-2 fix in the directory a round-1 reviewer was still reading." The reviewer's quoted code and test output showed that it had read the files before the commit, so the result was kept. Later round-2 tests were to use a separate copy of the repository. The author connects the near miss to this page's separation of editing from integration, calling it "the same issue between a reviewer and an author sharing one directory: the reviewer's evidence depends on files not changing while it reads." This is a contributor's system, not a course example.
+
 ## Check your understanding
 
 Two agents modify different files in separate clones. The merge succeeds, but an integration test fails because they assumed different API behavior. Which boundary worked, and which agreement was missing?

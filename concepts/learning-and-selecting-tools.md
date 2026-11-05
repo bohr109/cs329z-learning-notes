@@ -21,6 +21,10 @@ How can a model learn when to request a tool, and how can a system help it choos
 
 If application code already knows the correct tool and arguments, it can make that choice deterministically and leave interpretation to the model. See [workflows versus agents](workflows-vs-agents.md). The paper-specific examples, training details, and reported scale remain in the [lecture note](../lectures/04-tool-use.md#part-2-learning-to-call-tools-pdf-pages-22-35).
 
+## Connection to practice
+
+The [two-stage routing field note](../field-notes/two-stage-intent-routing-and-dynamic-tool-gating.md#dynamic-toolset-injection) narrows which tools the flagship model can choose from: code maps each message's classified intent to a set of tool schemas, with none for conversational turns. Its first release sent all six tools with every message, and "the model sometimes invoked `add_itinerary_item` instead of `remove_itinerary_item`" when a user said "I don't think I want to visit Senso-ji anymore". In the deployed version, search messages still get all six tools "as a pragmatic accommodation for composite search-and-add user journeys." This is a contributor's system, not a course example.
+
 ## Check your understanding
 
 A retriever shows the model three API descriptions, but omits the only API that can perform the requested action. What kind of failure is this? Would better argument generation for the three retrieved APIs solve it?

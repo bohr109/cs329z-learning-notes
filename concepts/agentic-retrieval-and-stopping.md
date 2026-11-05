@@ -16,6 +16,8 @@ A usable stopping rule answers both sides of the decision: when the evidence sup
 
 The [alert-investigation system](../field-notes/alert-investigation.md) uses code to select one skill. That skill fixes all queries and checks; there has been no need for the model to choose additional ones based on earlier results. The model interprets the collected evidence, and a programmatic verifier plus human approval stand between a proposed action and a system change. This is a bounded hybrid workflow, not an example of learned retrieval over skills. See [Workflows versus agents](workflows-vs-agents.md) for the broader question of where decisions should live.
 
+The [verification-gates field note](../field-notes/agent-pipeline-verification-gates.md#layer-2-meaning--is-the-conclusion-grounded-and-was-the-verification-actually-run) treats a coding pipeline's question rounds as retrieval and stopping "applied to asking people rather than searching". An agent may ask a question only after checking the codebase, the project profile, prior decision records, and, when a read-only connection is provided, the real database. A clarification skill has a budget of "at most three questions per round and five per session," and if five questions do not converge, "it reports the remaining risk instead of continuing."
+
 ## Check your understanding
 
 The first search returns a document about the right service but from last quarter. What evidence would justify another search, an answer, or an escalation? Which of those choices could your application make deterministically?
