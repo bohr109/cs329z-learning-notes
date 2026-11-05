@@ -114,7 +114,9 @@ flowchart LR
   H -.->|new prefix, repeat| B
 ```
 
-The **causal mask** prevents a position from attending to tokens that come after it ([slide 37](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=37)). During next-token prediction, the model must not peek at future tokens. **Multi-head attention** repeats the attention calculation with different learned projections, then combines their outputs ([slides 44-49](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=44)). This gives the model multiple ways to relate tokens, without requiring us to prescribe what each head should learn.
+The **causal mask** prevents a position from attending to tokens that come after it ([slide 37](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=37)). During next-token prediction, the model must not peek at future tokens. The course also uses the word *mask* for two other mechanisms, Lecture 6's observation masking and Lecture 11's loss mask, which do different jobs. See [how the three masks differ](../concepts/agent-trajectories-and-loss-masking.md#three-masks-do-different-jobs).
+
+**Multi-head attention** repeats the attention calculation with different learned projections, then combines their outputs ([slides 44-49](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=44)). This gives the model multiple ways to relate tokens, without requiring us to prescribe what each head should learn.
 
 A Transformer block also includes a feed-forward network, layer normalization, and residual connections; the lecture stacks the blocks many times before the language-model head ([slides 50-59](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=50)). Attention is central, but it is not the entire model.
 
