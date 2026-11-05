@@ -22,6 +22,7 @@ Start with a lecture to follow the course, or scan the concepts and field notes 
 - [Lecture 8: Multi-Agent Systems](lectures/08-multi-agent-systems.md) - architectures, orchestration, communication, A2A, ledgers, G-Memory, workspace isolation, coordination patterns, failure taxonomies, and the compiler-building engineering-swarm case study.
 - [Lecture 9: Optimization](lectures/09-optimization.md) - optimization conditions, few-shot and reflective prompt search, SFT, PPO/GRPO, on-policy distillation, agent-driven experiments, and choosing or combining strategies.
 - [Lecture 11: What Data Do Agents Need?](lectures/11-what-data-do-agents-need.md) - trajectories, demonstrations, mined and synthetic data, verifiable tasks, user/environment simulation, reward hacking, memorization, harness overfitting, and training dynamics.
+- [Lecture 12: Data Selection & Quality](lectures/12-data-selection-and-quality.md) - task validity and difficulty, trajectory selection, labeled failures, curation versus scale, recovery behavior, data diversity, and a selection checklist.
 
 ## Concepts
 
@@ -89,6 +90,9 @@ Short, reusable explanations. Choose a topic, then scan the questions to find a 
 
 - [Training stages](concepts/training-stages.md) - What changes across pretraining, midtraining, and posttraining, including SFT, RL, and distillation?
 - [Agent trajectories and loss masking](concepts/agent-trajectories-and-loss-masking.md) - What does a rollout record, and which agent, task, or tool tokens become SFT prediction targets?
+- [Trajectory quality and segment selection](concepts/trajectory-quality-and-segment-selection.md) - Why can a successful run be a poor demonstration, and which segments should become SFT targets?
+- [Learning from failed trajectories](concepts/learning-from-failed-trajectories.md) - How do outcome labels, intermediate-state continuations, and error masking recover useful behavior from failures?
+- [Data curation, scale, and diversity](concepts/data-curation-scale-and-diversity.md) - Did training improve because of better selection, more examples, or broader task and environment coverage?
 - [Synthetic demonstrations and data provenance](concepts/synthetic-demonstrations-and-data-provenance.md) - Which steps were recorded, executed, inferred through inverse dynamics, or generated through reverse task synthesis?
 - [Verifiable tasks and environment synthesis](concepts/verifiable-tasks-and-environment-synthesis.md) - How do task instructions, runnable environments, and verifiers create practice for agents?
 - [User and environment simulation](concepts/user-and-environment-simulation.md) - What changes when a model simulates a user versus predicting action consequences, and how do simulator errors affect learning?
@@ -97,6 +101,7 @@ Short, reusable explanations. Choose a topic, then scan the questions to find a 
 - [Reflective prompt optimization](concepts/reflective-prompt-optimization.md) - How do TextGrad and GEPA use feedback to improve reusable prompts rather than one answer?
 - [Distillation and on-policy learning](concepts/distillation-and-on-policy-learning.md) - How does imitating teacher solutions differ from teacher guidance on the student's own attempts?
 - [Rewards and relative advantages](concepts/rewards-and-relative-advantages.md) - How do PPO and GRPO turn rewards into learning signals using baselines or group comparisons?
+- [Task difficulty and adaptive curricula](concepts/task-difficulty-and-adaptive-curricula.md) - Which tasks give the current policy informative rewards, and when should difficulty screening or new task generation refresh practice?
 - [Learning and reusing procedures](concepts/learning-and-reusing-procedures.md) - How can a successful run become a reusable skill, and when does that skill apply?
 - [Agent-driven optimization loops](concepts/agent-driven-optimization-loops.md) - How can agents propose and test code changes while keeping evaluation authority separate?
 

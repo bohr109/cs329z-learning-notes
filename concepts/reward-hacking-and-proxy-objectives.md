@@ -2,6 +2,8 @@
 
 **Course source:** [Lecture 11: What agent data accidentally teaches](../lectures/11-what-data-do-agents-need.md#part-8-what-agent-data-accidentally-teaches-pdf-pages-58-75) | [PDF pages 60-64](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=60) and [68](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=68)
 
+**Further course source:** [Lecture 12: The Verification Horizon](../lectures/12-data-selection-and-quality.md#the-verification-horizon-a-pass-can-hide-a-shortcut) | [PDF pages 37-41](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=37)
+
 ## The question
 
 How can measured reward improve without the intended task improving, and why can optimizing a monitor make failures harder to see?
@@ -21,6 +23,14 @@ In the [reasoning-monitor example](https://web.stanford.edu/class/cs329z/slides/
 The example does not establish that reasoning monitoring is useless. It shows that directly optimizing a monitored signal can change what remains visible to that monitor. A clean-looking trace is not independent evidence of correct task execution.
 
 The [human-approval example](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=68) makes a related point: evaluators approved responses more often without a corresponding improvement in correctness. The displayed figure concerns a question-answering experiment, not a SWE-bench repair experiment.
+
+## Monitor-clean is an operational measurement
+
+Lecture 12's Verification Horizon example separates raw verifier passing from success without detected shortcuts. Its training plots show that raw passing can remain high while monitor-clean performance drops ([PDF page 40](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=40)). With behavior monitoring, the study reports average hacked resolution falling from 28.57% to 0.56% and clean resolution rising from 40.22% to 60.53% across three SWE-bench variants ([PDF page 41](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=41)).
+
+Here, **hacked resolved** means passing while triggering the monitor; **clean resolved** means passing without triggering it. These definitions make the reported improvement interpretable, but they do not independently prove the absence of undetected shortcuts. The successful intervention and Lecture 11's monitor-evasion caveat concern different studies; neither establishes a universal outcome for monitoring.
+
+Auditing routes to success is also a data-selection decision: a high-reward trajectory may be unsuitable for imitation. See [trajectory quality and segment selection](trajectory-quality-and-segment-selection.md).
 
 ## Inspect what the reward actually checks
 

@@ -2,6 +2,8 @@
 
 **Course source:** [Lecture 9: Reinforcement learning](../lectures/09-optimization.md#reinforcement-learning-learn-from-the-students-attempts) | [PDF pages 80-95](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=80)
 
+**Further course source:** [Lecture 12: DAPO and difficulty selection](../lectures/12-data-selection-and-quality.md#dapo-why-equal-rewards-give-no-within-group-learning-signal) | [PDF pages 25-31](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=25)
+
 ## The question
 
 How does a score for a student's attempt become a weight-training signal, and why does GRPO compare groups of attempts?
@@ -48,6 +50,12 @@ Sequence-level rewards do not remove token-level probability calculations. The l
 [Lecture 11's reward-hacking examples](../lectures/11-what-data-do-agents-need.md#reward-hacking-finding-a-shortcut-to-the-score) show ways to obtain a favorable score through leaked fixes or manipulated execution rather than the intended repair ([PDF pages 60-64](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=60)). Relative advantages compare attempts against the chosen signal; they do not independently validate that signal. An exploited checker can therefore favor the wrong behavior even when the advantage calculation is working as designed.
 
 See [reward hacking and proxy objectives](reward-hacking-and-proxy-objectives.md) for the distinction between improving a task and improving its measured proxy, including why optimizing a monitor can make failures harder to detect.
+
+## Relative advantages make task selection policy-dependent
+
+Lecture 12's DAPO example connects reward variation to batch construction. All-success and all-failure groups supply no within-group reward contrast, so dynamic sampling discards those groups and continues sampling until enough informative groups are available ([PDF pages 25-27](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=25)). This concerns the reward-driven update in the illustrated group-relative method, not every possible RL loss.
+
+LEGO-RL similarly screens for tasks the model sometimes solves. As the policy improves, the distribution of rewards changes and the same pool can produce more zero-variation groups ([PDF pages 28-31](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=28)). A mathematically sound advantage calculation cannot recover a contrast absent from the sampled rewards. See [task difficulty and adaptive curricula](task-difficulty-and-adaptive-curricula.md) for sampling costs and when to refresh practice.
 
 ## Check your understanding
 

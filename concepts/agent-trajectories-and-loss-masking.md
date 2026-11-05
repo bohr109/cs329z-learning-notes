@@ -2,6 +2,8 @@
 
 **Course source:** [Lecture 11: Types of agent data](../lectures/11-what-data-do-agents-need.md#part-2-types-of-agent-data-pdf-pages-12-18) | [PDF pages 13-17](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=13)
 
+**Further course source:** [Lecture 12: SWE-Prime](../lectures/12-data-selection-and-quality.md#swe-prime-select-trajectories-then-select-segments) and [AgentRefine](../lectures/12-data-selection-and-quality.md#agentrefine-train-for-unfamiliar-situations-and-recovery) | [PDF page 43](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=43) and [63](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=63)
+
 ## The question
 
 What does an agent trace contain, and which parts become prediction targets during supervised fine-tuning?
@@ -31,6 +33,15 @@ At target positions, SFT reduces the negative log-probability of the demonstrate
 ## One trace can support different uses
 
 The [environment-to-rollouts diagram](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=17) branches into curated demonstrations for SFT and scored attempts for RL. SFT supplies outputs to imitate; RL supplies rewards that guide policy updates. A retained trace can also be supplied as prompt context without training weights. See [training stages](training-stages.md) and [few-shot demonstrations](few-shot-demonstrations-and-bootstrapping.md).
+
+## Select among agent outputs too
+
+Loss masking need not stop at message-role boundaries. Lecture 12 gives two finer-grained examples:
+
+- **SWE-Prime:** retain the full sequence as context, but compute loss only on selected segments judged useful to learn. A successful run can contain ineffective or risky steps that should not become imitation targets ([PDF page 43](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=43)). See [trajectory quality and segment selection](trajectory-quality-and-segment-selection.md).
+- **AgentRefine:** mask erroneous actions from the loss while keeping correct actions and corrections as targets. The mistake and environment feedback remain context for the recovery ([PDF page 63](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=63)). See [learning from failed trajectories](learning-from-failed-trajectories.md).
+
+These masks select direct prediction targets. They do not remove the masked text from the input or guarantee that the model cannot learn associations involving it. Choosing which behavior is desirable still depends on the checks and annotations that produced the mask.
 
 ## Check your understanding
 
