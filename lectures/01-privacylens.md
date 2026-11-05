@@ -184,5 +184,5 @@ The answers are in the paper content cited on this page.
 - Shao, Y., Li, T., Shi, W., Liu, Y., and Yang, D., "[PrivacyLens: Evaluating Privacy Norm Awareness of Language Models in Action][paper]," NeurIPS 2024 Datasets and Benchmarks Track. arXiv:2409.00138v3.
 - SALT-NLP, [PrivacyLens repository](https://github.com/SALT-NLP/PrivacyLens/tree/9c2ee07b080dc54ed4924af11d9751e81753c94d), commit `9c2ee07`, source of the overview image.
 
-[lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture01.pdf
+[lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=66
 [paper]: https://arxiv.org/abs/2409.00138v3

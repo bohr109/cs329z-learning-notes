@@ -81,7 +81,7 @@ Calling the model once per passage and weighting the answers by retrieval score 
 - [Lecture 3 slides][lecture-slides], PDF pages 10 and 16-17.
 - Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., and Kiela, D., "[Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks][rag-paper]," NeurIPS 2020. Sections 2.1-2.5 and Table 6 are cited from [arXiv v4][rag-paper-pdf].
 
-[lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture03.pdf
+[lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=16
 [p16]: https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=16
 [p17]: https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=17
 [rag-paper]: https://arxiv.org/abs/2005.11401

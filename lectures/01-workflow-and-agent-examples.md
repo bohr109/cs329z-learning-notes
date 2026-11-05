@@ -185,4 +185,4 @@ The answers are in the paper content cited on this page.
 - Xia, C. S., Deng, Y., Dunn, S., and Zhang, L., "[Agentless: Demystifying LLM-based Software Engineering Agents](https://arxiv.org/abs/2407.01489)," arXiv:2407.01489v2, 2024.
 - AlphaCode Team, Google DeepMind, "[AlphaCode 2 Technical Report](https://storage.googleapis.com/deepmind-media/AlphaCode2/AlphaCode2_Tech_Report.pdf)," 2023.
 
-[lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture01.pdf
+[lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=56
