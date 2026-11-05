@@ -43,6 +43,26 @@ Loss masking need not stop at message-role boundaries. Lecture 12 gives two fine
 
 These masks select direct prediction targets. They do not remove the masked text from the input or guarantee that the model cannot learn associations involving it. Choosing which behavior is desirable still depends on the checks and annotations that produced the mask.
 
+## Three masks do different jobs
+
+The course slides use the word *mask* for three different mechanisms, which appear in different lectures. The masks earlier on this page are all loss masks. The slides present each mechanism separately; this comparison is the wiki's synthesis.
+
+| Mask | What it controls | Where it acts | Course source |
+| --- | --- | --- | --- |
+| **Causal attention mask** | Which positions each token can attend to: its own and earlier ones, never later ones. | Inside the model, as a step in its attention calculation. | [Lecture 2](../lectures/02-llms-for-builders.md#what-attention-does), [PDF page 37](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=37) |
+| **Observation masking** | Whether old tool results still appear in full in the next prompt. | In the harness, as each prompt is built while the agent runs. No training is involved. | [Lecture 6](../lectures/06-agent-design-patterns-and-scaffolds.md#five-compatible-patterns), [PDF page 61](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=61) and [page 67](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=67) |
+| **Loss mask** | Which tokens count toward the training loss. | In training, when the loss is computed (on this page, supervised fine-tuning on agent traces). | [Lecture 11](../lectures/11-what-data-do-agents-need.md#anatomy-of-a-trajectory-what-is-the-model-learning-to-predict), [PDF page 14](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=14); [Lecture 12](../lectures/12-data-selection-and-quality.md#agentrefine-train-for-unfamiliar-situations-and-recovery), [PDF page 63](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=63) |
+
+Take a coding trace in which a test fails and the agent then edits the code:
+
+- **Causal attention mask:** the edit's tokens can [attend](attention-and-usable-context.md) to the test output that came before them. The test output's tokens cannot attend to the edit.
+- **Observation masking:** a few steps later, the next prompt can show a short placeholder instead of the old, long test output. The full output can still be kept in an [event log](stored-history-and-model-context.md#the-record-and-the-view) ([PDF page 71](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=71)).
+- **Loss mask:** in SFT on this trace, the edit's tokens are targets unless a [finer-grained loss mask](#select-among-agent-outputs-too) leaves them out. The test output is read as context but is not a target, as [explained above](#a-loss-mask-selects-targets-not-readable-context).
+
+Observation masking and the loss mask can both apply to tool output, but only observation masking hides or shortens it in what the model reads, and only in later prompts.
+
 ## Check your understanding
 
 A trace includes a tool's test failure followed by the agent's code edit. Why keep the failure in the training context while masking its tokens out of the prediction loss? Does a low imitation loss prove the edit fixed the bug?
+
+A teammate says the model never saw a failing test's log because the log was masked. For each of the three masks, could the model have read the log, and when?
