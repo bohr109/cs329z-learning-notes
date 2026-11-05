@@ -21,6 +21,8 @@ Several patterns change that view without requiring the original record to disap
 
 These patterns can be combined ([PDF pages 61-71](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=61)). They serve two goals that must be tested together: keep the next decision focused and preserve continuity. A smaller prompt saves tokens but can silently drop an approval requirement or earlier finding. The broader [context engineering](context-engineering.md) concept covers selection, ordering, and evaluation; this page focuses on the boundary between the *stored record* and the *next prompt*.
 
+Observation masking is different from the loss mask in Lecture 11's supervised fine-tuning example ([PDF page 14](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=14)). That loss mask leaves tool results in the model's input during training and only excludes them from the loss. See [how the three masks differ](agent-trajectories-and-loss-masking.md#three-masks-do-different-jobs).
+
 ## Memory tiers keep different views available
 
 Lecture 7's [MemGPT hierarchy](../lectures/07-agent-memory-architectures.md#pattern-2-tiered-memory-hierarchy-pdf-pages-42-49) separates editable working context, a recent-message queue, searchable recall storage, and archival storage ([PDF pages 43-46](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=43)). A message can leave the active queue while remaining in recall storage. Updating a current fact need not rewrite the original conversation.
