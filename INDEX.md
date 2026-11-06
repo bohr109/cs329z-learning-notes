@@ -148,6 +148,8 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [The nearer store wins: an older memory note was read instead of a freshly verified wiki page](field-notes/nearer-store-wins.md) - seven ways to point an agent at the newest record, 50 runs each: brief wording, a pointer in the old note, and a pointer in the always-loaded `MEMORY.md`, plus a conflict between two memory stores and why an instruction already in context still lost.
 - [Hooks as guardrails, skills as advice: deciding where a rule lives](field-notes/hooks-as-guardrails-skills-as-advice.md) - host-run hooks versus model-selected skills in a coding-agent plugin for non-programmers: block, ask, and inform strengths, a skill that silently failed to load, and a host that could not ask the user.
 
+- [Approving a memory correction did not verify the claim](field-notes/inferred-attribution-in-durable-memory.md): What happened when an agent changed the inferred actor from one organization to another, and the author identified a joint team?
+
 ## Study and reference
 
 - [Learn with an AI assistant](LEARN_WITH_AGENT.md) - a study-session prompt and contribution workflow.
