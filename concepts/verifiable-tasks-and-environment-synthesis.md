@@ -2,6 +2,8 @@
 
 **Course source:** [Lecture 11: Synthesized tasks and environments](../lectures/11-what-data-do-agents-need.md#part-6-synthesized-tasks-and-environments-pdf-pages-46-51) | [PDF pages 47-51](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=47)
 
+**Further course source:** [Lecture 10: Example task](../lectures/10-evaluating-agents-terminal-bench-and-harbor.md#anatomy-of-an-example-task) and [writing tasks](../lectures/10-evaluating-agents-terminal-bench-and-harbor.md#part-5-writing-tasks-pdf-pages-43-54) | [PDF page 38](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=38) and [43-53](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=43)
+
 **Further course source:** [Lecture 12: Task validity](../lectures/12-data-selection-and-quality.md#part-2-which-tasks-are-worth-training-on-pdf-pages-13-34) | [PDF pages 15-24](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=15)
 
 **Further course source:** [Lecture 13: Task formulation and protocol](../lectures/13-evaluation-fundamentals-and-benchmark-design.md#task-formulation-request-environment-and-verification) | [PDF pages 32-37](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=32)
@@ -20,9 +22,11 @@ How do we construct a task, runnable environment, and checker that provide usefu
 
 The instruction specifies the goal; the environment supplies actions and observations; the verifier judges results. A generated issue alone supplies neither a runnable task nor an outcome check. Once constructed, the setup can produce many [rollouts](agent-trajectories-and-loss-masking.md).
 
+Lecture 10 shows the same three parts in an example task: an instruction to produce a 3D model file (STEP) from a 2D schematic, a Dockerfile that sets up a container holding the schematic, and tests that check properties of the resulting object rather than how the agent produced it ([PDF page 38](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=38)). Its guidance on writing tasks asks for instructions that are fully specified but concise and natural, environments that simulate production use as closely as possible, and verifiers whose checks map one-to-one to the instruction's requirements ([PDF pages 45-49](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=45)). The task format it presents also includes a solution script ([PDF page 43](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=43)), and a later slide says a solution is for debugging the verifier and environment ([PDF page 53](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=53)).
+
 ## Construct tasks from code or tool state
 
-The lecture illustrates three approaches:
+Lecture 11 illustrates three approaches:
 
 - **SWE-smith:** introduce code changes that break existing tests, write issue descriptions, and package tasks with execution environments ([PDF pages 48-49](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=48)).
 - **R2E-Gym:** use commits, generated tests, and back-translation from code changes into problem descriptions to create executable tasks ([PDF page 50](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=50)).
