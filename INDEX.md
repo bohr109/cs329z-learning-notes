@@ -148,6 +148,8 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [The nearer store wins: an older memory note was read instead of a freshly verified wiki page](field-notes/nearer-store-wins.md) - seven ways to point an agent at the newest record, 50 runs each: brief wording, a pointer in the old note, and a pointer in the always-loaded `MEMORY.md`, plus a conflict between two memory stores and why an instruction already in context still lost.
 - [Hooks as guardrails, skills as advice: deciding where a rule lives](field-notes/hooks-as-guardrails-skills-as-advice.md) - host-run hooks versus model-selected skills in a coding-agent plugin for non-programmers: block, ask, and inform strengths, a skill that silently failed to load, and a host that could not ask the user.
 
+- [Investigating a required address masked by a two-path pipeline](field-notes/redaction-rules-and-downstream-extraction.md): How can detector outputs and rendered masks help distinguish a policy error from a mask-placement error after partial improvement?
+
 ## Study and reference
 
 - [Learn with an AI assistant](LEARN_WITH_AGENT.md) - a study-session prompt and contribution workflow.
