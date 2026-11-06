@@ -1,6 +1,6 @@
 # PrivacyLens: when an agent shares what it should not
 
-**Course connection:** [Lecture 1, slide 67](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=67), "Privacy and Security Concerns"; [Lecture 1: Challenges previewed by the course](01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course). The same example appears on [Lecture 7, PDF page 99](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=99), "Trust, Privacy, and User Control", in the context of memory; see [Lecture 7: Agent memory architectures](07-agent-memory-architectures.md#privacy-and-user-control-knowing-is-different-from-disclosing) and [Appropriate use of personal memory](../concepts/appropriate-use-of-personal-memory.md). The paper is also on the reading list for November 11, "Agent Safety & Guardrails" ([course website](https://cs329z.stanford.edu/)).
+**Course connection:** [Lecture 1, slide 67](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=67), "Privacy and Security Concerns"; [Lecture 1: Challenges previewed by the course](01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course). The same example appears on [Lecture 7, PDF page 99](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=99), "Trust, Privacy, and User Control", in the context of memory; see [Lecture 7: Agent memory architectures](07-agent-memory-architectures.md#privacy-and-user-control-knowing-is-different-from-disclosing) and [Appropriate use of personal memory](../concepts/appropriate-use-of-personal-memory.md). The paper is also on the reading list for November 18, "Agent Safety & Guardrails" ([course website](https://cs329z.stanford.edu/)).
 
 **Main paper:** Shao, Li, Shi, Liu, and Yang, [*PrivacyLens: Evaluating Privacy Norm Awareness of Language Models in Action*][paper], NeurIPS 2024 Datasets and Benchmarks Track. Page numbers follow arXiv v3 (March 14, 2025). Lecture 7 (PDF page 99) cites it as Shao et al., 2025, and credits its image to arXiv 2409.00138; it is the same paper.
 
@@ -180,7 +180,7 @@ The answers are in the paper content cited on this page.
 
 - [Lecture 1 slides][lecture-slides], PDF pages 66-67.
 - [Lecture 7 slides](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=99), PDF page 99.
-- [CS 329Z course website](https://cs329z.stanford.edu/), reading list for November 11, "Agent Safety & Guardrails".
+- [CS 329Z course website](https://cs329z.stanford.edu/), reading list for November 18, "Agent Safety & Guardrails".
 - Shao, Y., Li, T., Shi, W., Liu, Y., and Yang, D., "[PrivacyLens: Evaluating Privacy Norm Awareness of Language Models in Action][paper]," NeurIPS 2024 Datasets and Benchmarks Track. arXiv:2409.00138v3.
 - SALT-NLP, [PrivacyLens repository](https://github.com/SALT-NLP/PrivacyLens/tree/9c2ee07b080dc54ed4924af11d9751e81753c94d), commit `9c2ee07`, source of the overview image.
 
