@@ -2,6 +2,8 @@
 
 **Course source:** [Lecture 11: Evaluation awareness and memorization](../lectures/11-what-data-do-agents-need.md#evaluation-awareness-and-memorization-can-distort-scores) | [PDF page 60](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=60) and [65-67](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=65)
 
+**Further course source:** [Lecture 13: Benchmark durability](../lectures/13-evaluation-fundamentals-and-benchmark-design.md#durable-preserve-what-the-score-means) and [honest reporting](../lectures/13-evaluation-fundamentals-and-benchmark-design.md#honest-keep-testing-distinct-from-optimization) | [PDF page 60](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=60) and [68](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=68)
+
 ## The question
 
 How do memorized tasks, leaked solutions, and recognition of a benchmark change what an evaluation score establishes?
@@ -31,6 +33,12 @@ Retrieving an existing solution can be legitimate in an application that allows 
 **Practical extension:** Record permitted information sources, inspect accessible repository state, separate training/selection data from evaluation cases, and use relevant fresh or held-out tasks where feasible. New task identifiers alone do not remove copied solutions or near-duplicate content. These measures address particular leakage routes; they cannot prove a model has never encountered related information.
 
 See [reward hacking](reward-hacking-and-proxy-objectives.md), [data provenance](synthetic-demonstrations-and-data-provenance.md), and [evaluating tool use](evaluating-tool-use.md) for the scoring, collection, and runtime evidence involved.
+
+## Durability measures address different exposure risks
+
+Lecture 13 presents private test sets, refreshed tasks, and stronger graders as responses to contamination and gaming ([PDF page 60](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=60)). Keeping a set private limits direct access, introducing fresh tasks can reduce prior-exposure risks, and strengthening graders closes particular scoring shortcuts. None proves that all related information was unseen or that no loophole remains. Private sets also complicate independent inspection. See [benchmark quality and lifecycle](benchmark-quality-and-lifecycle.md).
+
+**Test-set tuning is a related but distinct concern.** Repeatedly revising a prompt, harness, or model selection in response to test results uses the test as optimization feedback. It can compromise a held-out claim even without model memorization, benchmark recognition, or answer-key access ([PDF page 68](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=68)). See [reproducible and honest evaluation](reproducible-and-honest-evaluation.md) for tuning, cherry-picking, and release mismatches.
 
 ## Check your understanding
 
