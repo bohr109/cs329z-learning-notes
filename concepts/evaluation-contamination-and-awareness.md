@@ -40,6 +40,15 @@ Lecture 13 presents private test sets, refreshed tasks, and stronger graders as 
 
 **Test-set tuning is a related but distinct concern.** Repeatedly revising a prompt, harness, or model selection in response to test results uses the test as optimization feedback. It can compromise a held-out claim even without model memorization, benchmark recognition, or answer-key access ([PDF page 68](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=68)). See [reproducible and honest evaluation](reproducible-and-honest-evaluation.md) for tuning, cherry-picking, and release mismatches.
 
+## Connection to practice
+
+Two field notes apply this page's advice to keep selection data separate from evaluation cases, in systems where an agent repeatedly revises rules or code:
+
+- The [observation-to-rule field note](../field-notes/observation-to-rule-promotion.md#measuring-use-a-separate-evaluation-stage) keeps measurements of whether agents open and follow promoted rules in a separate repository, absent from the configured sources of the scheduled job that promotes those rules, with the intent "that measurements are not an input to promotion." The author notes that this is a policy on the job's inputs, not an access restriction, since the job has shell access and could be told to read that repository.
+- The [Tax AI field note](../field-notes/tax-ai-feedback-driven-improvement.md#practical-extension-what-would-make-this-loop-trustworthy) examines a published case study in which a coding agent proposes fixes from task packages that include expected outputs. The contributor recommends reserving "separate evaluation cases to assess generalization after repeated optimization" and asks which cases should stay outside the optimizer's selection loop.
+
+These are contributor field notes, not course examples.
+
 ## Check your understanding
 
 An agent finds a future fix through Git history in a newly created benchmark task. Does the new task identifier rule out leakage? How does this differ from recalling a fix already present in model training data?

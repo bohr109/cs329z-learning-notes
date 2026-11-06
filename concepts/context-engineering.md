@@ -2,6 +2,8 @@
 
 **Course source:** [Lecture 2: LLMs for agents](../lectures/02-llms-for-builders.md#part-5-llms-for-agents-slides-149-173) | [PDF pages 160-173](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=160)
 
+**Further course source:** [Lecture 6: Context management patterns](../lectures/06-agent-design-patterns-and-scaffolds.md#part-4-context-management-patterns-pdf-pages-55-75) | [PDF pages 56-75](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=56)
+
 ## The question
 
 What should an agent put in the model's context at each step, and what should it leave out or retrieve later?
@@ -18,6 +20,8 @@ The lecture's [context-rot examples (PDF pages 163-164)](https://web.stanford.ed
 - **Evaluate:** Compare context choices on representative tasks instead of assuming more context or less context is always better ([PDF page 170](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=170)).
 
 The lecture also introduces **recursive language models**, which inspect and delegate over material kept outside a single model context ([PDF pages 172-173](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=172)). This is another design option, not a default recipe.
+
+Lecture 6 gives two guiding principles for context management: focus the context on what the current task needs, and preserve continuity so requirements, constraints, progress, and useful findings survive across calls ([PDF page 59](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=59)). It groups the design choices into five patterns that can be combined: a persistent event log, memory offloading, compaction, observation masking, and context isolation ([PDF pages 61-71](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=61)).
 
 ## Connection to practice
 

@@ -42,3 +42,7 @@ For one representative task, trace the full path from user request to observed o
 ## Connection to practice
 
 The [OCR-to-ERP field note](../field-notes/ocr-to-erp-validation-gates.md#reading-this-against-the-course) reads this page as asking that a result "keep its real status visible", and applies it to a workbook that a UiPath robot and a person both read. When the letter-of-credit flow fills in a fallback code for an unknown bank, it lets the row through and writes the warning only to the log. The remittance flow handles an unknown bank the other way, with a `null` sentinel that blocks the row. This is contributor experience with one delivery, not an example from the essay or the course.
+
+## Check your understanding
+
+A deploy tool returns only "done" and the final lines of its log. Which steps of the loop does that result fail to support? What would a better result include, and how could the agent confirm that the deploy took effect?

@@ -52,6 +52,19 @@ Lecture 13 calls the request, environment, and verification rule the **task form
 
 The same constructed task can support training practice or held-out evaluation, depending on how it is used. Producing a verifier makes a score computable; it does not automatically make that score a fair comparison or establish [benchmark quality](benchmark-quality-and-lifecycle.md). See [benchmark tasks and evaluation protocols](benchmark-tasks-and-evaluation-protocols.md) for the distinction.
 
+## Connection to practice
+
+Outside model training, six field notes apply this page's pairing of a task, an environment, and a verifier, and its point that a verifier covers only the conditions it checks:
+
+- The [Tax AI field note](../field-notes/tax-ai-feedback-driven-improvement.md#example-a-missing-rental-property-field) reads a published loop that turns reviewed practitioner corrections into bounded tasks for a coding agent, each packaged with "representative inputs, expected outputs, traces, code, and validation commands" in a worktree kept apart from read-only production evidence. The author adds that the expected outputs and scoring rules must themselves be validated, and has not inspected the private implementation.
+- The [planted-defects field note](../field-notes/code-review-rules-planted-defects.md#the-fixture) tests reviewer rules on a small Python repository for a refund feature, planted with "issues whose answers were known in advance", and gives every reviewer the same model and prompt with read-only access so that each miss can be counted. Every rule version caught the newly introduced bugs, so the fixture could not show whether the new rules find more of them.
+- The [video artifact field note](../field-notes/agent-video-artifact-validation.md#proposed-regression-tests-not-yet-established-as-a-benchmark) proposes a fixture that adds a global offset to an otherwise valid two-track edit, with a grader that parses the serialized output project and fails "even if the agent's planning trace claimed the right cuts." The tests are proposed; the author has not measured them across agents, editors, or videos.
+- The [non-deterministic agent testing field note](../field-notes/testing-non-deterministic-agents.md#lessons-and-trade-offs) checks a production ops agent's tool calls, answer relevance, and grounding against tool responses, but "nobody checks whether the final system state is correct." Offline, partial-credit scoring against a 0.5 threshold can still pass a single wrong account ID; a final-state comparison is planned.
+- In the [verification-gates field note](../field-notes/agent-pipeline-verification-gates.md#layer-1-shape--did-the-test-really-fail-first), a pipeline designed by the author's colleagues has the implementing agent rerun QA's new test before writing code, and the test must fail with an assertion or a missing-symbol import error: "An environment error does not count as red." A mutation check breaks production code to confirm that the tests can tell broken code from working code, though the author notes that a randomly broken line may sit on a path the new tests never reach.
+- The [alert-investigation field note](../field-notes/alert-investigation.md#current-review-and-next-step) plans evaluation cases from human-flagged failures that check evidence and parameters, the analysis, and support for the recommended action separately. They would accept any valid order of tool calls when order does not affect correctness, and a case "should not demand a perfect fix when the available evidence cannot determine one"; none has been built yet.
+
+These are contributor field notes, not course examples.
+
 ## Check your understanding
 
 An LM generates convincing issue descriptions, but dependencies cannot be installed and tests never run. What is missing? If an agent claims a database update succeeded, which independent state check would verify that claim?

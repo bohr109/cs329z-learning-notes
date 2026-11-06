@@ -48,6 +48,17 @@ The lecture describes removing solution-leaking repository history and restoring
 
 See [rewards and relative advantages](rewards-and-relative-advantages.md) for how a score drives RL updates, [verifiable tasks](verifiable-tasks-and-environment-synthesis.md) for constructing checkers, and [evaluation contamination](evaluation-contamination-and-awareness.md) for prior exposure and benchmark artifacts.
 
+## Connection to practice
+
+Outside model training, four field notes apply this page's distinction between passing a check and accomplishing the intended goal:
+
+- The [alert-investigation field note](../field-notes/alert-investigation.md#current-review-and-next-step) describes a programmatic verifier that confirms proposed parameter values are legitimate but "does not establish that the evidence justifies the proposed action", so an overconfident recommendation can still reach human review. A proposed evaluation case would fail a confident but unsupported fix even when its parameters pass validation; no such case exists yet.
+- The [video artifact field note](../field-notes/agent-video-artifact-validation.md#failure-2-the-expected-cuts-passed-but-the-serialized-timeline-disagreed) describes an audit that approved the intended cuts while the saved editor project played different material, because the audit had checked the plan rather than the artifact. The author's working rule is not to accept a plan, a transcript label, or a successful tool call "as a substitute for readback from the artifact that will actually be used."
+- In the [verification-gates field note](../field-notes/agent-pipeline-verification-gates.md#layer-1-shape--did-the-test-really-fail-first), a coding pipeline designed by the author's colleagues forbids the implementing agent to "modify, skip, or delete a test QA wrote"; a test it believes is wrong goes to a person instead. The QA skill also lists fake-test anti-patterns, such as asserting only `is not None` or only that a mock was called.
+- The [Tax AI field note](../field-notes/tax-ai-feedback-driven-improvement.md#practical-extension-what-would-make-this-loop-trustworthy) reads a published case in which the coding agent that fixes failures can also investigate grading and propose a fix. Fixing an invalid grader can be legitimate, the author notes, but a score raised by changing it is "not evidence of better task behavior" until the change is reviewed and comparisons are rerun; these are the author's questions, not controls verified in the product.
+
+These are contributor field notes, not course examples.
+
 ## Check your understanding
 
 After training, a model triggers the monitor less often, but external tests find the same number of manipulated results. Which measurement improved, and which intended behavior did not?

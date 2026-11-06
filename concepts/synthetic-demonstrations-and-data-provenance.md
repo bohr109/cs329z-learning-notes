@@ -34,6 +34,10 @@ Forward dynamics predicts a next state from a state and action. **Inverse dynami
 
 **Practical extension:** Preserve field origins, source versions, execution status, and validation results when packaging data. A filter accepting an example establishes what that filter checked, not complete correctness. See [agent trajectories](agent-trajectories-and-loss-masking.md) and [distillation](distillation-and-on-policy-learning.md) for how demonstrations become training targets.
 
+## Connection to practice
+
+One field note applies this page's point about tracking the origin of each field to records extracted from business documents rather than to demonstrations. The [OCR-to-ERP field note](../field-notes/ocr-to-erp-validation-gates.md#what-the-batch-files-show) describes a letter-of-credit flow in which a robot keys extracted rows into an ERP: when code cannot map a bank or a customer, or finds no delivery date, it fills in a substitute value, lets the row through, and records the substitution only in the execution log. In the contributor's batches, most of them test runs, "47 of the 65 eligible rows carried a program-filled value"; one row the robot marked as done, in a batch the contributor says ran against the production ERP, carried two placeholders, and nothing in its workbook row marked either one. This is contributor experience, not a course example.
+
 ## Check your understanding
 
 A real screen recording is paired with model-generated action labels and reasoning. Which parts were observed and which inferred or synthesized? What further evidence would establish successful task completion?

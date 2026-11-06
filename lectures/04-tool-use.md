@@ -276,6 +276,8 @@ The [reliability slide (PDF pages 64-65)](https://web.stanford.edu/class/cs329z/
 
 For a simple illustration, suppose one task succeeds in three of four recorded runs. Choosing two of those runs gives `pass^2 = C(3,2) / C(4,2) = 3/6 = 0.5`, while `pass@2 = 1` because no pair consists of two failures. The [slide's formulas](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=64) average such estimates across tasks. A high `pass@k` can therefore coexist with unreliable behavior on any one run. The [evolution slide (PDF page 66)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=66) also shows that the τ-bench family has expanded beyond its original retail and airline setup; compare results only within a clearly named version and domain.
 
+See [evaluating long-running agent tasks](../concepts/evaluating-long-running-agents.md#count-attempts-not-only-outcomes) for how repeated trials of a task differ from retries inside one run.
+
 ### Failure modes to test explicitly
 
 The [failure-mode slide (PDF page 67)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=67) groups mistakes by how much of the workflow they involve:
