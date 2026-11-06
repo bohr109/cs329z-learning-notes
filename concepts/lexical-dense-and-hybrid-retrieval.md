@@ -18,6 +18,12 @@ How should a system find evidence when questions contain both exact identifiers 
 
 For example, BM25 may be the best first check for `ERR-42`; dense retrieval may help when someone asks about "memory exhaustion" and the document says only "OOM." Neither method proves that a returned passage contains the answer. Inspect the actual evidence, then measure whether added stages improve the questions your system receives enough to justify their latency and cost. A known alert-to-skill mapping needs neither lexical nor semantic search to find the skill.
 
+## Connection to practice
+
+The [RAGFlow hybrid retrieval study](../field-notes/ragflow-hybrid-retrieval.md#what-the-code-does) reads the pinned source of an open-source system that can send a text match and a dense match to its document engine together, then ranks candidates with weighted scores; the author contrasts this with the lecture's reciprocal rank fusion example. Because some engines fuse candidates with fixed weights and apply the requested weight later, during scoring, the author notes that the interface's vector weight "is not necessarily the weight used in the first engine query." The note's proposed query set includes an exact incident code and a paraphrase of the same incident, the two kinds of question this page contrasts, and the author advises changing one setting at a time and rerunning the whole set, since "improving one query can hurt another."
+
+This is an implementation study of an open-source system, not a course example or a measured result.
+
 ## Check your understanding
 
 Your documents contain precise alert codes and prose incident reports. Why might BM25 and dense retrieval return different results for the same question? When would you try hybrid search, and what would you measure before keeping it?
