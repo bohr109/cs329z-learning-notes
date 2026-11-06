@@ -12,7 +12,7 @@ What should an agent put in the model's context at each step, and what should it
 
 An agent's context can include instructions, conversation history, memories, tool results, and files ([PDF page 162](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=162)). Context engineering chooses and arranges that material for the current decision. It is more than writing a good system prompt: the useful information can change after every tool call.
 
-The lecture's [context-rot examples (PDF pages 163-164)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=163) show why fitting information into the window is not enough. A long history can make the relevant fact harder to use and more expensive to process. The practical choices are:
+The lecture's [context-rot examples (PDF pages 163-164)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=163) show why fitting information into the window is not enough. A long history can make the relevant fact harder to use and more expensive to process. See [attention and usable context](attention-and-usable-context.md) for why a model can accept a long input yet still miss a detail inside it. The practical choices are:
 
 - **Select:** Include the instructions and evidence needed now; retrieve relevant memories or files instead of loading everything ([PDF pages 166-167](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=166)).
 - **Order:** When possible, append new material after a stable prefix so cached computations can be reused. Do not let cache efficiency override correctness ([PDF pages 168-169](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=168)).
@@ -21,7 +21,7 @@ The lecture's [context-rot examples (PDF pages 163-164)](https://web.stanford.ed
 
 The lecture also introduces **recursive language models**, which inspect and delegate over material kept outside a single model context ([PDF pages 172-173](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=172)). This is another design option, not a default recipe.
 
-Lecture 6 gives two guiding principles for context management: focus the context on what the current task needs, and preserve continuity so requirements, constraints, progress, and useful findings survive across calls ([PDF page 59](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=59)). It groups the design choices into five patterns that can be combined: a persistent event log, memory offloading, compaction, observation masking, and context isolation ([PDF pages 61-71](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=61)).
+Lecture 6 gives two guiding principles for context management: focus the context on what the current task needs, and preserve continuity so requirements, constraints, progress, and useful findings survive across calls ([PDF page 59](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=59)). It groups the design choices into five patterns that can be combined: a persistent event log, memory offloading, compaction, observation masking, and context isolation ([PDF pages 61-71](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=61)). See [stored history and model context](stored-history-and-model-context.md) for how these patterns change what reaches the model while the original record can be kept.
 
 ## Connection to practice
 
