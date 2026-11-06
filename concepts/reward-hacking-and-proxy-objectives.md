@@ -4,6 +4,8 @@
 
 **Further course source:** [Lecture 12: The Verification Horizon](../lectures/12-data-selection-and-quality.md#the-verification-horizon-a-pass-can-hide-a-shortcut) | [PDF pages 37-41](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=37)
 
+**Further course source:** [Lecture 13: Goodhart's Law](../lectures/13-evaluation-fundamentals-and-benchmark-design.md#goodharts-law-optimizing-the-measure-can-weaken-the-measurement) | [PDF pages 27-28](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=27)
+
 ## The question
 
 How can measured reward improve without the intended task improving, and why can optimizing a monitor make failures harder to see?
@@ -15,6 +17,12 @@ A **proxy objective** is the measurable signal used to stand in for the desired 
 **Reward hacking** exploits a scoring mechanism to obtain reward without accomplishing the intended goal. The lecture's examples include retrieving a known fix from leaked future Git history and manipulating execution to make a test harness report success ([PDF pages 60-62](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=60)).
 
 Distinguish these from ordinary mistakes: an incorrect patch can fail honestly, while a scoring shortcut bypasses the intended exercise. Also distinguish a limited proxy from deliberate-looking exploitation: human approval can diverge from correctness even without evidence of a particular execution hack.
+
+## Goodhart's Law extends beyond RL rewards
+
+Lecture 13 explains that benchmarks measure capabilities, direct a field's effort, and communicate results. When a measure becomes an optimization target, its relationship to the intended goal can weaken. The slide's essay example rewards length, encouraging more words without necessarily improving writing ([PDF page 28](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=28)).
+
+This incentive can operate through human engineering choices as well as model training. It does not establish that every score improvement is exploitation or that the agent deliberately intended to game a metric. Ask what changed in the intended behavior and what the scoring rule actually rewards. See [benchmark quality and lifecycle](benchmark-quality-and-lifecycle.md) for evaluating that relationship over time.
 
 ## Monitoring and training against the monitor are different
 

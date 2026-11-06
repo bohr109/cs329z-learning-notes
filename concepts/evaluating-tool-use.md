@@ -2,6 +2,8 @@
 
 **Course source:** [Lecture 4: Evaluating tool use](../lectures/04-tool-use.md#part-5-evaluating-tool-use-pdf-pages-58-68) | [PDF pages 58-68](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=58)
 
+**Further course source:** [Lecture 13: Agent benchmarks](../lectures/13-evaluation-fundamentals-and-benchmark-design.md#part-3-agent-benchmarks-task-definition-and-evaluation-protocol-pdf-pages-29-50) | [PDF pages 30-37](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=30)
+
 ## The question
 
 If an agent gives a plausible final answer, how can we tell whether it used tools correctly and left the system in the right state?
@@ -18,6 +20,12 @@ If an agent gives a plausible final answer, how can we tell whether it used tool
 The lecture's benchmarks emphasize different levels. BFCL includes function-call matching and tasks where the correct behavior is to abstain. ToolBench / ToolEval assesses longer API-use solutions with an automated evaluator. The original tau-bench compares final database state to an annotated goal and repeats trials to expose inconsistent success. No single score proves all four levels are sound; see the [lecture note](../lectures/04-tool-use.md#three-benchmarks-three-views-of-success) for each benchmark's setup and limits.
 
 The [Lecture 5 closing advice](../lectures/05-frameworks-and-orchestration.md#evaluate-the-task-you-actually-have) extends this beyond tool calls: choose representative tasks and domain-specific metrics before optimizing a workflow or harness. Telemetry shows what happened, while an evaluation judges whether the result met the task's requirements.
+
+## From tool checks to a benchmark attempt
+
+Lecture 13 places these checks within an interactive task: a problem statement, a starting environment, and a verification rule. The deliverable or final state supplies outcome evidence; a trajectory can expose intermediate violations or explain a failure. A correct final response alone need not establish successful execution ([PDF pages 30-33](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=30)).
+
+The [evaluation protocol](benchmark-tasks-and-evaluation-protocols.md) also specifies attempts, stopping rules, tools, access, and budgets. Repeatability measurements need those conditions stated. Retrying a tool inside one run and repeating the complete task are different operations; see [evaluating long-running agents](evaluating-long-running-agents.md). [Uncertainty and cost](evaluation-uncertainty-and-cost.md) help interpret the resulting aggregate score.
 
 ## Connection to practice
 
