@@ -4,6 +4,8 @@
 
 **Further course source:** [Lecture 12: Task validity](../lectures/12-data-selection-and-quality.md#part-2-which-tasks-are-worth-training-on-pdf-pages-13-34) | [PDF pages 15-24](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=15)
 
+**Further course source:** [Lecture 13: Task formulation and protocol](../lectures/13-evaluation-fundamentals-and-benchmark-design.md#task-formulation-request-environment-and-verification) | [PDF pages 32-37](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=32)
+
 ## The question
 
 How do we construct a task, runnable environment, and checker that provide useful agent practice?
@@ -43,6 +45,12 @@ Lecture 12 distinguishes generating runnable tasks from checking whether their r
 - **Execution controls:** CodeMidas requires an unsolved starting setup to fail twice and a reference solution to pass four times in fresh containers, then checks leakage and verifier verdicts after rollouts ([PDF pages 20-24](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=20)). These controls reject specific defects without proving completeness of the verifier.
 
 Validity is separate from [difficulty](task-difficulty-and-adaptive-curricula.md): a trustworthy task can still produce uninformative outcomes for the current training method.
+
+## Executable tasks still need evaluation conditions
+
+Lecture 13 calls the request, environment, and verification rule the **task formulation**. A runnable exercise does not by itself specify how many attempts an agent receives, its stopping limits, model settings, permitted access, or how runs are aggregated. Those belong to the **evaluation protocol** ([PDF page 37](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=37)).
+
+The same constructed task can support training practice or held-out evaluation, depending on how it is used. Producing a verifier makes a score computable; it does not automatically make that score a fair comparison or establish [benchmark quality](benchmark-quality-and-lifecycle.md). See [benchmark tasks and evaluation protocols](benchmark-tasks-and-evaluation-protocols.md) for the distinction.
 
 ## Connection to practice
 

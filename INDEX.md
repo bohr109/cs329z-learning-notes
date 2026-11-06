@@ -23,6 +23,7 @@ Start with a lecture to follow the course, or scan the concepts and field notes 
 - [Lecture 9: Optimization](lectures/09-optimization.md) - optimization conditions, few-shot and reflective prompt search, SFT, PPO/GRPO, on-policy distillation, agent-driven experiments, and choosing or combining strategies.
 - [Lecture 11: What Data Do Agents Need?](lectures/11-what-data-do-agents-need.md) - trajectories, demonstrations, mined and synthetic data, verifiable tasks, user/environment simulation, reward hacking, memorization, harness overfitting, and training dynamics.
 - [Lecture 12: Data Selection & Quality](lectures/12-data-selection-and-quality.md) - task validity and difficulty, trajectory selection, labeled failures, curation versus scale, recovery behavior, data diversity, and a selection checklist.
+- [Lecture 13: Evaluation Fundamentals & Benchmark Design](lectures/13-evaluation-fundamentals-and-benchmark-design.md) - benchmark basics, task/environment/verifier design, evaluation protocols, case studies, benchmark quality and lifecycle, reproducibility, uncertainty, cost, and honest reporting.
 
 ## Concepts
 
@@ -79,6 +80,10 @@ Short, reusable explanations. Choose a topic, then scan the questions to find a 
 
 ### Evaluation and reliability
 
+- [Benchmark tasks and evaluation protocols](concepts/benchmark-tasks-and-evaluation-protocols.md) - What do task definitions, budgets, tools, attempts, and stopping rules establish about a comparison?
+- [Benchmark quality and lifecycle](concepts/benchmark-quality-and-lifecycle.md) - What makes a benchmark useful, discriminative, and durable, and when does it stop separating systems?
+- [Reproducible and honest evaluation](concepts/reproducible-and-honest-evaluation.md) - What should we pin and disclose, and how do test-set tuning, cherry-picking, and release mismatches undermine a score?
+- [Evaluation uncertainty and cost](concepts/evaluation-uncertainty-and-cost.md) - Does a higher score establish a better system once repeated-run variation, confidence intervals, and resource use are considered?
 - [Structured output and validation](concepts/structured-output-and-validation.md) - Does valid JSON establish correct parameters, safe execution, or human approval?
 - [Evaluating tool use](concepts/evaluating-tool-use.md) - How do we check calls, traces, outcomes, and repeatability beyond a plausible final answer?
 - [Feedback-grounded revision](concepts/feedback-grounded-revision.md) - When does feedback justify revising an attempt, and how trustworthy is the signal?
