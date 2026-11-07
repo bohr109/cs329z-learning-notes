@@ -38,6 +38,8 @@ The scopes can overlap: a lesson from one failure may suggest a reusable change.
 
 The [alert-investigation field note](../field-notes/alert-investigation.md) describes a plan to turn human feedback into cases that check necessary evidence, parameters, and final analysis. That would provide more specific signals than a generic request to try again. The evaluation loop is proposed work, not a measured result or a claim that the system implements Reflexion.
 
+The [Tax AI field note](../field-notes/tax-ai-feedback-driven-improvement.md#practical-extension-what-would-make-this-loop-trustworthy) examines a published loop that turns practitioner corrections and production traces into reviewed findings, targeted evaluations, regression checks, and candidate code changes, so the feedback revises a reusable implementation rather than one task attempt. The author argues that feedback should be adjudicated before the system is optimized against it, since "deciding that the original output was wrong requires context and an appropriate reviewer". The author also recommends reserving separate evaluation cases to judge generalization after repeated optimization, the same separation this page's practical extension makes. The note is based on a published article, not an implementation audit, and its proposed checks are the author's questions rather than controls verified in the implementation.
+
 ## Check your understanding
 
 An agent gives a confident recommendation after calling the prescribed tools. A second model call says the recommendation looks good, but a human finds that the evidence supports another conclusion. What feedback would make a retry more useful?

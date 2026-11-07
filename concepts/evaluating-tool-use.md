@@ -21,6 +21,8 @@ The lecture's benchmarks emphasize different levels. BFCL includes function-call
 
 The [Lecture 5 closing advice](../lectures/05-frameworks-and-orchestration.md#evaluate-the-task-you-actually-have) extends this beyond tool calls: choose representative tasks and domain-specific metrics before optimizing a workflow or harness. Telemetry shows what happened, while an evaluation judges whether the result met the task's requirements.
 
+In [Lecture 10's comparison of single-turn and agent evaluation](../lectures/10-evaluating-agents-terminal-bench-and-harbor.md#single-turn-versus-agent-evaluation), an agent asked to write an MCP server makes a series of tool calls and then announces "I did it!", but the grade comes from tests that check whether the server actually works ([PDF page 41](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=41)). The lecture's [grader comparison](../lectures/10-evaluating-agents-terminal-bench-and-harbor.md#verifiers) lists outcome verification, tool-call verification of the tools used and their parameters, and transcript analysis of turns taken and token usage among its code-based methods ([PDF page 50](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=50)). The first two methods correspond to the Outcome and Call levels above.
+
 ## From tool checks to a benchmark attempt
 
 Lecture 13 places these checks within an interactive task: a problem statement, a starting environment, and a verification rule. The deliverable or final state supplies outcome evidence; a trajectory can expose intermediate violations or explain a failure. A correct final response alone need not establish successful execution ([PDF pages 30-33](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=30)).

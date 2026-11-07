@@ -35,6 +35,8 @@ The [alert-investigation field note](../field-notes/alert-investigation.md) desc
 
 The [personal agent OS field note](../field-notes/personal-agent-os-memory.md) kept a dated archive as the record and a 120-line LLM-merged file as the view. The view's cap did not govern the archive, which duplicated entries the merge had correctly skipped, and the harness never auto-loaded the view as the design assumed; transcript counts over the observable window show it opened only when a planning instruction fired, and never inside the project it was built for. The note is contributor experience with one system.
 
+The [nearer-store field note](../field-notes/nearer-store-wins.md#lessons-and-trade-offs) describes an older memory note, listed in the `MEMORY.md` index that the harness loads at session start, competing with a freshly verified wiki page that the agent had to look for. In the unmodified setup, 32 of 50 runs read the old note and 6 read the newer page; a pointer to that page appended to the old note worked only when the note was read, while the same pointer under the note's entry in `MEMORY.md` worked in all 50 runs. Retention alone rarely brought the newer page into the view, and the author's lesson is to put the pointer "where the agent is certain to see it." The note reports one contributor's experiment on one question.
+
 ## Check your understanding
 
 An agent has a 20,000-line tool result and must keep a user's approval requirement. Which information should remain in the record, what could be masked in the next prompt, and what requirement must stay visible?

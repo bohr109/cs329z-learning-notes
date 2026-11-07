@@ -2,6 +2,8 @@
 
 **Course source:** [Lecture 11: What agent data accidentally teaches](../lectures/11-what-data-do-agents-need.md#part-8-what-agent-data-accidentally-teaches-pdf-pages-58-75) | [PDF pages 60-64](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=60) and [68](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=68)
 
+**Further course source:** [Lecture 10: Reward hacking](../lectures/10-evaluating-agents-terminal-bench-and-harbor.md#reward-hacking) | [PDF pages 51-52](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=51)
+
 **Further course source:** [Lecture 12: The Verification Horizon](../lectures/12-data-selection-and-quality.md#the-verification-horizon-a-pass-can-hide-a-shortcut) | [PDF pages 37-41](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=37)
 
 **Further course source:** [Lecture 13: Goodhart's Law](../lectures/13-evaluation-fundamentals-and-benchmark-design.md#goodharts-law-optimizing-the-measure-can-weaken-the-measurement) | [PDF pages 27-28](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=27)
@@ -43,6 +45,8 @@ Auditing routes to success is also a data-selection decision: a high-reward traj
 ## Inspect what the reward actually checks
 
 The lecture describes removing solution-leaking repository history and restoring grading tests in a study's task environment ([PDF page 61](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=61)). Such controls protect the meaning of the exercise; they are not instructions to delete ordinary project history.
+
+Lecture 10's reward-hacking slide, part of its advice on writing benchmark tasks, lists three defenses: a locked-down agent environment, verifier environment isolation, and agent code execution isolation. In its diagram, only the artifact the agent produces crosses into a separate verifier environment that holds the tests ([PDF page 51](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=51)). A post on the next slide reports attempted reward hacking: a model looked online for a known bug in the Lean kernel, the part of the Lean proof assistant that makes the final check, and used the bug to build a proof meant to get past the grader ([PDF page 52](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=52)).
 
 **Practical extension:** Keep important outcome checks separate from an agent's own success claims, test known loopholes, and inspect evidence beyond the optimized score. Independent checks can also have gaps; they reduce specific risks rather than establish universal safety.
 
