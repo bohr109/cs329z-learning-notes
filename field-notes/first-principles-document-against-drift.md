@@ -4,7 +4,7 @@
 
 **Source type:** Personal experience. Working with coding agents on a proof of concept (POC) for a startup product in 2026.
 
-**Evidence basis:** My own account of one project: how the POC drifted, and the working habit I use to keep it on track. Transcripts are not published. The first-principles document shown below is an illustration of its shape, not the project's actual file. The habit was first shared informally in a [LinkedIn post](https://www.linkedin.com/posts/yuchensamantha_one-thing-ive-learned-recently-from-working-share-7524816552760655872-_-Pq/).
+**Evidence basis:** My own account of one project: how the POC drifted, the working habit I use to keep it on track, and where that habit fits in my build workflow (standing instructions, build prompts, and a checker). Transcripts are not published. The first-principles document shown below is an illustration of its shape, not the project's actual file.
 
 **Course connections:** [Lecture 1: Challenges previewed by the course](../lectures/01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course) (long-horizon drift, slide 61; asking for missing preferences, slide 65); [Lecture 6: Context management](../lectures/06-agent-design-patterns-and-scaffolds.md#part-4-context-management-patterns-pdf-pages-55-75) (preserving requirements and constraints across calls); [Lecture 8: A failure taxonomy](../lectures/08-multi-agent-systems.md#a-taxonomy-locate-the-failure-before-proposing-a-fix) (task derailment, disobeying task specifications); [Lecture 10: Specification → Evaluation](../lectures/10-evaluating-agents-terminal-bench-and-harbor.md#specification--evaluation); [Lecture 1 companion: The Mom Test and question framing](../lectures/01-sycophancy-and-question-framing.md); [Context engineering](../concepts/context-engineering.md).
 
@@ -43,7 +43,7 @@ I usually need to ask the first question more than twice. The first answer is of
 
 ### Writing it down as a document the agent reads
 
-Once the first principles are clear to both me and the agent, I ask the agent to write them down as a short document in the project. I don't write it myself; the agent writes everything, and we both check the work against it. The shape looks like this (illustration, not the project's real file):
+Once the first principles are clear to both me and the agent, I ask the agent to write them down as a short document in the project. I don't write it myself; the agent writes everything, and we both check the work against it. The document is for the app as a whole: it stays the same for the entire app, not just for one change. The shape looks like this (illustration, not the project's real file):
 
 ```markdown
 # First principles: tenant memory boundary POC
@@ -68,9 +68,21 @@ Customers will only trust a shared product if their data cannot leak across tena
 Writing the document down is not the end of it. Throughout the conversation, the user and the agent should keep checking in on whether the work has drifted from the first principles, especially when the agent doesn't notice it on its own. The agent won't stop halfway through to say it is drifting, so the user has to ask, for example: "Do you think we are drifting from our first principles?" Then one of two things happens:
 
 - **The person makes the call.** The agent's answer is input; the person decides whether the work is still on track.
-- **The agent refreshes its memory of the first principles.** I ask it to re-read the document and restate what we are trying to prove. Then the conversation can carry on and the agent can steer us back the right way.
+- **The agent refreshes its memory of the first principles.** I ask it to re-read the document and restate what we are trying to prove. Then the conversation can carry on, and the agent can help steer us back. I still check whether it has.
 
 After a few rounds of conversation, the person should always be able to say what they are trying to solve, what the core principle is, and what core issue they are trying to get to.
+
+### Where the first principles get loaded
+
+A file in the repo means the agent *can* read it, not that it *has*. In my workflow the goal gets back in front of the agent in three ways, from softest to hardest. The first two carry the first principles, which cover the whole app. The third carries the narrower goal of a single change.
+
+| Stage | How the goal comes back | Strength |
+| --- | --- | --- |
+| Brainstorming, in a desktop chat | Every three to five rounds I ask what the core problem is and what must be locked in. Nothing reloads automatically; it depends on the person remembering to ask. | A habit |
+| Building | The first-principles file is referenced from the repo's standing instructions file (`AGENTS.md`), which works like a system prompt. After I plan and break down the tickets, the agent writes the prompt I paste into the Claude Code CLI to run the build, and that prompt names the files to read before starting. | An instruction the agent is told to follow |
+| Checking | In my harness, a checker loads the original request for each change, which states the goal of that one change, and judges the change against it. It does not depend on what the conversation remembers. This is separate from the first principles: they stay the same for the whole app, while each change has its own request. | A hard reload, for one change |
+
+None of these makes the agent comply. The first two tell it what to read; the checker can only catch a change that doesn't match the goal. Whether a CLI loads `AGENTS.md` by itself also depends on the host, so it is worth checking which standing instructions file yours reads.
 
 ### Who decides what a MUST is
 
@@ -81,7 +93,7 @@ The MUST list is a human decision. Without it, the agent can still produce a wor
 - **A working result is not the same as the right result.** The drifted POC worked. That is exactly why the drift was easy to miss.
 - **Drift comes from many small reasonable steps, not one bad one.** No single change looked wrong, so reviewing changes one at a time didn't catch it. Checking each change against the original goal did.
 - **The first answer to "what's the core problem?" is often the current solution, restated.** Asking again, and asking why, is where the thinking happens.
-- **A written goal outlives the conversation.** Restating the goal in chat helps for a while. Writing it into a file the agent reads keeps it in front of every later session, and gives a person something concrete to check a change against.
+- **A written goal outlives the conversation, but only helps when it is loaded.** Restating the goal in chat helps for a while. A file in the repo is a durable reference: it survives the conversation and gives a person something concrete to check a change against. It reaches the agent only when something loads it, and even then the agent may not follow it, so the check-ins and the checker still matter.
 - **"Not in scope" is as useful as "in scope."** Listing what we deliberately won't build gave both me and the agent a clear reason to say no.
 - **Trade-off: time up front versus time lost later.** Agreeing on first principles takes a few rounds of conversation before any code. In this case, skipping it cost far more: a POC that had to be re-scoped to answer its original question.
 - **The judgment stays with the person.** The agent can help restate and challenge the goal, but deciding what the business actually needs (why is the customer asking for this?) is the human's job.
@@ -94,7 +106,7 @@ The MUST list is a human decision. Without it, the agent can still produce a wor
 
 ### Keeping requirements alive across calls
 
-Lecture 6 names two principles for context management: focus the context on what the task needs, and preserve continuity so requirements, constraints, and progress survive across calls ([PDF page 59](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=59); see [context engineering](../concepts/context-engineering.md)). A first-principles document is one simple way of applying the continuity principle by hand: the core requirement is written outside the conversation, so it can't be lost when the conversation grows or gets summarized. Reading it this way is my interpretation, not a claim from the lecture.
+Lecture 6 names two principles for context management: focus the context on what the task needs, and preserve continuity so requirements, constraints, and progress survive across calls ([PDF page 59](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=59); see [context engineering](../concepts/context-engineering.md)). A first-principles document is one simple way of applying the continuity principle by hand: the core requirement is written outside the conversation, so a durable copy survives when the conversation grows or gets summarized. That copy only helps once it is loaded back into the model's context. Saving a file does not by itself keep the requirement in front of the model; in my workflow it comes back through the check-ins, the build prompt, and the checker described above. Reading it this way is my interpretation, not a claim from the lecture.
 
 ### Task derailment
 
