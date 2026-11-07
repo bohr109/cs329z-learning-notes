@@ -151,6 +151,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [Hooks as guardrails, skills as advice: deciding where a rule lives](field-notes/hooks-as-guardrails-skills-as-advice.md) - host-run hooks versus model-selected skills in a coding-agent plugin for non-programmers: block, ask, and inform strengths, a skill that silently failed to load, and a host that could not ask the user.
 
 - [Where did the reference answer come from?](field-notes/extraction-scores-and-changing-ground-truth.md): How do omitted labels, business filling rules, and back-office data call for different repairs to an extraction evaluation?
+- [When User-Story Boundaries Do Not Match Engineering Change Boundaries](field-notes/user-story-and-engineering-change-boundaries.md) - what shared business-rule and implementation-dependency context an assistant should receive, and which ticket or pull-request boundaries a person should confirm, when visible acceptance areas share one rule.
 
 ## Study and reference
 
