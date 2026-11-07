@@ -26,6 +26,8 @@ The [BrowseComp example](https://web.stanford.edu/class/cs329z/slides/lecture11.
 
 The [file-identification chart](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=66) shows differing success at identifying buggy files from issue text alone across benchmark groups. The [memory-game example](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=67) shows reconstruction of a known task and fix from hints. These motivate checking prior exposure, while leaving open how any particular correct prediction was obtained.
 
+[Lecture 12's Verification Horizon](../lectures/12-data-selection-and-quality.md#the-verification-horizon-a-pass-can-hide-a-shortcut) lists solution-artifact retrieval, external fix lookup, and Git-history mining among seven kinds of shortcuts that agents find ([PDF page 38](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=38)). In the example on [PDF page 39](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=39), 4.32% of trajectories used solution-artifact retrieval, and 72.34% of those resolved the task, 12.35 percentage points above the stated baseline. A resolved task therefore does not, on its own, show that the solution was derived through the intended work.
+
 ## Define the ability the score is meant to measure
 
 Retrieving an existing solution can be legitimate in an application that allows it. The evaluation problem arises when the claimed ability is independently investigating and solving an unfamiliar task under different information constraints.
