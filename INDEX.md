@@ -138,6 +138,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [Testing and observing a non-deterministic agent](field-notes/testing-non-deterministic-agents.md) - CI/CD for a production ops agent: graders, LLM judges, a pass-rate gate, and the call/trace/outcome/repeatability levels.
 - [Gates that keep coding agents from grading their own work](field-notes/agent-pipeline-verification-gates.md) - write whitelists, red and mutation gates, three-state reports, and a re-verifying orchestrator in a PM/SA/PG/QA pipeline.
 - [A personal agent OS's memory: what was designed and what was read](field-notes/personal-agent-os-memory.md) - a consolidation pipeline, a mistaken auto-loading assumption, transcript evidence distinguishing file mentions from reads, and the per-project handoff files used in practice.
+- [Approving a memory correction did not verify the claim](field-notes/inferred-attribution-in-durable-memory.md): What happened when an agent changed the inferred actor from one organization to another, and the author identified a joint team?
 - [When the critic fails: gating memory writes fail-closed](field-notes/fail-closed-memory-critic.md) - what a failed critic call should permit, measured with fail-open and fail-closed defaults in a small 7B experiment.
 - [Testing code-review rules with planted defects](field-notes/code-review-rules-planted-defects.md) - a fixture with known answers to check whether new review rules route pre-existing problems and stop repeat findings, and how a required read-scope line in the report compared with the same rule as a workflow step.
 - [An app's `claude --print` calls inherited my personal Claude Code configuration](field-notes/cli-calls-inherit-user-config.md) - a subprocess call to an interactive CLI loaded about 74,000 tokens of user-level configuration per call; how it surfaced, the one-flag fix, and what the A/B measured.
@@ -148,7 +149,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [The nearer store wins: an older memory note was read instead of a freshly verified wiki page](field-notes/nearer-store-wins.md) - seven ways to point an agent at the newest record, 50 runs each: brief wording, a pointer in the old note, and a pointer in the always-loaded `MEMORY.md`, plus a conflict between two memory stores and why an instruction already in context still lost.
 - [Hooks as guardrails, skills as advice: deciding where a rule lives](field-notes/hooks-as-guardrails-skills-as-advice.md) - host-run hooks versus model-selected skills in a coding-agent plugin for non-programmers: block, ask, and inform strengths, a skill that silently failed to load, and a host that could not ask the user.
 
-- [Approving a memory correction did not verify the claim](field-notes/inferred-attribution-in-durable-memory.md): What happened when an agent changed the inferred actor from one organization to another, and the author identified a joint team?
+- [Where did the reference answer come from?](field-notes/extraction-scores-and-changing-ground-truth.md): How do omitted labels, business filling rules, and back-office data call for different repairs to an extraction evaluation?
 
 ## Study and reference
 

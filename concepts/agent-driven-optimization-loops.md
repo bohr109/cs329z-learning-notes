@@ -24,6 +24,8 @@ Parent/child relationships describe candidate versions, not necessarily a collab
 
 A code diff, completed experiment, or convincing explanation does not establish improvement. The outcome must satisfy the defined evaluation. A crash with missing metrics is not a passing result. The lecture's summary makes evaluation the central control ([PDF page 116](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=116)).
 
+[Lecture 10](../lectures/10-evaluating-agents-terminal-bench-and-harbor.md#agents-continue-the-progression) applies the same standard to agentic coding in general. It quotes François Chollet's view that generated code "is best treated as a blackbox artifact whose behavior and generalization should be managed via empirical evaluation, like with any ML model" ([PDF page 21](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=21)). In its diagram of the model, agent, and software development lifecycle, evaluation comes before any experiment, and an iterate arrow leads from optimization back to evaluation ([PDF page 22](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=22)).
+
 Keeping old candidates and failed experiment logs serves different purposes: an old candidate can be a branching point; a failed result can prevent repeating a bad idea or reveal conditions under which a change fails. Neither implies deploying every candidate.
 
 ## Practical extension: preserve evaluation authority

@@ -18,6 +18,8 @@ The [alert-investigation system](../field-notes/alert-investigation.md) uses cod
 
 The [verification-gates field note](../field-notes/agent-pipeline-verification-gates.md#layer-2-meaning--is-the-conclusion-grounded-and-was-the-verification-actually-run) treats a coding pipeline's question rounds as retrieval and stopping "applied to asking people rather than searching". An agent may ask a question only after checking the codebase, the project profile, prior decision records, and, when a read-only connection is provided, the real database. A clarification skill has a budget of "at most three questions per round and five per session," and if five questions do not converge, "it reports the remaining risk instead of continuing."
 
+The [Gemini LangGraph quickstart study](../field-notes/gemini-langgraph-research-agent.md#worked-example-an-unanswered-comparison) reads the pinned source of an open-source research graph without running it: a model writes the search queries and judges whether the evidence is sufficient, and code routes to the final answer step once the model says it is or a loop cap is reached. In the note's illustrative trace, the cap is reached with the evidence still insufficient, and the author observes: "A sound final answer would preserve that uncertainty; the route alone does not enforce it." In this page's terms, an exhausted budget leads to the same step as sufficient evidence, and the note proposes testing whether the answer then acknowledges the missing evidence.
+
 ## Check your understanding
 
 The first search returns a document about the right service but from last quarter. What evidence would justify another search, an answer, or an escalation? Which of those choices could your application make deterministically?

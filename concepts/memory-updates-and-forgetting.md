@@ -35,6 +35,8 @@ The [personal agent OS field note](../field-notes/personal-agent-os-memory.md) a
 
 The [observation-to-rule field note](../field-notes/observation-to-rule-promotion.md) uses a separate operation for each destination and no line cap, and it has never retired a rule: it counts which rules go unread but has no step that acts on the count. This is also contributor experience with one system.
 
+In the [nearer-store field note](../field-notes/nearer-store-wins.md#lessons-and-trade-offs), older versions of a fact in a memory note and an earlier wiki page sat beside a newer, verified wiki page with nothing marking which was newer, and many runs read an older version but not the newest. The author contrasts Mem0, which "detects conflicts and updates within one store", with this case, where conflicts spanned two stores and two pages within one store, and says their tool handles neither. This is also one contributor's experiment on one question.
+
 ## Check your understanding
 
 A new statement appears to conflict with a stored preference. What would you check before replacing it? Which records would you inspect to establish that a deletion request was fulfilled?

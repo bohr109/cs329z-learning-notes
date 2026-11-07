@@ -12,7 +12,9 @@ What does an agent trace contain, and which parts become prediction targets duri
 
 A **rollout** is an attempt made by running an agent on a task. Its **trajectory**, or trace, records agent outputs, actions, and the observations returned by the environment. Two runs of the same task can produce different trajectories. A task/environment supports attempts; a trajectory records one attempt.
 
-In the [illustrated coding trace](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=14), messages have different training roles:
+[Lecture 10's shared vocabulary](../lectures/10-evaluating-agents-terminal-bench-and-harbor.md#a-shared-vocabulary) defines the same record: a **trial** is an attempt at a task, and a trajectory, also called a trace or transcript, is the "complete record of a trial" ([PDF page 42](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=42)). The lecture's [results slide](../lectures/10-evaluating-agents-terminal-bench-and-harbor.md#results-with-receipts) asks for receipts behind every leaderboard row, and the receipt it shows for one Terminal-Bench trial includes a 112-step trajectory alongside the trial's logs, artifacts, and reward ([PDF page 62](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=62)).
+
+In Lecture 11's [illustrated coding trace](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=14), messages have different training roles:
 
 | Content | Role in the illustrated SFT setup |
 | --- | --- |
