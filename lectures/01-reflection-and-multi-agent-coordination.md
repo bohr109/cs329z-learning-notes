@@ -182,4 +182,4 @@ Two questions carry forward:
 - Du, Y., Li, S., Torralba, A., Tenenbaum, J. B., and Mordatch, I., "[Improving Factuality and Reasoning in Language Models through Multiagent Debate](https://arxiv.org/abs/2305.14325)," arXiv:2305.14325, 2023.
 - Fourney, A., et al., "[Magentic-One: A Generalist Multi-Agent System for Solving Complex Tasks](https://arxiv.org/abs/2411.04468)," arXiv:2411.04468, 2024.
 
-[lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture01.pdf
+[lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=39

@@ -35,6 +35,12 @@ G-Memory illustrates connected representations: an interaction graph stores agen
 
 A saved conversation about aisle seats is episodic history. A profile entry extracted from it is semantic information. Instructions for booking a seat are procedural. Any of these included in the next prompt becomes available in working memory. This illustrates the categories; it is not an additional course example.
 
+## Connection to practice
+
+The [personal agent OS field note](../field-notes/personal-agent-os-memory.md#reading-this-against-lecture-7) describes a design that gave procedure (workflow and skill files) and knowledge (condensed learnings) their own stores, while progress, "the state of unfinished work", had none. Every active project ended up keeping a handoff file with its status, work in progress, next steps, and items waiting on the author, and the author proposes a per-project progress store with a fixed schema. That would give progress a store of its own, apart from the condensed learnings, much as this page separates a task ledger from shared experience memory.
+
+This is contributor experience with one system, not a course example.
+
 ## Check your understanding
 
 If a preference moves from a Markdown file to a database, did its memory type change? If it is retrieved into a prompt, did the model's weights change?

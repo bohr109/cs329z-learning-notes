@@ -126,9 +126,21 @@ The backup demo creates a prebuilt tool-using calendar agent with `create_agent`
 
 **Practical extension:** The [Gemini LangGraph research-loop field note](../field-notes/gemini-langgraph-research-agent.md) traces an open-source graph where a model judges whether evidence is sufficient, while code defines the search loop and its maximum number of iterations. It is an implementation study, not an example from the lecture slides.
 
-### How this relates to DSPy
+### Recap: DSPy, LangGraph, and LangChain
 
-The [recap (PDF pages 76-77)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=76) contrasts their main abstractions: DSPy emphasizes signatures, modules, and optimization against a metric; LangGraph emphasizes state, nodes, and edges. Both can compose model calls with program logic. Neither chooses the right control boundary or evaluation target for the builder.
+The [recap (PDF pages 77)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=77) contrasts the main abstractions of DSPy and LangGraph: DSPy emphasizes signatures, modules, and optimization against a metric; LangGraph emphasizes state, nodes, and edges. Both can compose model calls with program logic. Neither chooses the right control boundary or evaluation target for the builder.
+
+**Practical extension:** This restaurant analogy reviews DSPy and LangGraph and adds LangChain for context. It supplements the lecture and does not appear in the slides.
+
+| Framework | Restaurant analogy | In an AI system |
+| --- | --- | --- |
+| **[LangChain](https://docs.langchain.com/oss/python/langchain/overview)** | Equip the kitchen with tools and standard ways to use them, including a ready-made routine for handling orders. | Connect models and tools, and assemble agents using a prebuilt model-and-tool loop. |
+| **[DSPy](https://dspy.ai/)** | Write reusable recipes, then test and improve them against a tasting score. | Define model tasks through input/output signatures, implement them with modules, and optionally optimize their instructions or examples against a metric. |
+| **[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)** | Coordinate an order through the kitchen, tracking progress and routing it between stations. | Define steps and routes, carry shared state, and coordinate execution, including branches, loops, and pauses. |
+
+**The boundaries overlap.** LangChain and DSPy both support model calls, structured outputs, and tool-using agents. LangChain's prebuilt agents run on LangGraph, while LangGraph can also be used directly without LangChain. The analogy describes their emphasis, not an exclusive division of capabilities.
+
+For the calendar example, a LangGraph workflow could call a DSPy module to extract event details, validate them, pause for approval, and then use a LangChain tool to create the event. This illustrates how they can fit together; it is not a combined implementation demonstrated in the lecture, and using all three is optional.
 
 ### Practical connection: a LangGraph alert workflow
 
@@ -205,7 +217,7 @@ The [timer demo (PDF pages 113-117)](https://web.stanford.edu/class/cs329z/slide
 
 ### What telemetry shows
 
-The Temporal [execution timelines (PDF pages 106, 111, and 117)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=106) make the activity sequence, retry attempts, and wait visible. The lecture also shows [MLflow (PDF page 119)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=119) for a model call's inputs and outputs, [LangSmith (PDF page 120)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=120) for runs, latency, and feedback filters, and [Langfuse (PDF page 121)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=121) for usage, cost, traces, and scores. These are examples of views, not a requirement to adopt all three tools. A trace explains *what happened*; an evaluation still has to decide whether the resulting recommendation or action was *good*.
+The Temporal [execution timelines (PDF pages 106, 111, and 117)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=106) make the activity sequence, retry attempts, and wait visible. The lecture also shows [MLflow (PDF page 119)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=119) for a model call's inputs and outputs, [LangSmith (PDF page 120)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=120) for runs, latency, and feedback filters, and [Langfuse (PDF page 121)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=121) for usage, cost, traces, and scores. These are examples of views, not a requirement to adopt all three tools. A trace explains *what happened*; an evaluation still has to decide whether the resulting recommendation or action was *good*. See [evaluating long-running agent tasks](../concepts/evaluating-long-running-agents.md#telemetry-is-not-evaluation) for how an unattended job can report success while producing nothing useful.
 
 ### Practical connection: the alert workflow
 
@@ -229,7 +241,7 @@ The [failure slide (PDF page 125)](https://web.stanford.edu/class/cs329z/slides/
 
 ### Evaluate the task you actually have
 
-The [evaluation slides (PDF pages 127-128)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=127) emphasize representative tasks, edge cases, failures, and metrics such as accuracy, cost, and latency. A standard coding benchmark is useful when studying a general coding agent or harness; it may say little about an operational alert workflow. Build a domain evaluation around the decisions and consequences your system faces. A high score on a narrow metric still leaves anything outside that metric unmeasured, as the DSPy calendar example in [Part 2](#optimizers-need-data-and-a-metric) showed.
+The [evaluation slides (PDF pages 127-128)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=127) emphasize representative tasks, edge cases, failures, and metrics such as accuracy, cost, and latency. A standard coding benchmark is useful when studying a general coding agent or harness; it may say little about an operational alert workflow. Build a domain evaluation around the decisions and consequences your system faces. A high score on a narrow metric still leaves anything outside that metric unmeasured, as the DSPy calendar example in [Part 2](#optimizers-need-data-and-a-metric) showed. See [evaluating long-running agent tasks](../concepts/evaluating-long-running-agents.md#count-attempts-not-only-outcomes) for measures to record when a task retries, waits, or runs for hours.
 
 **Practical connection:** For the [alert-investigation system](../field-notes/alert-investigation.md), the current programmatic verifier checks proposed parameter values, while people review traces when an analysis looks wrong. The planned evaluation cases would check the necessary evidence and parameters, the analysis, and whether the recommendation is justified or should be handed to a human with uncertainty stated. That is a domain-specific way to apply the lecture's evaluation advice. It is a proposed improvement from personal experience, not an evaluation result reported in the slides.
 

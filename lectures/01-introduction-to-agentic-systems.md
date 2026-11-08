@@ -112,6 +112,8 @@ The lecture frames agent engineering through [three layers (slide 55)](https://w
 
 One important distinction is [who chooses the steps](../concepts/workflows-vs-agents.md). In a workflow, code determines the procedure. In an agent, the model has more responsibility for deciding what to do next. The same application can fix some choices in code and leave others to the model. This makes the amount of model autonomy a design choice that can be examined, rather than a label applied to the whole product.
 
+**Lecture companion:** [Workflow and agent examples](01-workflow-and-agent-examples.md) walks through the three systems slide 56 names. Agentless and AlphaCode 2 fix the steps in code; SWE-agent lets the model choose them. It adds details and results from the original papers.
+
 The next slides introduce three ways to extend what a model can do on its own:
 
 - **RAG:** [Retrieve -> augment -> generate (slide 57)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=57). Find relevant material in an external collection, add it to the question's context, then generate an answer using that material.
@@ -137,6 +139,10 @@ The lecture then separates **reliability** from the act of **evaluating** it. Re
 The safety examples widen the lens further. [Task completion and safety compliance (slide 64)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=64) can diverge. An agent may act before [asking for missing user preferences (slide 65)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=65), be diverted by [adversarial pop-ups (slide 66)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=66), or reveal information that is inappropriate for a [particular recipient (slide 67)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=67). The lecture also points to [sycophancy and reward tampering (slide 68)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=68) and [multi-agent collusion (slide 69)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=69). These examples motivate evaluations that inspect the evidence, intermediate actions, and respected boundaries, alongside the final result.
 
 **Lecture companion:** [Adversarial pop-ups and action validation](01-adversarial-popups-and-action-validation.md) introduces the terms, assumptions, results, and limitations of the paper behind slide 66 for readers new to agent security. It uses a fictional scenario to discuss action validation, human review, and evaluation concepts.
+
+**Lecture companion:** [PrivacyLens](01-privacylens.md) covers the paper behind slide 67. It explains how the paper builds test cases from privacy norms and compares two evaluations: asking a model whether sharing is acceptable, and letting it write the final action. It also covers the results and the limits the paper names.
+
+**Lecture companion:** [The Mom Test, question framing, and LLM sycophancy](01-sycophancy-and-question-framing.md) examines question reframing as a prompting intervention for slide 68's sycophancy challenge, with worked examples, measured findings, and limits on their interpretation.
 
 ## Connection to practice
 

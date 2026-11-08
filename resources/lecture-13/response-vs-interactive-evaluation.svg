@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="630" viewBox="0 0 1000 630" role="img" aria-labelledby="title desc">
+  <title id="title">Response evaluation and interactive agent evaluation</title>
+  <desc id="desc">A response evaluation grades the returned answer. An interactive evaluation runs an agent in an environment and checks its deliverable or final state, with trajectory checks where relevant.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#52606d"/></marker></defs>
+  <rect width="1000" height="630" fill="white"/>
+  <g font-family="Arial, Helvetica, sans-serif" letter-spacing="0" fill="#17212b">
+    <text x="36" y="44" font-size="26" font-weight="700">What evidence is being graded?</text>
+    <text x="36" y="79" font-size="17" fill="#52606d">Two evaluation scopes; the task determines the appropriate evidence.</text>
+    <text x="42" y="127" font-size="21" font-weight="700">Returned response</text>
+    <text x="478" y="127" font-size="21" font-weight="700">Interactive attempt</text>
+    <g fill="none" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M 221 207 V 238"/><path d="M 221 306 V 337"/><path d="M 221 405 V 436"/>
+      <path d="M 700 207 V 238"/><path d="M 650 306 V 341"/><path d="M 756 341 V 307"/>
+      <path d="M 700 413 V 448"/><path d="M 700 511 V 546"/>
+    </g>
+    <g stroke-width="1.5">
+      <rect x="42" y="145" width="358" height="62" rx="6" fill="#f4f6f8" stroke="#98a6b2"/>
+      <rect x="42" y="239" width="358" height="67" rx="6" fill="#eaf2fc" stroke="#3174b9"/>
+      <rect x="42" y="338" width="358" height="67" rx="6" fill="#f4f6f8" stroke="#98a6b2"/>
+      <rect x="42" y="437" width="358" height="74" rx="6" fill="#e9f6ee" stroke="#388357"/>
+      <rect x="478" y="145" width="444" height="62" rx="6" fill="#f4f6f8" stroke="#98a6b2"/>
+      <rect x="478" y="239" width="444" height="67" rx="6" fill="#eaf2fc" stroke="#3174b9"/>
+      <rect x="478" y="342" width="444" height="71" rx="6" fill="#fff4dd" stroke="#ac7618"/>
+      <rect x="478" y="449" width="444" height="62" rx="6" fill="#f4f6f8" stroke="#98a6b2"/>
+      <rect x="478" y="547" width="444" height="57" rx="6" fill="#e9f6ee" stroke="#388357"/>
+    </g>
+    <g text-anchor="middle" font-size="19">
+      <text x="221" y="183">Prompt</text><text x="221" y="279">Language model</text><text x="221" y="378">Response</text>
+      <text x="221" y="467">Grade the response</text><text x="221" y="492" font-size="16">Reference answer or response judge</text>
+      <text x="700" y="183">Task and expected deliverable</text>
+      <text x="700" y="266">Agent</text><text x="700" y="291" font-size="16">Model + scaffold, tools, and memory</text>
+      <text x="700" y="370">Environment</text><text x="700" y="396" font-size="16">Actions and observations, over many turns</text>
+      <text x="700" y="486">Deliverable / final state + trajectory</text>
+      <text x="700" y="582">Verify the task outcome</text>
+    </g>
+    <text x="42" y="559" font-size="16" fill="#52606d">Example: answer a factual question.</text>
+    <text x="42" y="586" font-size="16" fill="#52606d">A final message alone cannot prove a state change.</text>
+  </g>
+</svg>

@@ -26,6 +26,8 @@ The lecture's STORM example composes several patterns inside an article-writing 
 
 The [alert-investigation field note](../field-notes/alert-investigation.md) uses known alert-to-skill routing and a fixed sequence of checks before a model interprets the evidence. Its human approval pause is an additional execution boundary, not one of the five composition patterns. This is a practical connection, not a course example.
 
+The [fail-closed memory critic field note](../field-notes/fail-closed-memory-critic.md#what-i-ran-into) describes an evaluator-optimizer loop whose wrapper returned a passing score whenever the critic raised an exception or returned output that could not be parsed. A code comment said this avoided an infinite loop, and the author reads the default as "a stopping rule disguised as a verdict: it ended the loop by approving." In the author's view, avoiding an infinite loop "is better served by a retry limit that ends in rejection or escalation."
+
 ## Check your understanding
 
 A request enters one of three known paths, then two independent checks run before a final answer is written. Which patterns are present? If the second check depends on the first result, what changes?

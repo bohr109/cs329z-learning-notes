@@ -23,6 +23,10 @@ The following is a **practical extension** connected to the [alert-investigation
 
 In the alert-investigation system, code selects the skill for a known alert and handles deterministic steps. The model interprets the returned evidence. Which tool interface carries a check is a separate choice from who selects that check; see [workflows versus agents](workflows-vs-agents.md).
 
+## Connection to practice
+
+The [hooks-versus-skills field note](../field-notes/hooks-as-guardrails-skills-as-advice.md#where-the-hook-sits-relative-to-a-tool-call) describes a coding-agent plugin that adds checks the host runs: a `PreToolUse` hook inspects a proposed shell command or file write "between the model's proposal and execution." It can allow the call, block it and return the reason to the model, or, on Claude Code only, ask the user. Skills, by contrast, are instructions the model decides whether to load and follow; the author calls them "a context mechanism, not an enforcement mechanism". This is a contributor's system, not a claim from the Lecture 4 slides.
+
 ## Check your understanding
 
 An MCP server exposes a `post_grade` tool whose arguments match its schema. Which component can decide whether to call it, which system performs the grade update, and what checks remain before execution?

@@ -72,6 +72,8 @@ The [closing slide for this part (slide 22)](https://web.stanford.edu/class/cs32
 
 This part explains why the same prompt need not yield the same action text every run: generation depends on a distribution and the decoding procedure. But reducing sampling diversity alone cannot establish that an action, parameter, or explanation is correct. That is a systems-design implication of the lecture's mechanics; later parts will cover structured I/O and context engineering, where we can examine stronger controls.
 
+**Learning check:** If an agent proposes different tool calls on two runs of the same prompt, what in the generation loop explains the difference? If you switch to greedy decoding and both runs now return the same call, does that show the call is correct?
+
 ## Part 2: Language model architecture (slides 24-91)
 
 ### Transformer and decoder, in plain language
@@ -114,7 +116,9 @@ flowchart LR
   H -.->|new prefix, repeat| B
 ```
 
-The **causal mask** prevents a position from attending to tokens that come after it ([slide 37](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=37)). During next-token prediction, the model must not peek at future tokens. **Multi-head attention** repeats the attention calculation with different learned projections, then combines their outputs ([slides 44-49](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=44)). This gives the model multiple ways to relate tokens, without requiring us to prescribe what each head should learn.
+The **causal mask** prevents a position from attending to tokens that come after it ([slide 37](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=37)). During next-token prediction, the model must not peek at future tokens. The course also uses the word *mask* for two other mechanisms, Lecture 6's observation masking and Lecture 11's loss mask, which do different jobs. See [how the three masks differ](../concepts/agent-trajectories-and-loss-masking.md#three-masks-do-different-jobs).
+
+**Multi-head attention** repeats the attention calculation with different learned projections, then combines their outputs ([slides 44-49](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=44)). This gives the model multiple ways to relate tokens, without requiring us to prescribe what each head should learn.
 
 A Transformer block also includes a feed-forward network, layer normalization, and residual connections; the lecture stacks the blocks many times before the language-model head ([slides 50-59](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=50)). Attention is central, but it is not the entire model.
 
@@ -269,5 +273,7 @@ The lecture also presents **recursive language models** as a different way to ha
 ### Connection to the alert-investigation agent
 
 In the [alert-investigation system](../field-notes/alert-investigation.md), code selects a known skill and the investigation node produces workflow-specific structured output. A programmatic verifier checks the proposed values; the workflow presents the plan and pauses for human approval before a programmatic execution node acts. This is a concrete example of a shared contract with additional validation and an approval boundary. The system details and planned evaluation approach are in the field note; they are personal experience, not claims from the lecture.
+
+**Learning check:** How does constrained decoding differ from a typed signature, and why can a well-formed tool call still be wrong? If an agent compacts its history once it grows too long, what could go wrong, and how would you know whether the compaction helped?
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture02.pdf

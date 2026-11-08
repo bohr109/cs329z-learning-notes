@@ -1,5 +1,6 @@
 Figures cropped and rasterized from the cited papers, not from Stanford slide screenshots.
 The crops remove surrounding paper text without changing the diagrams themselves.
+Panel-only crops are identified below and in the lecture captions.
 
 lecture-02/swe-smith-figure-2.png
   SWE-smith: Scaling Data for Software Engineering Agents, Figure 2
@@ -24,3 +25,160 @@ lecture-05/meta-harness-figure-2.png
   Yoonho Lee et al. https://arxiv.org/abs/2603.28052
   CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
   Shown on Lecture 5 PDF page 87.
+
+Lecture 11 sources checked on 2026-10-28. License links below refer to the
+paper versions used, not to source-code or dataset licenses. PNGs have opaque
+white backgrounds. No Stanford slide layouts were copied. No separate figure-
+specific exclusion was identified on the selected figure pages. Embedded marks
+and interface screenshots do not imply endorsement or separate trademark rights.
+
+lecture-11/swe-rebench-pipeline.png
+  SWE-rebench: An Automated Pipeline for Task Collection and Decontaminated Evaluation of Software Engineering Agents, Figure 1, PDF page 4
+  Ibragim Badertdinov et al. https://arxiv.org/abs/2505.20411v2
+  Source PDF: https://arxiv.org/pdf/2505.20411v2#page=4
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Cropped and rasterized; surrounding text removed. Shown on Lecture 11 PDF page 32.
+
+lecture-11/videoagenttrek-overview.png
+  VideoAgentTrek: Computer Use Pretraining from Unlabeled Videos, Figure 1, PDF page 2
+  Dunjie Lu et al. https://arxiv.org/abs/2510.19488v1
+  Source PDF: https://arxiv.org/pdf/2510.19488v1#page=2
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Cropped and rasterized; surrounding text removed. Shown on Lecture 11 PDF page 36.
+
+lecture-11/os-genesis-reverse-task-synthesis.png
+  OS-Genesis: Automating GUI Agent Trajectory Construction via Reverse Task Synthesis, Figure 2, PDF page 3
+  Qiushi Sun et al. https://arxiv.org/abs/2412.19723v3
+  Source PDF: https://arxiv.org/pdf/2412.19723v3#page=3
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Cropped and rasterized; surrounding text removed. This figure appears within Lecture 11 PDF page 43's composite.
+
+lecture-11/os-genesis-trajectory-reward.png
+  OS-Genesis: Automating GUI Agent Trajectory Construction via Reverse Task Synthesis, Figure 3, PDF page 4
+  Qiushi Sun et al. https://arxiv.org/abs/2412.19723v3
+  Source PDF: https://arxiv.org/pdf/2412.19723v3#page=4
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Cropped and rasterized; surrounding text removed. Shown on Lecture 11 PDF page 44.
+
+lecture-11/nnetnav-pipeline.png
+  NNetNav: Unsupervised Learning of Browser Agents Through Environment Interaction in the Wild, Figure 2, PDF page 3
+  Shikhar Murty et al. https://arxiv.org/abs/2410.02907v2
+  Source PDF: https://arxiv.org/pdf/2410.02907v2#page=3
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Cropped and rasterized; surrounding text removed. Shown on Lecture 11 PDF page 45.
+
+lecture-11/swe-smith-pipeline.png
+  SWE-smith: Scaling Data for Software Engineering Agents, Figure 2, PDF page 2
+  John Yang et al. https://arxiv.org/abs/2504.21798v2
+  Source PDF: https://arxiv.org/pdf/2504.21798v2#page=2
+  CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  This figure crop is distributed under CC BY-SA 4.0; its license is separate from the surrounding wiki text.
+  Cropped and rasterized; surrounding text removed. Shown on Lecture 11 PDF page 48.
+
+lecture-11/r2e-gym-results.png
+  R2E-Gym: Procedural Environments and Hybrid Verifiers for Scaling Open-Weights SWE Agents, Figure 1, PDF page 2
+  Naman Jain et al. https://arxiv.org/abs/2504.07164v1
+  Source PDF: https://arxiv.org/pdf/2504.07164v1#page=2
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Cropped and rasterized; surrounding text removed. Shown on Lecture 11 PDF page 50.
+
+lecture-11/agentscaler-interaction.png
+  Towards General Agentic Intelligence via Environment Scaling, Figure 2, PDF page 4
+  Runnan Fang et al. https://arxiv.org/abs/2509.13311v1
+  Source PDF: https://arxiv.org/pdf/2509.13311v1#page=4
+  CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+  Cropped and rasterized; surrounding text removed. Shown on Lecture 11 PDF page 51.
+
+lecture-11/tau-bench-setup.png
+  tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains, Figure 1, PDF page 2
+  Shunyu Yao et al. https://arxiv.org/abs/2406.12045v1
+  Source PDF: https://arxiv.org/pdf/2406.12045v1#page=2
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Cropped and rasterized; surrounding text removed. Shown on Lecture 11 PDF page 54.
+
+lecture-11/apigen-mt-task-blueprints.png
+  APIGen-MT: Agentic Pipeline for Multi-Turn Data Generation via Simulated Agent-Human Interplay, Figure 2 phase 1 panel, PDF page 4
+  Akshara Prabhakar et al. https://arxiv.org/abs/2504.03601v4
+  Source PDF: https://arxiv.org/pdf/2504.03601v4#page=4
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Phase 1 panel cropped and rasterized; phase 2 and surrounding text omitted. Shown on Lecture 11 PDF page 55.
+
+lecture-11/apigen-mt-trajectory-collection.png
+  APIGen-MT: Agentic Pipeline for Multi-Turn Data Generation via Simulated Agent-Human Interplay, Figure 2 phase 2 panel, PDF page 4
+  Akshara Prabhakar et al. https://arxiv.org/abs/2504.03601v4
+  Source PDF: https://arxiv.org/pdf/2504.03601v4#page=4
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Phase 2 panel cropped and rasterized; phase 1 and surrounding text omitted. Shown on Lecture 11 PDF page 56.
+
+lecture-11/reward-hacking-misalignment.png
+  Natural Emergent Misalignment from Reward Hacking in Production RL, Figure 1, PDF page 2
+  Monte MacDiarmid et al. https://arxiv.org/abs/2511.18397v1
+  Source PDF: https://arxiv.org/pdf/2511.18397v1#page=2
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Cropped and rasterized; surrounding text removed. Shown on Lecture 11 PDF page 62.
+
+Lecture 13 sources checked on 2026-11-05. The licenses below apply to the cited
+paper versions, not merely their code or datasets. Selected diagrams match those
+shown in the slides. All PNGs have opaque white backgrounds; captions and
+surrounding paper text were removed. No separate figure-specific exclusion was
+identified on the selected pages. Embedded marks and interface screenshots do
+not imply endorsement or separate trademark rights.
+
+lecture-13/webshop-overview.png
+  WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents, Figure 1, PDF page 2
+  Shunyu Yao et al. https://arxiv.org/abs/2207.01206v4
+  Source PDF: https://arxiv.org/pdf/2207.01206v4#page=2
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Cropped and rasterized. Shown on Lecture 13 PDF page 41.
+
+lecture-13/swe-bench-overview.png
+  SWE-bench: Can Language Models Resolve Real-World GitHub Issues?, Figure 1, PDF page 1
+  Carlos E. Jimenez et al. https://arxiv.org/abs/2310.06770v3
+  Source PDF: https://arxiv.org/pdf/2310.06770v3#page=1
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Cropped and rasterized. Shown on Lecture 13 PDF page 42.
+
+lecture-13/tau-bench-overview.png
+  tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains, Figure 1, PDF page 2
+  Shunyu Yao et al. https://arxiv.org/abs/2406.12045v1
+  Source PDF: https://arxiv.org/pdf/2406.12045v1#page=2
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Cropped and rasterized. Shown on Lecture 13 PDF page 44.
+
+lecture-13/terminal-bench-overview.png
+  Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces, Figure 2, PDF page 3
+  Mike A. Merrill et al. https://arxiv.org/abs/2601.11868v1
+  Source PDF: https://arxiv.org/pdf/2601.11868v1#page=3
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Cropped and rasterized. Shown on Lecture 13 PDF page 45.
+
+lecture-13/osworld-overview.png
+  OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments, Figure 1, PDF page 2
+  Tianbao Xie et al. https://arxiv.org/abs/2404.07972v2
+  Source PDF: https://arxiv.org/pdf/2404.07972v2#page=2
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Cropped and rasterized. Shown on Lecture 13 PDF page 46.
+
+lecture-13/codeclash-overview.png
+  CodeClash: Benchmarking Goal-Oriented Software Engineering, Figure 1, left tournament panel, PDF page 2
+  John Yang et al. https://arxiv.org/abs/2511.00839v2
+  Source PDF: https://arxiv.org/pdf/2511.00839v2#page=2
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Panel-only crop, rasterized; right-hand arena list omitted. Shown on Lecture 13 PDF page 47.
+
+lecture-13/vending-bench-overview.png
+  Vending-Bench: A Benchmark for Long-Term Coherence of Autonomous Agents, Figure 1, PDF page 2
+  Axel Backlund and Lukas Petersson https://arxiv.org/abs/2502.15840v1
+  Source PDF: https://arxiv.org/pdf/2502.15840v1#page=2
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Cropped and rasterized. Shown on Lecture 13 PDF page 49.
+
+lecture-13/response-vs-interactive-evaluation.svg
+lecture-13/task-formulation-and-protocol.svg
+lecture-13/trustworthy-score.svg
+  Original wiki illustrations explaining concepts from Lecture 13 PDF pages
+  31, 32-37 (including page 33), and 64-69, respectively.
+  Source concepts: https://web.stanford.edu/class/cs329z/slides/lecture13.pdf
+  Not reproductions of Stanford slide artwork. The course diagrams' reuse
+  license was not established; these files use independently designed layouts
+  and explanatory wording. Captions identify them as practical extensions.
