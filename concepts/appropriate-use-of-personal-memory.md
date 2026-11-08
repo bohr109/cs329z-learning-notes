@@ -20,6 +20,8 @@ The lecture identifies three distinct ways memory can lead to an inappropriate r
 
 The lecture suggests both better retrieval and better model behavior for ignoring irrelevant context, while noting that these remain open problems. Users also differ in how much personalization they want.
 
+Lecture 7's privacy-leakage example ([PDF page 99](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=99)) comes from the PrivacyLens paper, where an agent sending a weekly report to the user's manager reads the job-search detail from the user's calendar through a tool rather than from a memory store. The slide connects the example to memory: "Doing so with memory can expose personal details." Lecture 1 shows the same example ([PDF page 67](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=67)). The [Lecture 1 companion on PrivacyLens](../lectures/01-privacylens.md#how-the-paper-describes-should-this-be-shared) explains the paper's view that the same information can be fine to share in a different context: it is acceptable if it comes from the transcript of a virtual meeting where the manager is also present, but not from the user's personal calendar without the user's explicit consent.
+
 ## Practical extension: separate the decisions
 
 For an assistant drafting a manager's weekly update, ask:

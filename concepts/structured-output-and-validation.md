@@ -18,12 +18,14 @@ Before acting on an output, separate these questions:
 
 The [tool-calling examples (PDF page 159)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=159) motivate the first two checks. The third is a system-design choice for the action's risk, not something a JSON schema can decide by itself.
 
+[Lecture 4's AST check](../lectures/04-tool-use.md#check-the-calls-structure-not-just-its-appearance) shows that parsing is not enough: matching a call's abstract syntax tree against the API catalog checks whether it uses a real interface and the required arguments, so a call can be valid Python and still fail ([PDF page 43](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=43)). Lecture 4 uses this matching to measure hallucination in an evaluation; it is not a check that authorizes an action at run time.
+
 ![structured-output-and-validation](../resources/concepts-visualization/structured-output-and-validation.gif)
 
 
 ## Connection to practice
 
-In the [alert-investigation system](../field-notes/alert-investigation.md), the investigation node returns workflow-specific structured output. A programmatic verifier checks proposed values, then the workflow presents the plan to a person and waits for approval before a programmatic execution node changes the system. This is personal experience, separate from the lecture's examples.
+In the [alert-investigation system](../field-notes/alert-investigation.md), the investigation node returns workflow-specific structured output. A programmatic verifier checks proposed values, then the workflow presents the plan to a person and waits for approval before a programmatic execution node changes the system. This is personal experience, separate from the course examples.
 
 The [OCR-to-ERP field note](../field-notes/ocr-to-erp-validation-gates.md) describes an extractor that returns well-formed fields with no per-field confidence. Code on the service side derives a second value for selected amounts, such as a check's amount in words converted to digits, and client code compares some of them with the model's values; an exclusion flag the robot reads decides authority, and some substituted placeholder values passed that flag with their warning written only to a log. This is contributor experience with one delivery, not a course example.
 
