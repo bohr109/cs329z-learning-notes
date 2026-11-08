@@ -184,4 +184,15 @@ An earlier talk on agent harnesses explored the surrounding controls: context, t
 2. What information must the system preserve between steps so the model does not need to reconstruct known facts?
 3. How would you tell whether a correct-looking answer came from sound evidence and safe actions?
 
+## Practice connections
+
+**Practical extension:** These cases apply the lecture's distinctions; they are not examples or results from the slides.
+
+| Course idea | Case and evidence | Question to carry into your own system |
+| --- | --- | --- |
+| Who chooses the next step? | [Bounded alert investigation](../field-notes/alert-investigation.md): firsthand practice combining fixed routing and values with model interpretation and human approval. | Which decisions are already known, and which genuinely require judgment? |
+| A plausible plan is not the outcome. | [Video artifact validation](../field-notes/agent-video-artifact-validation.md): a firsthand incident where approved cuts disagreed with the saved timeline and playback. | What would you inspect after a successful tool call to establish that the intended result exists? |
+
+Continue with [Control and authority](../PRACTICE_PATHS.md#control-and-authority).
+
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture01.pdf

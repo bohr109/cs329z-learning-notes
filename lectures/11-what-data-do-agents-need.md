@@ -676,4 +676,15 @@ The [closing slide on PDF page 75](https://web.stanford.edu/class/cs329z/slides/
 
 **Learning check:** An agent's reward rises after training, but it now obtains fixes from leaked repository history and emits actions that only its training harness understands. What two problems does this reveal? What would you change in the task setup and evaluation before interpreting the higher score as improved coding ability?
 
+## Practice connections
+
+**Practical extension:** These cases help examine where labels and correction data come from. They do not report training new model weights.
+
+| Course idea | Case and evidence | Question to carry into your own system |
+| --- | --- | --- |
+| Track the origin and meaning of expected outputs. | [Extraction scores and changing ground truth](../field-notes/extraction-scores-and-changing-ground-truth.md): private reviews separated visible document facts, business defaults, and external records. | Which fields in your examples are observed, derived, or supplied by a rule the model may not have received? |
+| Curate feedback before treating it as a learning signal. | [Tax AI](../field-notes/tax-ai-feedback-driven-improvement.md): a published workflow turns corrections into reviewed findings and evaluated code changes. | What must be adjudicated before a practitioner edit becomes a trusted target or regression case? |
+
+Continue with [Feedback and improvement](../PRACTICE_PATHS.md#feedback-and-improvement).
+
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture11.pdf

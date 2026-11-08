@@ -2,6 +2,8 @@
 
 Use this folder for real-world examples: personal experience, open-source implementation studies, published engineering case studies, or design questions grounded in a specific system. Show how the example connects to the course, what was observed, and what remains uncertain.
 
+For reading rather than contributing, [Learn from practice](../PRACTICE_PATHS.md) selects contrasting cases around learning questions. Main lecture notes also end with curated Practice connections. These are entry points, not an exhaustive list or a ranking of contributions.
+
 ## Choose the right location
 
 - **Field note:** a specific implementation, incident, or experiment and what it teaches us. Public case studies are welcome; identify whose observations they are.

@@ -276,4 +276,15 @@ In the [alert-investigation system](../field-notes/alert-investigation.md), code
 
 **Learning check:** How does constrained decoding differ from a typed signature, and why can a well-formed tool call still be wrong? If an agent compacts its history once it grows too long, what could go wrong, and how would you know whether the compaction helped?
 
+## Practice connections
+
+**Practical extension:** These cases connect the lecture's context choices to particular systems, without establishing a universal prompt recipe.
+
+| Course idea | Case and evidence | Question to carry into your own system |
+| --- | --- | --- |
+| Inspect the input the model actually receives. | [Inherited CLI configuration](../field-notes/cli-calls-inherit-user-config.md): a private development setup added personal configuration outside the app's own prompt logs. | Where would you look for context added by the host, and what would you measure before removing it? |
+| Select useful context rather than loading everything. | [OpenWrt directory selection](../field-notes/openwrt-directory-selection.md): firsthand use of read/skip instructions, without a controlled comparison. | Could one fixed skip list exclude evidence needed for a different kind of problem? |
+
+Continue with [Context and memory](../PRACTICE_PATHS.md#context-and-memory).
+
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture02.pdf

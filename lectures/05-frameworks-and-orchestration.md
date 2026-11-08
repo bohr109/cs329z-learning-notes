@@ -253,4 +253,15 @@ The [limitations slide (PDF page 129)](https://web.stanford.edu/class/cs329z/sli
 
 **Learning check:** An alert workflow uses the correct queries and valid action parameters but gives a confident recommendation that the evidence does not support. Which trace would you inspect, which evaluation check is missing, and would a different framework alone fix the problem?
 
+## Practice connections
+
+**Practical extension:** These are firsthand operational accounts, not results supplied by a framework or by the slides.
+
+| Course idea | Case and evidence | Question to carry into your own system |
+| --- | --- | --- |
+| Make failures visible, including missing evidence. | [Silent enrichment failures](../field-notes/silent-failures-in-a-bug-fixing-pipeline.md): a private permissions incident returned empty context while the surrounding pipeline kept running. | Which signal distinguishes a healthy empty lookup from evidence that could not be read? |
+| Telemetry and evaluation answer different questions. | [Testing a non-deterministic agent](../field-notes/testing-non-deterministic-agents.md): a production account documents call/trace graders and a remaining final-state verification gap. | Could valid calls and grounded narration still describe an action on the wrong account? |
+
+Continue with [Checks and outcomes](../PRACTICE_PATHS.md#checks-and-outcomes).
+
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture05.pdf

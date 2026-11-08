@@ -7,3 +7,7 @@ Use this folder for notes that follow a CS 329Z lecture. Summarize the course ma
 - Link new pages from [INDEX.md](../INDEX.md). For a reusable idea that spans lectures, see [concepts](../concepts/README.md); for a real-world case, see [field notes](../field-notes/README.md).
 
 See [Lecture 3](03-rag-and-agents.md) for an example of a lecture note with practical extensions.
+
+## Practice connections
+
+Close a main lecture note with two or three curated field-note connections. For each, name the course idea, explain what the case helps examine, and ask a transfer question. Label the section as a practical extension and keep observed results distinct from proposals or source-code studies. Link an appropriate [practice path](../PRACTICE_PATHS.md) for cross-lecture comparison; use [INDEX.md](../INDEX.md#field-notes) for the complete catalog rather than expanding the lecture's list indefinitely. Companion pages do not need their own section.

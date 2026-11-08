@@ -681,4 +681,15 @@ The [closing agenda on PDF page 124](https://web.stanford.edu/class/cs329z/slide
 
 **Learning check:** A model is available only through an API, its instructions change weekly, and each environment rollout is expensive. Which strategy is a natural first experiment, and why? What additional evidence could justify training a smaller student later? After a weight update, why might we optimize the prompts again?
 
+## Practice connections
+
+**Practical extension:** These cases concern product and instruction changes, not new measurements of SFT or RL.
+
+| Course idea | Case and evidence | Question to carry into your own system |
+| --- | --- | --- |
+| Turn feedback into evaluated candidate changes. | [Tax AI](../field-notes/tax-ai-feedback-driven-improvement.md): a published case study of reviewed practitioner corrections and coding-agent changes, not an audit of the private implementation. | Who decides that feedback is valid, and what must remain outside the optimizer's authority? |
+| Measure the behavior you intend to improve. | [Planted-defect review tests](../field-notes/code-review-rules-planted-defects.md): a small private fixture comparison changed finding routing and repeats without establishing a bug-recall gain. | What would justify a claim of better detection rather than simply fewer findings? |
+
+Continue with [Feedback and improvement](../PRACTICE_PATHS.md#feedback-and-improvement).
+
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture09.pdf

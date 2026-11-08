@@ -458,4 +458,15 @@ The lecture also emphasizes that no single evaluation covers every capability. A
 
 **Learning check:** You run each task ten times and retain only the most successful outcome, then report pass@1. What is misleading? How would you instead use repeated runs to estimate single-attempt performance? If a higher score costs three times more per task and has overlapping uncertainty intervals, what additional evidence would you request before choosing that system?
 
+## Practice connections
+
+**Practical extension:** These firsthand accounts connect benchmark design questions to domain evaluations; they are not benchmark results from the lecture.
+
+| Course idea | Case and evidence | Question to carry into your own system |
+| --- | --- | --- |
+| Align the request, environment, and verification rule. | [Extraction scores and changing ground truth](../field-notes/extraction-scores-and-changing-ground-truth.md): expected values depended on different sources and business rules; the proposed review format is untested. | Does your reference answer require information or a convention absent from the agent's task? |
+| State what each score covers. | [Testing a non-deterministic agent](../field-notes/testing-non-deterministic-agents.md): call and trace metrics coexist with a missing final-state check, and partial-credit thresholds can admit an incorrect parameter. | What incorrect outcome could still pass your aggregate score, and which separate check would detect it? |
+
+Continue with [Checks and outcomes](../PRACTICE_PATHS.md#checks-and-outcomes).
+
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture13.pdf

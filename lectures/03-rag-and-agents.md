@@ -323,4 +323,15 @@ When a failed case reveals a gap in a searchable knowledge base, review whether 
 
 **Learning check:** An agent proposes a plausible fix after a metric query returns no data. Is the primary problem missing evidence, misreading evidence, or a loop decision? What trace would let you tell the difference?
 
+## Practice connections
+
+**Practical extension:** Both cases are pinned-source studies, not deployment measurements; their worked traces and evaluation suggestions are illustrative or proposed.
+
+| Course idea | Case and evidence | Question to carry into your own system |
+| --- | --- | --- |
+| Separate retrieval from answer quality. | [RAGFlow hybrid retrieval](../field-notes/ragflow-hybrid-retrieval.md): trace filters, candidates, ranking, and retrieval-test settings before generation. | If a needed chunk is missing, which stage would you inspect before changing the model? |
+| A stopping rule is not an evidence guarantee. | [Gemini LangGraph research loop](../field-notes/gemini-langgraph-research-agent.md): model sufficiency judgments operate inside a code-defined loop cap. | What should happen when the search budget ends while evidence is still insufficient? |
+
+Continue with [Retrieval and stopping](../PRACTICE_PATHS.md#retrieval-and-stopping).
+
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture03.pdf

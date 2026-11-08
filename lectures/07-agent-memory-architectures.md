@@ -675,4 +675,15 @@ This sharpens the evaluation lesson from Part 4. We need more than a check that 
 
 The [lecture summary on PDF pages 101-102](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=101) returns to the same sequence. Memory supports personalization, learning from experience, and continuity. Its content can be episodic, semantic, or procedural, while working memory supplies the current decision. Architectures decide what to retain, when to access it, and how to organize and maintain it. Evaluation tests whether those mechanisms improve realistic outcomes; the closing challenges ask whether the agent remembers and uses information appropriately. [PDF page 103](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=103) points ahead to multi-agent systems.
 
+## Practice connections
+
+**Practical extension:** The cases examine particular memory systems; neither establishes general memory accuracy or downstream task success.
+
+| Course idea | Case and evidence | Question to carry into your own system |
+| --- | --- | --- |
+| Storage is separate from retrieval and use. | [A personal agent OS's memory](../field-notes/personal-agent-os-memory.md): a firsthand audit found a mistaken auto-loading assumption and explains what recorded reads can and cannot show. | What observation would establish that a stored fact reached the current model call? |
+| Maintenance does not automatically retire unsupported prose. | [Shared compiled wiki](../field-notes/shared-compiled-wiki-citation-recheck.md): a pinned-code study shows stale pages remaining readable after a replacement fails a lexical citation gate. | How should a reader handle an old claim whose source changed, even if its prose still looks authoritative? |
+
+Continue with [Context and memory](../PRACTICE_PATHS.md#context-and-memory).
+
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture07.pdf

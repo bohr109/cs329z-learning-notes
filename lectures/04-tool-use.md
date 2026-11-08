@@ -302,4 +302,15 @@ See [evaluating tool use](../concepts/evaluating-tool-use.md) for a compact comp
 
 **Learning check:** An agent calls a real tool with valid JSON but uses the wrong account ID, then writes a convincing summary. Which checks in this section would detect the wrong action? Would one successful rerun be enough to trust it?
 
+## Practice connections
+
+**Practical extension:** These contributor cases apply interface and validation ideas beyond the lecture's benchmarks.
+
+| Course idea | Case and evidence | Question to carry into your own system |
+| --- | --- | --- |
+| Instructions and execution gates have different authority. | [Hooks versus skills](../field-notes/hooks-as-guardrails-skills-as-advice.md): a plugin's simulated scenario and host tests distinguish advice, blocking, and asking. | Which part of your rule does the host enforce, and which part still depends on the model or a person? |
+| A valid value can still require review. | [OCR-to-ERP validation](../field-notes/ocr-to-erp-validation-gates.md): private batch and code evidence shows one flow blocking an unknown bank while another substitutes a value and only logs a warning. | Does the approver see substituted fields before the robot writes them? |
+
+Continue with [Control and authority](../PRACTICE_PATHS.md#control-and-authority).
+
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture04.pdf
