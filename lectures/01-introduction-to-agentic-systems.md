@@ -22,6 +22,8 @@ This history is useful because it keeps the focus on **interaction**. A model ge
 
 **Lecture companion:** [History of agents](01-history-of-agents.md) expands the pre-1990 and 1990s slides (slides 20-21): the Contract Net Protocol, the Society of Mind, Maes, Wooldridge and Jennings, and Russell and Norvig.
 
+**Learning check:** Of slide 24's examples (chain-of-thought prompting, WebGPT's web browsing, and MRKL's expert modules), which let the model's next step depend on a result returned from outside the model, as in slide 22's loop? If slide 23's examples help the model translate "cheese," would a later prompt that leaves them out still benefit?
+
 ## The agent loop and its components
 
 [Anatomy of an agent (slide 29)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=29) shows a ReAct trace in which an agent finds a pepper shaker and puts it in a drawer. The slide maps the model to the LLM core, `Think[...]` to planning and reasoning, the "traces so far" to memory, `Act:` to tools, and `Obs:` to the environment. All five reappear below, joined by agent actions.
@@ -61,6 +63,8 @@ Here, **state** means what the agent carries between steps, such as gathered inf
 
 **Connection to practice:** During a coding session at work, GitHub Copilot searched a Linux virtual machine for strings relevant to a task. It first ran `rg` and received "command not found," then switched to `grep` to continue the search. The failed call revealed that `rg` was unavailable, and that observation changed the next action. The original prompt had not established which commands were installed; the environment supplied that information. This illustrates the act-observe-act loop and the ReAct comparison below. The example comes from practice, not from the lecture.
 
+**Learning check:** Suppose an agent looking for a pepper shaker goes to cabinet 1, sees a vase, and later goes back to cabinet 1. If that observation had dropped out of the trace by then, which component from slide 29's mapping failed? If the observation was still in the trace and the agent went back anyway, which components would you examine instead?
+
 ### ReAct compared with chain-of-thought
 
 The lecture contrasts [reasoning without acting (slide 35)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=35) with [ReAct (Reason + Act, slide 36)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=36):
@@ -96,6 +100,8 @@ The question is: what does the green button on the Northwind desk remote do? The
 
 **Lecture companion:** [Reflection and multi-agent coordination](01-reflection-and-multi-agent-coordination.md) covers slides 39-43: Reflexion, which learns across attempts from written reflections; multi-agent debate; and an orchestrator that delegates steps to specialized agents. It adds details from the original papers.
 
+**Learning check:** In the slide 36 trace, which search queries could the agent have written before running its first search? Separately, five sampled chain-of-thought paths all give slide 35's answer, "iPhone, iPad, iPod Touch." Does their agreement show that the answer is correct, and what would ReAct supply that more samples cannot?
+
 ## Agent memory
 
 The [memory slides (45-49)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=45) start with a practical limit: an agent cannot keep every past event in its context window, and even a very large context may make relevant events hard to find or use. Memory therefore needs both a way to **store** information and a way to **retrieve** it when useful.
@@ -112,6 +118,8 @@ The lecture [groups memory by what it contains (slide 46)](https://web.stanford.
 
 **Connection to practice:** The runbook-like skills in the [alert investigation system](../field-notes/alert-investigation.md) resemble procedural memory in the sense that they preserve reusable know-how. The system selects the right skill through a known alert-to-skill mapping in code, rather than the embedding retrieval shown in this lecture's example. The memory *content* and the retrieval *method* are separate design choices.
 
+**Learning check:** A coding agent appends a timestamped entry after each test run, concludes from several failures that "the tests need a running database," and saves a script that starts the database before testing. Which memory type is each item? If the agent picks that script with a fixed rule in code instead of a retrieval step, which design choice has changed, and which has not?
+
 ## Tool use
 
 The lecture uses [Toolformer (slide 51)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=51) to illustrate that tool use involves several decisions: **which** API to call, **when** to call it, **what arguments** to supply, and **how** to incorporate the result. Its examples include a calculator, search, translation, and question answering. [Gorilla (slide 52)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=52) extends the picture to large API collections; the slide shows API-call training and retrieval of API information, alongside comparisons of accuracy and hallucination. Having access to a tool is only the beginning: selecting and using it correctly is part of the agent's task.
@@ -119,6 +127,8 @@ The lecture uses [Toolformer (slide 51)](https://web.stanford.edu/class/cs329z/s
 [Learning and selecting tools](../concepts/learning-and-selecting-tools.md) follows Toolformer and Gorilla into Lecture 4: how a model learns when to call a tool, and how retrieval helps it choose from a large catalog.
 
 **Connection to practice:** In the [alert investigation system](../field-notes/alert-investigation.md), incorrect parameters in a prescribed query could undermine an otherwise sound analysis. When the alert-to-skill mapping or a parameter value is already known, the system passes it through in code. The model mainly interprets the returned evidence. This is a design choice from practice, not a claim that this lecture's tool-use examples prescribe that approach.
+
+**Learning check:** An agent must report what percentage of 1,400 participants passed when 400 did. One run guesses without calling a tool, one sends the question to a search engine, one calls the calculator with `1400 / 400`, and one calls it with `400 / 1400`, gets `0.29`, and writes 0.29%. Which of Toolformer's four decisions failed in each run? Which failure becomes more likely when the agent must choose from a large API collection, as in Gorilla?
 
 ## Compound systems and control
 
@@ -135,6 +145,8 @@ The next slides introduce three ways to extend what a model can do on its own:
 - **MCP:** The [Model Context Protocol diagram (slide 59)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=59) shows a standardized connection between AI applications and external data sources or tools, with data flowing in both directions.
 
 These mechanisms answer different questions: how to bring in information, how to request an operation, and how applications connect to external systems. None by itself determines whether code or the model chooses the overall sequence. The lecture previews them here; their implementation details come later.
+
+**Learning check:** A support assistant always retrieves the customer's order history, then lets the model decide whether to reply or to call a `refund` tool. Who chooses each of those steps, and would connecting the tool through MCP or switching to a stronger model change that? If the model passes an order ID as a number where the tool's schema expects a string, which step on slide 58 should stop the call before it runs?
 
 ## Challenges previewed by the course
 
@@ -157,6 +169,8 @@ The safety examples widen the lens further. [Task completion and safety complian
 **Lecture companion:** [PrivacyLens](01-privacylens.md) covers the paper behind slide 67. It explains how the paper builds test cases from privacy norms and compares two evaluations: asking a model whether sharing is acceptable, and letting it write the final action. It also covers the results and the limits the paper names.
 
 **Lecture companion:** [The Mom Test, question framing, and LLM sycophancy](01-sycophancy-and-question-framing.md) examines question reframing as a prompting intervention for slide 68's sycophancy challenge, with worked examples, measured findings, and limits on their interpretation.
+
+**Learning check:** An agent completes a file cleanup on its first run. On a rerun with the same request, it deletes different files; given a slightly reworded request, it stops partway; and in one run, it fails but reports success. Which of slide 62's three dimensions does each problem fall under? If a run that counts as complete also deletes a file the user asked to keep, which challenge on slide 61 is that?
 
 ## Connection to practice
 
