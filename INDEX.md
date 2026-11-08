@@ -156,6 +156,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [Where did the reference answer come from?](field-notes/extraction-scores-and-changing-ground-truth.md): How do omitted labels, business filling rules, and back-office data call for different repairs to an extraction evaluation?
 - [When User-Story Boundaries Do Not Match Engineering Change Boundaries](field-notes/user-story-and-engineering-change-boundaries.md) - what shared business-rule and implementation-dependency context an assistant should receive, and which ticket or pull-request boundaries a person should confirm, when visible acceptance areas share one rule.
 - [An agent wrote 655 exercises: which answers could its own tests confirm?](field-notes/agent-written-answer-keys.md) - answers computed from a program's actual run versus stored answer keys that tests checked only for format, with a spot-check of an agent-built Python tutor.
+- [A voice agent's one-second budget: which clock, and what is left after the LLM is fast?](field-notes/voice-agent-latency-budget.md) - two latency clocks per turn (from the VAD decision and from the caller's last word) on a self-hosted Mandarin phone agent, prefix caching and thinking-off that made the LLM a minor cost, a 600 ms end-silence that faster hardware could not touch, and the pass-rate price of the latency settings.
 
 ## Study and reference
 
