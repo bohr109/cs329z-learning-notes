@@ -228,7 +228,7 @@ The protocol standardizes discovery and invocation across compatible clients and
 
 ### Practical extension: MCP and agent skills
 
-An **agent skill** supplies task-specific instructions, such as when to run checks and how to interpret their results. **MCP** supplies a standard way for a host to discover and invoke capabilities exposed by a server. They answer different questions and can be combined: a skill may tell an agent how to investigate a problem while the checks are available through MCP, another tool interface, or application code. Neither a skill nor MCP alone validates a proposed action or grants permission to perform it. In the [alert-investigation system](../field-notes/alert-investigation.md), code maps each alert to a skill and handles deterministic steps; the model interprets the collected evidence.
+An **agent skill** supplies task-specific instructions, such as when to run checks and how to interpret their results. **MCP** supplies a standard way for a host to discover and invoke capabilities exposed by a server. They answer different questions and can be combined: a skill may tell an agent how to investigate a problem while the checks are available through MCP, another tool interface, or application code. Neither a skill nor MCP alone validates a proposed action or grants permission to perform it.
 
 ### Wrapping a course API: two permission boundaries
 

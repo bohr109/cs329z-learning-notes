@@ -4,7 +4,7 @@
 
 Slide links below use PDF page numbers. The five parts follow the [lecture agenda on PDF page 6](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=6): conditions for optimization, context optimization, weight optimization, optimization with agents, and choosing a strategy. All five parts are drafted below.
 
-Related reading: [Lecture 5: Frameworks and Orchestration](05-frameworks-and-orchestration.md); [LM programs and metric-driven optimization](../concepts/lm-programs-and-optimization.md); [alert-investigation field note](../field-notes/alert-investigation.md).
+Related reading: [Lecture 5: Frameworks and Orchestration](05-frameworks-and-orchestration.md); [LM programs and metric-driven optimization](../concepts/lm-programs-and-optimization.md).
 
 Lecture 9 concept guides: [few-shot demonstrations and bootstrapping](../concepts/few-shot-demonstrations-and-bootstrapping.md); [reflective prompt optimization](../concepts/reflective-prompt-optimization.md); [distillation and on-policy learning](../concepts/distillation-and-on-policy-learning.md); [rewards and relative advantages](../concepts/rewards-and-relative-advantages.md); [agent-driven optimization loops](../concepts/agent-driven-optimization-loops.md).
 
@@ -62,17 +62,17 @@ The [benefits on PDF page 11](https://web.stanford.edu/class/cs329z/slides/lectu
 
 These are possible goals, not outcomes guaranteed by applying an optimizer. The relevant evaluation should establish which goal improved and whether other requirements still hold.
 
-### Practical extension: turning alert feedback into an optimization target
+<a id="practical-extension-turning-alert-feedback-into-an-optimization-target"></a>
 
-This connection uses the [alert-investigation field note](../field-notes/alert-investigation.md#current-review-and-next-step), not a system described in the Stanford slides. Its orchestration uses LangGraph. The feedback-to-evaluation loop remains planned.
+### Practical extension: turning feedback into an optimization target
 
-The three pillars help identify what that planned loop needs:
+As an illustrative example, suppose an investigator returns valid resource values but recommends a change without enough evidence. The three pillars identify different needs:
 
-- **Data:** Preserve the alert, matched skill version, tool results, proposed recommendation, and human feedback.
-- **System:** The existing investigation workflow, including its prompt, skills, model calls, and programmatic checks.
-- **Evaluation:** Check necessary evidence and query parameters, whether the analysis follows from the evidence, and whether the recommendation is justified or should defer to a person.
+- **Data:** Preserve the request, instruction version, tool results, proposed recommendation, and reviewed feedback.
+- **System:** Identify the prompts, model calls, and programmatic checks that can change.
+- **Evaluation:** Check evidence collection, reasoning, and support for the recommendation separately from parameter validity.
 
-A recommendation with legitimate parameter values can still be too confident for the evidence. A parameter-validity metric alone would miss that failure. Turning the feedback into a case that exposes the unsupported recommendation would make the improvement target clearer. This does not yet select an optimizer, imply model training, or replace the human-approval requirement for system changes.
+A parameter-validity metric alone would miss the unsupported recommendation. Making that failure observable clarifies the improvement target without selecting an optimizer or implying model training. This is an evaluation-design example, not a result reported in the slides.
 
 **What to carry forward:** Useful optimization starts with representative data, a system we can change, and evaluations that express what improvement means. The next part explores changing prompts and demonstrations without changing model weights.
 
@@ -351,11 +351,9 @@ The [summary on PDF page 69](https://web.stanford.edu/class/cs329z/slides/lectur
 
 These context-optimization procedures do not require the target model's weights to change. STaR was introduced as a related way to collect reasoning traces and does include fine-tuning.
 
-### Practical extension: what could change in the alert workflow?
+<a id="practical-extension-what-could-change-in-the-alert-workflow"></a>
 
-For the [LangGraph alert investigator](../field-notes/alert-investigation.md), a future experiment could compare revised interpretation instructions or demonstrations using the planned evaluation cases. This is a possible application, not an implemented optimization loop or evidence that the system uses DSPy.
-
-The evaluation would still need to catch unsupported recommendations, not just valid parameters. Known alert mappings and upstream parameter values can remain programmatic, and human approval remains required for system changes. Searching prompt candidates does not require handing those responsibilities to a model.
+### Practical extension: keep evaluation cases outside prompt search
 
 As an evaluation-design precaution, reserve cases that are not used to generate prompts, select demonstrations, or choose candidates. Repeatedly selecting against the same cases can fit those cases without establishing improvement on new incidents. This precaution is a practical extension of the metric discussion, not an additional algorithm on these slides.
 
@@ -517,7 +515,7 @@ These illustrative scenarios apply the lecture's distinctions; they are not addi
 
 The choice concerns both the behavior to improve and the signal we can obtain. Having a strong teacher does not make every task suitable for on-policy distillation; teacher guidance still needs evaluation. Having a scalar score does not make it a trustworthy RL reward. These methods are also compatible across training stages: SFT can establish useful behavior before RL or on-policy distillation. The combined pipelines on [PDF pages 94](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=94) and [102](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=102) illustrate that training need not use only one method. The lecture-cited [on-policy distillation explanation](https://thinkingmachines.ai/blog/on-policy-distillation/) develops the distinction between expert demonstrations, outcome rewards, and teacher guidance on student-generated paths.
 
-For the [alert-investigation system](../field-notes/alert-investigation.md#current-review-and-next-step), the immediate prerequisite is the planned feedback dataset and meaningful evaluations, not a commitment to any weight-training method. Valid parameter values alone do not establish that evidence supports a recommendation. An evaluation should expose that gap before it is used to select prompts or guide training. Compare held-out task quality, training cost, and deployment needs before deciding whether prompt optimization is sufficient or weight optimization is worthwhile; human approval for system changes remains in place.
+**Practical extension:** Before choosing a weight-training method for a domain task, establish reviewed examples and an evaluation that tests the behavior you want to improve. Compare held-out quality, training cost, and deployment needs before deciding whether prompt optimization is sufficient or weight optimization is worthwhile.
 
 **What to carry forward:** Weight optimization changes the student itself. SFT learns from demonstrations; RL learns from rewards on its own attempts; on-policy distillation uses teacher guidance on the student's own attempts. All still depend on the quality of the data, feedback, and evaluation.
 
@@ -606,8 +604,6 @@ The following engineering precautions apply the lecture's evaluation concern; th
 - **Keep independent final evaluation.** Cases repeatedly used to select changes are search feedback; reserve separate cases to assess whether improvements generalize.
 - **Bound experiments.** Define time, compute, tool permissions, and stopping conditions instead of treating an unbounded loop instruction as a production policy.
 - **Preserve reversible versions and evidence.** Keep candidate identifiers, configurations, logs, and acceptance decisions. Use isolated workspaces so discarding an experiment does not destroy unrelated work.
-
-For the [alert-investigation field note](../field-notes/alert-investigation.md#current-review-and-next-step), an eventual loop could propose a skill or prompt revision from human feedback and test it against evaluation cases. That loop is still planned. It should not gain authority to change production systems, weaken the evaluator, or remove the existing human-approval requirement simply because it is optimizing an investigation score.
 
 **What to carry forward:** Agents can automate proposing and testing changes to software, harnesses, or training configurations. Improvement still means passing a meaningful evaluation; code changes, experiment activity, and rising scores alone do not establish broader reliability.
 

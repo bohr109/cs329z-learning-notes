@@ -118,8 +118,6 @@ The lecture [groups memory by what it contains (slide 46)](https://web.stanford.
 
 [Agent memory types and representations](../concepts/agent-memory-types-and-representations.md) adds a fourth type from Lecture 7, working memory, and separates what a memory holds from how it is stored and how it reaches the model.
 
-**Connection to practice:** The runbook-like skills in the [alert investigation system](../field-notes/alert-investigation.md) resemble procedural memory in the sense that they preserve reusable know-how. The system selects the right skill through a known alert-to-skill mapping in code, rather than retrieving it from a skill library, as in this lecture's Voyager example. The memory *content* and the retrieval *method* are separate design choices.
-
 **Learning check:** A coding agent appends a timestamped entry after each test run, concludes from several failures that "the tests need a running database," and saves a script that starts the database before testing. Which memory type is each item? If the agent picks that script with a fixed rule in code instead of a retrieval step, which design choice has changed, and which has not?
 
 ## Tool use
@@ -127,8 +125,6 @@ The lecture [groups memory by what it contains (slide 46)](https://web.stanford.
 The lecture uses [Toolformer (slide 51)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=51) to illustrate that tool use involves several decisions: **which** API to call, **when** to call it, **what arguments** to supply, and **how** to incorporate the result. Its examples include a calculator, search, translation, and question answering. [Gorilla (slide 52)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=52) extends the picture to large API collections; the slide shows API-call training and retrieval of API information, alongside comparisons of accuracy and hallucination. Having access to a tool is only the beginning: selecting and using it correctly is part of the agent's task.
 
 [Learning and selecting tools](../concepts/learning-and-selecting-tools.md) follows Toolformer and Gorilla into Lecture 4: how a model learns when to call a tool, and how retrieval helps it choose from a large catalog.
-
-**Connection to practice:** In the [alert investigation system](../field-notes/alert-investigation.md), incorrect parameters in a prescribed query could undermine an otherwise sound analysis. When the alert-to-skill mapping or a parameter value is already known, the system passes it through in code. The model mainly interprets the returned evidence. This is a design choice from practice, not a claim that this lecture's tool-use examples prescribe that approach.
 
 **Learning check:** An agent must report what percentage of 1,400 participants passed when 400 did. One run guesses without calling a tool, one sends the question to a search engine, one calls the calculator with `1400 / 400`, and one calls it with `400 / 1400`, gets `0.29`, and writes 0.29%. Which of Toolformer's four decisions failed in each run? Which failure becomes more likely when the agent must choose from a large API collection, as in Gorilla?
 
@@ -174,15 +170,13 @@ The safety examples widen the lens further. [Task completion and safety complian
 
 **Learning check:** An agent completes a file cleanup on its first run. On a rerun with the same request, it deletes different files; given a slightly reworded request, it stops partway; and in one run, it fails but reports success. Which of slide 62's three dimensions does each problem fall under? If a run that counts as complete also deletes a file the user asked to keep, which challenge on slide 61 is that?
 
-## Connection to practice
-
-An earlier talk on agent harnesses explored the surrounding controls: context, tools, permissions, traces, and evaluation. The [alert investigation field note](../field-notes/alert-investigation.md) shows how those controls affect a real system. It includes a current human review process and a planned feedback-to-evaluation loop. This is personal experience, separate from the lecture's claims.
-
 ## Questions to carry forward
 
 1. For a task you know, which steps can be specified in advance, and which require model judgment?
 2. What information must the system preserve between steps so the model does not need to reconstruct known facts?
 3. How would you tell whether a correct-looking answer came from sound evidence and safe actions?
+
+<a id="connection-to-practice"></a>
 
 ## Practice connections
 
