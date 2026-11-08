@@ -75,5 +75,8 @@ Describe the inputs, configuration, scoring criteria, sample size, and measureme
 - Separate observations, source claims, interpretations, fictional examples, and proposals. Preserve caveats next to the claims they qualify.
 - Keep contributor credit, source links, diagrams, and any evidence boundary. Private logs do not need to be published; explain what readers can and cannot verify.
 - Link a new page from [INDEX.md](../INDEX.md), with a description of the question it helps answer. Preserve existing heading anchors when restructuring a published note.
+- Identify the lecture or concept the experience helps explain. Consider whether it adds a useful contrast to a lecture's Practice connections or an existing [practice path](../PRACTICE_PATHS.md#maintaining-the-paths). Update a curated entry point only when it improves the learning sequence; "No curated update needed" with a brief reason is valid. A concept-page backlink is useful when the case improves that explanation, not a requirement for every note.
 - Include the four required metadata fields and run `node scripts/check-field-notes.mjs`.
 - Use the five shared top-level sections in order. Review their content for clarity, evidence, and coverage of the shared questions; contribution-specific subsections remain flexible.
+
+CI enforces catalog coverage for new notes and required field-note metadata. Reviewers judge the usefulness of curated connections; a new field note does not require changes to every lecture, path, README, or assistant instruction.

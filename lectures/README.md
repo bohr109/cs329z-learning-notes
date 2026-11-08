@@ -11,3 +11,5 @@ See [Lecture 3](03-rag-and-agents.md) for an example of a lecture note with prac
 ## Practice connections
 
 Close a main lecture note with two or three curated field-note connections. For each, name the course idea, explain what the case helps examine, and ask a transfer question. Label the section as a practical extension and keep observed results distinct from proposals or source-code studies. Link an appropriate [practice path](../PRACTICE_PATHS.md) for cross-lecture comparison; use [INDEX.md](../INDEX.md#field-notes) for the complete catalog rather than expanding the lecture's list indefinitely. Companion pages do not need their own section.
+
+When a new field note arrives, change this selection only if it explains an idea more clearly or adds a useful contrast in failure mode, constraint, or design choice. Keep roughly two or three cases by replacing or refining redundant selections rather than continually appending. Preserve evidence limits and repair any links affected by a replacement. Reviewers make this editorial decision; CI does not require every relevant field note to appear here.

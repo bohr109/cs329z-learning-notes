@@ -75,3 +75,12 @@ These are curated learning routes, not new course claims or rankings of contribu
 ## Use a path with an assistant
 
 Follow the [study guide](LEARN_WITH_AGENT.md#learn-from-a-field-note). Say whether you want to understand a concept, make a design decision, or debug a failure. Read one case at a time, explain its evidence boundary in your own words, and compare your proposed decision with a contrasting case. Stop when you can justify one decision and name the evidence still missing; reading every linked page is not the goal.
+
+## Maintaining the paths
+
+- Add every new field note to [INDEX.md](INDEX.md#field-notes). Inclusion in a curated path is selective, not automatic.
+- Keep about three core cases per path. Add or replace a case when it contributes a different failure mode, constraint, design choice, or clearer explanation. Update the comparison question and application exercise when the learning sequence changes.
+- Prefer replacing a redundant selection to growing the core sequence. A short, clearly labeled optional alternative can serve a different learner situation without becoming required reading; use the catalog for the full collection.
+- Create a new path only for a distinct learning question that the existing paths do not serve. Include a course starting point, complementary cases, and an application exercise, then update the question table above.
+- Preserve contributor credit through the source links and keep each case's evidence boundary visible. Reviewers assess selection quality; CI checks catalog coverage, not editorial merit. A PR may state "No curated update needed" and explain why.
+- Update README navigation, assistant instructions, and the study guide when the learning process or entry points change, not for every new case.
