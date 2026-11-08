@@ -156,6 +156,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [Where did the reference answer come from?](field-notes/extraction-scores-and-changing-ground-truth.md): How do omitted labels, business filling rules, and back-office data call for different repairs to an extraction evaluation?
 - [When User-Story Boundaries Do Not Match Engineering Change Boundaries](field-notes/user-story-and-engineering-change-boundaries.md) - what shared business-rule and implementation-dependency context an assistant should receive, and which ticket or pull-request boundaries a person should confirm, when visible acceptance areas share one rule.
 - [An agent wrote 655 exercises: which answers could its own tests confirm?](field-notes/agent-written-answer-keys.md) - answers computed from a program's actual run versus stored answer keys that tests checked only for format, with a spot-check of an agent-built Python tutor.
+- [Same title, different job: when a job-search agent's deduplication memory dropped new postings](field-notes/job-search-dedup-key.md) - what a deduplication key should store, how two agents maintaining halves of one identity rule drifted apart and silently blocked distinct postings, and a week of checking which rules the model followed when they lived only in the prompt.
 
 ## Study and reference
 
