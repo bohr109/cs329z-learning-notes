@@ -10,13 +10,21 @@ The opening lecture maps the territory for the rest of CS 329Z. An agent system 
 
 ## From agents to LLM agents
 
-The [historical overview (slide 18)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=18) starts well before current language models. Earlier definitions describe an agent through its relationship with an environment: it perceives what is happening, acts, and receives new information. Reinforcement learning made this interaction loop a central object of study. LLM-based systems extend the idea by using language to interpret observations, choose tools, and express intermediate plans.
+The [historical overview (slides 19-27)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=19) starts well before current language models. Earlier definitions describe an agent through its relationship with an environment: it perceives what is happening, acts, and receives new information. Reinforcement learning made this interaction loop a central object of study. In [Sutton and Barto's agent-environment loop (slide 22)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=22), the agent takes an action and the environment returns the next state and a reward. The slide's examples include DQN on Atari and AlphaGo. LLM-based systems extend the idea by using language to interpret observations, choose tools, and express intermediate plans.
+
+The [LLM era (slide 23)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=23) pairs the Transformer architecture with GPT-3's few-shot in-context learning, in which the model sees a task description and a few examples of the task, here translating English into French. The slide adds: "No gradient updates are performed." [Lecture 9](09-optimization.md#few-shot-examples-which-ones-and-in-what-order) shows the same few-shot example, and [few-shot demonstrations and bootstrapping](../concepts/few-shot-demonstrations-and-bootstrapping.md) covers how such examples are chosen and generated.
+
+[What LLMs made possible (slide 24)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=24) is reasoning and tool use, shown through chain-of-thought prompting, WebGPT's web browsing, and MRKL, which connects a language model to expert modules such as a calculator and a weather API. A [timeline (slide 25)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=25) then marks the emergence of "agents": ReAct (October 2022), ChatGPT (November 30, 2022), GPT-4 (March 14, 2023), BabyAGI (March 28, 2023), and AutoGPT (March 30, 2023).
+
+Two slides of charts close the history. [Model capability (slide 26)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=26) shows accuracy on key benchmarks rising from GPT-3 to GPT-4 to GPT-5, with a different set of benchmarks after GPT-4. [Agentic capability (slide 27)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=27) shows SWE-bench Verified accuracy rising over time and plots accuracy against API cost on OSWorld 2.0 and Terminal-Bench 4.0. Several of these benchmarks reappear in Lecture 13's [benchmark lifecycle](13-evaluation-fundamentals-and-benchmark-design.md#benchmark-lifecycle-propose-adapt-saturate-replace), which describes how evaluation changes as capabilities improve. [Evaluation uncertainty and cost](../concepts/evaluation-uncertainty-and-cost.md#treat-resources-as-part-of-the-result) explains why a score should be read alongside its cost.
 
 This history is useful because it keeps the focus on **interaction**. A model generating one answer from one prompt is only part of the story. Once it can search, call an API, or change a file, its next decision depends on the result of its previous action.
 
 **Lecture companion:** [History of agents](01-history-of-agents.md) expands the pre-1990 and 1990s slides (slides 20-21): the Contract Net Protocol, the Society of Mind, Maes, Wooldridge and Jennings, and Russell and Norvig.
 
 ## The agent loop and its components
+
+[Anatomy of an agent (slide 29)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=29) shows a ReAct trace in which an agent finds a pepper shaker and puts it in a drawer. The slide maps the model to the LLM core, `Think[...]` to planning and reasoning, the "traces so far" to memory, `Act:` to tools, and `Obs:` to the environment. All five reappear below, joined by agent actions.
 
 The [agent diagram (slide 30)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=30) separates several jobs that are easy to blur together:
 
