@@ -74,6 +74,8 @@ The lecture contrasts [reasoning without acting (slide 35)](https://web.stanford
 
 In the slides' Apple Remote question, reasoning alone gives an incorrect answer. The ReAct trace searches for the software the remote originally controlled, follows a search result to the right entry, and answers **keyboard function keys**. The [comparison slide (slide 37)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=37) notes that hallucination is a serious issue for CoT and that ReAct can help mitigate it. The next slide introduces **self-consistency**: sample multiple CoT reasoning paths and aggregate their final answers. That can improve an answer without adding the external observations that distinguish ReAct.
 
+[When to decide the next action](../concepts/when-to-decide-the-next-action.md) compares ReAct's schedule (a new decision after every observation) with planning several actions before executing them, as Lecture 6's ReWOO and LLMCompiler do.
+
 #### Scripted illustration, no LLM call
 
 The trace below uses the same sequence as the Apple Remote example, with a question written for these notes. The passages and the choices are fixed rules in [examples/react-trace](../examples/react-trace/README.md). No language model is called. The slide's own answer remains **keyboard function keys**.
@@ -106,13 +108,17 @@ The lecture [groups memory by what it contains (slide 46)](https://web.stanford.
 | [Semantic (slide 48)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=48) | Knowledge distilled from events | Use model reasoning to write knowledge; retrieve it later. |
 | [Procedural (slide 49)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=49) | Reusable skills | Store code-based skills; retrieve using embeddings. |
 
-**Connection to practice:** The runbook-like skills in the [alert investigation system](../field-notes/alert-investigation.md) resemble procedural memory in the sense that they preserve reusable know-how. The system selects the right skill through a known alert-to-skill mapping in code, rather than the embedding retrieval shown in the lecture's example. The memory *content* and the retrieval *method* are separate design choices.
+[Agent memory types and representations](../concepts/agent-memory-types-and-representations.md) adds a fourth type from Lecture 7, working memory, and separates what a memory holds from how it is stored and how it reaches the model.
+
+**Connection to practice:** The runbook-like skills in the [alert investigation system](../field-notes/alert-investigation.md) resemble procedural memory in the sense that they preserve reusable know-how. The system selects the right skill through a known alert-to-skill mapping in code, rather than the embedding retrieval shown in this lecture's example. The memory *content* and the retrieval *method* are separate design choices.
 
 ## Tool use
 
 The lecture uses [Toolformer (slide 51)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=51) to illustrate that tool use involves several decisions: **which** API to call, **when** to call it, **what arguments** to supply, and **how** to incorporate the result. Its examples include a calculator, search, translation, and question answering. [Gorilla (slide 52)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=52) extends the picture to large API collections; the slide shows API-call training and retrieval of API information, alongside comparisons of accuracy and hallucination. Having access to a tool is only the beginning: selecting and using it correctly is part of the agent's task.
 
-**Connection to practice:** In the [alert investigation system](../field-notes/alert-investigation.md), incorrect parameters in a prescribed query could undermine an otherwise sound analysis. When the alert-to-skill mapping or a parameter value is already known, the system passes it through in code. The model mainly interprets the returned evidence. This is a design choice from practice, not a claim that the lecture's tool-use examples prescribe that approach.
+[Learning and selecting tools](../concepts/learning-and-selecting-tools.md) follows Toolformer and Gorilla into Lecture 4: how a model learns when to call a tool, and how retrieval helps it choose from a large catalog.
+
+**Connection to practice:** In the [alert investigation system](../field-notes/alert-investigation.md), incorrect parameters in a prescribed query could undermine an otherwise sound analysis. When the alert-to-skill mapping or a parameter value is already known, the system passes it through in code. The model mainly interprets the returned evidence. This is a design choice from practice, not a claim that this lecture's tool-use examples prescribe that approach.
 
 ## Compound systems and control
 

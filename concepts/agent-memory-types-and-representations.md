@@ -23,6 +23,8 @@ The [parametric/context distinction on PDF page 21](https://web.stanford.edu/cla
 
 Storage is another choice: files, database records, and graph relationships can represent different memory types ([PDF pages 24-28](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=24)). Semantic memory does not require vector search; procedural memory does not require a particular file format. See [stored history and model context](stored-history-and-model-context.md) for why retention alone does not make information visible on the next call.
 
+[Lecture 1's memory section](../lectures/01-introduction-to-agentic-systems.md#agent-memory) introduces three of the four roles above (episodic, semantic, and procedural) and sorts memory by content only, in a scheme "inspired by human long-term memory systems" ([PDF page 46](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=46)). Its examples come from two systems. For episodic and semantic memory, generative agents retrieve timestamped events by recency, importance, and relevance, and write reflections from their observations; for procedural memory, Voyager keeps a library of code skills ([PDF pages 47-49](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=47)).
+
 ## Current team state versus recalled experience
 
 [Lecture 8's coordination infrastructure](../lectures/08-multi-agent-systems.md#part-4-coordination-infrastructure-and-patterns) adds a multi-agent perspective ([PDF pages 54-60](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=54)). A task ledger records the current plan, assignments, blockers, and progress. Shared experience memory recalls useful earlier work. They can use similar storage while answering different questions.
