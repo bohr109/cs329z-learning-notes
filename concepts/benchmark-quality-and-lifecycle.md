@@ -24,7 +24,7 @@ A task can be difficult but contrived. A benchmark where every system scores nea
 
 ## Operational convenience does not establish validity
 
-Easy to run concerns setup and execution, not easy tasks. Easy to verify requires a useful grading signal as well as practical grading software.
+Easy to run concerns setup and execution, not easy tasks. Easy to verify requires a [useful grading signal](verifiable-tasks-and-environment-synthesis.md#validate-acceptance-criteria-and-execution-controls) as well as practical grading software.
 
 The lecture's television-script example compares a model judge, live audience measures, and heuristics such as awards or critic scores ([PDF page 58](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=58)). Each has limitations: prompt-sensitive model judgments, marketing effects on viewership, or sparse and subjective awards. Automating a proxy does not establish that it measures the desired quality. See [reward hacking and proxy objectives](reward-hacking-and-proxy-objectives.md).
 

@@ -28,7 +28,7 @@ SWE-Prime applies a two-stage filter ([PDF page 43](https://web.stanford.edu/cla
 
 A **segment** groups consecutive steps into a unit for assessment. Whole-run filtering rejects or retains an attempt; segment-level selection can distinguish useful and undesirable training targets within a retained attempt.
 
-The method's reported success with a selected 10% trajectory subset motivates process-aware selection. It does not establish that 10% is optimal for other data or that segment scores are infallible.
+The method's reported success with a selected 10% trajectory subset motivates process-aware selection. It does not establish that 10% is optimal for other data or that segment scores are infallible. [Data curation, scale, and diversity](data-curation-scale-and-diversity.md#size-matched-and-full-pool-comparisons-answer-different-questions) discusses a comparison from a different study, Verification Horizon, in which filtered data scored above a random subset of the same size but below the full pool ([PDF page 68](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=68)). SWE-Prime's selected subset, by contrast, beat training on all successful trajectories ([PDF page 44](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=44)).
 
 ## Preserve context without imitating every step
 

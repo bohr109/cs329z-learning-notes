@@ -8,7 +8,7 @@ If a model returns a valid tool call or JSON object, is it safe to use?
 
 ## Three distinct checks
 
-A compound system needs a **contract** between components: which fields exist, what types they have, and what each field means. The lecture illustrates several ways to produce or select structured outputs: typed signatures, constrained decoding, and classifiers ([PDF pages 153-158](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=153)). They are not interchangeable guarantees. A typed signature describes desired fields; constrained decoding can enforce a format during generation; a classifier chooses from defined labels or candidates.
+A compound system needs a **contract** between components: which fields exist, what types they have, and what each field means. The lecture illustrates several ways to produce or select structured outputs: [typed signatures](lm-programs-and-optimization.md#separate-the-contract-execution-and-objective), constrained decoding, and classifiers ([PDF pages 153-158](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=153)). They are not interchangeable guarantees. A typed signature describes desired fields; constrained decoding can enforce a format during generation; a classifier chooses from defined labels or candidates.
 
 Before acting on an output, separate these questions:
 
@@ -16,7 +16,7 @@ Before acting on an output, separate these questions:
 2. **Meaning:** Are the chosen action and values legitimate for this situation? A numeric field can have the right type but the wrong value.
 3. **Authority:** Even with valid values, is this action allowed to run now? Some actions need a human approval boundary.
 
-The [tool-calling examples (PDF page 159)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=159) motivate the first two checks. The third is a system-design choice for the action's risk, not something a JSON schema can decide by itself.
+The [tool-calling examples (PDF page 159)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=159) motivate the first two checks. The third is a system-design choice for the action's risk, not something a JSON schema can decide by itself. [Tool interfaces and execution boundaries](tool-interfaces-and-execution-boundaries.md#separate-the-layers) separates a model's tool-call request from the host application that checks and executes it.
 
 [Lecture 4's AST check](../lectures/04-tool-use.md#check-the-calls-structure-not-just-its-appearance) shows that parsing is not enough: matching a call's abstract syntax tree against the API catalog checks whether it uses a real interface and the required arguments, so a call can be valid Python and still fail ([PDF page 43](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=43)). Lecture 4 uses this matching to measure hallucination in an evaluation; it is not a check that authorizes an action at run time.
 

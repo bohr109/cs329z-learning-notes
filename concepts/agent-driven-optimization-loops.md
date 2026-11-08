@@ -8,7 +8,7 @@ How can an agent run improvement experiments while preserving a trustworthy dist
 
 ## Separate the optimizer from its target
 
-An agent can inspect previous results, propose a change, execute an experiment, and record the outcome. The target may be prompt configuration, harness code, or a training program. The optimizing agent's own LLM weights need not change. Editing a training script can cause another model's weights to be trained without retraining the agent that edited it.
+An agent can inspect previous results, propose a change, execute an experiment, and record the outcome. The target may be prompt configuration, harness code, or a training program. The optimizing agent's own LLM weights need not change. Editing a training script can cause another model's weights to be trained without retraining the agent that edited it. [LM programs and metric-driven optimization](lm-programs-and-optimization.md#what-changes-during-optimization) lists agent-driven experiments beside context and weight optimization, as a description of who conducts the experiments rather than a mutually exclusive alternative to the other two.
 
 The common structure is **inspect -> propose -> execute -> evaluate -> record -> select the next experiment**. Different systems organize candidate history differently:
 

@@ -23,7 +23,7 @@ Updating a current fact and preserving its history are different operations. Mem
 
 ## Retention is a tradeoff
 
-Future relevance is unknown when a memory is created. Keeping everything increases retrieval, context, and maintenance costs; forgetting can remove evidence or unfinished commitments ([PDF page 97](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=97)). A smaller store is not automatically better, and more retained text does not guarantee useful recall.
+Future relevance is unknown when a memory is created. Keeping everything increases retrieval, context, and maintenance costs; forgetting can remove evidence or unfinished commitments ([PDF page 97](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=97)). A smaller store is not automatically better, and more retained text does not guarantee [useful recall](retrieval-evaluation-and-grounding.md#memory-adds-retention-and-downstream-action).
 
 **Practical extension:** If a user explicitly changes their preference from window to aisle seats, update the current profile rather than keep conflicting facts with equal status. If the profile already says aisle, NOOP can avoid a duplicate. A dated conversation can preserve what was said earlier. A new statement is not always a global replacement: "aisle on overnight flights" may qualify rather than erase a broader preference.
 

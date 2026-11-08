@@ -18,7 +18,7 @@ The study distinguishes **global entropy**, the spread of predicted labels acros
 
 The DSPy/MIPROv2 pattern generates reasoning and outputs, then filters attempts using a task metric ([PDF pages 21-22](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=21), [27-34](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=27)):
 
-1. Run an input through the LM program.
+1. Run an input through the [LM program](lm-programs-and-optimization.md).
 2. Score the generated output against the task's requirements.
 3. Retain accepted inputs, rationales, and answers as candidate demonstrations.
 4. Search combinations of demonstrations and evaluate the resulting program.
