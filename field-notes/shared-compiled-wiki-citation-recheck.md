@@ -36,6 +36,35 @@ Recompiling is separate from marking. Background processing and a manual recompi
 
 In the lecture's terms ([PDF page 24](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=24)), detecting the change is event-driven, and the recompile is a background worker with an on-demand fallback.
 
+### An illustrative trace
+
+This is a fictional deployment-policy example, not a recorded run. Assume an ordinary compiled page, no concurrent writes, and that the updated source has already been stored in Wenlan. The diagram shows the code paths; I have not measured which citation-check outcome this wording would produce.
+
+```text
+Source v1: Every deployment needs approval.
+    |
+    v
+Page P: "Deployment needs approval. [1]"
+
+Source updated: staging may deploy automatically;
+                production still needs approval.
+    |
+    v
+P keeps its old prose; marked source_updated;
+stored citation records cleared.
+    |
+    +-- read_page now --> old prose + stale metadata
+    |
+    +-- refresh --> candidate based on current sources
+                       |
+                       +-- passes --> eligible to replace P
+                       |
+                       +-- discarded --> old P remains;
+                                         blocked reason recorded
+```
+
+A read can return the old policy before the refresh lands or after a candidate is discarded. Whether an agent notices the metadata and checks the current source is unmeasured. Fetching the page does not itself establish that the agent used it correctly.
+
 ### Checking citations on the recompiled page
 
 "Re-checking citations" is a loose description of what happens. The code is more specific, and the difference matters.
@@ -46,7 +75,7 @@ In the lecture's terms ([PDF page 24](https://web.stanford.edu/class/cs329z/slid
 
 **The check is lexical.** Support is the larger of two overlap ratios: the share of the sentence's content words found in the source, and the share of the source's content words found in the sentence ([`citations.rs` lines 126-145][bidirectional]). No model judges entailment at this step. The code comment records why both directions are used. In one manual test run on 2026-07-03, clearly supported claims scored between 0.11 and 0.44, and in the next run they scored between 0.65 and 0.71. The only difference was how verbose the output was.
 
-**A recompile that fails the check is discarded.** If no citation is verified, or more are unverified than verified, the new version is thrown away and the page is left unchanged ([`distill.rs` line 1450][discard-gate]). The page then records a blocked-refresh reason, and the sweep skips it until the next real source change.
+**A recompile that fails the check is discarded.** If no citation is verified, or more are unverified than verified, the new version is thrown away and the page is left unchanged ([`distill.rs` line 1450][discard-gate]). The page then records a blocked-refresh reason. The automatic sweep skips it; a real source change or an explicit re-distill can clear the block ([`refinery/mod.rs` lines 1468-1484][blocked-retry]).
 
 The gate permits some unverified citations: a tie passes if at least one is verified. Sentences with no markers are outside these citation counts. Passing therefore does not establish support for every claim.
 
@@ -76,7 +105,9 @@ Sharing one store also does not synchronize agents' working contexts. Two agents
 
 **Separate the evaluation stages.** The lecture warns that abstraction can introduce unsupported conclusions ([PDF page 66](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=66)). Here the citation gate targets one part of that risk. [Retrieval evaluation and answer grounding](../concepts/retrieval-evaluation-and-grounding.md) and the lecture's [diagnostic sequence](../lectures/07-agent-memory-architectures.md#practical-extension-diagnose-where-a-memory-failure-occurred) explain why source checks, retrieval, correct use, and task success need separate evidence.
 
-**Against #76.** The [observation-to-rule note](observation-to-rule-promotion.md#what-the-system-cannot-do-retire-a-rule) states source re-validation as an axiom and lists retirement as not yet designed. On the wiki side, the trigger from a source change to the dependent page is implemented in code, not left to an instruction. Retirement is still missing here too. A page whose support fails is kept, not retired.
+**Against #76.** The [observation-to-rule note](observation-to-rule-promotion.md#what-the-system-cannot-do-retire-a-rule) states source re-validation as an axiom and lists retirement as not yet designed. On the wiki side, the trigger from a source change to the dependent page is implemented in code, not left to an instruction. Retirement is still missing here too. If a replacement fails the citation gate, the old page remains available with stale and blocked-refresh metadata. That failure does not establish whether the old prose is still supported.
+
+The [nearer-store field note][nearer-store] measures confirmed page reads when two stores contain different versions of a fact. This case traces what one shared store makes available after a source update; agents' read choices and later use remain unmeasured here.
 
 **User control.** [Lecture 7 Part 5](../lectures/07-agent-memory-architectures.md#privacy-and-user-control-knowing-is-different-from-disclosing) motivates inspection and correction. Revision cards give me control over automatic recompilation of a hand-edited page, within the ownership rules above.
 
@@ -107,6 +138,7 @@ Sharing one store also does not synchronize agents' working contexts. Two agents
 [mark-stale]: https://github.com/wenlan-app/wenlan/blob/a3e101fb66ec0b06ccddc5d09ccbe120481f56f8/crates/wenlan-core/src/db.rs#L32370-L32379
 [source-removed]: https://github.com/wenlan-app/wenlan/blob/a3e101fb66ec0b06ccddc5d09ccbe120481f56f8/crates/wenlan-core/src/db.rs#L32099
 [redistill]: https://github.com/wenlan-app/wenlan/blob/a3e101fb66ec0b06ccddc5d09ccbe120481f56f8/crates/wenlan-core/src/refinery/mod.rs#L1436-L1466
+[blocked-retry]: https://github.com/wenlan-app/wenlan/blob/a3e101fb66ec0b06ccddc5d09ccbe120481f56f8/crates/wenlan-core/src/refinery/mod.rs#L1468-L1484
 [citations]: https://github.com/wenlan-app/wenlan/blob/a3e101fb66ec0b06ccddc5d09ccbe120481f56f8/crates/wenlan-core/src/citations.rs#L192-L318
 [bidirectional]: https://github.com/wenlan-app/wenlan/blob/a3e101fb66ec0b06ccddc5d09ccbe120481f56f8/crates/wenlan-core/src/citations.rs#L126-L145
 [discard-gate]: https://github.com/wenlan-app/wenlan/blob/a3e101fb66ec0b06ccddc5d09ccbe120481f56f8/crates/wenlan-core/src/synthesis/distill.rs#L1450-L1460
@@ -119,3 +151,5 @@ Sharing one store also does not synchronize agents' working contexts. Two agents
 [read-page]: https://github.com/wenlan-app/wenlan/blob/a3e101fb66ec0b06ccddc5d09ccbe120481f56f8/crates/wenlan-mcp/src/tools.rs#L2540-L2571
 [page-response]: https://github.com/wenlan-app/wenlan/blob/a3e101fb66ec0b06ccddc5d09ccbe120481f56f8/crates/wenlan-types/src/responses.rs#L508-L512
 [page-state]: https://github.com/wenlan-app/wenlan/blob/a3e101fb66ec0b06ccddc5d09ccbe120481f56f8/crates/wenlan-types/src/pages.rs#L25-L44
+
+[nearer-store]: https://github.com/bohr109/cs329z-learning-notes/blob/eeb5a7e580290a9517614348e2969a161571683c/field-notes/nearer-store-wins.md
