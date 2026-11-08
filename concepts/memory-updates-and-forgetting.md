@@ -23,7 +23,7 @@ Updating a current fact and preserving its history are different operations. Mem
 
 ## Retention is a tradeoff
 
-Future relevance is unknown when a memory is created. Keeping everything increases retrieval, context, and maintenance costs; forgetting can remove evidence or unfinished commitments ([PDF page 97](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=97)). A smaller store is not automatically better, and more retained text does not guarantee useful recall.
+Future relevance is unknown when a memory is created. Keeping everything increases retrieval, context, and maintenance costs; forgetting can remove evidence or unfinished commitments ([PDF page 97](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=97)). A smaller store is not automatically better, and more retained text does not guarantee [useful recall](retrieval-evaluation-and-grounding.md#memory-adds-retention-and-downstream-action).
 
 **Practical extension:** If a user explicitly changes their preference from window to aisle seats, update the current profile rather than keep conflicting facts with equal status. If the profile already says aisle, NOOP can avoid a duplicate. A dated conversation can preserve what was said earlier. A new statement is not always a global replacement: "aisle on overnight flights" may qualify rather than erase a broader preference.
 
@@ -36,6 +36,8 @@ The [personal agent OS field note](../field-notes/personal-agent-os-memory.md) a
 The [observation-to-rule field note](../field-notes/observation-to-rule-promotion.md) uses a separate operation for each destination and no line cap, and it has never retired a rule: it counts which rules go unread but has no step that acts on the count. This is also contributor experience with one system.
 
 In the [nearer-store field note](../field-notes/nearer-store-wins.md#lessons-and-trade-offs), older versions of a fact in a memory note and an earlier wiki page sat beside a newer, verified wiki page with nothing marking which was newer, and many runs read an older version but not the newest. The author contrasts Mem0, which "detects conflicts and updates within one store", with this case, where conflicts spanned two stores and two pages within one store, and says their tool handles neither. This is also one contributor's experiment on one question.
+
+The [inferred-attribution field note](../field-notes/inferred-attribution-in-durable-memory.md#case-and-context) describes a batch of agent-proposed corrections that the author approved and then partly overturned: one correction changed which organization a meeting's "we" referred to, when the author knew the speaker meant a joint team. The author concludes that the record must distinguish the person authorizing a revision from the person verifying its content, since "My permission to apply the batch supplied no additional evidence about that sentence." This is also contributor experience with one system.
 
 ## Check your understanding
 

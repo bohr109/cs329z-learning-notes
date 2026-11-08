@@ -8,7 +8,7 @@ How does a language model use earlier text, and why might it struggle with a det
 
 ## The idea
 
-A decoder-only Transformer turns tokens into vectors, adds position information, and passes them through repeated blocks. In a block, **causal self-attention** lets each position use information from itself and earlier positions, but not future ones. A **query** from the current position is compared with earlier **keys**; the resulting weights determine how their **values** are combined. The model then uses its final representation to predict the next token ([PDF pages 28-60](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=28)).
+A decoder-only Transformer turns tokens into vectors, adds position information, and passes them through repeated blocks. In a block, **causal self-attention** lets each position use information from itself and earlier positions, but not future ones. The lecture's attention diagram shows this restriction as a causal attention mask ([PDF page 37](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=37)); the course also uses the word *mask* for two other mechanisms, compared in [how the three masks differ](agent-trajectories-and-loss-masking.md#three-masks-do-different-jobs). A **query** from the current position is compared with earlier **keys**; the resulting weights determine how their **values** are combined. The model then uses its final representation to predict the next token ([PDF pages 28-60](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=28)).
 
 The architecture affects what happens as the text gets long:
 

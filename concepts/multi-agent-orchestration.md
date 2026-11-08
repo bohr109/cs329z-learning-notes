@@ -23,7 +23,7 @@ These describe the team's organization. [Workflows versus agents](workflows-vs-a
 
 ## Compare against a single-agent baseline
 
-Check whether the task offers separable work, complementary expertise, or useful alternative attempts. Then measure the complete system's quality, cost, and latency. More agents can add model calls, communication, duplicated context, and integration work. The lecture's task comparisons show that performance depends on the workload and arrangement, not just agent count ([PDF pages 22-23](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=22)).
+Check whether the task offers separable work, complementary expertise, or [useful alternative attempts](inference-time-scaling.md#more-agents-and-correlated-answers). Then measure the complete system's quality, cost, and latency. More agents can add model calls, communication, duplicated context, and integration work. The lecture's task comparisons show that performance depends on the workload and arrangement, not just agent count ([PDF pages 22-23](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=22)).
 
 **Practical extension:** Searching three independent document collections may offer parallel work. Changing an API and all its callers creates dependencies that need ownership and integration. Both tasks can use multiple agents, but the second requires more than dispatching workers simultaneously.
 

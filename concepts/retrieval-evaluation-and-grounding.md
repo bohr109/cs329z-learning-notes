@@ -19,6 +19,8 @@ Start with test questions labeled with the expected source or sources and expect
 
 These checks answer different questions. A correct section can appear in the top results without being used. An answer can cite that section yet make a claim the section does not support. A retriever can also return the highest-ranked available passage when the collection has **no answer at all**. Rank is relative to other candidates, not proof of answerability. Test unanswerable cases and define a fallback rather than forcing a plausible answer.
 
+Two of [Lecture 4's opening experiments](../lectures/04-tool-use.md#what-rag-still-cannot-guarantee) show why these checks need to stay separate. As more passages are retrieved, retriever recall keeps rising while answer accuracy levels off after roughly 10-20 passages ([PDF page 7](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=7)). In the citation study, YouChat received the highest ratings for perceived utility and fluency, yet only 11.1% of its generated sentences were fully supported by their citations ([PDF pages 8-9](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=8)).
+
 Compare changes on the same source documents, questions, and answer requirements. Keep the top results, source identifiers, prompt context, and final citations in the trace; otherwise a wrong answer is hard to assign to retrieval, context assembly, or generation. For a workflow with fixed tool queries rather than document search, the analogous evaluation checks the necessary evidence, query parameters, final analysis, and behavior when evidence is missing.
 
 ## Memory adds retention and downstream action

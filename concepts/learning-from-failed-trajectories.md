@@ -8,7 +8,7 @@ How can failed attempts supply useful training data without treating their error
 
 ## Failure can be local even when the outcome is global
 
-A run that fails at the end may still contain useful observations, correct substeps, or actions that make later progress possible. Success-only filtering discards all of these along with the error. This can bias demonstrations toward easier tasks when experts rarely finish harder ones.
+A run that fails at the end may still contain useful observations, correct substeps, or actions that make later progress possible. Success-only filtering discards all of these along with the error. This can bias demonstrations toward easier tasks when experts rarely finish harder ones. Just as a failed run can contain useful steps, a successful run can contain steps not worth imitating; see [trajectory quality and segment selection](trajectory-quality-and-segment-selection.md#an-outcome-label-is-not-a-label-for-every-action).
 
 The learning objective matters. A world model can learn action consequences from failures, while an agent imitation objective needs to distinguish useful behavior from actions it should not reproduce. Lecture 12's [CWM example](../lectures/12-data-selection-and-quality.md#cwm-why-keep-failed-attempts) illustrates the former; the following methods address behavior training.
 

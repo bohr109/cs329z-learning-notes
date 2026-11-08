@@ -40,6 +40,13 @@ The [alert-investigation field note](../field-notes/alert-investigation.md) desc
 
 The [Tax AI field note](../field-notes/tax-ai-feedback-driven-improvement.md#practical-extension-what-would-make-this-loop-trustworthy) examines a published loop that turns practitioner corrections and production traces into reviewed findings, targeted evaluations, regression checks, and candidate code changes, so the feedback revises a reusable implementation rather than one task attempt. The author argues that feedback should be adjudicated before the system is optimized against it, since "deciding that the original output was wrong requires context and an appropriate reviewer". The author also recommends reserving separate evaluation cases to judge generalization after repeated optimization, the same separation this page's practical extension makes. The note is based on a published article, not an implementation audit, and its proposed checks are the author's questions rather than controls verified in the implementation.
 
+More field notes ask what evidence supports a correction:
+
+- In the [inferred-attribution field note](../field-notes/inferred-attribution-in-durable-memory.md#approach-and-evidence), an agent's batch correction reread a meeting transcript and moved an inferred actor from one organization to another. The agent "had a timestamp and a defensible grammatical reading", but the author's firsthand knowledge supplied the referent the new reading missed: a joint team.
+- In the [redaction field note](../field-notes/redaction-rules-and-downstream-extraction.md#approach-and-evidence), an engineer reported that a fix made some required institutional addresses readable on the author's small sample set, while similarly structured pages stayed partly masked. The author treats the page that still failed as "more useful feedback than an assurance that the prompt was updated", and would keep the improved and failed pages together as regression cases.
+
+These are contributor experiences, not course examples.
+
 ## Check your understanding
 
 An agent gives a confident recommendation after calling the prescribed tools. A second model call says the recommendation looks good, but a human finds that the evidence supports another conclusion. What feedback would make a retry more useful?

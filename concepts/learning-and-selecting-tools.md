@@ -19,7 +19,9 @@ How can a model learn when to request a tool, and how can a system help it choos
 | What to send | Do the arguments match both the schema and this task's real values? |
 | Whether to execute | Does the host's policy allow this call now? |
 
-If application code already knows the correct tool and arguments, it can make that choice deterministically and leave interpretation to the model. See [workflows versus agents](workflows-vs-agents.md). The paper-specific examples, training details, and reported scale remain in the [lecture note](../lectures/04-tool-use.md#part-2-learning-to-call-tools-pdf-pages-22-35).
+If application code already knows the correct tool and arguments, it can make that choice deterministically and leave interpretation to the model. See [workflows versus agents](workflows-vs-agents.md). The paper-specific examples, training details, and reported scale remain in the [Lecture 4 note](../lectures/04-tool-use.md#part-2-learning-to-call-tools-pdf-pages-22-35).
+
+[Lecture 1's tool-use section](../lectures/01-introduction-to-agentic-systems.md#tool-use) previews both problems. Toolformer trains a model to decide which API to call, when, with what arguments, and how to use the result ([PDF page 51](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=51)). In Gorilla's setup, an information retriever can add a reference API from an API database to the model's input ([PDF page 52](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=52)).
 
 ## Connection to practice
 

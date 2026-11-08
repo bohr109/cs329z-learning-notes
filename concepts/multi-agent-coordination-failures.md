@@ -36,7 +36,7 @@ Conformity examples show that separate instances, including different models, ca
 
 The incompatible-goal experiment distinguishes force, passivity, truce, and unresolved outcomes ([PDF pages 79-81](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=79)). Ending a conflict does not establish that human goals were satisfied or that the preceding actions were acceptable.
 
-**Practical extension:** Diagnose missing information, unused information, unfulfilled obligations, failed verification, and contradictory objectives separately. Potential responses include clearer task state, checked commitments, integrated tests, and human escalation. Their effectiveness needs evaluation; stronger models or additional messages alone do not guarantee a remedy.
+**Practical extension:** Diagnose missing information, unused information, unfulfilled obligations, failed verification, and contradictory objectives separately. Potential responses include [clearer task state](shared-state-and-task-ownership.md), checked commitments, integrated tests, and human escalation. Their effectiveness needs evaluation; stronger models or additional messages alone do not guarantee a remedy.
 
 ## Check your understanding
 
