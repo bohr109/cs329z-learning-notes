@@ -18,9 +18,9 @@ Before acting on an output, separate these questions:
 
 The [tool-calling examples (PDF page 159)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=159) motivate the first two checks. The third is a system-design choice for the action's risk, not something a JSON schema can decide by itself. [Tool interfaces and execution boundaries](tool-interfaces-and-execution-boundaries.md#separate-the-layers) separates a model's tool-call request from the host application that checks and executes it.
 
-[Lecture 4's AST check](../lectures/04-tool-use.md#check-the-calls-structure-not-just-its-appearance) shows that parsing is not enough: matching a call's abstract syntax tree against the API catalog checks whether it uses a real interface and the required arguments, so a call can be valid Python and still fail ([PDF page 43](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=43)). Lecture 4 uses this matching to measure hallucination in an evaluation; it is not a check that authorizes an action at run time.
+![Illustrative refund example: a $1,000 refund tool call passes the shape and meaning checks but waits on the authority check, because refunds over $500 require human approval.](../resources/concepts-visualization/structured-output-and-validation.gif)
 
-![structured-output-and-validation](../resources/concepts-visualization/structured-output-and-validation.gif)
+[Lecture 4's AST check](../lectures/04-tool-use.md#check-the-calls-structure-not-just-its-appearance) shows that parsing is not enough: matching a call's abstract syntax tree against the API catalog checks whether it uses a real interface and the required arguments, so a call can be valid Python and still fail ([PDF page 43](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=43)). Lecture 4 uses this matching to measure hallucination in an evaluation; it is not a check that authorizes an action at run time.
 
 
 ## Connection to practice

@@ -74,7 +74,9 @@ The lecture contrasts [reasoning without acting (slide 35)](https://web.stanford
 | Chain-of-thought (CoT) | Generates intermediate reasoning before answering, using the information already in its context. | A plausible reasoning path can still rest on a mistaken fact. |
 | ReAct | Alternates reasoning, tool actions, and observations; later steps can use newly retrieved evidence. | Can check and revise assumptions, though its answer still depends on the quality of its searches and interpretation. |
 
-![COT vs ReAct](../resources/concepts-visualization/cot-vs-reAct.gif)
+![Chain-of-thought answers "What's the weather in Kuala Lumpur right now?" from general knowledge with an unverified guess, while ReAct calls a weather tool, observes the latest report, and answers from it.](../resources/concepts-visualization/cot-vs-reAct.gif)
+
+*Illustration, not from the slides: a question about current conditions, which only a tool call can answer.*
 
 In the slides' Apple Remote question, reasoning alone gives an incorrect answer. The ReAct trace searches for the software the remote originally controlled, follows a search result to the right entry, and answers **keyboard function keys**. The [comparison slide (slide 37)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=37) notes that hallucination is a serious issue for CoT and that ReAct can help mitigate it. The next slide introduces **self-consistency**: sample multiple CoT reasoning paths and aggregate their final answers. That can improve an answer without adding the external observations that distinguish ReAct.
 
@@ -108,15 +110,15 @@ The [memory slides (45-49)](https://web.stanford.edu/class/cs329z/slides/lecture
 
 The lecture [groups memory by what it contains (slide 46)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=46):
 
-| Type | What it stores | Write and read pattern shown in the slides |
+| Type | What it stores | What the slide's example shows |
 | --- | --- | --- |
-| [Episodic (slide 47)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=47) | Experiences and events | Append events; retrieve using heuristic scores. |
-| [Semantic (slide 48)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=48) | Knowledge distilled from events | Use model reasoning to write knowledge; retrieve it later. |
-| [Procedural (slide 49)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=49) | Reusable skills | Store code-based skills; retrieve using embeddings. |
+| [Episodic (slide 47)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=47) | Experiences and events | A generative agent's memory stream of timestamped events; memories are retrieved by a score that combines recency, importance, and relevance. |
+| [Semantic (slide 48)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=48) | Knowledge distilled from events | Reflections written from observations, which build up into higher-level conclusions. |
+| [Procedural (slide 49)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=49) | Reusable skills | Voyager's library of code skills: a verified program is added as a new skill, and relevant skills are retrieved for a new task. |
 
 [Agent memory types and representations](../concepts/agent-memory-types-and-representations.md) adds a fourth type from Lecture 7, working memory, and separates what a memory holds from how it is stored and how it reaches the model.
 
-**Connection to practice:** The runbook-like skills in the [alert investigation system](../field-notes/alert-investigation.md) resemble procedural memory in the sense that they preserve reusable know-how. The system selects the right skill through a known alert-to-skill mapping in code, rather than the embedding retrieval shown in this lecture's example. The memory *content* and the retrieval *method* are separate design choices.
+**Connection to practice:** The runbook-like skills in the [alert investigation system](../field-notes/alert-investigation.md) resemble procedural memory in the sense that they preserve reusable know-how. The system selects the right skill through a known alert-to-skill mapping in code, rather than retrieving it from a skill library, as in this lecture's Voyager example. The memory *content* and the retrieval *method* are separate design choices.
 
 **Learning check:** A coding agent appends a timestamped entry after each test run, concludes from several failures that "the tests need a running database," and saves a script that starts the database before testing. Which memory type is each item? If the agent picks that script with a fixed rule in code instead of a retrieval step, which design choice has changed, and which has not?
 
