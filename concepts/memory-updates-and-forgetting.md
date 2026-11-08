@@ -37,6 +37,8 @@ The [observation-to-rule field note](../field-notes/observation-to-rule-promotio
 
 In the [nearer-store field note](../field-notes/nearer-store-wins.md#lessons-and-trade-offs), older versions of a fact in a memory note and an earlier wiki page sat beside a newer, verified wiki page with nothing marking which was newer, and many runs read an older version but not the newest. The author contrasts Mem0, which "detects conflicts and updates within one store", with this case, where conflicts spanned two stores and two pages within one store, and says their tool handles neither. This is also one contributor's experiment on one question.
 
+The [inferred-attribution field note](../field-notes/inferred-attribution-in-durable-memory.md#case-and-context) describes a batch of agent-proposed corrections that the author approved and then partly overturned: one correction changed which organization a meeting's "we" referred to, when the author knew the speaker meant a joint team. The author concludes that the record must distinguish the person authorizing a revision from the person verifying its content, since "My permission to apply the batch supplied no additional evidence about that sentence." This is also contributor experience with one system.
+
 ## Check your understanding
 
 A new statement appears to conflict with a stored preference. What would you check before replacing it? Which records would you inspect to establish that a deletion request was fulfilled?

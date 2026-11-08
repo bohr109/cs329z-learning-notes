@@ -37,6 +37,10 @@ A fixed-harness comparison and a bring-your-own-harness comparison answer differ
 
 **Practical extension:** If one system gets one attempt and another gets five plus a submission-selection mechanism, a higher score measures performance under that expanded procedure. It does not isolate an improvement in the base model. Report selection and resource use as part of the system being evaluated. See [agent harness design](agent-harness-design.md), [reproducible and honest evaluation](reproducible-and-honest-evaluation.md), and [evaluation uncertainty and cost](evaluation-uncertainty-and-cost.md).
 
+## Connection to practice
+
+The [reference-answer field note](../field-notes/extraction-scores-and-changing-ground-truth.md#course-connections) applies Lecture 13's task formulation to a document-extraction evaluation scored against a customer-supplied reference table. Review found expected values copied from the document, a value supplied by a business convention, and addresses held in back-office records but absent from the document. The author reads the request, environment, and verification rule as the choices that "determine whether a value should be read, derived, or obtained from another source", and notes that scoring a task with or without an agreed filling rule "requires that distinction to be settled first." This is contributor experience, not a course example.
+
 ## Check your understanding
 
 Two systems use the same issue set and tests, but only one can browse the internet and retry whole tasks. Which parts of their task formulation match, which protocol conditions differ, and what claim would their score comparison support?

@@ -34,6 +34,8 @@ Three field notes describe systems designed to keep the basis for a conclusion:
 - The [personal agent OS field note](../field-notes/personal-agent-os-memory.md#reading-this-against-lecture-7) describes a memory consolidation pipeline whose journal template separates "what I learned" from "insights and ideas," and whose insight cards carry a `source:` path. The author identifies that path as the provenance this page recommends.
 - The [observation-to-rule field note](../field-notes/observation-to-rule-promotion.md#from-observation-to-rule) describes a weekly job that promotes dated observations into longer-lived rules once they meet a threshold that includes being "verified more than once", and a promoted entry keeps its evidence. The author reads promotion as keeping the provenance this page recommends, but the job's cleanup step then deletes promoted observations from the observation file, which "removes that provenance from the working file". The source observations remain in an archive, and the job has no step that re-checks them or retires a rule whose support is gone.
 
+The [inferred-attribution field note](../field-notes/inferred-attribution-in-durable-memory.md#approach-and-evidence) traces what happened when that basis was lost: summaries "replaced ambiguous pronouns with names", project pages inherited those statements, and later answers used the named actors. The author's authoring rules now require inferred-attribution markers to survive when notes are condensed into project pages, which the author describes as requirements on how records are written, not a measurement of compliance.
+
 These are contributor systems, not course examples.
 
 ## Check your understanding
