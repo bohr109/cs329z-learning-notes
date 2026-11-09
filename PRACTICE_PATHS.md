@@ -26,7 +26,7 @@ These are curated learning routes, not new course claims or rankings of contribu
 
 ## Context and memory
 
-**Course starting point:** Lectures [2: context engineering](lectures/02-llms-for-builders.md#context-engineering-choosing-what-the-model-sees), [6: context management](lectures/06-agent-design-patterns-and-scaffolds.md#part-4-context-management-patterns-pdf-pages-55-75), and [7: diagnosing memory failures](lectures/07-agent-memory-architectures.md#practical-extension-diagnose-where-a-memory-failure-occurred). Start with [stored history and model context](concepts/stored-history-and-model-context.md).
+**Course starting point:** Lectures [2: context engineering](lectures/02-llms-for-builders.md#context-engineering-choosing-what-the-model-sees), [6: context management](lectures/06-agent-design-patterns-and-scaffolds.md#part-4-context-management-patterns-pdf-pages-55-75), and [7: evaluating memory](lectures/07-agent-memory-architectures.md#what-should-a-memory-evaluation-test), followed by its [practical extension on diagnosing memory failures](lectures/07-agent-memory-architectures.md#practical-extension-diagnose-where-a-memory-failure-occurred). Start with [stored history and model context](concepts/stored-history-and-model-context.md).
 
 | Read in this order | What to examine | Question to answer before continuing |
 | --- | --- | --- |

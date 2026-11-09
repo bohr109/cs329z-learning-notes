@@ -15,7 +15,7 @@ You can use these notes with an assistant that can read files in a local checkou
 
 > Help me study a CS 329Z lecture from this repo. Ask which lecture if I haven't chosen one. Read INDEX.md and that lecture note first; open related concept or field-note pages only when they help answer a question or develop the current topic. Before teaching, confirm you can open the lecture's slide PDF by reporting its page count and the title of one slide the note cites, without summarizing its content; if you cannot, tell me why and what is missing. Then ask what I already know and give me a short roadmap. Teach one concept at a time and check my understanding with examples. Cite the notes and slides when accessible, distinguish course material from field notes, and say when a source is unavailable. If a slide's text extraction is sparse, first check whether the slide's content is presented as an image; if so, render the page as an image and read it before concluding it has no answer. End with a brief recap and what to read next. Once the lecture's closing reflection questions are answered, then list the session's questions, my answers, and the feedback given.
 
-## Learn from a field note
+### Learn from a field note
 
 Start with a lecture's **Practice connections**, or choose a question in [Learn from practice](PRACTICE_PATHS.md). Tell the assistant whether you are trying to understand a concept, make a design decision, or debug a failure. You do not need your own deployed system; a hypothetical example is enough.
 

@@ -245,7 +245,7 @@ What the LLM sees:
 
 *Excerpt from [Pi's compaction documentation](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/compaction.md#how-it-works), Copyright (c) 2025 Mario Zechner, [MIT License](https://github.com/earendil-works/pi/blob/main/LICENSE). Also shown on [PDF page 81](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=81).*
 
-The diagram illustrates the [focus-and-continuity trade-off](#part-4-context-management-patterns-pdf-pages-55-75): fewer old tokens reach the model, while the summary must preserve the requirements and findings needed later. `firstKeptEntryId` marks the first recent session entry retained verbatim; the older entries remain in the stored session. Pi's [skill documentation](https://pi.dev/docs/latest/skills) describes loading a skill's full instructions after its name and description are made available.
+The diagram illustrates the [focus-and-continuity trade-off](#part-4-context-management-patterns-pdf-pages-55-75): fewer old tokens reach the model, while the summary must preserve the requirements and findings needed later. `firstKeptEntryId` marks the first recent session entry retained verbatim; the older entries remain in the stored session. Pi's [skill documentation](https://pi.dev/docs/latest/skills) describes loading a skill's full instructions after its name and description are made available. It adds that the model decides when to read them, and that a user can force a skill with `/skill:name` because a model might fail to load a relevant one.
 
 ### Minimalism leaves a safety decision to the builder
 

@@ -682,7 +682,7 @@ The [lecture summary on PDF pages 101-102](https://web.stanford.edu/class/cs329z
 | Course idea | Case and evidence | Question to carry into your own system |
 | --- | --- | --- |
 | Storage is separate from retrieval and use. | [A personal agent OS's memory](../field-notes/personal-agent-os-memory.md): a firsthand audit found a mistaken auto-loading assumption and explains what recorded reads can and cannot show. | What observation would establish that a stored fact reached the current model call? |
-| Maintenance does not automatically retire unsupported prose. | [Shared compiled wiki](../field-notes/shared-compiled-wiki-citation-recheck.md): a pinned-code study shows stale pages remaining readable after a replacement fails a lexical citation gate. | How should a reader handle an old claim whose source changed, even if its prose still looks authoritative? |
+| Maintenance does not automatically retire prose whose sources changed. | [Shared compiled wiki](../field-notes/shared-compiled-wiki-citation-recheck.md): a pinned-code study shows stale pages remaining readable after a replacement fails a lexical citation gate. | How should a reader handle an old claim whose source changed, even if its prose still looks authoritative? |
 
 Continue with [Context and memory](../PRACTICE_PATHS.md#context-and-memory).
 

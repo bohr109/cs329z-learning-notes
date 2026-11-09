@@ -243,6 +243,8 @@ The [limitations slide (PDF page 129)](https://web.stanford.edu/class/cs329z/sli
 <a id="practical-connection-the-alert-investigation-harness"></a>
 <a id="practical-connection-the-alert-workflow"></a>
 
+*Links to the alert-workflow sections that used to be in this note arrive here. The case itself is in the [alert-investigation field note](../field-notes/alert-investigation.md).*
+
 ## Practice connections
 
 **Practical extension:** These are firsthand operational accounts, not results supplied by a framework or by the slides.
