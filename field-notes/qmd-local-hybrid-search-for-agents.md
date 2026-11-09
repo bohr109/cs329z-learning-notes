@@ -34,7 +34,7 @@ flowchart LR
   subgraph IDX["Ingestion: qmd update / qmd embed"]
     F["Markdown files<br/>collection + glob"] --> I["1. Store<br/>title, hash, docid"]
     I --> FTS[("documents_fts<br/>FTS5")]
-    I --> C["2. Chunk<br/>~900 tokens, 15% overlap<br/>break-point score x distance decay"]
+    I --> C["2. Chunk<br/>≤900 tokens, 15% overlap<br/>break-point score x distance decay"]
     C --> E["3. Embed<br/>title prefix + chunk text"]
     E --> V[("sqlite-vec<br/>chunk vectors")]
   end
@@ -93,7 +93,7 @@ The configuration file `index.yml` lists the directories to index and the models
 
 ### 2. Chunking: scored break points
 
-`qmd embed` splits each document into chunks of about [900 tokens, with 15% (135 tokens) of overlap][chunk-constants] between neighbors. Each chunk records its content hash, its sequence number within the document (starting at 0), and its starting character position.
+`qmd embed` splits each document into chunks of [at most 900 tokens, with an overlap set at 15% (135 tokens)][chunk-constants]. Each chunk records its content hash, its sequence number within the document (starting at 0), and its starting character position.
 
 qmd scores Markdown break points and cuts at the best one near the target length, so that a section, a paragraph, or a code block tends to stay in one chunk. The [base scores][break-patterns] rise with structural level:
 
@@ -109,28 +109,34 @@ qmd scores Markdown break points and cuts at the best one near the target length
 | List item | 5 |
 | Line break | 1 |
 
-The token count decides roughly where to cut; the break-point scores decide the exact position:
+The [embedding path][token-chunking] works in two stages. The first stage chooses boundaries by character position. It converts the token settings to characters at an estimated 3 characters per token, giving a 2,700-character limit, a 405-character overlap, and a 600-character window:
 
 1. Scan the document and record every break point with its base score.
-2. When the current chunk approaches 900 tokens, look for break points in the 200 tokens before the target position (the window).
-3. Discount each break point by its distance from the target: `finalScore = baseScore × (1 - (distance / window)² × 0.7)`, with a window of 200 tokens.
+2. When the current chunk approaches 2,700 characters, look for break points in the 600 characters before the target position (the window).
+3. Discount each break point by its distance from the target: `finalScore = baseScore × (1 - (distance / window)² × 0.7)`, with distance and window in characters.
 4. [Cut at the break point with the highest final score][best-cutoff].
 
-The squared distance discounts nearby break points only slightly. At the far edge of the window, the multiplier is 0.3. A `#` heading 200 tokens back (about 30) still beats a line break at the target (1), and a nearer heading beats a farther one.
+The squared distance discounts nearby break points only slightly. At the far edge of the window, the multiplier is 0.3. A `#` heading 600 characters back (about 30) still beats a line break at the target (1), and a nearer heading beats a farther one.
 
 Break points inside code fences are skipped, so code is usually not split. If the window contains no usable break point, qmd [cuts at the target position][chunk-loop]. The README says an oversized code block is ["kept whole when possible"][readme-chunking]. In the code, if every break point in the window lies inside the fence, the cut falls at the target position, inside the code block.
 
+The second stage checks each chunk with the embedding model's tokenizer. A chunk of at most 900 tokens is kept. A longer chunk is split again, with a limit based on its own characters-per-token ratio and with regex break points only, until every piece fits. A chunk that still cannot be split is halved and, as a last resort, truncated to 900 tokens. The 900 tokens are therefore a ceiling, and the overlap and window do not always come to exactly 135 and 200 tokens. The code's comment estimates prose at about 4 characters per token and code at about 2: a 2,700-character chunk of prose comes to roughly 675 tokens, while one of code exceeds the limit and is split again.
+
 ```mermaid
 flowchart LR
-  A["Scan the document<br/>record break points and base scores"] --> B["Count tokens from the last cut"]
-  B --> C{"Near 900 tokens?"}
+  A["Scan the document<br/>record break points and base scores"] --> B["Count characters from the last cut<br/>about 3 per token"]
+  B --> C{"Near 2,700 characters?"}
   C -->|"No"| B
-  C -->|"Yes"| D["Take the 200-token window before the target<br/>skip break points inside code fences"]
-  D --> E["Score each break point<br/>baseScore × (1 − (d/200)² × 0.7)"]
+  C -->|"Yes"| D["Take the 600-character window before the target<br/>skip break points inside code fences"]
+  D --> E["Score each break point<br/>baseScore × (1 − (d/600)² × 0.7)"]
   E --> F["Cut at the highest final score"]
   F --> G{"Text remaining?"}
   G -->|"Yes"| B
-  G -->|"No"| H["Store hash / seq / pos for each chunk"]
+  G -->|"No"| T["Tokenize each chunk"]
+  T --> K{"Over 900 tokens?"}
+  K -->|"Yes"| RS["Re-split with the chunk's own<br/>characters-per-token ratio"]
+  RS --> T
+  K -->|"No"| H["Store hash / seq / pos for each chunk"]
 ```
 
 For code files, `--chunk-strategy auto` adds syntax boundaries found by tree-sitter, a code parser, such as classes, functions, and imports, and [merges them with the regex scores][ast-scores]. The README lists `.ts`, `.tsx`, `.js`, `.jsx`, `.py`, `.go`, and `.rs`; the [extension map][ast-extensions] also accepts `.mts`, `.cts`, `.mjs`, and `.cjs`. Markdown always uses the default `regex` strategy.
@@ -173,7 +179,7 @@ Under automatic expansion, each `lex` sub-query produces one BM25 list, and each
 
 A query document is weighted differently. qmd runs every `lex` line first, then the `vec` and `hyde` lines, and drops lists with no results. The [first remaining list gets double weight][structured-weights], which is usually the first `lex` line's list.
 
-Through MCP, the [`query` tool][mcp-query-schema] takes either a plain-text `query`, which the server expands, or a `searches` array of 1–10 typed sub-queries. The HTTP `/query` endpoint [requires `searches`][mcp-http-query]. Both `searches` paths follow the query-document route and its weighting. The tool description and the [README's MCP table][readme-mcp-params] say "First gets 2x weight," which holds only when the first item is a `lex` sub-query.
+Through MCP, the [`query` tool][mcp-query-schema] takes either a plain-text `query`, which the server expands, or a `searches` array of 1–10 typed sub-queries. The HTTP `/query` endpoint [requires `searches`][mcp-http-query]. Both `searches` paths follow the query-document route and its weighting. The tool description and the [README's MCP table][readme-mcp-params] say "First gets 2x weight." In the code, the double weight goes to the first sub-query, in `lex`-then-`vec`/`hyde` order, whose search returns results. A `vec` item listed first keeps it when no `lex` item returns results, and loses it when a later `lex` item does.
 
 ### 5. Retrieval: BM25 and vector search
 
@@ -280,7 +286,7 @@ These connections are the contributor's reading. They are not claims made by the
 
 ### Lecture 3: indexing and ranking
 
-qmd's chunker uses two strategies from the [lecture's chunking table](../lectures/03-rag-and-agents.md#chunking-changes-what-can-be-found): splitting by structure and overlapping neighboring chunks. Its 900-token chunks are larger than the slide's example range of 100–500 tokens, which the lecture gives as examples. Its 15% overlap falls inside the slide's 10–20%. The title prefix resembles [contextual retrieval](../lectures/03-rag-and-agents.md#give-isolated-chunks-enough-context) in adding identifying text before embedding, but no LLM writes a description: qmd adds only the title, which BM25 already indexes as its own weighted column. Whether the title alone captures part of the slide's measured gains is untested.
+qmd's chunker uses two strategies from the [lecture's chunking table](../lectures/03-rag-and-agents.md#chunking-changes-what-can-be-found): splitting by structure and overlapping neighboring chunks. Its 900-token limit is larger than the slide's example range of 100–500 tokens, which the lecture gives as examples. Its overlap is set at 15%, inside the slide's 10–20%, though qmd estimates it in characters. The title prefix resembles [contextual retrieval](../lectures/03-rag-and-agents.md#give-isolated-chunks-enough-context) in adding identifying text before embedding, but no LLM writes a description: qmd adds only the title, which BM25 already indexes as its own weighted column. Whether the title alone captures part of the slide's measured gains is untested.
 
 For ranking, qmd implements the [hybrid-search slide's](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=49) RRF formula, `1 / (60 + rank)`, and adds list weights and a top-rank bonus that the slide does not show. Its reranker follows the [cross-encoder trade-off](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=50): it reads the question and a passage together, and only for a short list. The position-aware blend is qmd's own design.
 
@@ -292,7 +298,7 @@ The [four-stage view](../lectures/03-rag-and-agents.md#an-operational-four-stage
 
 ### Lecture 4: MCP tool descriptions
 
-An MCP client reads each tool's description through [`tools/list`](../lectures/04-tool-use.md#mcp-host-client-server). qmd's `query` description says "First gets 2x weight," but `lex` items run first. An agent that follows the description and puts its most important `vec` sub-query first will not get the double weight.
+An MCP client reads each tool's description through [`tools/list`](../lectures/04-tool-use.md#mcp-host-client-server). qmd's `query` description says "First gets 2x weight," but `lex` items run first. An agent that puts its most important `vec` sub-query first, followed by a `lex` sub-query that returns results, gives the double weight to the `lex` list instead.
 
 ## Limits and open questions
 
@@ -325,6 +331,7 @@ This is a reading of one upstream commit. No evaluation tested qmd's stages one 
 [fingerprint]: https://github.com/tobi/qmd/blob/86d2365d17fc682e491c2c53d1e4a884aee8682a/src/store.ts#L175-L184
 [break-patterns]: https://github.com/tobi/qmd/blob/86d2365d17fc682e491c2c53d1e4a884aee8682a/src/store.ts#L216-L235
 [best-cutoff]: https://github.com/tobi/qmd/blob/86d2365d17fc682e491c2c53d1e4a884aee8682a/src/store.ts#L300-L349
+[token-chunking]: https://github.com/tobi/qmd/blob/86d2365d17fc682e491c2c53d1e4a884aee8682a/src/store.ts#L3833-L3936
 [chunk-loop]: https://github.com/tobi/qmd/blob/86d2365d17fc682e491c2c53d1e4a884aee8682a/src/store.ts#L418-L470
 [strong-signal]: https://github.com/tobi/qmd/blob/86d2365d17fc682e491c2c53d1e4a884aee8682a/src/store.ts#L476-L482
 [cjk]: https://github.com/tobi/qmd/blob/86d2365d17fc682e491c2c53d1e4a884aee8682a/src/store.ts#L922-L950
