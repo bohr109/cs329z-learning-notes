@@ -157,6 +157,8 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [When User-Story Boundaries Do Not Match Engineering Change Boundaries](field-notes/user-story-and-engineering-change-boundaries.md) - what shared business-rule and implementation-dependency context an assistant should receive, and which ticket or pull-request boundaries a person should confirm, when visible acceptance areas share one rule.
 - [An agent wrote 655 exercises: which answers could its own tests confirm?](field-notes/agent-written-answer-keys.md) - answers computed from a program's actual run versus stored answer keys that tests checked only for format, with a spot-check of an agent-built Python tutor.
 
+- [Worktrees isolated the code, but not the test database](field-notes/worktree-test-database-isolation.md) - a shared database rebuild invalidated another coding agent's test baseline; task-scoped databases, migration inputs, cleanup ownership, and the limits of the verification.
+
 ## Study and reference
 
 - [Learn from practice](PRACTICE_PATHS.md) - five question-based routes from course concepts through contrasting field notes to a decision or diagnostic check in your own system.
