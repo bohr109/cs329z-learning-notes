@@ -4,7 +4,7 @@
 
 **Source type:** Personal experience; experiment or comparison (latency measurements on my own deployment).
 
-**Evidence basis:** A turn-based Mandarin phone agent that answers a business's customer-service questions, which my team built at work in October and November 2026. The repository is private, so readers cannot inspect the code or the raw eval files; I quote the metric definitions from its `metrics.py` and README and the numbers from two eval reports it committed on 2026-10-30 and 2026-11-02 (30 scripted questions each, one run per configuration, a synthetic WebSocket client rather than a real phone line). Component latencies for the TTS engines come from the same project's dated engineering notes. The customer and its business domain are omitted. Pass rates come from an LLM judge and are reported only to show the cost of one latency decision, not as an accuracy claim. The proposals at the end are untested.
+**Evidence basis:** A turn-based Mandarin phone agent that answers a business's customer-service questions, which my team built at work in October and November 2026. The repository is private, so readers cannot inspect the code or the raw eval files; I quote the metric definitions from its `metrics.py` and README and the numbers from two eval reports it committed on 2026-10-30 and 2026-11-02 (30 scripted questions each, one run per configuration, a synthetic WebSocket client rather than a real phone line). Component latencies for the TTS engines come from the same project's dated engineering notes. The customer and its business domain are omitted. Pass rates come from an LLM judge and describe the quality observed under the latency configuration we chose; no matched run with thinking enabled for the answers exists, so they are neither an accuracy claim nor a measured cost of any setting. The proposals at the end are untested.
 
 **Course connections:** [Lecture 2: Language model inference](../lectures/02-llms-for-builders.md#part-4-language-model-inference-slides-119-148) and [context engineering](../lectures/02-llms-for-builders.md#context-engineering-choosing-what-the-model-sees); [Prefill, decode, and the KV cache](../concepts/prefill-decode-and-kv-cache.md); [Evaluation uncertainty and cost](../concepts/evaluation-uncertainty-and-cost.md); [Lecture 13: Reproducible: record the exact setup](../lectures/13-evaluation-fundamentals-and-benchmark-design.md#reproducible-record-the-exact-setup).
 
@@ -54,7 +54,7 @@ Four AMD Radeon AI PRO R9700 cards. The LLM ran on two of them with tensor paral
 | --- | ---: | ---: |
 | STT (t0 to transcript) | 371 | 514 |
 | LLM time to first token | 94 | 96 |
-| TTS first segment (first token to first audio) | 112 | 201 |
+| First answer token to first audio (waiting for the first sentence boundary, then synthesizing it) | 112 | 201 |
 | **First audio from t0** | **573** | **756** |
 | **First audio from last speech** | **1176** | **1362** |
 
@@ -70,18 +70,18 @@ One RTX PRO 6000 Blackwell hosting all three servers, same LLM and STT, Qwen3-TT
 | --- | ---: | ---: |
 | STT | 67 | 83 |
 | LLM time to first token | 67 | 74 |
-| TTS first segment | 102 | 164 |
+| First answer token to first audio | 102 | 164 |
 | **First audio from t0** | **239** | **294** |
 | **First audio from last speech** | **844** | **895** |
 
-Everything after t0 became 2.4 times faster, mostly because STT dropped from 371 ms to 67 ms on the faster GPU. The end-silence did not move, so it went from about half of the perceived wait to about 70% of it.
+The post-t0 median fell from 573 ms to 239 ms, a ratio of about 2.4 between the two deployment configurations. The configurations differ in GPU vendor and layout, TTS engine, vLLM build and image tag all at once, so the ratio compares deployments and does not isolate hardware as the cause; STT shows the largest stage-level reduction, from 371 ms to 67 ms. The end-silence did not move, so it went from about half of the perceived wait to about 70% of it.
 
 ### What made the LLM cheap
 
 Two settings, both found by measurement rather than planning:
 
 - **Prefix caching across turns.** The system prompt is byte-identical from call to call except for the date block, which is placed last on purpose. With `--enable-prefix-caching`, vLLM 0.28 cached the hybrid Qwen3.5/3.6 architecture normally (older versions could not cache models with a Mamba-style state), and time to first token with the 2,300-character prompt was p50 94 ms on the AMD box over 30 requests. When staff save an edit to the knowledge file, the cached prefix for that part is invalidated; in one check on 2026-11-03 the first voice turn after an edit had a time to first token of 116 ms instead of about 95 ms, so at this prompt size the re-prefill was visible but small.
-- **Thinking off per request.** Qwen3's chat template enables reasoning by default, and the reasoning parser only routes the block into a separate field; it does not shorten it. Streamed content began only after the reasoning finished. Sending `enable_thinking: false` in each request's template arguments removed that wait. The judge, which runs offline, keeps thinking on.
+- **Thinking off per request.** Qwen3's chat template enables reasoning by default, and the reasoning parser only routes the block into a separate field; it does not shorten it. Our client reads only the `content` deltas of the stream and stamps the first one as the LLM's first token, so with thinking on the whole reasoning block, which is decoded like any other output, would sit inside `llm_ttft_ms` before any answer text appeared. Sending `enable_thinking: false` in each request's template arguments removed that wait. The judge, which runs offline, keeps thinking on; it answers a different question and is not a thinking-on baseline for the agent's answers.
 
 ### What made the TTS cheap
 
@@ -99,27 +99,27 @@ STT returns nothing until the whole clip is decoded, so it is a fixed cost propo
 
 ### Once the LLM was fast, the budget moved to components the model does not own
 
-After prefix caching and thinking off, the LLM's time to first token was 94 ms, about 16% of the post-t0 time on the AMD box and under 10% of what the caller waited. Faster hardware then cut the non-LLM stages too, but could not touch the end-silence. Optimizing the model further would have been invisible to the caller. The next gains are a streaming STT, a shorter end-silence, or trimming silence from the clip sent to STT.
+After prefix caching and thinking off, the LLM's time to first token was 94 ms, about 16% of the post-t0 time on the AMD box and under 10% of what the caller waited. The second deployment then cut the non-LLM stages too, but could not touch the end-silence. Optimizing the model further would have been invisible to the caller. The next gains are a streaming STT, a shorter end-silence, or trimming silence from the clip sent to STT.
 
-### Thinking off has a measured cost
+### The quality observed with thinking off, and the comparison we did not run
 
-With thinking disabled, the in-knowledge pass rate was 0.92 in run 1. Across the two modes of that run, the misses were a knowledge rule applied to the wrong case, one invented rule, and a persona rule that misfired on a Wi-Fi question. Those are the kinds of errors reasoning is meant to catch. We accepted them for the interactive path and kept thinking for the offline judge, which is a latency decision with an accuracy price, not a free setting.
+With thinking disabled, the in-knowledge pass rate was 0.92 in run 1. Across the two modes of that run, the misses were a knowledge rule applied to the wrong case, one invented rule, and a persona rule that misfired on a Wi-Fi question. We never ran the same 30 questions with thinking enabled, so these numbers describe the quality of the configuration we chose for latency; they do not show that disabling thinking caused the misses or that enabling it would have fixed them. The judge runs with thinking on, but it grades rather than answers, so it is not that baseline. What the run does show is that a latency setting was chosen before its quality side had been measured, and that the eval now exists to run the comparison.
 
 ### Prompt layout became part of the latency design
 
 Three choices about what the model sees were made for latency reasons: the date block goes last so the rest of the prompt stays cacheable; the knowledge file goes in whole because 2,300 cached characters cost less than a retrieval step; and the style guide's mandatory opener exists so the TTS cache is warm. The last one couples the prompt wording to a kernel cache in a different process. It works, but anyone editing the style guide now has to know why "好的，" is there. We added that reason to the file.
 
-### Faster hardware changed the ratio, not the bottleneck
+### The second deployment changed the ratio, not the bottleneck
 
-The 2.4x speed-up after t0 is real and cost nothing in code. It also made the end-silence 70% of the perceived latency, so the same VAD setting that was half the problem became most of it. A latency table that only shows pipeline stages would have reported the second deployment as a solved problem.
+The post-t0 median was 2.4 times lower in the second deployment, which changed GPU, TTS engine and vLLM build together, so the gain cannot be credited to hardware alone or to any one change. Whatever produced it, it made the end-silence 70% of the perceived latency, so the same VAD setting that was half the problem became most of it. A latency table that only shows pipeline stages would have reported the second deployment as a solved problem.
 
 ## Course connections
 
-[Lecture 2's inference section](../lectures/02-llms-for-builders.md#part-4-language-model-inference-slides-119-148) separates prefill from decode and names time to first token and time per output token as different measurements. In this system the prefill of a 2,300-character prompt would have landed in every turn's time to first token; prefix caching is what made it a one-off. The 60 characters per second decode rate never mattered for first audio because the TTS starts at the first sentence boundary. The lecture's learning check asks which phase to investigate when the first token is slow; here the answer was neither phase but the reasoning block in front of the answer.
+[Lecture 2's inference section](../lectures/02-llms-for-builders.md#part-4-language-model-inference-slides-119-148) separates prefill from decode and names time to first token and time per output token as different measurements. In this system the prefill of a 2,300-character prompt would have landed in every turn's time to first token; prefix caching is what made it a one-off. Everything after prefill is decode, including a reasoning block when thinking is on: our first-token stamp records the first answer-content delta, so with thinking on the reasoning tokens would have been decode time hidden inside `llm_ttft_ms`. Decode also sets how soon the first sentence boundary arrives, because the TTS waits for it. At about 60 characters per second a short opener such as "好的，" reaches that boundary in tens of milliseconds, which is why synthesis dominates the first-token-to-first-audio stage in our tables; the stage nevertheless contains both the buffering and the synthesis. The lecture's learning check asks which phase to investigate when the first token is slow; here the first thing to check was whether the decode budget was being spent on reasoning before the answer.
 
 [Context engineering](../lectures/02-llms-for-builders.md#context-engineering-choosing-what-the-model-sees) says to add context sequentially and keep an unchanged prefix so the serving system can reuse cached computation, and that inserting text before cached tokens invalidates them. The date-last layout and the visible re-prefill after a knowledge edit are that advice observed from the serving side. [Prefill, decode, and the KV cache](../concepts/prefill-decode-and-kv-cache.md#why-it-matters-for-agents) asks for both phases to be measured before deciding what to shorten; the per-stage table is what let us stop optimizing the model.
 
-[Evaluation uncertainty and cost](../concepts/evaluation-uncertainty-and-cost.md#treat-resources-as-part-of-the-result) treats resources as part of a result rather than a footnote. The thinking-off decision is a resource and quality trade reported together: 94 ms time to first token and a 0.92 pass rate on the same run. [Lecture 13's reproducibility section](../lectures/13-evaluation-fundamentals-and-benchmark-design.md#reproducible-record-the-exact-setup) asks for the exact setup to be recorded; the two runs differ in GPU vendor, TTS engine, vLLM build and image tag, and each eval report pins them in its header, which is the only reason the 2.4x figure can be attributed to hardware and STT rather than to a code change.
+[Evaluation uncertainty and cost](../concepts/evaluation-uncertainty-and-cost.md#treat-resources-as-part-of-the-result) treats resources as part of a result rather than a footnote. The thinking-off configuration is reported with its latency and its observed quality from the same run: 94 ms time to first token and a 0.92 pass rate. Without a thinking-on run of the same questions, that pairing records the configuration; it does not measure a trade. [Lecture 13's reproducibility section](../lectures/13-evaluation-fundamentals-and-benchmark-design.md#reproducible-record-the-exact-setup) asks for the exact setup to be recorded; the two runs differ in GPU vendor and layout, TTS engine, vLLM build and image tag, and each eval report pins them in its header. That record is what makes the 2.4 ratio a comparison between two named configurations rather than an unexplained change; it does not isolate which of those differences produced it.
 
 These are my readings of a deployment I built. The course does not discuss voice agents, VAD, or STT, and nothing here is a claim the slides make.
 
@@ -131,8 +131,9 @@ These are my readings of a deployment I built. The course does not discuss voice
 
 The numbers come from one run per configuration of 30 scripted questions for one customer, driven by a synthetic client over a WebSocket on the same network. The timestamps are taken inside the agent process, so they exclude the telephony leg: the audio-socket hop to the PBX, the phone network, and playout buffering on the handset. A real caller waits longer than `perceived_to_first_audio_ms` by an amount we have not measured. The phone-simulation mode resamples to 8 kHz; it is not a call through a carrier. The repository is private, so the eval reports, the metrics module, and the engineering notes I quote cannot be inspected by readers.
 
-The pass rates are a single LLM judge's verdicts on one run each; the difference between 0.92 and 0.88 across the two deployments is within what the same model produces on reruns, and the project's own notes attribute it to judge noise. The re-prefill cost after a knowledge edit is one observation. The 600 ms end-silence was a default, not a tuned value; 450 ms is the next value to test and may split sentences.
+The pass rates are a single LLM judge's verdicts on one run each; the difference between 0.92 and 0.88 across the two deployments is within what the same model produces on reruns, and the project's own notes attribute it to judge noise. No run with thinking enabled for the answers exists, so the quality effect of that setting is unmeasured. The re-prefill cost after a knowledge edit is one observation. The 600 ms end-silence was a default, not a tuned value; 450 ms is the next value to test and may split sentences.
 
+- Running the same 30 questions with thinking enabled would show what the latency setting costs in answer quality and in time to first token; it is the comparison this note cannot make.
 - At what end-silence does a Mandarin caller's natural pause start being cut, and does the answer differ on a phone line from a 16 kHz microphone?
 - A streaming STT would remove the largest fixed cost but return partial transcripts; what should the agent do with a transcript that changes after the LLM has started?
 - The opener trick fixes a cache problem by constraining the model's output. Is there a way to express "the first segment must be warm" that does not live in the prompt?
