@@ -1,4 +1,4 @@
-# Same title, different job: when a job-search agent's deduplication memory dropped new postings
+# What should an agent's memory match on? A job-search agent silently dropped new postings by matching titles
 
 **Contributor:** [@kogby](https://github.com/kogby)
 
