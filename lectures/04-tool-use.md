@@ -228,7 +228,7 @@ The protocol standardizes discovery and invocation across compatible clients and
 
 ### Practical extension: MCP and agent skills
 
-An **agent skill** supplies task-specific instructions, such as when to run checks and how to interpret their results. **MCP** supplies a standard way for a host to discover and invoke capabilities exposed by a server. They answer different questions and can be combined: a skill may tell an agent how to investigate a problem while the checks are available through MCP, another tool interface, or application code. Neither a skill nor MCP alone validates a proposed action or grants permission to perform it. In the [alert-investigation system](../field-notes/alert-investigation.md), code maps each alert to a skill and handles deterministic steps; the model interprets the collected evidence.
+An **agent skill** supplies task-specific instructions, such as when to run checks and how to interpret their results. **MCP** supplies a standard way for a host to discover and invoke capabilities exposed by a server. They answer different questions and can be combined: a skill may tell an agent how to investigate a problem while the checks are available through MCP, another tool interface, or application code. Neither a skill nor MCP alone validates a proposed action or grants permission to perform it.
 
 ### Wrapping a course API: two permission boundaries
 
@@ -301,5 +301,16 @@ The [tool-legibility concept note](../concepts/tool-legibility.md#results-and-re
 See [evaluating tool use](../concepts/evaluating-tool-use.md) for a compact comparison of these checks.
 
 **Learning check:** An agent calls a real tool with valid JSON but uses the wrong account ID, then writes a convincing summary. Which checks in this section would detect the wrong action? Would one successful rerun be enough to trust it?
+
+## Practice connections
+
+**Practical extension:** These contributor cases apply interface and validation ideas beyond the lecture's benchmarks.
+
+| Course idea | Case and evidence | Question to carry into your own system |
+| --- | --- | --- |
+| Instructions and execution gates have different authority. | [Hooks versus skills](../field-notes/hooks-as-guardrails-skills-as-advice.md): a plugin's simulated scenario and host tests distinguish advice, blocking, and asking. | Which part of your rule does the host enforce, and which part still depends on the model or a person? |
+| A valid value can still require review. | [OCR-to-ERP validation](../field-notes/ocr-to-erp-validation-gates.md): private batch and code evidence shows one flow blocking an unknown bank while another substitutes a value and only logs a warning. | Does the approver see substituted fields before the robot writes them? |
+
+Continue with [Control and authority](../PRACTICE_PATHS.md#control-and-authority).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture04.pdf

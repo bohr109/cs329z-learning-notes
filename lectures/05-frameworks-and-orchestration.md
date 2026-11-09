@@ -142,10 +142,6 @@ The [recap (PDF pages 77)](https://web.stanford.edu/class/cs329z/slides/lecture0
 
 For the calendar example, a LangGraph workflow could call a DSPy module to extract event details, validate them, pause for approval, and then use a LangChain tool to create the event. This illustrates how they can fit together; it is not a combined implementation demonstrated in the lecture, and using all three is optional.
 
-### Practical connection: a LangGraph alert workflow
-
-The [alert-investigation system](../field-notes/alert-investigation.md) is orchestrated with LangGraph. Its graph coordinates an investigation node, programmatic value checks, a human approval pause, and execution after approval. The model interprets evidence and proposes a next step, while code owns known routing and validation. Its open evaluation problem is whether that recommendation is *supported* by the evidence, beyond whether its parameters are valid. This is personal experience, not a claim or example from the lecture slides.
-
 **What to carry forward:** A graph makes state and routing explicit. Inspect each branch to see who chooses it, which fields it writes, what side effects it can trigger, and how those effects are checked. A fixed graph can implement a workflow, while a model-tools loop can implement an agent.
 
 **Learning check:** In the calendar graph, what happens after extraction if the start time is missing? If the extracted start time is present but wrong, will the conditional edge catch that error? Who decides whether the prebuilt agent calls a calendar tool?
@@ -178,10 +174,6 @@ The [meta-harness loop (PDF page 87)](https://web.stanford.edu/class/cs329z/slid
 [![Meta-Harness loop proposes harness code, evaluates the harness with an LLM on tasks, and stores code and traces for the next proposal](../resources/lecture-05/meta-harness-figure-2.png)](../resources/lecture-05/meta-harness-figure-2.png)
 
 *Figure 2 from [Meta-Harness](https://arxiv.org/abs/2603.28052) by Yoonho Lee et al., also shown on [slide 87](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=87). Cropped from the paper; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
-
-### Practical connection: the alert-investigation harness
-
-In the [alert-investigation field note](../field-notes/alert-investigation.md), LangGraph orchestrates the nodes, while the surrounding design fixes alert-to-skill mapping, supplies deterministic parameters, checks proposed values, and pauses for human approval before any system-changing action. These choices define what the model sees and can do, even though the model still interprets investigation evidence and recommends a next step. This is a personal application of the harness-design questions above, not a case study from the lecture.
 
 **What to carry forward:** Compare harnesses by their tool surface, state and history, execution environment, stopping rules, and permission boundaries. Evaluate those choices alongside model choice, using success, cost, latency, and user control for your own tasks. See [agent harness design](../concepts/agent-harness-design.md) for the comparison checklist.
 
@@ -219,10 +211,6 @@ The [timer demo (PDF pages 113-117)](https://web.stanford.edu/class/cs329z/slide
 
 The Temporal [execution timelines (PDF pages 106, 111, and 117)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=106) make the activity sequence, retry attempts, and wait visible. The lecture also shows [MLflow (PDF page 119)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=119) for a model call's inputs and outputs, [LangSmith (PDF page 120)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=120) for runs, latency, and feedback filters, and [Langfuse (PDF page 121)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=121) for usage, cost, traces, and scores. These are examples of views, not a requirement to adopt all three tools. A trace explains *what happened*; an evaluation still has to decide whether the resulting recommendation or action was *good*. See [evaluating long-running agent tasks](../concepts/evaluating-long-running-agents.md#telemetry-is-not-evaluation) for how an unattended job can report success while producing nothing useful.
 
-### Practical connection: the alert workflow
-
-The [alert-investigation field note](../field-notes/alert-investigation.md) already describes a LangGraph workflow with programmatic checks and a human approval pause. That pause makes the durability question concrete: what happens if the process restarts while awaiting approval, and what happens if it restarts after execution begins? LangGraph orchestration and a durable-execution system address different aspects of that question; this note does **not** claim the alert system uses Temporal. Its existing logs of reasoning and tool calls support review, while proposed evaluations should check both the evidence-gathering steps and final analysis.
-
 **What to carry forward:** The lecture's recap pairs the two: orchestration "keeps agents reliable," and observability "enables debugging and monitoring" ([PDF page 122](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=122)). Durable orchestration protects progress across retries and long waits. Telemetry lets you inspect calls, timing, state, and failures. Neither replaces domain-specific validation, safe handling of repeated side effects, human approval, or evaluation of answer quality. See [durable execution and retries](../concepts/durable-execution-and-retries.md) for the replay/retry distinction.
 
 **Learning check:** A calendar activity times out just after it writes an event. What can a retry do, and how would you prevent a duplicate? Separately, if a worker stops during a reminder's wait, what lets the run continue when a worker returns?
@@ -243,8 +231,6 @@ The [failure slide (PDF page 125)](https://web.stanford.edu/class/cs329z/slides/
 
 The [evaluation slides (PDF pages 127-128)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=127) emphasize representative tasks, edge cases, failures, and metrics such as accuracy, cost, and latency. A standard coding benchmark is useful when studying a general coding agent or harness; it may say little about an operational alert workflow. Build a domain evaluation around the decisions and consequences your system faces. A high score on a narrow metric still leaves anything outside that metric unmeasured, as the DSPy calendar example in [Part 2](#optimizers-need-data-and-a-metric) showed. See [evaluating long-running agent tasks](../concepts/evaluating-long-running-agents.md#count-attempts-not-only-outcomes) for measures to record when a task retries, waits, or runs for hours.
 
-**Practical connection:** For the [alert-investigation system](../field-notes/alert-investigation.md), the current programmatic verifier checks proposed parameter values, while people review traces when an analysis looks wrong. The planned evaluation cases would check the necessary evidence and parameters, the analysis, and whether the recommendation is justified or should be handed to a human with uncertainty stated. That is a domain-specific way to apply the lecture's evaluation advice. It is a proposed improvement from personal experience, not an evaluation result reported in the slides.
-
 ### Understand the abstractions you adopt
 
 The [limitations slide (PDF page 129)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=129) warns that frameworks can hide system details and add dependencies. When a run fails, inspect the actual prompt or state supplied to the model, the tool inputs and outputs, routing, retries, and approval boundary. Knowing the framework's name is not enough to diagnose behavior. The [recap (PDF page 130)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=130) combines this with the other principles: justify complexity, design for recovery, and use evidence to assess quality, cost, and latency.
@@ -252,5 +238,22 @@ The [limitations slide (PDF page 129)](https://web.stanford.edu/class/cs329z/sli
 **What to carry forward:** Choose a control structure that fits the task, make each consequential step inspectable and recoverable, and evaluate on representative domain cases. Improve the measured failure before adding another layer of abstraction.
 
 **Learning check:** An alert workflow uses the correct queries and valid action parameters but gives a confident recommendation that the evidence does not support. Which trace would you inspect, which evaluation check is missing, and would a different framework alone fix the problem?
+
+<a id="practical-connection-a-langgraph-alert-workflow"></a>
+<a id="practical-connection-the-alert-investigation-harness"></a>
+<a id="practical-connection-the-alert-workflow"></a>
+
+*Links to the alert-workflow sections that used to be in this note arrive here. The case itself is in the [alert-investigation field note](../field-notes/alert-investigation.md).*
+
+## Practice connections
+
+**Practical extension:** These are firsthand operational accounts, not results supplied by a framework or by the slides.
+
+| Course idea | Case and evidence | Question to carry into your own system |
+| --- | --- | --- |
+| Make failures visible, including missing evidence. | [Silent enrichment failures](../field-notes/silent-failures-in-a-bug-fixing-pipeline.md): a private permissions incident returned empty context while the surrounding pipeline kept running. | Which signal distinguishes a healthy empty lookup from evidence that could not be read? |
+| Telemetry and evaluation answer different questions. | [Testing a non-deterministic agent](../field-notes/testing-non-deterministic-agents.md): a production account documents call/trace graders and a remaining final-state verification gap. | Could valid calls and grounded narration still describe an action on the wrong account? |
+
+Continue with [Checks and outcomes](../PRACTICE_PATHS.md#checks-and-outcomes).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture05.pdf

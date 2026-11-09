@@ -30,8 +30,6 @@ The [side-by-side diagram on PDF page 11](https://web.stanford.edu/class/cs329z/
 
 The [support-ticket comparison on PDF page 12](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=12) makes a similar contrast: a fixed classify-then-retrieve-then-draft sequence versus a tool-using agent that investigates a ticket as it goes. Neither pattern is universally better. What matters is whether the task's route is known in advance and which deviations the system must handle.
 
-**Practical extension:** The [alert-investigation field note](../field-notes/alert-investigation.md) and [workflows-versus-agents concept](../concepts/workflows-vs-agents.md) show a hybrid arrangement: code maps known alerts to skills and runs prescribed checks, while a model interprets the results. This is a connection to implementation experience, not an example from the Lecture 6 slides.
-
 **What to carry forward:** Before choosing a pattern, list the system's decisions. Put known routes and checks in code; identify the decisions that genuinely require interpreting uncertain evidence. The next part examines common ways to compose those code-defined steps.
 
 **Learning check:** If code always chooses the checks for an alert but a model explains their results, who controls the next step? What would have to change for the model to control part of the route?
@@ -203,8 +201,6 @@ The [overview on PDF page 61](https://web.stanford.edu/class/cs329z/slides/lectu
 
 **Isolate and disclose:** The [subagent diagram on PDF page 69](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=69) gives workers separate context windows, so each can focus on its subtask. Progressive disclosure is a related selection technique: the [skill-file example on PDF page 70](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=70) makes detailed instructions available when they become relevant instead of putting all skills in the initial prompt. These are different scopes of isolation: one separates agents' working contexts; the other controls when material enters a given agent's context.
 
-**Practical extension:** In the [alert-investigation field note](../field-notes/alert-investigation.md), code selects the known skill for an alert and loads that *entire* Markdown file into the prompt. The system does not retrieve chunks of the skill or have the model choose which skill to open. That is selective loading across skills, but the selected skill can still become long enough that the model misses a detail. Known parameters and checks therefore remain programmatic.
-
 The lecture explicitly says these strategies can be combined ([PDF page 71](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=71)). Its [taxonomy on PDF pages 73-74](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=73) offers another way to classify the same choices: **write** information for later, **select** what to retrieve now, **compress** what stays in the prompt, and **isolate** work across contexts. The [recap (PDF page 75)](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=75) returns to focus and continuity as the tests for any combination.
 
 **What to carry forward:** Ask what the next model call must know, what should stay retrievable outside it, and what must survive any masking or summary. Check these decisions on real tasks; token savings alone do not show that the agent kept the right information. See [stored history and model context](../concepts/stored-history-and-model-context.md) for this record-versus-prompt distinction.
@@ -249,9 +245,7 @@ What the LLM sees:
 
 *Excerpt from [Pi's compaction documentation](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/compaction.md#how-it-works), Copyright (c) 2025 Mario Zechner, [MIT License](https://github.com/earendil-works/pi/blob/main/LICENSE). Also shown on [PDF page 81](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=81).*
 
-The diagram illustrates the [focus-and-continuity trade-off](#part-4-context-management-patterns-pdf-pages-55-75): fewer old tokens reach the model, while the summary must preserve the requirements and findings needed later. `firstKeptEntryId` marks the first recent session entry retained verbatim; the older entries remain in the stored session. Pi's [skill documentation](https://pi.dev/docs/latest/skills) describes loading a skill's full instructions after its name and description are made available.
-
-**Practical extension:** In the [alert-investigation field note](../field-notes/alert-investigation.md), program logic selects and loads the matching skill for a known alert. Pi's skill-loading example leaves that choice to the model unless the user explicitly invokes a skill. Both approaches keep unrelated skill instructions out of the initial prompt, but they assign the selection decision differently.
+The diagram illustrates the [focus-and-continuity trade-off](#part-4-context-management-patterns-pdf-pages-55-75): fewer old tokens reach the model, while the summary must preserve the requirements and findings needed later. `firstKeptEntryId` marks the first recent session entry retained verbatim; the older entries remain in the stored session. Pi's [skill documentation](https://pi.dev/docs/latest/skills) describes loading a skill's full instructions after its name and description are made available. It adds that the model decides when to read them, and that a user can force a skill with `/skill:name` because a model might fail to load a relevant one.
 
 ### Minimalism leaves a safety decision to the builder
 
@@ -260,5 +254,16 @@ The [safety slide (PDF page 82)](https://web.stanford.edu/class/cs329z/slides/le
 **What to carry forward:** Pi combines a model-led action loop with a small default tool set, branching history, selective context construction, skill loading, and compaction. The [lecture recap (PDF page 83)](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=83) uses it to show that an agent harness can be simple while still requiring explicit choices about context and safety.
 
 **Learning check:** If a coding agent exposes only four default tools, why might it still need an isolated runtime? If a user branches from an earlier message, which conversation history should be included in the next model input?
+
+## Practice connections
+
+**Practical extension:** These firsthand accounts expose context and execution boundaries; their proposed safeguards are not guarantees from the lecture.
+
+| Course idea | Case and evidence | Question to carry into your own system |
+| --- | --- | --- |
+| Preserve requirements across calls. | [A first-principles document against drift](../field-notes/first-principles-document-against-drift.md): a POC drifted into another product; the author describes check-ins, build instructions, and a per-change checker. | How does the original goal actually reach a later session, and who checks whether it still governs the work? |
+| An orchestrator dispatches work to a separate worker. | [Ambiguous dispatch timeout](../field-notes/ambiguous-agent-dispatch-timeout.md): ChatGPT dispatched a task to a CLI coding agent and timed out waiting for it; private records show overlapping agent sessions, while the original caller arguments and final external result remain unverified. | Before retrying, what evidence would distinguish work not accepted from work still running? |
+
+Continue with [Context and memory](../PRACTICE_PATHS.md#context-and-memory).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture06.pdf

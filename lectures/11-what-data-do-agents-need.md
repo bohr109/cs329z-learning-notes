@@ -50,9 +50,7 @@ The [scope on PDF page 11](https://web.stanford.edu/class/cs329z/slides/lecture1
 
 ### Practical extension: loading a skill is different from training on experience
 
-In the [alert-investigation field note](../field-notes/alert-investigation.md), programmatic routing selects a skill, and the model interprets retrieved evidence under that skill's instructions. Loading the skill changes the context for the current run; it does not by itself update model weights.
-
-Preserving the alert, skill version, tool calls and results, recommendation, and human correction could supply material for a reviewed example or evaluation case. Further curation and a training procedure would be needed to use such records for model training. The field note's feedback-to-evaluation loop remains planned; this connection does not claim that the system already trains on its logs.
+Loading a skill changes the context for the current run; it does not by itself update model weights. Preserving a request, instruction version, tool calls and results, recommendation, and reviewed correction could supply material for an example or evaluation case. Further curation and a training procedure would be needed to use such records for model training. This is a practical distinction, not a training result from the slides.
 
 **What to carry forward:** Useful agent data captures behavior and consequences. Demonstrations show how a task can be performed; environments provide opportunities to attempt it and observe the outcome. The next part defines the pieces of a trajectory and a training environment.
 
@@ -659,8 +657,6 @@ An **ablation** compares variants of a setup to investigate the contribution of 
 
 Applying the lecture's examples, a useful review asks several separate questions: did task outcomes improve, did the reward become easier to exploit, did performance survive an interface change, and did gains transfer to relevant held-out tasks? These are a synthesis of the lecture's concerns, not an additional benchmark reported in the slides.
 
-For the [alert-investigation field note](../field-notes/alert-investigation.md), a legitimate parameter value and a human approval remain different evidence from a well-supported recommendation. If reviewed cases later support optimization, retain the evidence available at decision time, the recommendation, the human correction, and the checks used. That planned feedback-to-evaluation loop should distinguish a persuasive recommendation from a justified one; this does not imply that the existing workflow trains model weights.
-
 ### Lecture recap
 
 The [closing slide on PDF page 75](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=75) brings the data sources and their risks together:
@@ -675,5 +671,16 @@ The [closing slide on PDF page 75](https://web.stanford.edu/class/cs329z/slides/
 **What to carry forward:** A better reward or benchmark score needs interpretation. Check whether it reflects the intended task, accessible shortcuts, memorized content, interface-specific behavior, or changes in training dynamics. The next lecture examines selecting informative, high-quality data from the available pool.
 
 **Learning check:** An agent's reward rises after training, but it now obtains fixes from leaked repository history and emits actions that only its training harness understands. What two problems does this reveal? What would you change in the task setup and evaluation before interpreting the higher score as improved coding ability?
+
+## Practice connections
+
+**Practical extension:** These cases help examine where labels and correction data come from. They do not report training new model weights.
+
+| Course idea | Case and evidence | Question to carry into your own system |
+| --- | --- | --- |
+| Track the origin and meaning of expected outputs. | [Extraction scores and changing ground truth](../field-notes/extraction-scores-and-changing-ground-truth.md): private reviews separated visible document facts, business defaults, and external records. | Which fields in your examples are observed, derived, or supplied by a rule the model may not have received? |
+| Curate feedback before treating it as a learning signal. | [Tax AI](../field-notes/tax-ai-feedback-driven-improvement.md): a published workflow turns corrections into reviewed findings and evaluated code changes. | What must be adjudicated before a practitioner edit becomes a trusted target or regression case? |
+
+Continue with [Feedback and improvement](../PRACTICE_PATHS.md#feedback-and-improvement).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture11.pdf

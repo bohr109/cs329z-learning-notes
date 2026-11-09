@@ -447,4 +447,15 @@ Evaluation continues later in the course: the [Lecture 13 slides](https://web.st
 
 **Learning check:** You maintain a benchmark and receive two bug reports. In one task, the verifier rejects correct solutions because it expects an exact log message that the instruction never mentions. In another, the instruction asks for a summary file that no test checks, so runs that skip it still pass. Which cell of the confusion matrix on PDF page 49 does each report affect? The first report could be fixed by relaxing the verifier or by stating the message in the instruction. Which part of the (x,y,z) version on PDF page 61 would each fix change, and what happens to results already collected?
 
+## Practice connections
+
+**Practical extension:** These cases apply requirement-to-verifier alignment outside Terminal-Bench and Harbor.
+
+| Course idea | Case and evidence | Question to carry into your own system |
+| --- | --- | --- |
+| Test that the verifier distinguishes incomplete and correct work. | [Agent-written answer keys](../field-notes/agent-written-answer-keys.md): two refactoring exercises passed with the starting code unchanged. A structure check now rejects that, and extra inputs catch rewrites with the right structure but a wrong result; the experiment uses constructed submissions. | Which positive and negative controls would expose a missing requirement in your grader? |
+| Inspect the deliverable, not just the plan. | [Video artifact validation](../field-notes/agent-video-artifact-validation.md): the owner's playback exposed both failures; inspecting the produced draft JSON located the mapping error, and a readback after the repair confirmed the fix. | What artifact or postcondition does your verifier actually inspect, and what does a person still need to judge? |
+
+Continue with [Checks and outcomes](../PRACTICE_PATHS.md#checks-and-outcomes).
+
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture10.pdf
