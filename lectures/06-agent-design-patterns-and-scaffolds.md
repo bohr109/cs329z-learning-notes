@@ -262,7 +262,7 @@ The [safety slide (PDF page 82)](https://web.stanford.edu/class/cs329z/slides/le
 | Course idea | Case and evidence | Question to carry into your own system |
 | --- | --- | --- |
 | Preserve requirements across calls. | [A first-principles document against drift](../field-notes/first-principles-document-against-drift.md): a POC drifted into another product; the author describes check-ins, build instructions, and a per-change checker. | How does the original goal actually reach a later session, and who checks whether it still governs the work? |
-| Separate a waiting boundary from execution state. | [Ambiguous dispatch timeout](../field-notes/ambiguous-agent-dispatch-timeout.md): private records show overlapping agent sessions, while the original caller arguments and final external result remain unverified. | Before retrying, what evidence would distinguish work not accepted from work still running? |
+| An orchestrator dispatches work to a separate worker. | [Ambiguous dispatch timeout](../field-notes/ambiguous-agent-dispatch-timeout.md): ChatGPT dispatched a task to a CLI coding agent and timed out waiting for it; private records show overlapping agent sessions, while the original caller arguments and final external result remain unverified. | Before retrying, what evidence would distinguish work not accepted from work still running? |
 
 Continue with [Context and memory](../PRACTICE_PATHS.md#context-and-memory).
 
