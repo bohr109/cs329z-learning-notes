@@ -737,4 +737,17 @@ The [closing summary on PDF pages 90-91](https://web.stanford.edu/class/cs329z/s
 
 **Learning check:** If every agent keeps working on the same failing test despite having separate containers, what is missing? Would adding more containers solve it, or would you first revisit task claims and how the work is divided?
 
+## Practice connections
+
+**Practical extension:** These contributor projects illustrate verification responsibilities and workspace boundaries, not a benchmark comparison of single-agent and multi-agent performance.
+
+| Course idea | Case and evidence | Question to carry into your own system |
+| --- | --- | --- |
+| Separate producing work from verifying it. | [Coding-agent verification gates](../field-notes/agent-pipeline-verification-gates.md): firsthand experience with staged roles, re-verification, and explicit unverified states. | What evidence should the orchestrator check instead of accepting a worker's reported success? |
+| Delegation inherits the verifier's blind spots. | [Agent-written answer keys](../field-notes/agent-written-answer-keys.md): helper agents could satisfy a shared format test without that test checking stored-answer correctness. | If every worker meets its definition of done, which untested requirement could still be missing from the combined result? |
+
+**Optional case on workspace isolation:** [Worktrees isolated the code, but not the test database](../field-notes/worktree-test-database-isolation.md) describes a shared database rebuild that invalidated another coding agent's test baseline after working files were already separate. The note records task-scoped databases and the limits of their verification. **Apply it:** Which mutable test resources do your workers still share, and who may rebuild or clean them up?
+
+Continue with [Checks and outcomes](../PRACTICE_PATHS.md#checks-and-outcomes).
+
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture08.pdf

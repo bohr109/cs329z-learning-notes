@@ -433,4 +433,15 @@ The next lecture asks how to tell whether an agent actually improved. Better-sel
 
 **Learning check:** A filtered 5,000-example dataset beats a random 5,000-example subset but loses to the full 20,000-example pool. What does that establish about filtering, and what does it leave open? What would you keep fixed to test whether the gain came from selection rather than a different training setup?
 
+## Practice connections
+
+**Practical extension:** These small contributor experiments concern validation and acceptance, not general estimates of data quality or training gains.
+
+| Course idea | Case and evidence | Question to carry into your own system |
+| --- | --- | --- |
+| Automated checks decide what is kept, and an LLM judgment can be wrong. | [Fail-closed memory critic](../field-notes/fail-closed-memory-critic.md): a critic that failed returned a pass, so unvetted results entered memory as successful examples; a local 7B experiment with published results and simulated failures compares write-gate defaults. | What does an unavailable grader permit, and how would you measure the cost of rejecting useful content? |
+| Run positive and negative controls on generated exercises. | [Agent-written answer keys](../field-notes/agent-written-answer-keys.md): running the unchanged starting code as a negative control exposed a refactoring-grader gap; same-family auditors and private evidence limit the broader claims. | Would the starting state fail and a valid solution pass, and which alternative solutions remain untested? |
+
+Continue with [Checks and outcomes](../PRACTICE_PATHS.md#checks-and-outcomes).
+
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture12.pdf

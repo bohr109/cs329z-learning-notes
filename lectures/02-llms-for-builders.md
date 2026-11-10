@@ -270,10 +270,19 @@ Why not include everything? The [context-rot slides (163-164)](https://web.stanf
 
 The lecture also presents **recursive language models** as a different way to handle very large material: keep the material in an external environment, inspect portions of it, and delegate subquestions instead of placing everything into one model call ([slides 172-173](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=172)). The result shown is one benchmark example, not a guarantee that recursion is best for every task.
 
-### Connection to the alert-investigation agent
-
-In the [alert-investigation system](../field-notes/alert-investigation.md), code selects a known skill and the investigation node produces workflow-specific structured output. A programmatic verifier checks the proposed values; the workflow presents the plan and pauses for human approval before a programmatic execution node acts. This is a concrete example of a shared contract with additional validation and an approval boundary. The system details and planned evaluation approach are in the field note; they are personal experience, not claims from the lecture.
-
 **Learning check:** How does constrained decoding differ from a typed signature, and why can a well-formed tool call still be wrong? If an agent compacts its history once it grows too long, what could go wrong, and how would you know whether the compaction helped?
+
+<a id="connection-to-the-alert-investigation-agent"></a>
+
+## Practice connections
+
+**Practical extension:** These cases connect the lecture's context choices to particular systems, without establishing a universal prompt recipe.
+
+| Course idea | Case and evidence | Question to carry into your own system |
+| --- | --- | --- |
+| Inspect the input the model actually receives. | [Inherited CLI configuration](../field-notes/cli-calls-inherit-user-config.md): a private development setup added personal configuration outside the app's own prompt logs. | Where would you look for context added by the host, and what would you measure before removing it? |
+| Select useful context rather than loading everything. | [OpenWrt directory selection](../field-notes/openwrt-directory-selection.md): firsthand use of read/skip instructions, without a controlled comparison. | Could one fixed skip list exclude evidence needed for a different kind of problem? |
+
+Continue with [Context and memory](../PRACTICE_PATHS.md#context-and-memory).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture02.pdf
