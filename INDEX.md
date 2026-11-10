@@ -160,6 +160,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [A voice agent's one-second budget: which clock, and what is left after the LLM is fast?](field-notes/voice-agent-latency-budget.md) - two latency clocks per turn (from the VAD decision and from the caller's last word) on a self-hosted Mandarin phone agent, prefix caching and thinking-off that made the LLM a minor cost, a 600 ms end-silence that faster hardware could not touch, and the pass rate observed under those settings, with no thinking-on baseline to call it a cost.
 
 - [Worktrees isolated the code, but not the test database](field-notes/worktree-test-database-isolation.md) - a shared database rebuild invalidated another coding agent's test baseline; task-scoped databases, migration inputs, cleanup ownership, and the limits of the verification.
+- [What should an agent's memory match on? A job-search agent silently dropped new postings by matching titles](field-notes/job-search-dedup-key.md) - what a deduplication key should store, how two agents maintaining halves of one identity rule drifted apart and silently blocked distinct postings, and a week of checking which rules the model followed when they lived only in the prompt.
 
 ## Study and reference
 
