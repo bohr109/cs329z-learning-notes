@@ -44,7 +44,7 @@ This happened three times. After the second, a rule against that expansion went 
 
 The fix that does not rely on the agent is to keep the value out of its environment. The hosting service's command-line tool can keep the credential in the OS keychain, and Git can ask that tool through a credential helper. Where a script needs the raw token, a small wrapper can read it from the keychain internally, call one fixed host, and return only the response.
 
-Removing the value from the environment closes the accidental path, not every path. The agent can still run commands that hand out a token on request, such as a tool's own "print my token" command or a keychain lookup. Of the layers I used, only a harness rule could block those, and the rules I used match how a command is written, not what it does; case 3 shows that limit. An OS-level sandbox, which restricts what the process itself can reach, is a different kind of host control that these cases did not use.
+Removing the value from the environment closes the accidental path, not every path. The agent can still run commands that hand out a token on request, such as a tool's own "print my token" command or a keychain lookup. Of the three layers in this note, only a harness rule could block those, and the rules I used match how a command is written, not what it does; case 3 shows that limit. An OS-level sandbox, which restricts what the process itself can reach, is a different kind of host control that these cases did not use.
 
 Input and output are separate paths. Reading a secret without echoing it, for example with `read -s`, keeps it off the command line, out of the shell history, and out of saved permission rules, which can store a command verbatim. It does not help once the value sits in a variable the agent can print, which is where all three leaks happened.
 
@@ -80,7 +80,7 @@ The one boundary that did not depend on how a command was written was case 2's, 
 
 - A written procedure works as a boundary only if it keeps a value or a permission out of the agent's reach, or is enforced by the host. A procedure that asks the agent to be more careful is still an instruction.
 - Least privilege is easier to apply to external access than to the local machine. The local shell and files are hard to narrow without a sandbox, and my own permissions there cannot be lowered. Access to databases, clusters, and cloud services goes through credentials, and those can be designed for the agent: read-only, and limited to the data or resources its tasks need. In my cases, the agent reached those systems with my own credentials; I have not yet built an agent-specific credential.
-- A command-pattern check like the ones I used is still worth having for slips, as long as it is not mistaken for the whole boundary: it matches what a command looks like, not what it does. Host controls of other kinds, such as an approval gate or an OS sandbox, were not part of these cases.
+- A command-pattern check like the ones I used is still worth having for slips, as long as it is not mistaken for the whole boundary: it matches what a command looks like, not what it does. This note does not evaluate other host controls, such as approval prompts or an OS sandbox.
 
 ### The trade-off
 
@@ -106,8 +106,7 @@ Related field notes: [Hooks as guardrails, skills as advice](hooks-as-guardrails
 
 ### Evidence boundary
 
-These are three incidents from one person's setup over recent months. Names, commands, configuration, and figures are omitted, so the details cannot be checked from this note. The test-credential change is recent; "held" means it has held so far, not that it was tested against deliberate attempts to get around it. The harness rules are also new, and were checked against one bypass form, not all of them. No approval gate or OS sandbox was used, so the note says nothing about how they would have done.
-
+These are three incidents from one person's setup over recent months. Names, commands, configuration, and figures are omitted, so the details cannot be checked from this note. The test-credential change is recent; "held" means it has held so far, not that it was tested against deliberate attempts to get around it. The harness rules are also new, and were checked against one bypass form, not all of them.
 ### Open questions
 
 What does a workable just-in-time grant look like for external access such as database reads: no access by default, and a short-lived grant that a person approves when a task needs it?
