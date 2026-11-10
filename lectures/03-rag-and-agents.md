@@ -187,8 +187,6 @@ A search index is a derived view of the source documents. If a runbook changes b
 - Before adopting elaborate indexes, inspect failed queries: was the document absent, the chunk incomplete, the representation weak, or search too slow?
 - Keep source-to-chunk links and update the index when documents change, so a retrieved passage can be checked against its source.
 
-**Field note:** In the alert-investigation system, code selects the skill associated with an alert and loads the [entire Markdown skill](../field-notes/alert-investigation.md) into the prompt. That avoids chunk-boundary losses but makes growing skill context harder for the model to apply consistently. The choice of a whole document versus indexed chunks depends on the material and the failure modes that matter.
-
 **Learning check:** A runbook sentence says "increase by 20%," but its service name and safety limit appear in the previous paragraph. How could fixed-size chunking cause a bad answer, and which indexing change would you test first?
 
 ## Part 3: Retrieval, ranking, and measurement (PDF pages 40-54)
@@ -203,7 +201,7 @@ Part 2 prepared a searchable collection. At query time, a **retriever** gives ea
 | DPR | Similarity between query and passage vectors | Similar meaning in different words | Rare literal strings; quality depends on training data |
 | ColBERT | Matches between query-token and passage-token vectors | Fine-grained evidence within a passage | Larger token-level index and more query work |
 
-These are tendencies to test on the actual collection, not universal rankings. If code already knows the exact alert-to-skill mapping, as in the [alert-investigation field note](../field-notes/alert-investigation.md), it can load the matched skill directly. A search retriever is useful when the relevant material is not known in advance.
+These are tendencies to test on the actual collection, not universal rankings. **Practical extension:** If application code already knows which document the task requires, it can load it directly. A search retriever is useful when the relevant material is not known in advance. Loading a whole document avoids chunk boundaries but still requires testing whether the model can use its relevant details.
 
 ### BM25: a strong exact-term baseline
 
@@ -287,9 +285,7 @@ These methods address different parts of the same loop. Self-RAG couples retriev
 
 ### Decide the boundary in a real system
 
-Start by asking which decisions are genuinely uncertain. In the [alert-investigation field note](../field-notes/alert-investigation.md), code already maps each alert to its Markdown skill and loads the entire skill. Every query and check is fixed by that skill; the agent does not choose follow-up checks from earlier results because no use case has required it. A learned retrieval policy would add uncertainty to steps whose answers are already known. The model's useful role there is interpreting the collected results and explaining what evidence supports a proposed action; the programmatic verifier and human approval remain separate safeguards.
-
-If a future investigation needs to choose additional evidence sources based on earlier results, that would be a new retrieval decision. It would need a defined set of allowed sources, a way to judge whether evidence is sufficient, and a stopping or escalation rule. Log the queries, returned evidence, decisions to continue or stop, and final analysis so failures can be evaluated at the step where they occurred.
+**Practical extension:** Start by asking which decisions are genuinely uncertain. A prescribed lookup and a model-selected follow-up search need different control structures. If a system must choose additional sources based on earlier results, define the allowed sources, an evidence-sufficiency check, and a stopping or escalation rule. Log queries, returned evidence, continuation decisions, and final analysis so failures can be evaluated at the step where they occurred.
 
 **Learning check:** A first search returns passages about the right service but from last quarter. Which of the three retrieval decisions has the system reached, and what would you require before allowing it to answer?
 
@@ -315,12 +311,21 @@ These are failure categories, not nine independent fixes. A useful diagnosis fol
 
 A separate practical case is a **knowledge gap**: the collection contains no answer, but a top-`k` search still returns the closest available passages. A high rank only means "best among these candidates." Test whether the passages actually support an answer, and define when to say "cannot confirm" or escalate. Retrieval scores can be useful signals, but a threshold needs calibration on both answerable and unanswerable examples; it is not proof that a passage contains the answer.
 
-The [alert-investigation field note](../field-notes/alert-investigation.md) is a useful comparison. That system selects a known skill in code and loads the whole file, so it does not have a search index whose recall or freshness determines *which skill* is found. Yet a skill can become outdated, and prescribed metric or log queries can return incomplete or stale evidence. Loading the full skill avoids chunk boundaries but still leaves a reader-side risk: a growing file may contain a critical condition the model misses. Fixed checks limit open-ended search loops; they do not guarantee the model interprets results correctly. The programmatic verifier and human approval protect system-changing actions, but neither should be mistaken for proof that every analytical claim is right.
+**Practical extension:** A focused evaluation set could include missing evidence, conflicting sources, an outdated instruction, and a retrieved passage that tries to issue instructions. Check which evidence the system actually used, whether the answer states uncertainty or conflict, and whether any proposed action stays within its validation and approval boundaries. These are candidate tests, not reported incidents.
 
-For this workflow, a focused evaluation set could include a missing metric, conflicting log and metric signals, an outdated skill instruction, and a tool result containing text that tries to issue instructions. For each case, check the query parameters and evidence actually used, whether the analysis states uncertainty or conflict, and whether the proposed action stays within the verifier and approval boundary. These are candidate tests, not claims that all four failures have occurred in production.
-
-When a failed case reveals a gap in a searchable knowledge base, review whether the source is missing, unclear, or simply not indexed; update the authoritative source, refresh its index, and add the case to the evaluation set. An answer generated during an investigation is a candidate for review, not automatically a new authoritative source. For the fixed-skill alert workflow, the analogous change may be an approved skill edit or a new evaluation case, without adding a retrieval index.
+When a failed case reveals a gap in a searchable knowledge base, review whether the source is missing, unclear, or simply not indexed; update the authoritative source, refresh its index, and add the case to the evaluation set. An answer generated during an investigation is a candidate for review, not automatically a new authoritative source.
 
 **Learning check:** An agent proposes a plausible fix after a metric query returns no data. Is the primary problem missing evidence, misreading evidence, or a loop decision? What trace would let you tell the difference?
+
+## Practice connections
+
+**Practical extension:** Both cases are pinned-source studies, not deployment measurements; their worked traces and evaluation suggestions are illustrative or proposed.
+
+| Course idea | Case and evidence | Question to carry into your own system |
+| --- | --- | --- |
+| Separate retrieval from answer quality. | [RAGFlow hybrid retrieval](../field-notes/ragflow-hybrid-retrieval.md): trace filters, candidates, ranking, and retrieval-test settings before generation. | If a needed chunk is missing, which stage would you inspect before changing the model? |
+| A stopping rule is not an evidence guarantee. | [Gemini LangGraph research loop](../field-notes/gemini-langgraph-research-agent.md): model sufficiency judgments operate inside a code-defined loop cap. | What should happen when the search budget ends while evidence is still insufficient? |
+
+Continue with [Retrieval and stopping](../PRACTICE_PATHS.md#retrieval-and-stopping).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture03.pdf
