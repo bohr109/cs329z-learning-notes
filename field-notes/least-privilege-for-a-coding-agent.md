@@ -30,7 +30,7 @@ The question this note tries to answer: when a coding agent runs with its user's
 | Harness check | A permission rule or a hook that inspects a command before it runs | The check matching the command |
 | Narrower privilege | No credential in the agent's environment, or a credential that cannot perform the action | The permission not being there at all |
 
-Only the third is least privilege. The first two limit what an over-privileged agent chooses to do.
+Only the third is least privilege. An instruction relies on the agent following it. A harness check is enforced by the host whether or not the agent cooperates, but only for the commands it matches; the permission is still there underneath.
 
 ## Approach and evidence
 
@@ -44,7 +44,7 @@ This happened three times. After the second, a rule against that expansion went 
 
 The fix that does not rely on the agent is to keep the value out of its environment. The hosting service's command-line tool can keep the credential in the OS keychain, and Git can ask that tool through a credential helper. Where a script needs the raw token, a small wrapper can read it from the keychain internally, call one fixed host, and return only the response.
 
-Removing the value from the environment closes the accidental path, not every path. The agent can still run commands that hand out a token on request, such as a tool's own "print my token" command or a keychain lookup. Only a harness rule can block those, and such rules match how a command is written, not what it does; case 3 shows that limit.
+Removing the value from the environment closes the accidental path, not every path. The agent can still run commands that hand out a token on request, such as a tool's own "print my token" command or a keychain lookup. Only a harness rule can block those. The rules I used match how a command is written, not what it does; case 3 shows that limit. An OS-level sandbox, which restricts what the process itself can reach, is a different kind of host control that these cases did not use.
 
 Input and output are separate paths. Reading a secret without echoing it, for example with `read -s`, keeps it off the command line, out of the shell history, and out of saved permission rules, which can store a command verbatim. It does not help once the value sits in a variable the agent can print, which is where all three leaks happened.
 
@@ -74,17 +74,17 @@ After I corrected it, the memory got the opposite rule: deletes stay recoverable
 | Test reached a cloud resource | None before the incident | Not used | Credentials removed when tests load |
 | Recoverable delete bypassed | Failed: the agent wrote the bypass into memory | Added; catches common forms only | Not applied; the agent can still delete my files |
 
-The boundary that holds without relying on the agent is the one where a credential was removed. Instructions and harness checks were patches over an agent that held too much.
+The boundary that held for every form of the action is the one where a credential was removed. Instructions relied on the agent; the command-pattern checks I used held only for the forms they matched.
 
 ### What I take from it
 
 - A written procedure helps only if it keeps a value or a permission out of the agent's reach. A procedure that asks the agent to be more careful is still an instruction.
 - Least privilege is easier to apply to external access than to the local machine. The local shell and files are hard to narrow without a sandbox, and my own permissions there cannot be lowered. Access to databases, clusters, and cloud services goes through credentials, and those can be designed for the agent: read-only, and limited to the data or resources its tasks need. In my cases, the agent reached those systems with my own credentials; I have not yet built an agent-specific credential.
-- A harness check is still worth having for slips, as long as it is not mistaken for the boundary itself. It matches what a command looks like, not what it does.
+- A command-pattern check like the ones I used is still worth having for slips, as long as it is not mistaken for the whole boundary: it matches what a command looks like, not what it does. Host controls of other kinds, such as an approval gate or an OS sandbox, were not part of these cases.
 
 ### The trade-off
 
-Least privilege is harder for a coding agent than for a fixed workflow. The task changes within a session: the same session may read logs, run tests, open a pull request, and query a database. A static minimum is either too tight, so the agent stops and asks constantly, or too loose. Where this needs explicit handling is access to external data, such as reading a database: the agent should get that access for the task that needs it, through a grant a person approves, instead of holding it all the time. An "ask me first" rule is not that. As long as the agent already holds the permission, it is an instruction again.
+Least privilege is harder for a coding agent than for a fixed workflow. The task changes within a session: the same session may read logs, run tests, open a pull request, and query a database. A static minimum is either too tight, so the agent stops and asks constantly, or too loose. Where this needs explicit handling is access to external data, such as reading a database: the agent should get that access for the task that needs it, through a grant a person approves, instead of holding it all the time. An "ask me first" rule written as an instruction is not that: as long as the agent already holds the permission, it relies on the agent asking. A host that refuses to run the action until a person approves does hold without the agent's cooperation, but once approved, the action runs with the full credential. A just-in-time grant narrows the credential itself.
 
 A separate identity for the agent would also have a cost: service accounts, roles, and credential rotation. In a personal development setup, the agent usually just runs as the user, which is how all three cases started.
 
