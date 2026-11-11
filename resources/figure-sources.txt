@@ -182,3 +182,10 @@ lecture-13/trustworthy-score.svg
   Not reproductions of Stanford slide artwork. The course diagrams' reuse
   license was not established; these files use independently designed layouts
   and explanatory wording. Captions identify them as practical extensions.
+
+field-notes/model-routing/token-mix.svg
+field-notes/model-routing/cost-per-token.svg
+  Original wiki illustrations of the contributor's own Codex usage data
+  for the field note field-notes/model-routing-token-spend.md.
+  Prices: https://developers.openai.com/api/docs/pricing (read 2026-11-11).
+  Not reproductions of course or paper artwork.
