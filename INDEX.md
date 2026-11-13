@@ -25,6 +25,7 @@ Start with a lecture to follow the course, or scan the concepts and field notes 
 - [Lecture 11: What Data Do Agents Need?](lectures/11-what-data-do-agents-need.md) - trajectories, demonstrations, mined and synthetic data, verifiable tasks, user/environment simulation, reward hacking, memorization, harness overfitting, and training dynamics.
 - [Lecture 12: Data Selection & Quality](lectures/12-data-selection-and-quality.md) - task validity and difficulty, trajectory selection, labeled failures, curation versus scale, recovery behavior, data diversity, and a selection checklist.
 - [Lecture 13: Evaluation Fundamentals & Benchmark Design](lectures/13-evaluation-fundamentals-and-benchmark-design.md) - benchmark basics, task/environment/verifier design, evaluation protocols, case studies, benchmark quality and lifecycle, reproducibility, uncertainty, cost, and honest reporting.
+- [Lecture 15: LLM-as-Judge & Evaluation Infrastructure](lectures/15-llm-as-judge-and-evaluation-infrastructure.md) - verification and grader types, text/preference/action judges, position and length biases, AutoMetrics, human-grounded validation, pass@k versus pass^k, finite-sample estimates, and deployment-oriented reliability reporting.
 
 ## Concepts
 
@@ -83,6 +84,10 @@ Short, reusable explanations. Choose a topic, then scan the questions to find a 
 
 - [Benchmark tasks and evaluation protocols](concepts/benchmark-tasks-and-evaluation-protocols.md) - What do task definitions, budgets, tools, attempts, and stopping rules establish about a comparison?
 - [Benchmark quality and lifecycle](concepts/benchmark-quality-and-lifecycle.md) - What makes a benchmark useful, discriminative, and durable, and when does it stop separating systems?
+- [Grader design and evidence](concepts/grader-design-and-evidence.md) - Which code, human, or model grader should verify each requirement, and what can a passing verdict miss?
+- [Model-based judging](concepts/model-based-judging.md) - How do pointwise, pairwise, reference-guided, and agent-as-a-judge evaluations turn evidence into scores or rewards?
+- [Judge biases and validation](concepts/judge-biases-and-validation.md) - How do position, verbosity, self-preference, human calibration, and held-out checks affect trust in an evaluator?
+- [Repeated-trial success and consistency](concepts/repeated-trial-success-and-consistency.md) - What do pass@k and pass^k estimate, and how do retry capability and all-attempt consistency differ?
 - [Reproducible and honest evaluation](concepts/reproducible-and-honest-evaluation.md) - What should we pin and disclose, and how do test-set tuning, cherry-picking, and release mismatches undermine a score?
 - [Evaluation uncertainty and cost](concepts/evaluation-uncertainty-and-cost.md) - Does a higher score establish a better system once repeated-run variation, confidence intervals, and resource use are considered?
 - [Structured output and validation](concepts/structured-output-and-validation.md) - Does valid JSON establish correct parameters, safe execution, or human approval?
