@@ -29,6 +29,12 @@ Lecture 13 places these checks within an interactive task: a problem statement, 
 
 The [evaluation protocol](benchmark-tasks-and-evaluation-protocols.md) also specifies attempts, stopping rules, tools, access, and budgets. Repeatability measurements need those conditions stated. Retrying a tool inside one run and repeating the complete task are different operations; see [evaluating long-running agents](evaluating-long-running-agents.md). [Uncertainty and cost](evaluation-uncertainty-and-cost.md) help interpret the resulting aggregate score.
 
+## Choose a grader for each evidence level
+
+[Lecture 15's grader comparison](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#part-2-grader-types-pdf-pages-12-23) distinguishes executable checks, human judgment, and model judgment from the evidence they inspect. The levels above describe what to assess, not which grader must assess it: a script can inspect a trace, and a model or person can inspect a final artifact.
+
+[Grader design and evidence](grader-design-and-evidence.md) covers selecting criteria, recognizing false positives and negatives, and combining checks. [Model-based judging](model-based-judging.md) explains rubric formats and active inspection; [judge biases and validation](judge-biases-and-validation.md) asks whether those verdicts are trustworthy. For the Repeatability level, [repeated-trial success and consistency](repeated-trial-success-and-consistency.md) gives `pass@k` and `pass^k` formulas without conflating average pass rate with all-attempt consistency.
+
 ## Connection to practice
 
 The following is a **practical extension** about runtime evidence. A useful runtime trace records the proposed tool and arguments, validation result, actual call and result, retries, approval decision, and final state. This supports debugging and evaluation while making unauthorized or duplicate actions visible. A timeout on a write tool needs special care: check whether the first call changed state before retrying. [Durable execution and retries](durable-execution-and-retries.md#activities-history-and-replay) covers idempotent writes and stable deduplication keys for that case. For high-risk actions, a preview and human approval can be part of the expected trace. These safeguards are design choices, not guarantees supplied by a benchmark.

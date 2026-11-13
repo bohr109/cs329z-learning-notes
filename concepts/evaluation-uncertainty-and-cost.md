@@ -2,6 +2,8 @@
 
 **Course source:** [Lecture 13: Transparent reporting](../lectures/13-evaluation-fundamentals-and-benchmark-design.md#transparent-show-uncertainty-and-resource-use) | [PDF pages 67-69](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=67)
 
+**Further course source:** [Lecture 15: Interpreting reported measurements](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#read-the-reported-numbers-as-different-kinds-of-evidence) and [handling nondeterminism](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#part-5-handling-nondeterminism-pdf-pages-83-88)
+
 ## The question
 
 Does a higher score establish a better system once repeated-run variation, uncertainty, and resource use are considered?
@@ -30,6 +32,21 @@ A point estimate summarizes the measured performance. A confidence interval desc
 Repeated trials can estimate single-attempt success and its variation. Reporting success whenever any of several attempts succeeds answers a different question from aggregating the outcomes of individual attempts. Selecting only a lucky result and calling it `pass@1` hides that distinction.
 
 Report task counts, runs per task, aggregation, and exclusions alongside uncertainty. An interval does not repair a biased task selection or an undisclosed change in protocol. See [reproducible and honest evaluation](reproducible-and-honest-evaluation.md) and [evaluating long-running agents](evaluating-long-running-agents.md).
+
+[Repeated-trial success and consistency](repeated-trial-success-and-consistency.md) gives the per-task `pass@k` and `pass^k` estimators and explains their different questions. Do not calculate consistency by raising a benchmark-wide average to a power: tasks can have very different success patterns. Extra trials estimate a defined quantity; they do not automatically remove task-selection bias or grader errors.
+
+## Identify what the number measures
+
+Lecture 15 reports several kinds of measurement that are not interchangeable:
+
+| Measurement | Meaning | What it is not |
+| --- | --- | --- |
+| Task success rate | Fraction of attempts accepted under the task's scoring rules. | An independent validation of those rules. |
+| Evaluator-human agreement | Fraction of matching verdicts on the reference cases. | The evaluated agent's success rate or universal judge accuracy. |
+| Spearman or Kendall correlation | Association between item rankings. | Exact rating agreement or percentage correct. |
+| Pearson correlation | Linear association between numeric scores. | Identical score scales or proof of correct judgments. |
+
+Strong correlation can coexist with calibration differences, and similar aggregate success rates can conceal false positives and false negatives that offset one another. [Model-based judging](model-based-judging.md) explains the scoring mechanisms; [judge biases and validation](judge-biases-and-validation.md) covers reference labels, systematic influences, and held-out checks. Keep statistical uncertainty and evaluator validity as separate questions.
 
 ## Treat resources as part of the result
 
