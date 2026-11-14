@@ -168,6 +168,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [Worktrees isolated the code, but not the test database](field-notes/worktree-test-database-isolation.md) - a shared database rebuild invalidated another coding agent's test baseline; task-scoped databases, migration inputs, cleanup ownership, and the limits of the verification.
 - [What should an agent's memory match on? A job-search agent silently dropped new postings by matching titles](field-notes/job-search-dedup-key.md) - what a deduplication key should store, how two agents maintaining halves of one identity rule drifted apart and silently blocked distinct postings, and a week of checking which rules the model followed when they lived only in the prompt.
 - [qmd: tracing a local hybrid-search pipeline up to the agent handoff](field-notes/qmd-local-hybrid-search-for-agents.md) - which RAG stages a local Markdown search tool owns and what it leaves to the agent; scored chunk boundaries, the lecture's RRF formula with list weights and a top-rank bonus, a rank blend that keeps reranking from displacing the fused first place, and where the README and the code disagree.
+- [What a cost guardrail blocks when LLM-written SQL is almost always right](field-notes/sql-cost-guardrail-what-it-blocks.md) - a preregistered 810-call experiment on BigQuery: when generated SQL is 98.9% correct, what does a pre-execution byte and `SELECT *` guardrail block, how often is the blocked query correct, and what does a cost note in the prompt change?
 
 ## Study and reference
 
