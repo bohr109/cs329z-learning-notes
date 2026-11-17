@@ -4,7 +4,7 @@
 
 **Source type:** Personal experience; experiment or comparison.
 
-**Evidence basis:** The contributor designed and evaluated a private production travel customer-service system. The comparison used the same internal regression suite, model, infrastructure, and aggregation method for both versions and found that the revised system approximately halved median and tail latency. Prompts, context management, and orchestration changed together, so the comparison does not isolate any single cause. Human-led production evaluation, supported by an LLM judge, indicated consistently high answer correctness. Exact operational figures, implementation details, test cases, and raw results are private. The plan-first design discussed below was considered but never implemented.
+**Evidence basis:** The contributor designed and evaluated a private production travel customer-service system. The comparison used the same internal regression suite, model, infrastructure, and aggregation method for both versions and found that the revised system approximately halved p50 and p95 latency calculated across per-case average durations. Prompts, context management, and orchestration changed together, so the comparison does not isolate any single cause. Human-led production evaluation, supported by an LLM judge, indicated consistently high answer correctness. Exact operational figures, implementation details, test cases, and raw results are private. The plan-first design discussed below was considered but never implemented.
 
 **Course connections:** [Lecture 6: Agent Design Patterns and Scaffolds](../lectures/06-agent-design-patterns-and-scaffolds.md); [Workflows versus agents](../concepts/workflows-vs-agents.md); [Agent harness design](../concepts/agent-harness-design.md).
 
@@ -14,7 +14,7 @@ This case comes from a production travel customer-service system that classifies
 
 The first deployed version used a ReAct-style loop. After receiving each tool observation, the model decided which tool to call next or whether it had enough information to answer. This gave the model flexibility, but much of the customer-service workflow was already known in advance: the supported intents, worker responsibilities, available tools, and escalation conditions could be defined before an individual request arrived.
 
-Longer ReAct traces created two operational problems. Repeated model calls and tool observations caused the active context to grow, and some regression cases exceeded the model's context window. Some executions also ran beyond a request deadline imposed by a downstream service. The customer-service API and its LLM calls did not impose that deadline. When the downstream caller stopped waiting, the frontend showed the user a retry-style message even if the customer-service API completed later.
+Longer ReAct traces created two operational problems. Repeated model calls and tool observations caused the active context to grow, and some regression cases exceeded the model's context window. In production, a downstream service imposed a request deadline on calls to the customer-service API. The customer-service API and its LLM calls did not impose that deadline. When execution outlasted it, the downstream caller stopped waiting and the frontend showed the user a retry-style message even if the customer-service API completed later.
 
 The team considered a plan-first Planner that would classify the request, generate a complete tool plan with ordered steps and dependencies, and pass that plan to an executor. The design resembled the plan-first patterns described by ReWOO and LLMCompiler, but it was never implemented. Instead, the team moved stable control flow into a code-defined workflow and kept model judgment at selected semantic decision points.
 
@@ -82,9 +82,11 @@ The dispatcher deterministically maps those labels to workers. Each worker recei
 
 ### Observed results
 
-The comparison used the same internal regression suite, model, infrastructure, and aggregation method for both versions. Cases were run repeatedly and aggregated consistently. Long-running and failed executions remained in the measurements rather than being removed as unsuccessful outliers.
+The latency comparison came from a pre-deployment regression runner that called the customer-service API directly; the production downstream service was not part of this measurement path. The comparison used the same internal regression suite, model, and infrastructure for both versions. For each case, repeated execution durations were averaged, then p50 and p95 were calculated across those per-case averages.
 
-On this regression suite, the revised system approximately halved both median and tail latency. This was a system-level revision: orchestration, prompts, and context management changed together. The result therefore cannot be attributed to replacing ReAct alone.
+Each execution was measured from the API receiving the request until it returned either a response or an error. Executions ending in an error contributed the actual elapsed time until that error rather than a fixed penalty.
+
+Under this statistic, the revised system approximately halved both p50 and p95 latency. This was a system-level revision: orchestration, prompts, and context management changed together. The result therefore cannot be attributed to replacing ReAct alone.
 
 The revised system has also operated under sustained production traffic. Human-led evaluation, with an LLM judge used as supporting evidence, indicated consistently high answer correctness. The ReAct baseline was not evaluated under the same production-quality protocol, so this observation describes the current system rather than a measured quality improvement between the two architectures.
 
@@ -146,7 +148,7 @@ The implementation, regression dataset, production conversations, and raw evalua
 
 The revision changed orchestration, prompts, and context management together, so the comparison does not establish the causal contribution of any single change. Repeated runs were aggregated at the case level before the reported percentile comparison, which hides some run-to-run variance.
 
-The downstream request deadline was not an LLM or customer-service API timeout. Regression tests recorded the API's full execution time, including runs that crossed that downstream deadline. A request could therefore complete in the regression result even though a production user would already have received a retry message.
+The downstream request deadline existed only in the production call path; it was not part of the pre-deployment regression runner. The runner called the customer-service API directly and measured its time to a response or error. The production deadline is therefore an operational constraint motivating the latency work, not part of the regression protocol.
 
 The production correctness observation applies only to the current system. There is no corresponding ReAct result under the same quality-evaluation protocol. No separately labeled evaluation establishes intent-routing accuracy, and the absence of reported routing problems is not an accuracy estimate.
 
