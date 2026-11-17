@@ -1,0 +1,103 @@
+# What a separate verifier agent rejected, and what it missed, in 368 checks of my own agents' work
+
+**Contributor:** [@waynehacking8](https://github.com/waynehacking8)
+
+**Source type:** Personal experience, with counts taken from my own Claude Code session logs.
+
+**Evidence basis:** 368 verifier and 106 plan-verifier subagent calls in 34 of my sessions between 2026-10-13 and 2026-11-17. Verdicts were read mechanically from each subagent's final message. What happened after each of the 150 rejections was classified by Claude Opus subagents reading the session logs; I spot-checked 2 of those classifications against the logs and one missed-defect case against git history. The logs are private and mostly concern internal training material, so readers cannot re-run the counts. The verifier role definitions are not mine; they come from [Pilotfish v1.5.0](https://github.com/Nanako0129/pilotfish/tree/v1.5.0) by Nanako0129.
+
+**Course connections:** [Lecture 15: a grader can make two different mistakes](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#a-grader-can-make-two-different-mistakes); [Agent-as-a-Judge](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#agent-as-a-judge-let-the-evaluator-gather-evidence); [Grader design and evidence](../concepts/grader-design-and-evidence.md).
+
+## Case and context
+
+I use Claude Code with one main session that plans and integrates, and subagents that do the edits. The problem I kept hitting was simple: a subagent says the work is done, and when I look, it is not done right. So I stopped accepting "done" from the agent that did the work. A separate `verifier` subagent re-checks the result before I count it.
+
+Most of the work in this sample is documentation, not application code: lessons and runbooks for an internal training course, a slide deck with measured numbers, and a few deployment and site checks. The "acceptance" a verifier checks is usually a claim like "every step in this lesson matches what the install script does" or "the rewrite dropped no fact".
+
+### Who built which part
+
+- **Role definitions (not mine).** The `verifier` and `plan-verifier` agents come from [Pilotfish v1.5.0](https://github.com/Nanako0129/pilotfish/blob/v1.5.0/templates/agents/verifier.md). My installed `plan-verifier.md` is identical to the v1.5.0 template; my `verifier.md` differs in one line: I switched its model from Opus to Sonnet on 2026-11-02.
+- **My own rules.** In my global instructions I added that substantive work gets at least two independent verification rounds, that subagent output is a hypothesis rather than ground truth, and that high-stakes findings are re-checked first hand against the primary source.
+
+## Approach and evidence
+
+### How the gate works
+
+The verifier gets the exact claim, the acceptance conditions and the relevant paths or diff. It starts in a fresh context. Its definition blocks the Write, Edit, NotebookEdit, Agent and Workflow tools, but it keeps Bash so it can run checks, so "do not edit" is an instruction rather than something the harness enforces. The plan-verifier is stricter: it only has Read, Glob and Grep. The verifier returns one verdict:
+
+- **CONFIRMED:** every acceptance condition has evidence produced in that session.
+- **REFUTED:** at least one reproducible finding of priority P0 to P2 breaks the claim. P3 and P4 items are advisories and cannot cause REFUTED on their own.
+- **INCONCLUSIVE:** evidence or environment is missing.
+
+The main session then decides what to do with each finding: fix it, defer it, or reject it with evidence. The verifier is told never to fix anything.
+
+### What I counted
+
+I searched all 1,061 session logs on my machine for subagent calls of type `verifier` or `plan-verifier` and read the verdict word from each subagent's final message (an explicit `Verdict:` label first, then the opening, then the first 400 characters).
+
+| Role | Verdict | Calls |
+| --- | --- | --- |
+| verifier | CONFIRMED | 186 |
+| verifier | REFUTED | 150 |
+| verifier | INCONCLUSIVE | 2 |
+| verifier | no verdict word found | 30 |
+| plan-verifier | REVISE | 76 |
+| plan-verifier | READY | 18 |
+| plan-verifier | no verdict word found | 12 |
+
+Of the 338 verifier calls with a readable verdict, 150 (44%) were REFUTED. The model that actually ran: 315 verifier calls on Claude Opus 5.5 and 53 on Claude Sonnet 5.5; all 106 plan-verifier calls on Opus 5.5.
+
+For the 150 rejections, I asked five Opus subagents (30 cases each) to read what the main session did next. A sixth looked for the opposite error: a CONFIRMED that was later shown wrong on the same artifact.
+
+| After a REFUTED, the main session... | Count |
+| --- | --- |
+| fixed the findings | 139 |
+| fixed some, rejected or deferred others with a reason | 6 |
+| rejected or knowingly kept the issue | 3 |
+| handed the fix to another session | 1 |
+| unclear | 1 |
+
+| Was the finding real? | Count |
+| --- | --- |
+| Fixed, then a later verifier on the same artifact returned CONFIRMED | 98 |
+| Treated as real by the main session, with no later CONFIRMED (for at least 9 of these the only evidence is the main session saying it fixed the issue; some were re-checked and failed again) | 31 |
+| Real, but deliberately not fixed (pre-existing, outside this round, or a stated exception) | 3 |
+| Unknown: no record that the finding was real | 18 |
+
+The first two rows together (129) are an upper bound on findings that held up; only the first row (98) rests on a later CONFIRMED.
+
+99 of the 150 rejections were followed by a CONFIRMED on the same artifact in the same session. 50 never reached a later CONFIRMED, 45 of them after a fix; some of those were re-checked and failed again. Counted from each rejection up to the first CONFIRMED, most chains closed in 2 verifier calls (65 cases), and the longest took 6. A chain with several rejections contributes one count per rejection, so these numbers are not independent chains.
+
+### What slipped through
+
+Of 130 candidate pairs (a CONFIRMED followed later in the same session by a REFUTED), 117 were about different artifacts. Among the 13 same-artifact pairs, the classifier marked 3 as missed defects: one high, one medium and one low confidence.
+
+The high-confidence one I checked in git myself. An upgrade lesson told the engineer: when the plan shows a "no API key" warning, set the key and then answer `y`. The script had already read its config before that prompt, so following the lesson would deploy the new version and then stop at the API-key check. A batch verifier had CONFIRMED that lesson. A later, wider verification flagged the same sentence as a pre-existing P2, and the fix (answer `n`, set the key, re-run) was committed on 2026-10-21.
+
+## Lessons and trade-offs
+
+- **Most rejections were real.** For 98 of 150 a fix was re-checked and passed, and the main session treated up to 31 more as real. None of the 150 was shown to be wrong; the 3 not acted on were real issues left for a stated reason. In this sample, a REFUTED was usually worth acting on rather than arguing with.
+- **The kinds of errors are mundane.** The classifiers' labels repeat: a claim with no source behind it, a rewrite that silently dropped or added a fact, a step that contradicts what the script does, a missing data-loss warning, a misread number, a quiz item that leaks its answer. None of these show up in "the agent said it is done".
+- **CONFIRMED is not a guarantee.** The upgrade step was inside that verifier's brief, and its log shows it read the lesson and the relevant lines of the install script. It still confirmed. A later, wider check caught it. Having the evidence in front of the verifier did not mean it drew the right conclusion.
+- **The gate costs rounds, not just tokens.** Of the 99 rejections that ended in a CONFIRMED, 65 passed on the next verifier call; some took four to six. A third of rejections (50) never reached a CONFIRMED, and 17 of the 18 unknowns are among them. If I want the "real finding" rate to mean something, the fix has to be re-checked until it passes.
+- **The main session still has to adjudicate.** Ten rejections were partly or wholly left unfixed for stated reasons such as scope or a deliberate exception, and one fix was rolled back. Treating every REFUTED as an order would have been wrong in some of those cases.
+
+## Course connections
+
+Lecture 15 frames a grader by its [two error directions](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#a-grader-can-make-two-different-mistakes) (PDF page 8): accepting an invalid solution and rejecting a valid one. My verifier is a grader in that sense. In this sample I found no false rejection: the 3 findings not acted on were real issues outside the claim's scope or deliberate exceptions. The missed upgrade step is a false acceptance. Unlike the lecture's SWE-bench example, where the grader's tests did not cover a requirement, this requirement was in scope and the verifier read the relevant script; it still judged wrongly. The concept page's advice to [evaluate the criterion and evidence, not just the strictness of the grader](../concepts/grader-design-and-evidence.md#distinguish-the-graders-two-error-directions) matches what I see: the useful property was that its rejections were reproducible, not that it rejected often.
+
+The verifier is also closer to [Agent-as-a-Judge](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#agent-as-a-judge-let-the-evaluator-gather-evidence) (PDF pages 64 to 66) than to a judge reading a summary: it opens files, runs scripts and diffs commits before deciding. My interpretation, not the lecture's claim, is that this is why its findings came with evidence I could check. The wiki's Lecture 15 note adds that giving a judge tools does not guarantee it verifies every requirement correctly, which is what the missed upgrade step shows.
+
+The Lecture 15 note's [practical extension on validating a judge](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#practical-extension-validate-a-judge-before-using-it-as-a-gate), a proposed workflow rather than a slide claim, asks for human reference judgments. I did not have those. My "was the finding real" column rests on later re-checks, which are themselves model judgments plus my spot checks.
+
+For a different angle on the same idea, [Gates that keep coding agents from grading their own work](agent-pipeline-verification-gates.md) describes gate design inside a multi-agent development pipeline and reports another author's figure that adversarial rounds overturned about 37% of examined conclusions. This note instead counts one person's verifier verdicts over five weeks and follows each rejection to its outcome.
+
+## Limits and open questions
+
+- **One person, one setup, mostly documentation.** These rates describe my sessions between 2026-10-13 and 2026-11-17, not verifiers in general, and not code-heavy work.
+- **Selection.** The orchestration rules I run call a verifier mainly for risky or substantive work, so the rejection rate is for that work, not for everything the agents did.
+- **Model-judged labels.** Verdict words were parsed by script; the follow-up classification was done by Opus subagents, and I checked only 2 of 150 classifications plus one missed-defect case by hand. One of the 2 was mislabeled (a hand-off recorded as a rejection) and I corrected it.
+- **The missed-defect count is a floor.** A miss is only visible when something checked the same artifact again. I cannot estimate how many CONFIRMED results were wrong and never re-examined.
+- **No baseline.** I did not run the same work without a verifier, so I cannot say how many of these errors would have reached readers anyway.
+- **Mixed models.** Most calls ran on Opus and some on Sonnet; the sample is too uneven to compare them.
+- **Open question:** would a small set of human-labelled verdicts, as the wiki's Lecture 15 note suggests, find false rejections that my re-checks did not?
