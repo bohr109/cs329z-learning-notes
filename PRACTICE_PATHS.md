@@ -2,7 +2,7 @@
 
 Choose a question rather than reading every field note. Each path connects a course idea to a few contrasting cases, then asks you to apply it. Start with the concept and one case; open the next case only when you can explain what the first establishes and what it leaves open.
 
-Use the ten engineering questions below for a focused decision or debugging problem. Each entry names the distinction to investigate and two or three complementary cases in reading order. The five [extended comparisons](#extended-comparisons) offer longer learning sequences; they are optional, not another checklist to complete.
+Use the engineering questions below for a focused decision or debugging problem. Each entry names the distinction to investigate and two or three complementary cases in reading order. The [extended comparisons](#extended-comparisons) offer longer learning sequences; they are optional, not another checklist to complete.
 
 These are curated learning routes, not new course claims or rankings of contributors. The linked notes retain their contributor credits and evidence boundaries. A firsthand account, a source-code study, and a small experiment support different conclusions. The [full catalog](INDEX.md#field-notes) remains the place to discover other experiences.
 

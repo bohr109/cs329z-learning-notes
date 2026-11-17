@@ -173,7 +173,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 
 ## Study and reference
 
-- [Learn from practice](PRACTICE_PATHS.md) - ten engineering questions covering stopping, approval, recovery, human handoff, control flow, skills, outcomes, missing evidence, context selection, and improvement, with complementary field notes and five extended comparisons.
+- [Learn from practice](PRACTICE_PATHS.md) - engineering questions covering stopping, approval, recovery, human handoff, control flow, skills, outcomes, missing evidence, context selection, and improvement, with complementary field notes and extended comparisons.
 - [Learn with an AI assistant](LEARN_WITH_AGENT.md) - a study-session prompt and contribution workflow.
 - [Terminology glossary](GLOSSARY.md) - quick definitions of acronyms and technical terms.
 - [Scripted ReAct illustration](examples/react-trace/README.md) - a fixed-rule trace with no language-model call.
