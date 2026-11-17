@@ -16,6 +16,7 @@ Start with a lecture to follow the course, or scan the concepts and field notes 
 - [Lecture 3 companion: Indexing](lectures/03-indexing.md) - chunks, contextual retrieval, index structures, and PDF pages 24-35.
 - [Lecture 3 companion: Marginalizing over retrieved passages](lectures/03-rag-marginalization.md) - how the negative marginal log-likelihood trains a retriever without passage labels, and what a single-prompt design gives up, on PDF pages 16-17.
 - [Lecture 4: Tool Use](lectures/04-tool-use.md) - tool learning, selection, interfaces, MCP, and evaluation.
+- [Lecture 4 companion: τ²-Bench and dual control](lectures/04-tau2-bench-dual-control.md) - how tool-using users change the evaluation problem, and how ablations separate reasoning from coordination.
 - [Lecture 5: Frameworks and Orchestration](lectures/05-frameworks-and-orchestration.md) - DSPy, LangGraph, harnesses, durable execution, telemetry, and evaluation.
 - [Lecture 6: Agent Design Patterns and Scaffolds](lectures/06-agent-design-patterns-and-scaffolds.md) - workflows versus agents, reasoning and acting, context management, and Pi.
 - [Lecture 7: Agent Memory Architectures](lectures/07-agent-memory-architectures.md) - memory motivation, types, architectures, evaluation, and challenges in retention, trust, privacy, and appropriate use.
