@@ -16,7 +16,7 @@ A community learning wiki for [Stanford CS 329Z: Engineering AI Agents](https://
 | --- | --- |
 | **Learn from the beginning** | [Lecture 1: Introduction to agentic systems](lectures/01-introduction-to-agentic-systems.md), then follow the [lecture list](INDEX.md#lectures). |
 | **Understand one idea** | The [concept guides](INDEX.md#concepts): short explanations with tradeoffs and questions to check your understanding. |
-| **Connect ideas to implementation** | [Learn from practice](PRACTICE_PATHS.md): choose a question, compare a few field notes, and apply the idea to your situation. The [full collection](INDEX.md#field-notes) includes personal experience, implementation studies, and open questions. |
+| **Connect ideas to implementation** | [Learn from practice](PRACTICE_PATHS.md): start with an engineering question, such as when to stop, require approval, or retry a failed tool; compare complementary field notes and apply the idea to your situation. The [full collection](INDEX.md#field-notes) includes personal experience, implementation studies, and open questions. |
 | **Work through a lesson interactively** | [Learn with an AI assistant](LEARN_WITH_AGENT.md): a guided session grounded in the notes and slides. |
 
 ## From the field
