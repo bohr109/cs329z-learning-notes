@@ -63,7 +63,7 @@ For the 150 rejections, I asked five Opus subagents (30 cases each) to read what
 | --- | --- |
 | Fixed, then a later verifier on the same artifact returned CONFIRMED | 99 |
 | Main session accepted the finding, but no later CONFIRMED (for at least 9 of these the only evidence is the main session saying it fixed the issue; some were re-checked and failed again) | 47 |
-| Real, but deliberately not fixed (pre-existing, outside this round, or a stated exception) | 3 |
+| Left unfixed by my decision (pre-existing, outside this round, or a stated exception) | 3 |
 | Handed to another session | 1 |
 
 The subagents also labelled each finding as real, not real or unknown. I did not use that label for the table. In my hand check of 6 cases labelled unknown, the main session had fixed 5 of them, saying in 3 that the finding was real. The subagents labelled the same situation real elsewhere. So the table uses only what the main session did and whether a later CONFIRMED came on the same artifact. Only the first row (99) rests on a later CONFIRMED; the second row (47) rests on the main session's own judgment.
@@ -78,9 +78,13 @@ The high-confidence one I checked in git myself. An upgrade lesson told the engi
 
 ## Lessons and trade-offs
 
-### A rejection was usually worth acting on
+### A rejection usually led to a fix, which is not the same as being right
 
-For 99 of the 150 rejections, the fix was re-checked and passed. The main session accepted 47 more findings without a passing re-check. None of the 150 was shown to be wrong, and the 3 that were not acted on were real issues left for a stated reason. In this sample, a REFUTED was usually worth acting on rather than arguing with.
+For 99 of the 150 rejections, the fix was re-checked and passed. The main session accepted 47 more findings without a passing re-check. In this sample, I acted on a REFUTED far more often than I argued with it.
+
+That is a count of what I did, not a measure of how often the verdict was correct. I did not separate two questions for the 147 rejections I acted on: does the reported defect exist, and does it break the exact acceptance claim I submitted? The pinned [verifier rubric](https://github.com/Nanako0129/pilotfish/blob/v1.5.0/templates/agents/verifier.md) asks for a reproducible issue that blocks the claim, so a real but unrelated defect could still have produced a wrong REFUTED. A fix, or a later CONFIRMED from another model call, shows that I changed something and a verifier was then satisfied. It does not show that the first rejection was justified, so I do not treat those counts as an accuracy rate.
+
+I did read the 3 findings I left unfixed against the verifier's own reports. In all 3, the report says a stated acceptance condition failed. Two were P2 failures on a site check: release numbers visible and a console error on software-course pages, and an admin page returning HTTP 500 that was already broken before the release. The third was a real network ID in lesson captions, which I allowed as a stated exception. So these were not out-of-scope advisories under the written claim. I overrode them because I judged the condition out of scope for that release or accepted an exception, and the verifier could not know that. I did not check whether the other 147 findings were this clear.
 
 ### The errors it caught were ordinary
 
@@ -100,7 +104,7 @@ Ten rejections were partly or wholly left unfixed for stated reasons such as sco
 
 ## Course connections
 
-Lecture 15 frames a grader by its [two error directions](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#a-grader-can-make-two-different-mistakes) (PDF page 8): accepting an invalid solution and rejecting a valid one. My verifier is a grader in that sense. In this sample I found no false rejection: the 3 findings not acted on were real issues outside the claim's scope or deliberate exceptions. The missed upgrade step is a false acceptance. Unlike the lecture's SWE-bench example, where the grader's tests did not cover a requirement, this requirement was in scope and the verifier read the relevant script; it still judged wrongly. The concept page's advice to [evaluate the criterion and evidence, not just the strictness of the grader](../concepts/grader-design-and-evidence.md#distinguish-the-graders-two-error-directions) matches what I see. The useful property was that its rejections were reproducible, not that it rejected often.
+Lecture 15 frames a grader by its [two error directions](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#a-grader-can-make-two-different-mistakes) (PDF page 8): accepting an invalid solution and rejecting a valid one. My verifier is a grader in that sense. I did not measure false rejections. The 3 findings I did not act on each broke a written acceptance condition and were overridden by my own scope or exception call, and I did not test whether the other 147 rejections were justified against the exact claim. The missed upgrade step is a false acceptance. Unlike the lecture's SWE-bench example, where the grader's tests did not cover a requirement, this requirement was in scope and the verifier read the relevant script; it still judged wrongly. The concept page's advice to [evaluate the criterion and evidence, not just the strictness of the grader](../concepts/grader-design-and-evidence.md#distinguish-the-graders-two-error-directions) matches what I see. The useful property was that its rejections were reproducible, not that it rejected often.
 
 The verifier is also closer to [Agent-as-a-Judge](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#agent-as-a-judge-let-the-evaluator-gather-evidence) (PDF pages 64 to 66) than to a judge reading a summary: it opens files, runs scripts and diffs commits before deciding. My interpretation, not the lecture's claim, is that this is why its findings came with evidence I could check. The wiki's Lecture 15 note adds that giving a judge tools does not guarantee it verifies every requirement correctly, which is what the missed upgrade step shows.
 
@@ -113,6 +117,7 @@ For a different angle on the same idea, [Gates that keep coding agents from grad
 - **One person, one setup, mostly documentation.** These rates describe my sessions between 2026-10-13 and 2026-11-17, not verifiers in general, and not code-heavy work.
 - **Selection.** The orchestration rules I run call a verifier mainly for risky or substantive work, so the rejection rate is for that work, not for everything the agents did.
 - **Model-judged labels.** Verdict words were parsed by script; the follow-up classification was done by Opus subagents. I checked 19 distinct cases by hand: 2 picked first, then 18 drawn at random, 6 each from the cases the subagents labelled real with a later CONFIRMED, real without one, and unknown (one random draw repeated an earlier case). One of the first 2 was mislabeled (a hand-off recorded as a rejection) and is corrected above; after that, what the main session did matched the logs in every case. The real-or-unknown label was inconsistent, so the table does not use it.
+- **Rejection accuracy is not established.** Fixes and later CONFIRMED verdicts show what I did next, not that each REFUTED was justified against its exact claim. I checked that only for the 3 findings I left unfixed. A reviewer-style check of that kind on all 150 would be needed to say how often a rejection was wrong.
 - **The missed-defect count is a floor.** A miss is only visible when something checked the same artifact again. I cannot estimate how many CONFIRMED results were wrong and never re-examined.
 - **No baseline.** I did not run the same work without a verifier, so I cannot say how many of these errors would have reached readers anyway.
 - **Mixed models.** Most calls ran on Opus and some on Sonnet; the sample is too uneven to compare them.
