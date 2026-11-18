@@ -267,6 +267,8 @@ ToolBench's [API hierarchy (PDF page 62)](https://web.stanford.edu/class/cs329z/
 
 In the [airline example (PDF page 63)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=63), a user asks to change a flight. The agent reads the reservation and discovers that the fare cannot be changed. It explains the available alternative and asks the user; after the user narrows the request to cancellation, the agent calls the cancellation tool. A good evaluation must account for the **policy**, the **user's updated instruction**, and the **resulting reservation state**, not merely whether `cancel_reservation` had well-formed arguments. The original [τ-bench paper](https://arxiv.org/abs/2406.12045) primarily scores the final database state against an annotated goal; that final-state check alone does not prove that every intermediate step was safe.
 
+**Practical extension:** [τ²-Bench: When Users Can Act Through Tools Too](04-tau2-bench-dual-control.md) extends this single-control setup with a telecom domain where the simulated user can also act through tools. Its ablations compare the agent working alone, collaborating with a user, and following an oracle plan to help distinguish reasoning from coordination failures.
+
 ### Why repeat the same task? `pass^k`
 
 The [reliability slide (PDF pages 64-65)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=64) distinguishes two questions about `k` attempts:
