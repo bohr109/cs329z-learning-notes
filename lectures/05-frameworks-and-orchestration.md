@@ -1,8 +1,10 @@
 # Lecture 5: Frameworks and Orchestration
 
-**Course material:** [Lecture 5 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
+**Course material:** [Lecture 5 slides][lecture-slides] | [Lecture video](https://youtu.be/q0Q-Hy8TTps) | [Course schedule](https://cs329z.stanford.edu/)
 
 Slide links below use PDF page numbers. The six parts follow the lecture's framing, DSPy, LangGraph, open-source agent harnesses, orchestration and telemetry, and closing best practices.
+
+Spoken explanations and classroom Q&A are cited with timestamp links such as "lecture video, 12:43". These additions paraphrase the video's automatic captions, which can contain recognition errors. Each link starts near the relevant explanation; follow the discussion from that point for context. Practical extensions remain labeled separately. Descriptions of library behavior refer to the lecture's demonstrated setup, not a promise about every version or configuration.
 
 ## Part 1: What does it mean to engineer agents? (PDF pages 9-18)
 
@@ -40,6 +42,8 @@ This is a spectrum of **control decisions**, not a ranking of sophistication. A 
 
 The [next landscape slide (PDF page 15)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=15) adds reliability and observability *across* the spectrum. Reliability asks whether work can keep running or recover when steps fail. Observability asks whether we can inspect what happened through traces, logs, and other records. These concerns do not disappear when a framework makes it easier to wire model calls together. The lecture returns to them in its orchestration and telemetry section.
 
+**Classroom Q&A: Are reliability and observability separate kinds of tool?** The lecturer says the categories overlap and presents the distinction as a useful teaching taxonomy. His contrast is between surfacing a failure so a person can diagnose it and automatically handling a failure so execution can continue ([lecture video, 8:13](https://youtu.be/q0Q-Hy8TTps?t=493)). One product can do both. Automatic recovery here concerns execution failures; it should not be inferred to repair an incorrect model judgment.
+
 The [recap (PDF page 18)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=18) ties the two views together: frameworks support different positions on the control-flow spectrum, while some tools focus on making those systems reliable and observable. The adoption examples on [PDF page 17](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=17) illustrate interest in these tools; their star counts and job listings are snapshots, not evidence that a particular framework is the right choice for a given system.
 
 **What to carry forward:** When comparing frameworks, ask which part of the data-system-evaluation loop they help with, which control decisions they encode, and how you will observe and recover from failures. Framework choice follows the system's needs; it does not replace those design decisions.
@@ -62,6 +66,10 @@ The simplest example declares `message -> response`, then passes that signature 
 
 The more realistic `ExtractEvent` signature uses an email as input and optional event name, date, start time, and duration as outputs ([PDF page 28](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=28)). A class makes the fields and their descriptions easier to see than a short string. **A declared output type or format is a contract to aim for, not proof that the extracted value is correct or that an action should run.** The calendar example later makes that distinction important.
 
+**Classroom Q&A: What actually turns a signature into a prompt and enforces its format?** The lecturer introduces DSPy *adapters*: they format the declared fields into model instructions and parse and validate the response. He later clarifies that this signature-to-prompt conversion is deterministic code, not another LLM inventing a prompt ([lecture video, 12:43](https://youtu.be/q0Q-Hy8TTps?t=763); [lecture video, 19:52](https://youtu.be/q0Q-Hy8TTps?t=1192)). Asked what happens when the model does not comply, he describes a chat-adapter path with a JSON-adapter fallback, followed by an error if the output still cannot be handled ([lecture video, 15:18](https://youtu.be/q0Q-Hy8TTps?t=918)). This is not an unlimited retry-until-correct guarantee, and successful parsing still does not establish factual correctness.
+
+**Classroom Q&A: If an email contains two dates, how does the model know which one to extract?** A field name such as `date` and its type provide only a limited task description. The lecturer suggests adding field descriptions and task instructions in the signature class's docstring, which DSPy uses as instructions. A rule for choosing among dates must be specified if it matters ([lecture video, 17:03](https://youtu.be/q0Q-Hy8TTps?t=1023)). His advice is to state essential requirements before letting an optimizer refine the wording ([lecture video, 18:37](https://youtu.be/q0Q-Hy8TTps?t=1117)). Handwritten prompts remain possible: the optimizer is optional, and can start from the instructions the builder supplies ([lecture video, 40:00](https://youtu.be/q0Q-Hy8TTps?t=2400)).
+
 ### Modules: choose a strategy and compose calls
 
 `dspy.Predict(ExtractEvent)` and `dspy.ChainOfThought(ExtractEvent)` can work toward the same output contract with different inference strategies ([PDF pages 28 and 30](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=28)). The signature answers *what* the task is; the module contributes *how* to attempt it. The lecture then defines a second signature for choosing an emoji from an event name ([PDF page 31](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=31)).
@@ -78,7 +86,13 @@ This is a *workflow*: Python decides the sequence and the no-event branch, while
 
 The demo prepares 50 labeled emails, shuffles them, and uses 30 for training and 20 for testing ([PDF pages 37-38](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=37)). Its metric returns a passing score only when the predicted **date, start time, and duration** all match the gold values; it also returns feedback describing mismatches ([PDF page 39](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=39)). The event name is part of the extraction task but is *not* checked by this metric. A perfect score on this metric therefore does not establish perfect event extraction or correct calendar actions.
 
-The slides first score an untuned small model at 55% on the 20-example test set. They then compile it with `dspy.GEPA`, using the training set, the metric, and a larger reflection model. The displayed score rises to 100% on that same test set ([PDF pages 40-43](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=40)). In this demo the [inspected artifact (PDF page 44)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=44) is revised instructions, not a claim that the small model's weights changed. The result illustrates what optimizing *for a specified metric* can do on this example; 20 test cases do not establish general performance on every email or downstream action.
+The slides first score an untuned small model at 55% on the 20-example test set. They then compile it with `dspy.GEPA`, using the training set, the metric, and a separately specified reflection model. The displayed score rises to 100% on that same test set ([PDF pages 40-43](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=40)). In this demo the [inspected artifact (PDF page 44)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=44) is revised instructions, not a claim that the small model's weights changed. The result illustrates what optimizing *for a specified metric* can do on this example; 20 test cases do not establish general performance on every email or downstream action.
+
+**Classroom Q&A: What does optimization cost, and why did the demo finish so quickly?** The lecturer says the live run reuses cached results; an uncached optimization would take longer. Asked for token usage, he explicitly does not know this run's exact count and says cost depends on the optimization budget ([lecture video, 31:38](https://youtu.be/q0Q-Hy8TTps?t=1898); [lecture video, 32:28](https://youtu.be/q0Q-Hy8TTps?t=1948)). Later he explains that matching model calls can reuse disk-cached responses, while fresh uncached runs need not produce the same optimized prompt ([lecture video, 33:50](https://youtu.be/q0Q-Hy8TTps?t=2030)). The short displayed runtime is therefore not a measured cold-run latency or token budget, and cached repetition is not evidence of repeatability across fresh model calls.
+
+**Classroom Q&A: Can prompt optimization overfit?** Yes. The lecturer says train/dev/test discipline still applies even when instructions, rather than weights, are optimized. In this demo, optimization uses the training emails and the reported 100% is on the held-out test emails. He also notes that the resulting prompt contains no examples, although other DSPy optimizers can optimize in-context demonstrations ([lecture video, 33:04](https://youtu.be/q0Q-Hy8TTps?t=1984)). A held-out result on this small example does not remove the need to test broader inputs.
+
+**Classroom Q&A: What if the optimizer writes a strange prompt?** The lecturer recalls an older math-optimization example that produced an elaborate fictional role. He treats that as an anecdote, then emphasizes whether the data and metric capture the intended task: an unusual prompt can score well on a meaningful evaluation, while a weak or exploitable evaluation can reward the wrong behavior ([lecture video, 34:21](https://youtu.be/q0Q-Hy8TTps?t=2061)). Prompt readability alone cannot establish quality; neither can a high score on an inadequate metric.
 
 ### Agent modules are another way to fulfill a signature
 
@@ -87,6 +101,8 @@ The lecture finishes with `dspy.ReAct`, which receives a task contract and tools
 [![Recursive Language Model treats a long prompt as an environment, uses code to inspect it, and delegates subtasks to recursive model calls](../resources/lecture-05/rlm-figure-2.png)](../resources/lecture-05/rlm-figure-2.png)
 
 *Figure 2 from [Recursive Language Models](https://arxiv.org/abs/2512.24601) by Alex L. Zhang et al., also shown on [slide 50](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=50). Cropped from the paper; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+
+**Classroom Q&A: Does the RLM read the whole inbox in its model context?** The lecturer clarifies that the inbox is available as a variable in a code-execution environment. The model can write code to inspect that variable, for example searching for the building name, instead of receiving every email directly in its token context ([lecture video, 39:14](https://youtu.be/q0Q-Hy8TTps?t=2354)). The lecture's 50-email demo is small enough that it does not itself establish performance beyond a normal context window; the point is the different interface to the input ([lecture video, 38:00](https://youtu.be/q0Q-Hy8TTps?t=2280)). The search operation he mentions is an illustration of what the model could do, not a verified execution trace of this run.
 
 **What to carry forward:** DSPy separates the task contract, execution strategy, and optimization objective. It can help compose or tune an LM program, but the builder still owns the data, metric, action validation, and approval boundaries. See [LM programs and metric-driven optimization](../concepts/lm-programs-and-optimization.md) for the reusable idea.
 
@@ -104,6 +120,8 @@ DSPy described a model task through signatures and modules. LangGraph gives the 
 | **Start / End** | Entry and exit points | Mark where execution begins and where a path finishes. |
 
 The diagram calls state a shared object that the graph modifies. In the backup code, a node returns a *partial update* such as `{"details": ...}`; it need not construct an entirely new state each time ([PDF pages 62-64](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=62)). The first graph is deliberately small: `START -> extract -> END`. Its state holds the email and the extracted event details. The `extract` node calls a model configured for structured `ExtractEvent` output, and the compiled graph returns both the original email and the new details ([PDF pages 61-65](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=61)). As in the DSPy example, a structured result gives downstream code named fields; it does not prove their values are correct.
+
+**Classroom Q&A: Who has to define the graph? Can nodes use different models?** The lecturer distinguishes the builder using LangGraph from the person using the resulting application. The builder defines the graph; the end user supplies inputs without editing its nodes or edges ([lecture video, 47:07](https://youtu.be/q0Q-Hy8TTps?t=2827)). In a later exchange, he confirms that different nodes can use different models because the work inside a node is code the builder supplies ([lecture video, 53:41](https://youtu.be/q0Q-Hy8TTps?t=3221)). The graph organizes that work; it does not automatically choose the graph structure or a model for every node.
 
 ### A conditional calendar workflow
 
@@ -129,6 +147,8 @@ The backup demo creates a prebuilt tool-using calendar agent with `create_agent`
 ### Recap: DSPy, LangGraph, and LangChain
 
 The [recap (PDF pages 77)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=77) contrasts the main abstractions of DSPy and LangGraph: DSPy emphasizes signatures, modules, and optimization against a metric; LangGraph emphasizes state, nodes, and edges. Both can compose model calls with program logic. Neither chooses the right control boundary or evaluation target for the builder.
+
+**Classroom Q&A: Should structured-output consistency decide between them?** Asked which framework to use for a large data-processing task needing consistent output, the lecturer says both support structured formats. He instead points to orchestration needs as a reason to consider LangGraph, and suggests putting DSPy calls inside graph nodes when prompt optimization is useful ([lecture video, 52:37](https://youtu.be/q0Q-Hy8TTps?t=3157)). This is advice about their different emphases, not a measured scaling comparison or a requirement to combine the libraries.
 
 **Practical extension:** This restaurant analogy reviews DSPy and LangGraph and adds LangChain for context. It supplements the lecture and does not appear in the slides.
 
@@ -175,6 +195,8 @@ The [meta-harness loop (PDF page 87)](https://web.stanford.edu/class/cs329z/slid
 
 *Figure 2 from [Meta-Harness](https://arxiv.org/abs/2603.28052) by Yoonho Lee et al., also shown on [slide 87](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=87). Cropped from the paper; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
+**Spoken comparison caveat:** The lecturer cautions that optimizing a harness for a particular benchmark and comparing it with a general-purpose coding harness can be an uneven comparison. The systems were designed and optimized for different scopes ([lecture video, 1:00:28](https://youtu.be/q0Q-Hy8TTps?t=3628)). His point limits how broadly to interpret the result; it does not establish that test examples were used for training. A task-specific improvement should be evaluated as such, rather than presented as universal superiority over a general assistant.
+
 **What to carry forward:** Compare harnesses by their tool surface, state and history, execution environment, stopping rules, and permission boundaries. Evaluate those choices alongside model choice, using success, cost, latency, and user control for your own tasks. See [agent harness design](../concepts/agent-harness-design.md) for the comparison checklist.
 
 **Learning check:** If the same model succeeds in one coding harness but repeatedly fails in another, what differences in tool access, shell persistence, history, or stop behavior would you inspect before changing the model?
@@ -187,6 +209,8 @@ The [lecture's motivation (PDF pages 92-93)](https://web.stanford.edu/class/cs32
 | --- | --- | --- |
 | **Orchestration and durability** | Can a multi-step run continue after a failure or wait? | Persisted workflow history, activity retries, durable timers. |
 | **Telemetry and observability** | Can we see what ran, how long it took, and where it failed? | Execution timelines, model-call inputs and outputs, latency and cost views. |
+
+**Spoken chart clarification: Whose time is on the task-duration axis?** The lecturer calls out that the motivating chart measures **human task time**, not how long an agent actually ran ([lecture video, 1:02:26](https://youtu.be/q0Q-Hy8TTps?t=3746)). It describes the duration of work for a human; it should not be read as a measurement of the model's wall-clock runtime. The lecture uses the trend to motivate reliable infrastructure for increasingly demanding tasks, not to supply an agent-runtime estimate.
 
 ### Temporal: keep progress outside a single process
 
