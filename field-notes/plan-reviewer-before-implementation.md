@@ -98,7 +98,7 @@ Of the 6 type E blockers I read by hand, 5 say the plan covers security-sensitiv
 
 [Lecture 15](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#a-grader-can-make-two-different-mistakes) separates accepting a bad solution from rejecting a good one. My data can show the second direction only weakly. A REVISE is a request for a change, and I did not check each blocker for whether the request was needed. It cannot show the first direction at all, because I did not follow plans that got READY to see whether they went wrong later.
 
-For the gate after implementation, see [What a separate verifier agent rejected, and what it missed](verifier-agent-rejections-and-misses.md). [Gates that keep coding agents from grading their own work](agent-pipeline-verification-gates.md) describes gates in a pipeline design. [Choosing a fixed workflow over a plan-first agent in production customer service](choosing-fixed-workflow-over-plan-first-agent.md) is about an agent that writes its own plan at run time. That is a different design choice from the one here.
+For the gate after implementation, see [What a separate verifier agent rejected, and what it missed](verifier-agent-rejections-and-misses.md). [Gates that keep coding agents from grading their own work](agent-pipeline-verification-gates.md) describes gates in a pipeline design. [Choosing a fixed workflow over a plan-first agent in production customer service](choosing-fixed-workflow-over-plan-first-agent.md) describes choosing a code-defined workflow instead of implementing a runtime planner. This note examines reviewing an implementation-plan document before execution.
 
 ## Limits and open questions
 
