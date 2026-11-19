@@ -1,8 +1,10 @@
 # Lecture 7: Agent Memory Architectures
 
-**Course material:** [Lecture 7 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
+**Course material:** [Lecture 7 slides][lecture-slides] | [Lecture video](https://youtu.be/qh5tP6PBZ6U) | [Course schedule](https://cs329z.stanford.edu/)
 
 Slide links below use PDF page numbers. The five parts follow the lecture's sequence: why agents need memory, types of memory, memory architectures, evaluation, and challenges ([PDF page 7](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=7)).
+
+Spoken explanations and classroom Q&A are cited with timestamp links such as "lecture video, 11:49". These additions paraphrase the video's automatic captions, which can contain recognition errors. Each link starts near the relevant explanation; follow the discussion from that point for context. Practical extensions remain labeled separately. Opinions, recollections, and proposed extensions are attributed to the lecturer rather than treated as verified implementation details or universal results.
 
 ## Part 1: Why agents need memory (PDF pages 8-13)
 
@@ -82,6 +84,8 @@ Working memory is therefore the agent's current workspace. Storing something els
 
 The useful beginner's question is **what happened in that earlier interaction?** A conversation record and a general fact drawn from it serve different purposes. The former preserves the episode; the latter belongs to the next category.
 
+**Classroom Q&A: Why keep raw episodes after extracting facts and procedures?** The lecturer points out that extraction is lossy: the system may choose not to retain a detail that later matters. Keeping the original record provides another opportunity to search for that detail. An exact example can also communicate a procedure more effectively than an abstract description in some cases ([lecture video, 11:49](https://youtu.be/qh5tP6PBZ6U?t=709)). He explicitly treats the category boundaries as fuzzy. This motivates retaining evidence alongside abstractions, without establishing that every system should keep every record forever.
+
 ### Semantic memory: what is known
 
 **Semantic memory** stores facts and knowledge, including user details, preferences, and general knowledge ([PDF page 19](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=19)). In this terminology, *semantic* refers to knowledge of facts and meanings; it does not require a semantic-search or vector-database implementation.
@@ -117,6 +121,12 @@ The [comparison on PDF page 21](https://web.stanford.edu/class/cs329z/slides/lec
 | **Context memory** | Information supplied in the model's current context | Retrieved facts, skills, and conversations, selected by a context manager |
 
 This distinction asks **how the model gets access to information**, while episodic, semantic, and procedural categories ask **what kind of information it is**. Semantic knowledge and procedural abilities can be represented in model weights or supplied through context. The slide marks episodic memory as not applicable on its parametric side and places retrieved conversations on the context side; it does not treat model weights as a searchable session log.
+
+**Classroom Q&A: What happens when retrieved context conflicts with model knowledge?** The lecturer says the outcome is not guaranteed. Context can often override parametric knowledge, but strongly learned behavior or knowledge may resist it ([lecture video, 18:39](https://youtu.be/qh5tP6PBZ6U?t=1119)). This is a description of possible model behavior, not an authority rule saying that retrieved text should always win. Supplying an updated fact does not itself establish that the model will use it correctly.
+
+**Classroom Q&A: When would we change weights instead of supplying memory in context?** The lecturer distinguishes supplying a small collection of facts from teaching a model to perform a task. He favors context for limited semantic information, while suggesting that suitable task data and a training environment can make weight updates useful for procedural ability ([lecture video, 19:24](https://youtu.be/qh5tP6PBZ6U?t=1164)). These are task-dependent guidelines, not a universal data threshold or a claim that fine-tuning reliably stores an exact, editable fact database.
+
+**Classroom Q&A: Do RAG and large context windows make memory unnecessary?** The lecturer says RAG is often an underlying mechanism for memory, rather than a competing category. A larger context window also leaves the questions of which history to include and whether the model can use it reliably ([lecture video, 13:14](https://youtu.be/qh5tP6PBZ6U?t=794)). His view is that memory management remains useful for long-running work; the discussion does not prove that one external-memory architecture is necessary for every task.
 
 **Does learning from experience require retraining the model?** No. Part 1's reusable procedure can be stored and supplied in context on a later task. That changes the information available to the model without changing its weights. Fine-tuning is a separate mechanism for changing weights.
 
@@ -176,6 +186,8 @@ A **knowledge graph** represents entities and their relationships. An entity is 
 
 The useful distinction is that relationships are explicit, rather than only expressed within a paragraph of text. This slide introduces the representation; it does not establish that a graph always retrieves better than files or a database. A graph can itself be stored in a database, and an application can combine these approaches.
 
+**Classroom Q&A: Which storage approach is fastest or most effective?** The lecturer says it depends on the application. His preference is to start with a simple filesystem when it fits, while noting that an agent's successive search commands and model decisions can add lookup latency. Tighter latency requirements may motivate another retrieval design ([lecture video, 27:25](https://youtu.be/qh5tP6PBZ6U?t=1645)). This is practical advice, not a controlled comparison establishing a universal filesystem advantage. Storage simplicity and end-to-end retrieval speed are separate properties.
+
 ### From storage systems to architecture patterns
 
 **Are memory types the same as storage systems?** No. Episodic, semantic, and procedural describe what information is retained. Files, databases, and graphs describe ways to organize and access it. A conversation log can be stored in a file or database; a user fact can be stored as a text note, database field, or graph relationship.
@@ -217,6 +229,8 @@ The [library diagram on PDF page 32](https://web.stanford.edu/class/cs329z/slide
 
 This separates **finding a skill** from **executing it**. Search uses a description of what the code does; the retained procedure is executable code. Earlier skills can support later, more involved tasks instead of requiring every action to be rediscovered.
 
+**Classroom Q&A: Does similarity search prevent duplicate skills?** The lecturer confirms that the query need not exactly match a stored description: embeddings supply the similarity lookup. He then describes a narrower duplicate-name safeguard, while acknowledging that differently named skills can still do essentially the same thing ([lecture video, 34:47](https://youtu.be/qh5tP6PBZ6U?t=2087)). Treat that safeguard as his description of the system, not proof of semantic deduplication. Similar descriptions, unique names, and equivalent behavior are different checks.
+
 The [result on PDF page 33](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=33) reports diamond-tool acquisition at 102 prompting iterations with the skill library; the displayed ablation without it does not achieve that goal. An **ablation** removes a component to investigate its contribution. Read the trial counts too: the full system succeeds in one of three trials for diamond tools, while the version without the library succeeds in zero of three. This supports the library's usefulness in that experiment, not guaranteed success or a universal 102-iteration requirement. [PDF page 34](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=34) provides further task-progress comparisons.
 
 ### Agent Workflow Memory: extract reusable action sequences
@@ -228,6 +242,8 @@ The [induction prompt on PDF page 36](https://web.stanford.edu/class/cs329z/slid
 The [examples on PDF page 37](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=37) include browsing a product category and editing and saving a field. They combine descriptions with action patterns such as clearing a field, filling its new value, and clicking Save. The lecture explicitly says these workflows are included in the **system prompt as context** when solving a task.
 
 **Does "workflow" here mean code fixes every next action?** Not by itself. AWM's stored workflows guide the agent through context. That differs from the code-controlled workflow category in Lecture 6, where application logic determines the route. A remembered action sequence can inform an agent without turning its entire execution into a fixed program.
+
+**Classroom Q&A: Who loads the workflows, and is this reinforcement learning?** The lecturer describes the demonstrated AWM setup as updating the system prompt between sessions, rather than requiring the model to request each workflow through a retrieval tool. He notes that putting the accumulated workflows directly in context has scaling limits ([lecture video, 40:35](https://youtu.be/qh5tP6PBZ6U?t=2435)). Asked about reinforcement learning, he draws an analogy to improving from experience and points ahead to text-based optimization ([lecture video, 39:54](https://youtu.be/qh5tP6PBZ6U?t=2394)). The mechanism here changes the supplied procedural context, not the model weights; the comparison does not establish a general sample-efficiency advantage over all RL methods.
 
 The [results on PDF page 38](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=38) compare WebArena task success and show a learning curve on its maps split. AWM's displayed total success rate is 32.5%, versus 23.2% for AutoEval and 20.5% for BrowserGym in the autonomous-agent group. The website-specific scores vary, so the aggregate does not mean AWM wins on every website. The curve illustrates improvement from accumulated examples in the shown setting, rather than a general guarantee that a particular number of examples is sufficient.
 
@@ -287,6 +303,10 @@ The hierarchy makes a useful distinction: information can leave the message queu
 
 **Are both external stores vector databases?** The lecture annotates archival storage as a vector database and recall storage as string/date lookup ([PDF page 44](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=44)). Recall searches answer "what did we say?" over message history. Archival searches locate retained text or documents by relevance. The editable working context is prompt text, not a third external vector database. These are logical roles and access methods; the diagram does not require a particular database vendor or deployment layout.
 
+**Classroom Q&A: Is a hidden named-entity recognizer choosing the recall query?** In the Six Flags example, the lecturer says that, to his knowledge, the LLM chooses the entity to search for, and the recall lookup can then use exact text matching. A separate named-entity recognition pipeline is not required by that explanation ([lecture video, 48:23](https://youtu.be/qh5tP6PBZ6U?t=2903)). Separate the model's choice of search terms from the store's matching mechanism; recognizing what to look up does not require every lookup to be vector search.
+
+**Classroom Q&A: What happens to the KV cache when memory is rewritten?** The lecturer acknowledges that editing earlier context is not especially cache-friendly ([lecture video, 48:47](https://youtu.be/qh5tP6PBZ6U?t=2927)). More precisely, an unchanged prefix may remain reusable, while the changed portion and its dependent suffix need fresh computation. Improving the information in active memory and preserving cached computation are distinct objectives; more useful memory can still add inference cost.
+
 **What do the function executor and queue manager do?** The model requests a memory operation through a function call. The **function executor** runs the requested operation; the **queue manager** maintains the message queue and recall record and assembles material for the next model call. A generated tool request is not itself a completed read or write.
 
 **How should we follow the arrows?** The diagram contains a response loop and optional memory operations, not one pass through every store:
@@ -340,6 +360,8 @@ The response is fed back into short-term memory, while update paths carry inform
 ### What the two systems have in common
 
 MemGPT emphasizes model-accessible tools for managing in-context and external memory. MemoryOS emphasizes three stores and the retrieval and update paths between them. Both separate what is stored from what is supplied for the next response. Their tier names are architecture choices, not replacements for episodic, semantic, and procedural memory types.
+
+**Classroom Q&A: Is the main difference simply two tiers versus three?** The lecturer says that who manages memory is an important additional distinction. In his comparison, MemGPT's model requests operations such as archival writes, while MemoryOS uses a surrounding management workflow to make decisions based on how information is used ([lecture video, 53:30](https://youtu.be/qh5tP6PBZ6U?t=3210)). Recall queue management in MemGPT is already handled by the runtime, so this is a difference in emphasis, not a claim that one system is entirely model-controlled and the other contains no model decisions.
 
 **Practical extension:** In a travel assistant, the latest flight-search result could remain in recent context, older booking discussions could stay searchable, and an enduring seat preference could be represented in a compact user profile. If the preference changes, both updating the profile and preserving the historical conversation can be useful. This example applies the hierarchy idea; it is not a reported deployment of either system.
 
@@ -423,6 +445,8 @@ The [example on PDF page 59](https://web.stanford.edu/class/cs329z/slides/lectur
 The [Stateful-AIME plots on PDF page 60](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=60) compare accuracy against average **test-time tokens per question** for sleep-time compute and parallel test-time sampling. They illustrate that prior processing can improve the accuracy-versus-query-time-compute tradeoff in the shown experiments. That horizontal axis does not include the earlier sleep-time work. A claim about total cost would also need to account for preparation and how many later questions benefit from it.
 
 **Does this require knowing the exact future question?** The preparation phase uses the available context before the later questions. Its value depends on preparing information those questions can use; useful future relevance is not guaranteed merely because preparation occurred.
+
+**Classroom Q&A: Could a sleep-time agent use tools, not just reason?** The lecturer recalls, with uncertainty, that the discussed experiment used reasoning rather than tools, then suggests a broader background agent as a possible extension. He immediately raises the safety question of what that agent would do while the user is not watching ([lecture video, 1:03:22](https://youtu.be/qh5tP6PBZ6U?t=3802)). That hypothetical extension should not be presented as a demonstrated capability of the paper. Background preparation and permission to execute consequential actions are separate design decisions.
 
 ### A-Mem: make the memory store itself adaptive
 
@@ -553,6 +577,8 @@ The slide calls the source collection a **haystack**: a large body of material c
 
 The [overview on PDF page 69](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=69) introduces four benchmarks. Read them as different views of memory use, not interchangeable leaderboards.
 
+**Classroom Q&A: Is there one standard metric for memory quality, latency, and cost?** The lecturer says that common benchmarks exist, but he does not see an established single reporting standard covering all these trade-offs. Papers often report their benchmark's task accuracy, sometimes with latency or other measures ([lecture video, 52:20](https://youtu.be/qh5tP6PBZ6U?t=3140)). This is his assessment of the literature at lecture time, not a claim that no useful comparison is possible. Name the task, model, memory setup, and measured costs before comparing scores.
+
 ### LoCoMo: recall and reason over long conversations
 
 [LoCoMo, credited to Maharana et al. (2024), on PDF pages 70-74](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=70) uses long simulated conversations. Its task overview includes question answering, event summarization, and multimodal dialogue generation. **Multimodal** means involving more than text alone, such as shared images. The question-answering categories include single-hop, multi-hop, temporal, and adversarial questions: retrieve one relevant fact, combine facts, reason about time, or recognize a question that cannot be answered from the evidence.
@@ -605,6 +631,8 @@ The lecture [rates the benchmark favorably against its four criteria on PDF page
 | **MemoryArena** | Experience from successive task sessions | Can it use accumulated information to complete tasks under constraints? | Final failure can reflect problems beyond memory |
 
 The [lecture recap on PDF page 94](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=94) presents these as useful examples with different domains and context profiles. A score from one should not be read as a universal ranking across the others.
+
+**Classroom Q&A: Must memory be a separate system outside the agent harness?** The lecturer says memory access is part of the harness: it provides the read/write tools and controls how information reaches the model. Whether explicit external lookup is needed depends on the task and history length; some tasks can fit their information in context ([lecture video, 1:14:00](https://youtu.be/qh5tP6PBZ6U?t=4440)). An architectural memory box describes a responsibility, not a requirement for a separate service or process.
 
 ### Practical extension: diagnose where a memory failure occurred
 
