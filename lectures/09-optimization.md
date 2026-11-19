@@ -1,8 +1,10 @@
 # Lecture 9: Optimization
 
-**Course material:** [Lecture 9 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
+**Course material:** [Lecture 9 slides][lecture-slides] | [Lecture video](https://www.youtube.com/watch?v=e_m99aR7_3Q) | [Course schedule](https://cs329z.stanford.edu/)
 
 Slide links below use PDF page numbers. The five parts follow the [lecture agenda on PDF page 6](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=6): conditions for optimization, context optimization, weight optimization, optimization with agents, and choosing a strategy. All five parts are drafted below.
+
+Spoken explanations and classroom Q&A below are paraphrased from the video's automatic captions, which can contain recognition errors. Timestamp links start near the relevant discussion; follow it from that point for context. Practical extensions remain labeled separately, and the lecturer's opinions are distinguished from reported findings.
 
 Related reading: [Lecture 5: Frameworks and Orchestration](05-frameworks-and-orchestration.md); [LM programs and metric-driven optimization](../concepts/lm-programs-and-optimization.md).
 
@@ -47,6 +49,8 @@ The [conditions on PDF page 10](https://web.stanford.edu/class/cs329z/slides/lec
 - **Manual tuning has become difficult.** Many interacting components can make it hard to improve the system by adjusting each part by hand.
 
 For a beginner, the first question is therefore: can we tell whether a candidate change is better on relevant tasks? The later algorithms need this signal to compare alternatives.
+
+**Spoken explanation: examples can expose unstated requirements.** Returning to Lecture 5's calendar-email parser, the lecturer notes that a short request to extract dates and times leaves out operational details: the calendar integration needs a parseable date format, and an email may contain multiple events. Examples and evaluations can make these expectations visible to an optimizer even when the initial prompt omits them. The evaluation still has to check the requirements we care about ([lecture video, 7:43](https://youtu.be/e_m99aR7_3Q?t=463)).
 
 ### What benefits are we looking for?
 
@@ -180,6 +184,8 @@ The slide reports that bootstrapping and searching demonstrations can outperform
 
 In plain language, the progression across these slides is: **show examples -> test their ordering -> generate candidate worked examples -> filter attempts -> search useful combinations**. For DSPy's context-only version, what changes is the set of examples in the prompt. For STaR, the retained examples also feed a fine-tuning step.
 
+**Classroom Q&A: what exactly changes between combinations?** The lecturer gives a concrete bootstrap-search example: collect 30 successful demonstrations, set a hyperparameter to include six, randomly select six, and evaluate the resulting program on the development set. Then try another subset of six. The search changes which retained examples go into context; it is not repeatedly training the model's weights ([lecture video, 21:05](https://youtu.be/e_m99aR7_3Q?t=1265)).
+
 ### Reflective optimization: use results to propose better instructions
 
 Few-shot search changes the examples. **Reflective optimization** also uses model-generated suggestions to revise instructions.
@@ -187,6 +193,8 @@ Few-shot search changes the examples. **Reflective optimization** also uses mode
 In OPRO, *Large Language Models as Optimizers*, the proposing model sees earlier instructions and their measured performance, then proposes a new instruction ([PDF pages 24-25](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=24)). The task is run again to score that candidate. This connects back to the opening prompt comparison: a surprising wording is a candidate to test, rather than a universal prompting rule.
 
 The important separation is between **proposing a change** and **evaluating it**. A plausible explanation for a new prompt does not establish that the prompt improves task performance.
+
+**Classroom Q&A: how do we account for nondeterministic evaluations?** Asked about API-based evaluations, the lecturer recommends running multiple trials and accounting for the observed variance. One score is a noisy observation, so an apparent improvement from one run should not automatically be treated as a stable gain. He also distinguishes this general advice from the OPRO experiment's direct access to PaLM 2 ([lecture video, 25:09](https://youtu.be/e_m99aR7_3Q?t=1509)).
 
 ### MIPROv2: combine instructions with demonstrations
 
@@ -210,7 +218,7 @@ The main pieces have different responsibilities:
 
 - **Training input:** The four measurements for a particular flower. The reference species label can be used by the evaluator; it is not the answer we ask the model to copy as its input.
 - **LM program:** The `classify_iris(...)` function contains a model call. The function-shaped diagram does not mean that a handwritten Python classifier supplies the prediction. The model generates the species answer and, in this walkthrough, a rationale.
-- **Metric:** Judges the generated output. The slides show good and bad scores but do not specify the exact scoring implementation. For this labeled classification task, comparing the predicted species with the reference species is a simple possible check.
+- **Metric:** Judges the generated output. The slides show good and bad scores without specifying the implementation; in the spoken walkthrough, the lecturer identifies the check as exact match on the predicted species ([lecture video, 29:43](https://youtu.be/e_m99aR7_3Q?t=1783)).
 - **Retained trace:** The input together with the model-generated rationale and answer. In this single-call example, a trace can be this short record; it need not be a long tool-use history.
 
 **Practical extension: follow one attempt.** The following simplified walkthrough uses the measurements and answer displayed on page 34; the checking rule and paraphrased rationale are explanatory illustrations, not an implementation supplied by the slide:
@@ -240,6 +248,8 @@ Repeating the process across training examples and attempts builds a pool of can
 
 **What does acceptance prove?** Only what the metric checks. If the check evaluates just the species answer, a retained rationale can still contain incorrect claims about flower measurements. Page 34 should be read as an example of the saved record's structure, not as independent verification of every sentence in the explanation.
 
+**Classroom Q&A: were the reasoning traces checked separately?** The lecturer says they did not separately monitor reasoning correctness in this example. He suggests that a reasoning-related judgment could be included in the metric if that behavior matters. Such a judgment would be an additional check to evaluate, not something supplied automatically by selecting traces with correct final labels ([lecture video, 35:52](https://youtu.be/e_m99aR7_3Q?t=2152)).
+
 #### 2. Propose grounded instructions
 
 **What does grounding mean here?** It means giving the instruction-proposal model relevant context about the actual task so its proposed instructions fit that task ([PDF pages 35-47](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=35)). Instead of asking it to improve an unspecified prompt, we show it what the program does, what the data looks like, and examples of execution. This use of *grounding* is broader than supporting an answer with retrieved citations. It does not guarantee that the proposed instructions are correct or effective; evaluation still has to establish their usefulness.
@@ -265,6 +275,8 @@ The proposal inputs are:
 *Lecture diagram cropped from [PDF page 45](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=45). The MIPROv2 walkthrough is introduced on page 26 with a citation to [Opsahl-Ong et al.](https://aclanthology.org/2024.emnlp-main.525/); this image reproduces the lecture's illustration.*
 
 For Iris classification, these inputs can produce instructions about using the measurements and explaining the prediction. The slides also show candidates with high-stakes framing. Such wording still has to earn its place through evaluation; the framing itself supplies no evidence of a better classifier.
+
+**Spoken clarification: which data informs proposal, and how should we read the tips?** The lecturer specifies that the data summary uses training examples, not development-set examples. He also describes the persona and high-stakes tips as choices made for the original method that may have aged less well than its other components. Treat the extinction scenario as historical candidate-generation material, not a general recommendation to add artificial urgency to prompts ([lecture video, 31:14](https://youtu.be/e_m99aR7_3Q?t=1874); [lecture video, 32:09](https://youtu.be/e_m99aR7_3Q?t=1929)).
 
 #### 3. Search combinations and update the search model
 
@@ -311,6 +323,8 @@ The slide sequence repeats this loop:
 
 The final example on page 63 contains both the chosen instruction and demonstrations. The parameters being searched here are prompt configurations; they are distinct from the language model's neural-network weights.
 
+**Classroom Q&A: does MIPRO return a distribution or one configuration?** The lecturer says the search explores alternatives but ultimately returns one selected instruction-and-demonstration configuration. The search beliefs guide exploration; they are not a requirement to sample a new prompt configuration for every user request. He mentions returning a distribution as a possible idea, not the behavior of the presented method ([lecture video, 37:10](https://youtu.be/e_m99aR7_3Q?t=2230)).
+
 [![An initial Iris-classification instruction becomes a configured module containing a revised instruction and a worked demonstration](../resources/lecture-09/mipro-optimized-module.png)](../resources/lecture-09/mipro-optimized-module.png)
 
 *Lecture example cropped from [PDF page 63](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=63), in the MIPROv2 walkthrough of [Opsahl-Ong et al.](https://aclanthology.org/2024.emnlp-main.525/). The generated prompt and rationale are reproduced as shown; their presence is not independent verification of the rationale's factual claims.*
@@ -331,6 +345,10 @@ The GEPA diagram on [PDF page 65](https://web.stanford.edu/class/cs329z/slides/l
 - **Pareto-based selection:** Keep candidates with complementary task strengths, instead of retaining only one current overall winner.
 
 The figure's Pareto pool is built from performance across tasks. Intuitively, a candidate can remain useful when it solves cases that other candidates miss. Here, *Pareto* does not automatically mean a cost-versus-quality trade-off; the displayed selection concerns task-level performance.
+
+**Spoken explanation: why retain more than one candidate?** In the lecturer's walkthrough, P1 solves task 2, P2 solves tasks 2 and 3, and P3 alone solves task 1. P2 dominates P1 in this example, but P3 remains useful because it covers a task P2 misses. This makes the frontier's purpose concrete: preserve complementary task strengths rather than only a single highest-average candidate ([lecture video, 41:31](https://youtu.be/e_m99aR7_3Q?t=2491)).
+
+**Classroom Q&A: why put an evaluated candidate back in the pool?** The pool contains versions to build on, not just an inbox of untested prompts. A new evaluated candidate can become the parent of a later mutation or contribute a module to a merge. In explaining the diagram, the lecturer says sampling uses the filtered frontier even if the wider history remains drawn on screen ([lecture video, 44:30](https://youtu.be/e_m99aR7_3Q?t=2670)).
 
 The PAPILLON example on [PDF pages 66-67](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=66) makes the prompt changes concrete. A prompt creator transforms a private query into a request for an external model, and an information aggregator uses the response to answer the original query. The evolved instructions add more explicit privacy-handling and transformation guidance. Page 66 specifies that its baseline prompts come from the GEPA paper, rather than the original PAPILLON paper.
 
@@ -390,6 +408,8 @@ The terminal example on page 75 shows more than a final answer: the teacher runs
 
 The OpenThoughts-Agent pipeline on [PDF page 76](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=76) separates sourcing and mixing tasks, filtering tasks, selecting a teacher to generate rollouts, filtering rollouts, and assembling the final training recipe. The lesson is that demonstration quality depends on task selection and verification as well as teacher capability. The charts on [page 77](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=77) compare dataset sizes and recipes on the displayed benchmarks; the benefit of a particular recipe depends on the model, data scale, and evaluation.
 
+**Spoken explanation: the strongest teacher is not automatically the best match.** The lecturer highlights teacher selection as an empirical choice: a very capable teacher can produce trajectories that are difficult for a much smaller student to learn from. His intuition is to consider the capability gap, rather than simply selecting the highest-ranked model. This motivates comparing teacher/student pairings; it is not a rule that a weaker teacher always trains a better student ([lecture video, 54:48](https://youtu.be/e_m99aR7_3Q?t=3288)).
+
 FireAct collects teacher trajectories using CoT, ReAct, and Reflexion, removes unsuccessful ones, and reformats the retained trajectories for fine-tuning ([PDF page 78](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=78)). At inference, the fine-tuned model can exhibit different reasoning strategies rather than following one fixed prompted strategy for every question. The table on [page 79](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=79) shows the trained Llama-2-13B outperforming the prompted GPT-3.5 baseline in that evaluation. This is a task-specific comparison, not a general ranking of those models.
 
 **Connection to Part 2:** Successful trajectories can be used as demonstrations in a prompt or as training data for weight updates. Collecting them is related work; how we use them determines whether we are doing context or weight optimization.
@@ -446,6 +466,8 @@ The annotated formula on [PDF page 93](https://web.stanford.edu/class/cs329z/sli
 The **old policy** used in the probability ratio and the **reference policy** used for KL serve different purposes. One anchors the update to the sampling policy; the other constrains drift relative to a reference. Although the reward and group advantage are response-level here, the objective still includes token-level probabilities and averaging. The slide's sequence-level simplification does not mean all token-level training computation disappears.
 
 The DeepSeek example on [PDF page 94](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=94) combines SFT, RL, sampling, and filtering across stages. The MATH-task chart on [page 95](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=95) compares GRPO with two PPO settings in the displayed experiment. It illustrates a measured comparison, not a guarantee that GRPO wins on every agent task.
+
+**Classroom Q&A: what work does SFT do before RL?** The lecturer describes SFT as a way to establish useful task-solving behavior before rewarding the student's attempts in varied, challenging environments. RL then trains on actions the student actually chooses, rather than only on expert demonstrations. He presents this as a common division of work, not a rigid boundary between what the methods can learn ([lecture video, 1:07:46](https://youtu.be/e_m99aR7_3Q?t=4066)). Asked whether to keep using RL when the SFT model performs better, he says the choice depends on the setting and that retaining SFT is reasonable ([lecture video, 1:09:08](https://youtu.be/e_m99aR7_3Q?t=4148)).
 
 ### On-policy distillation: teacher feedback on the student's own path
 
