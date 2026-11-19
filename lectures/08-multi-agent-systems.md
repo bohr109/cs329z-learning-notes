@@ -1,8 +1,10 @@
 # Lecture 8: Multi-Agent Systems
 
-**Course material:** [Lecture 8 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
+**Course material:** [Lecture 8 slides][lecture-slides] | [Lecture video](https://www.youtube.com/watch?v=TlX_ft_PQIM) | [Course schedule](https://cs329z.stanford.edu/)
 
 Slide links below use PDF page numbers. The six parts follow the [lecture agenda on PDF page 6](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=6): single versus multi-agent systems, orchestration, communication, coordination, failures, and an optional engineering-swarm case study. All six parts are drafted below.
+
+Spoken explanations and classroom Q&A below are paraphrased from the video's automatic captions, which can contain recognition errors. Timestamp links start near the relevant discussion; follow it from that point for context. Practical extensions remain labeled separately, and the lecturer's opinions are distinguished from reported findings.
 
 Related concept guides: [workflows versus agents](../concepts/workflows-vs-agents.md); [agent harness design](../concepts/agent-harness-design.md); [evaluating tool use](../concepts/evaluating-tool-use.md).
 
@@ -70,6 +72,10 @@ The recommendation on [PDF page 14](https://web.stanford.edu/class/cs329z/slides
 
 **Does running several tools at once make a system multi-agent?** No. The [comparison on PDF page 15](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=15) distinguishes concurrent tool calls within a single agent from concurrent agent workflows. Several tool calls can still be selected and interpreted by one decision-making loop. Separate agent workflows add their own working contexts and coordination interfaces.
 
+**Classroom Q&A: how sharp is that boundary?** Asked to distinguish this from the previous lecture's parallelization patterns, the lecturer calls the boundary fuzzy. His working distinction is between one main execution thread dispatching parallel work and several agents maintaining their own contexts and ongoing control flow. A parallel model call alone does not settle the classification; inspect who keeps making decisions ([lecture video, 7:13](https://youtu.be/TlX_ft_PQIM?t=433)).
+
+**Classroom Q&A: does fan-out reduce cost?** A student points out that each new agent may reload context. The lecturer adds that workers also spend effort inspecting files and reconstructing background, and clarifies that a single agent exceeding the cost budget is generally not a reason to add agents. He expects multi-agent designs to be more expensive in typical cases. Faster parallel execution and lower total spend are different goals ([lecture video, 14:09](https://youtu.be/TlX_ft_PQIM?t=849)).
+
 ### Practical extension: compare two coding tasks
 
 These examples apply the lecture's criteria; they are not additional slide examples or measured results.
@@ -127,6 +133,8 @@ The [decentralized pattern on PDF page 20](https://web.stanford.edu/class/cs329z
 *Lecture diagram cropped from [PDF page 20](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=20). The slide credits Anthropic's [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) as image inspiration.*
 
 Decentralized does not mean the system has no shared infrastructure: the diagram explicitly includes shared state tracking. It describes how agent decisions and communication are arranged. Agents still need ways to avoid duplicate work and conflicting changes; Part 4 covers those coordination mechanisms.
+
+**Classroom Q&A: does "swarm" always mean decentralized?** The lecturer distinguishes the lecture's technical usage, with peer communication and no central orchestrator, from looser public usage that can include hybrid teams. When evaluating a system described as a swarm, check its actual delegation and communication structure rather than inferring it from the label ([lecture video, 29:24](https://youtu.be/TlX_ft_PQIM?t=1764)).
 
 ### Hybrid: oversight with selected peer communication
 
@@ -222,6 +230,8 @@ The slide also names `RoundRobinGroupChat`, `SelectorGroupChat`, and `Swarm` as 
 
 **What does a conversation accomplish?** The screenshot on [PDF page 35](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=35) assigns engineer, executor, and critic responsibilities. The engineer supplies code and the executor reports an execution failure. Those messages provide material for a subsequent correction. The roles and messages organize a feedback loop; role names or conversational agreement alone do not establish that the code works.
 
+**Classroom Q&A: is communication learned through post-training?** For most examples presented in this lecture, the lecturer attributes communication behavior to harness design and prompting. He also describes a possible training setup in which agents receive a group reward for solving a task together. That illustrates how training could encourage collaboration; it does not mean the presented conversation patterns require specially trained communicating models ([lecture video, 35:05](https://youtu.be/TlX_ft_PQIM?t=2105)).
+
 ### Handoff: transfer ownership of the interaction
 
 In the [handoff on PDF page 37](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=37), control transfers to the receiving agent. Relevant conversation history and task details follow, and the specialist continues the interaction. This fits a situation where the specialist should interact directly with the user and own the next steps.
@@ -259,6 +269,12 @@ The [development example on PDF page 42](https://web.stanford.edu/class/cs329z/s
 *Figure extracted from [Lecture 8, PDF page 42](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=42). The slide credits [Hong et al., MetaGPT](https://openreview.net/forum?id=VtmBAGCN7o).*
 
 The distinction from an unrestricted group chat is the explicit use of roles, message routing, and structured intermediate work. A shared message pool does not imply that every agent must consume every message.
+
+**Classroom Q&A: how does an agent actually use the board?** The lecturer explains that sending and reading messages can be exposed as tools, with instructions telling an agent to notify the team after finishing work. A Slack integration can implement the same communication pattern if agents can read and write through it; "message board" describes the function, not a required custom application ([lecture video, 42:53](https://youtu.be/TlX_ft_PQIM?t=2573)).
+
+**Classroom Q&A: is there a communication budget?** The lecturer does not recall a specific budget in MetaGPT and does not claim one is built in. He treats this as a system-design choice and notes that cost or token use can be constraints when optimizing a multi-agent system. A working messaging interface alone does not answer how much communication the team should spend ([lecture video, 43:58](https://youtu.be/TlX_ft_PQIM?t=2638)).
+
+**Classroom Q&A: do the job roles make multiple agents necessary?** Asked what remains useful without distinct roles, the lecturer questions whether MetaGPT's largely sequential workflow needs a multi-agent implementation. In his view, a modern single agent with the tools and a defined workflow could be competitive. This is his design assessment, not a benchmark result: the benefit of explicit workflow structure should be separated from the benefit of adding agents ([lecture video, 44:48](https://youtu.be/TlX_ft_PQIM?t=2688)).
 
 ### Shared channels can also enable unintended collaboration
 
@@ -445,6 +461,8 @@ In the [page 67 example](https://web.stanford.edu/class/cs329z/slides/lecture08.
 
 Negotiation changes the plan through an explicit agreement. A message announcing an intention is only one step; the agents still need to carry out compatible edits and verify the integrated result.
 
+**Classroom Q&A: won't everyone's growing history overwhelm the context?** The lecturer describes an alternative to repeatedly inserting every agent's trajectory: persist logs and documentation, then let agents search for the relevant parts with tools. He emphasizes that handling a long-running message board is still a design decision, and does not present this as a demonstrated solution for teams with thousands or millions of agents ([lecture video, 1:07:48](https://youtu.be/TlX_ft_PQIM?t=4068)).
+
 ### Practical extension: combine the mechanisms
 
 Consider two agents migrating an API and its callers. This is a hypothetical application of the lecture:
@@ -556,6 +574,8 @@ The [table on PDF page 76](https://web.stanford.edu/class/cs329z/slides/lecture0
 
 These percentages describe the analyzed causes in that study, not the failure rate of all cooperative runs. The distinction explains why simply adding more messages can be insufficient: a message may arrive and still fail to change the recipient's understanding, or an agreement may never be implemented.
 
+**Spoken explanation: isolated files can create a misleading expectation.** In the lecturer's example, one agent announces an edit, but its teammate cannot directly inspect that agent's working copy. The teammate then sees unchanged code in its own checkout and acts as though the promised work is missing, potentially duplicating or overwriting it. This explains how isolation can coexist with an expectation failure: a local file view and a peer's reported progress refer to different workspaces ([lecture video, 1:12:48](https://youtu.be/TlX_ft_PQIM?t=4368)).
+
 **Practical extension:** Connect this to Part 4's ledger and worktrees. Track an agreement as an obligation with an owner and a checkable result. A separate checkout protects working files, while combined tests check whether the contributions actually satisfy their integration contract. Neither a message saying "done" nor a clean text merge proves that both features work together.
 
 ### Behavioral problems: more agents may repeat the same mistake
@@ -638,6 +658,8 @@ The [summary on PDF page 82](https://web.stanford.edu/class/cs329z/slides/lectur
 ## Part 6: Case Study - Engineering Swarm
 
 The optional case study on [PDF pages 83-89](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=83) brings the lecture's mechanisms together through Nicholas Carlini's compiler-building experiment.
+
+**Recording scope:** The lecturer runs out of class time before presenting this case study and recommends reading its slides and source report independently. The detailed walkthrough below summarizes those materials; it is not an account of a spoken walkthrough in the recording ([lecture video, 1:17:48](https://youtu.be/TlX_ft_PQIM?t=4668)).
 
 **Practical clarification from the cited report:** [Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/engineering/building-c-compiler) describes 16 agents developing a C compiler implemented in Rust. It reports nearly 2,000 sessions and roughly $20,000 in API cost. This is a capability experiment, not evidence that the resulting compiler is production-ready. Reported limitations include inefficient generated code, incomplete assembler/linker support, and reliance on GCC for an x86 boot phase.
 
