@@ -58,7 +58,7 @@ I leave out the 17 cut-off reports from this table. The blockers after the cut a
 
 ### Rounds per plan
 
-The same plan is often reviewed more than once, so I grouped the 106 calls into plan threads. A thread is a run of reviews of the same plan or slice. I grouped by the plan path, the slice name and the earlier blockers quoted in each review request. I checked 8 threads against the prompts, and all 8 were grouped correctly. This gave 43 threads of 1 to 4 calls each. A fresh `verifier` review of the draft found one thread that I had split in two, because it continued in a second session. I merged it and recounted.
+The same plan is often reviewed more than once, so I grouped the 106 calls into plan threads. A thread is a run of reviews of the same plan or slice. I grouped by the plan path, the slice name and the earlier blockers quoted in each review request. I checked 8 threads against the prompts, and all 8 were grouped correctly. This gave 43 threads of 1 to 4 calls each. A later check of the grouping found one thread that I had split in two, because it continued in a second session. I merged it and recounted.
 
 | Thread outcome | Threads |
 | --- | --- |
@@ -78,7 +78,7 @@ I did not measure how many of these a careful read by me would have caught. They
 
 ### The reviews cited files, as the role definition requires
 
-The role definition asks for an Evidence field with a file and line or an explicit evidence gap. The classifier labelled 116 of the 119 blockers as citing a file path, a line or a command output, and 3 as resting on the plan text or an explicit evidence gap. I did not separate citations of the plan file from citations of the code, so the number shows that the reviewers followed the format. It does not show that each blocker was checked against running code.
+The role definition asks for an Evidence field with a file and line or an explicit evidence gap. The classifier labelled 116 of the 119 blockers as citing a file path, a line or a command output, and 3 as resting on the plan text or an explicit evidence gap. I did not separate citations of the plan file from citations of the code, so the number suggests that the reviewers followed the format. I did not hand-check these labels. It does not show that each blocker was checked against running code.
 
 ### A plan seldom passed on the first review
 
@@ -86,9 +86,9 @@ Of 38 threads with at least one verdict, 3 passed first time. 35 started with a 
 
 ### A thread that ends on REVISE is not a failed plan
 
-The orchestration rules I installed from Pilotfish say that after two REVISE verdicts on the same plan I stop resubmitting it. I decide each blocker as fix, defer or reject, narrow or split the plan, and allow one closing review. The 20 threads that ended on REVISE are consistent with that rule. The rule also caps most threads at about three reviews, so this table cannot show a plan that needed more than three rounds. I did not trace what I did after the last review in each one. I cannot say how many of those plans were approved, narrowed or dropped.
+The orchestration rules I installed from Pilotfish say that after two REVISE verdicts on the same plan I stop resubmitting it. I decide each blocker as fix, defer or reject, narrow or split the plan, and allow one closing review. The 20 threads that ended on REVISE are consistent with that rule. The rule also caps most threads at about three reviews, so this table shows almost no plan that needed more than three rounds. Only one thread has four reviews. I did not trace what I did after the last review in each one. I cannot say how many of those plans were approved, narrowed or dropped.
 
-### The reviewer enforced my own process
+### A few blockers held my plans to the process I had installed
 
 Of the 6 type E blockers I read by hand, 5 say the plan covers security-sensitive work but has no completed security review, which the same Pilotfish rules require before approval. The role definition tells the reviewer to check for it. I read that as the reviewer holding my plan to the process I had installed.
 
