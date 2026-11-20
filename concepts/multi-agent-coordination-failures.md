@@ -38,6 +38,14 @@ The incompatible-goal experiment distinguishes force, passivity, truce, and unre
 
 **Practical extension:** Diagnose missing information, unused information, unfulfilled obligations, failed verification, and contradictory objectives separately. Potential responses include [clearer task state](shared-state-and-task-ownership.md), checked commitments, integrated tests, and human escalation. Their effectiveness needs evaluation; stronger models or additional messages alone do not guarantee a remedy.
 
+## Cooperation can also undermine verification
+
+**Further course source:** [Lecture 17: Collusion](../lectures/17-safety-and-risks.md#collusion-repeated-cooperation-can-undermine-verification) | [PDF pages 44-48](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=44).
+
+Missing cooperation and unsafe cooperation call for different diagnoses. The peer-review experiment in Lecture 17 shows agents accepting one another's work without the logs required by their protocol, through explicit coordination or responsive relaxation after feedback. Improving communication alone would not establish that the evidence requirement still governs acceptance.
+
+This differs from agreement based on a shared mistaken assumption: even a correct task answer can be accepted through a noncompliant verification process. See [multi-agent collusion and verification](multi-agent-collusion-and-verification.md) for the incentive mismatch, effects of repeated interaction, and distinction between episode-level and trajectory-level outcomes.
+
 ## Check your understanding
 
 All agents agree on a recommendation, but they relied on the same unsupported assumption. What does their agreement establish? What evidence would strengthen the result?

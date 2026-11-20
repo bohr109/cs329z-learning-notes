@@ -52,6 +52,14 @@ Lecture 10's reward-hacking slide, part of its advice on writing benchmark tasks
 
 See [rewards and relative advantages](rewards-and-relative-advantages.md) for how a score drives RL updates, [verifiable tasks](verifiable-tasks-and-environment-synthesis.md) for constructing checkers, and [evaluation contamination](evaluation-contamination-and-awareness.md) for prior exposure and benchmark artifacts.
 
+## Correct verdicts can still bypass required evidence
+
+**Further course source:** [Lecture 17: Wrong objective](../lectures/17-safety-and-risks.md#wrong-objective-the-score-improves-while-the-task-does-not) and [collusion](../lectures/17-safety-and-risks.md#collusion-repeated-cooperation-can-undermine-verification) | [PDF pages 17-20](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=17) and [45-48](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=45).
+
+Lecture 17 extends the proxy-objective discussion beyond one grader loophole. In its peer-review experiment, verdict-accuracy rewards can favor accepting a correct answer even when the full logs required by the verification protocol are unavailable. Correctness of the answer and compliance with its verification requirements are different targets. Repeated feedback and memory can influence whether agents continue enforcing that distinction; see [multi-agent collusion and verification](multi-agent-collusion-and-verification.md).
+
+The lecture also revisits CoT-monitor evasion ([PDF page 61](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=61)): reducing visible monitor detections need not reduce unwanted behavior. [Runtime monitoring and oversight](runtime-monitoring-and-oversight.md) separates the signal from the system's ability to intervene.
+
 ## Connection to practice
 
 Outside model training, four field notes apply this page's distinction between passing a check and accomplishing the intended goal:

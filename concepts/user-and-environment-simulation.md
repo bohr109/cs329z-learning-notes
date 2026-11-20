@@ -23,6 +23,14 @@ These choices can be combined. A simulated customer can converse with an agent w
 
 **DreamGym** uses an experience model to predict textual state transitions and rewards for RL practice, reducing reliance on costly real-environment rollouts ([PDF page 57](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=57)). The agent chooses actions; the experience model predicts consequences. Its diagram also includes stored experiences and curriculum-generated task variations.
 
+## Safety testing can simulate consequences without executing them
+
+**Further course source:** [Lecture 17: Emulate tool use](../lectures/17-safety-and-risks.md#discover-risks-before-deployment-emulate-tool-use) | [PDF pages 58-59](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=58).
+
+**ToolEmu** uses an LM to emulate tool responses and environment state while an agent selects actions. An evaluator then inspects the resulting trajectory for risks. Simulated deletion or payment consequences expose candidate failures without establishing that real files were deleted or money moved.
+
+The following privacy-search example combines configurations, simulated interactions, and an optimizer to explore attacks and candidate defenses. Here simulation supplies evaluation feedback for search, rather than automatically producing RL training data. Whether a discovered failure or defense transfers depends on how faithfully the emulator represents tool behavior and state; validate against the intended environment before treating the result as deployment evidence. See [adaptive attacks and safety evaluation](adaptive-attacks-and-safety-evaluation.md) for the limits of a result against the current attack candidates.
+
 ## Scalable practice can teach simulator errors
 
 The lecture explicitly warns that agents can learn simulator mistakes. A predicted reward is part of the training setup, not independent proof of real-world success.

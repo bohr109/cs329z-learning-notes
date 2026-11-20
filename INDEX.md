@@ -27,6 +27,7 @@ Start with a lecture to follow the course, or scan the concepts and field notes 
 - [Lecture 12: Data Selection & Quality](lectures/12-data-selection-and-quality.md) - task validity and difficulty, trajectory selection, labeled failures, curation versus scale, recovery behavior, data diversity, and a selection checklist.
 - [Lecture 13: Evaluation Fundamentals & Benchmark Design](lectures/13-evaluation-fundamentals-and-benchmark-design.md) - benchmark basics, task/environment/verifier design, evaluation protocols, case studies, benchmark quality and lifecycle, reproducibility, uncertainty, cost, and honest reporting.
 - [Lecture 15: LLM-as-Judge & Evaluation Infrastructure](lectures/15-llm-as-judge-and-evaluation-infrastructure.md) - verification and grader types, text/preference/action judges, position and length biases, AutoMetrics, human-grounded validation, pass@k versus pass^k, finite-sample estimates, and deployment-oriented reliability reporting.
+- [Lecture 17: Safety and Risks](lectures/17-safety-and-risks.md) - threat modeling, agent accidents, injection and misuse, insider threats, collusion, adaptive attacks, architectural defenses, CaMeL, simulation, runtime monitoring, scalable oversight, evaluation gaps, and human agency.
 
 ## Concepts
 
@@ -34,7 +35,7 @@ Short, reusable explanations. Choose a topic, then scan the questions to find a 
 
 [Model foundations and inference](#model-foundations-and-inference) · [Context and memory](#context-and-memory) · [Retrieval and grounding](#retrieval-and-grounding) · [Workflows and orchestration](#workflows-and-orchestration)
 
-[Tools and execution boundaries](#tools-and-execution-boundaries) · [Evaluation and reliability](#evaluation-and-reliability) · [Learning and optimization](#learning-and-optimization) · [Multi-agent coordination](#multi-agent-coordination)
+[Tools and execution boundaries](#tools-and-execution-boundaries) · [Evaluation and reliability](#evaluation-and-reliability) · [Learning and optimization](#learning-and-optimization) · [Multi-agent coordination](#multi-agent-coordination) · [Safety and security](#safety-and-security)
 
 <a id="models-and-context"></a>
 
@@ -126,6 +127,15 @@ Short, reusable explanations. Choose a topic, then scan the questions to find a 
 - [Shared state and task ownership](concepts/shared-state-and-task-ownership.md) - How do ledgers and task claims tell agents the current plan and who owns each task?
 - [Workspace isolation and integration](concepts/workspace-isolation-and-integration.md) - What conflicts do separate worktrees or clones prevent, and what still needs integration checks?
 - [Multi-agent coordination failures](concepts/multi-agent-coordination-failures.md) - Why can capable agents fail together through conformity, incompatible goals, or MAST-classified failures?
+
+### Safety and security
+
+- [Agent threat modeling](concepts/agent-threat-modeling.md) - Who can influence an agent, through which channels, and what harm can its access enable? How does STRIDE help enumerate risks?
+- [Prompt injection and trust boundaries](concepts/prompt-injection-and-trust-boundaries.md) - How do direct, indirect, and visual injections acquire instruction authority, and how does knowledge-base poisoning corrupt evidence?
+- [Control-flow and data-flow defenses](concepts/control-flow-and-data-flow-defenses.md) - What do action selectors, fixed plans, dual LLMs, and CaMeL restrict, and what still needs authorization?
+- [Multi-agent collusion and verification](concepts/multi-agent-collusion-and-verification.md) - How can repeated cooperation and incentives weaken evidence requirements even when task answers are correct?
+- [Adaptive attacks and safety evaluation](concepts/adaptive-attacks-and-safety-evaluation.md) - What changes when attackers optimize against a defense, and how do access, budgets, utility, and attack-success measures affect a safety claim?
+- [Runtime monitoring and oversight](concepts/runtime-monitoring-and-oversight.md) - What can action traces, CoT monitors, and activation probes detect, and what intervention and human-review authority are still needed?
 
 ## Field notes
 
