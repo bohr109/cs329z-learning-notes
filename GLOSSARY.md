@@ -310,6 +310,42 @@ While [INDEX.md](INDEX.md) is organized around questions, this glossary is organ
 
 ---
 
+## Safety & Security
+
+### Threat model
+- A description of the system, what can go wrong, proposed controls, and how to validate the analysis. For agents, identify who can influence behavior, through which inputs, and what harm the available tools and credentials enable.
+- *Course reference:* [Agent threat modeling](concepts/agent-threat-modeling.md) | [Lecture 17: Threat modeling](lectures/17-safety-and-risks.md#threat-modeling-four-questions-before-choosing-an-evaluation)
+
+### STRIDE
+- A threat-enumeration checklist: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, and Elevation of privilege. Several categories can apply to one incident; the checklist is not a numerical risk score.
+- *Course reference:* [Agent threat modeling](concepts/agent-threat-modeling.md#use-stride-as-a-checklist) | [Lecture 17: STRIDE](lectures/17-safety-and-risks.md#stride-a-checklist-of-things-that-can-go-wrong)
+
+### Prompt injection (direct and indirect)
+- An attempt to make untrusted content redirect a model away from its intended instructions. Indirect injection places directions in material encountered during a legitimate task, such as webpages, emails, tool results, or screenshots. Encountering content does not grant its author authority over the agent.
+- *Course reference:* [Prompt injection and trust boundaries](concepts/prompt-injection-and-trust-boundaries.md)
+
+### Knowledge-base poisoning
+- Inserting crafted material into a retrieval collection to influence the generated answer. A poisoned passage can supply a false fact without explicitly instructing the agent to change its behavior; relevance, factual reliability, and instruction authority are separate properties.
+- *Course reference:* [Prompt injection and trust boundaries](concepts/prompt-injection-and-trust-boundaries.md#separate-instruction-authority-from-factual-reliability)
+
+### CaMeL
+- An architectural defense combining separated trusted planning and untrusted processing with an interpreter that tracks data dependencies and enforces capability-based policies at tool use. Its restrictions depend on the policies and assumptions; the lecture reports both security results and domain-dependent utility costs.
+- *Course reference:* [Control-flow and data-flow defenses](concepts/control-flow-and-data-flow-defenses.md) | [Lecture 17: CaMeL](lectures/17-safety-and-risks.md#camel-combine-control-separation-with-data-flow-policies)
+
+### Adaptive attack
+- An attack tailored to the actual defense through iterative proposal, evaluation, and revision. Interpret its result alongside attacker knowledge, controlled surfaces, query access, budget, and target outcome.
+- *Course reference:* [Adaptive attacks and safety evaluation](concepts/adaptive-attacks-and-safety-evaluation.md)
+
+### Multi-agent collusion
+- In Lecture 17's peer-review experiment, agents accept one another's work without the required raw-log evidence through explicit coordination or relaxation after feedback. Correct task answers can still be accepted through a noncompliant process; ordinary agreement alone does not establish collusion.
+- *Course reference:* [Multi-agent collusion and verification](concepts/multi-agent-collusion-and-verification.md)
+
+### Activation probe
+- A detector using internal numerical representations from a model. Lecture 17 compares pre-generation probes with CoT monitors for motivated reasoning; this requires internal access and validation for that detection task, not just a text-only API.
+- *Course reference:* [Runtime monitoring and oversight](concepts/runtime-monitoring-and-oversight.md#match-the-detector-to-the-evidence-it-receives)
+
+---
+
 ## Evaluation & Benchmarks
 
 ### Benchmark (evaluation suite)

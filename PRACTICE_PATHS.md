@@ -168,6 +168,8 @@ Use these existing sequences when you want a broader comparison after choosing a
 
 **Course starting point:** Lectures [1: compound systems](lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control), [4: tool use](lectures/04-tool-use.md), and [8: multi-agent systems](lectures/08-multi-agent-systems.md). Start with [workflows versus agents](concepts/workflows-vs-agents.md) and [structured output and validation](concepts/structured-output-and-validation.md#three-distinct-checks).
 
+For the security perspective, continue with [Lecture 17: defense by design](lectures/17-safety-and-risks.md#part-5-defense-by-design-pdf-pages-50-62) and [control-flow and data-flow defenses](concepts/control-flow-and-data-flow-defenses.md). Use [runtime monitoring and oversight](concepts/runtime-monitoring-and-oversight.md) to ask what a reviewer can observe and stop. The cases below illustrate execution and review boundaries; they are not evidence of resistance to the lecture's injection or collusion attacks.
+
 | Read in this order | What to examine | Question to answer before continuing |
 | --- | --- | --- |
 | [Bounded alert investigation](field-notes/alert-investigation.md) | Firsthand practice: code owns known routing and values; the model interprets evidence; system changes require human approval. Its feedback-to-evaluation loop is planned. | Which decisions are fixed, which require judgment, and what does the parameter verifier not establish? |
