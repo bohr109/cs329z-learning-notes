@@ -1,5 +1,7 @@
 # Learn from practice
 
+Have a specific engineering question? Start here to connect a concept with contrasting cases and apply it to your situation. If you want to learn a topic in a suggested order first, use the [Learning Roadmap](LEARNING_ROADMAP.md) for prerequisites, reading sequences, and learning goals.
+
 Choose a question rather than reading every field note. Each path connects a course idea to a few contrasting cases, then asks you to apply it. Start with the concept and one case; open the next case only when you can explain what the first establishes and what it leaves open.
 
 Use the engineering questions below for a focused decision or debugging problem. Each entry names the distinction to investigate and two or three complementary cases in reading order. The [extended comparisons](#extended-comparisons) offer longer learning sequences; they are optional, not another checklist to complete.

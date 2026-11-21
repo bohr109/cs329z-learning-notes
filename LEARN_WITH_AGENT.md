@@ -4,6 +4,8 @@ You can use these notes with an assistant that can read files in a local checkou
 
 ## A study session
 
+For a topic spanning lectures, use the [Learning Roadmap](LEARNING_ROADMAP.md) for reading order and learning goals; start with its first unfamiliar step. For a specific engineering question, use [Practice Paths](PRACTICE_PATHS.md) for case comparisons and application exercises. Neither requires loading every linked page.
+
 1. Open [the index](INDEX.md) and the [lecture page](INDEX.md#lectures) you want to study, or give those files to your assistant. If you have a practical question instead, choose a [practice path](PRACTICE_PATHS.md). Open related concept and field-note pages when a question or topic calls for them.
 2. In its opening message, have the assistant ask what you already know and show a provisional roadmap, completion criteria, and a rough estimate of the time or number of interactions. The roadmap should include reflection questions from the lecture and any relevant pages it has opened, and say whether each will be covered now, deferred to a named later topic, or treated as optional. The assistant can adjust the roadmap after you answer.
 3. Ask the assistant to explain one idea, then ask you to apply it to a new example. Answer in your own words before asking for feedback. After feedback, have the assistant offer one or two more examples in different situations, so you can see the idea applied again and deepen your understanding — especially useful when your answer revealed a misunderstanding.
