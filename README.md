@@ -8,6 +8,8 @@ Follow the course, explore an engineering question, or ask an AI assistant to gu
 
 > Unofficial community notes for [Stanford CS 329Z: Engineering AI Agents](https://cs329z.stanford.edu/), independent of Stanford. Coverage is still growing alongside the course; the official site remains the source for slides and schedule updates.
 
+**Not sure where to start?** Use the [Learning Roadmap](LEARNING_ROADMAP.md) for a topic's reading order and learning goals. **Already have an engineering question?** Use [Practice Paths](PRACTICE_PATHS.md) to compare relevant concepts and real-world cases, then apply them to your situation.
+
 <a id="start-here"></a>
 <a id="from-the-field"></a>
 
@@ -23,15 +25,15 @@ Choose one problem and read one case first. Each path connects a concept to cont
 
 Browse [all engineering questions](PRACTICE_PATHS.md) or the [full field-note catalog](INDEX.md#field-notes). Cases include firsthand experience, source-code studies, and small experiments; their evidence supports different conclusions.
 
-## Choose a learning route
+## Learn a topic with the Learning Roadmap
 
-These editorial routes cross lecture boundaries. The [course-order index](INDEX.md#lectures) remains available if you prefer to follow the lectures as taught.
+The [Learning Roadmap](LEARNING_ROADMAP.md) answers "What should I read first?" These editorial sequences cross lecture boundaries; [Practice Paths](PRACTICE_PATHS.md) answers "How do these ideas help with my engineering problem?" The [course-order index](INDEX.md#lectures) remains available if you prefer to follow the lectures as taught.
 
 | Route | Read it when... | By the end, you should be able to... |
 | --- | --- | --- |
-| [Understand how agents work](STUDY_PATHS.md#understand-how-agents-work) | You want a foundation before choosing a framework. | Trace a model/tool loop and identify who decides the next step. |
-| [Make an agent more reliable](STUDY_PATHS.md#make-an-agent-more-reliable) | You have a workflow or want to assess one. | Specify outcome checks, recovery behavior, and execution boundaries. |
-| [Manage what an agent knows](STUDY_PATHS.md#manage-what-an-agent-knows) | Retrieval, context, or memory is causing confusion. | Trace information from its source into a model call and identify where evidence is missing. |
+| [Understand how agents work](LEARNING_ROADMAP.md#understand-how-agents-work) | You want a foundation before choosing a framework. | Trace a model/tool loop and identify who decides the next step. |
+| [Make an agent more reliable](LEARNING_ROADMAP.md#make-an-agent-more-reliable) | You have a workflow or want to assess one. | Specify outcome checks, recovery behavior, and execution boundaries. |
+| [Manage what an agent knows](LEARNING_ROADMAP.md#manage-what-an-agent-knows) | Retrieval, context, or memory is causing confusion. | Trace information from its source into a model call and identify where evidence is missing. |
 
 Use the [concept index](INDEX.md#concepts) for one idea or the [glossary](GLOSSARY.md) for an unfamiliar term. You can use a hypothetical system; no deployed agent is required.
 

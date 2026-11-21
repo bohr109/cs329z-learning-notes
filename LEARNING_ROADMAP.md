@@ -1,8 +1,8 @@
-# Thematic study paths
+# Learning roadmap
 
-Choose a route to build an understanding across lectures. These are editorial reading sequences, not the course's official order or new course claims. For lecture-by-lecture study, use [INDEX.md](INDEX.md#lectures). For a specific decision or debugging problem, use [Practice paths](PRACTICE_PATHS.md).
+Want to learn a topic but unsure what to read first? Start here. This roadmap provides three cross-lecture reading sequences, with prerequisites and learning goals. Already have a specific engineering question? Go directly to [Practice Paths](PRACTICE_PATHS.md) for concept-to-case comparisons and application exercises.
 
-Read the selected section before opening a whole lecture. At each step, answer the question in your own words; use an [AI assistant](LEARN_WITH_AGENT.md) for explanation and feedback if useful. Skip material you can already explain and return when a gap appears. There is no required timetable.
+These are editorial sequences, not the course's official order or new course claims. For lecture-by-lecture study, use [INDEX.md](INDEX.md#lectures). Read the selected section before opening a whole lecture; use an [AI assistant](LEARN_WITH_AGENT.md) for explanation and feedback if useful. Skip material you can already explain and return when a gap appears. There is no required timetable.
 
 | Goal | Route |
 | --- | --- |
@@ -19,9 +19,7 @@ Read the selected section before opening a whole lecture. At each step, answer t
 3. **Locate execution.** Read [Lecture 4: What happens in a tool call?](lectures/04-tool-use.md#what-happens-in-a-tool-call) and [tool interfaces and execution boundaries](concepts/tool-interfaces-and-execution-boundaries.md). Who proposes a call, who runs it, and who can deny it?
 4. **Identify the decision owner.** Read [Lecture 5: Where does control flow live?](lectures/05-frameworks-and-orchestration.md#where-does-control-flow-live) and [workflows versus agents](concepts/workflows-vs-agents.md). Then examine [choosing a fixed workflow in production customer service](field-notes/choosing-fixed-workflow-over-plan-first-agent.md). The contributor deployed ReAct and later a fixed workflow; a plan-first planner was considered but never implemented. The measured change also involved prompts and context, so it does not isolate control flow's effect.
 
-**Apply it:** Sketch a research assistant or another system you understand. Label the model calls, tools, observations, and branching decisions. For each branch, say whether code or the model decides. Explain why the framework name alone cannot answer that.
-
-**You can move on when:** you can trace one loop, separate a proposed call from execution, and explain the decision owner at each step.
+**Learning goal:** Trace one loop, separate a proposed call from execution, and identify whether code or the model owns each decision. A framework name alone does not establish the decision owner.
 
 **Continue:** Choose [Workflow or model decision](PRACTICE_PATHS.md#workflow-or-model-decision) for a practical comparison, or the reliability route below to examine what may go wrong.
 
@@ -35,9 +33,7 @@ Read the selected section before opening a whole lecture. At each step, answer t
 4. **Constrain actions and information flows.** Read [Lecture 17: Threat modeling](lectures/17-safety-and-risks.md#threat-modeling-four-questions-before-choosing-an-evaluation) and [control-flow and data-flow defenses](concepts/control-flow-and-data-flow-defenses.md). Contrast them with [least privilege for a coding agent](field-notes/least-privilege-for-a-coding-agent.md): what did instructions, command-pattern checks, and credentials each limit? Its incidents do not establish resistance to deliberate attacks.
 5. **Connect detection to intervention.** Read [runtime monitoring and oversight](concepts/runtime-monitoring-and-oversight.md). If a detector or person flags a problem, can the system stop before the action occurs? What happens when the evidence needed to decide is unavailable?
 
-**Apply it:** For one consequential action, write its acceptance criteria, evidence source, authorization check, retry behavior, and unresolved state. Include a case where the tool returns success but the requirement is unmet. These are candidate checks to test, not a production-readiness certification.
-
-**You can move on when:** you can explain what each check establishes, what it misses, and which component prevents or pauses execution.
+**Learning goal:** Explain what outcome checks, recovery rules, and authorization checks each establish, what they miss, and which component prevents or pauses execution. Finishing this reading sequence does not certify production readiness.
 
 **Continue:** Choose [Successful calls and wrong outcomes](PRACTICE_PATHS.md#successful-calls-and-wrong-outcomes), [Tool failure and recovery](PRACTICE_PATHS.md#tool-failure-and-recovery), or [Approval before execution](PRACTICE_PATHS.md#approval-before-execution) according to the gap you found.
 
@@ -51,9 +47,7 @@ Read the selected section before opening a whole lecture. At each step, answer t
 4. **Trace one real loading investigation.** Read [a personal agent OS's memory](field-notes/personal-agent-os-memory.md). What evidence supported the author's conclusion about loading, and why did file-read counts need correction? This is evidence from one setup, not a measurement of all memory systems.
 5. **Check whether available information should be used.** Read [appropriate use of personal memory](concepts/appropriate-use-of-personal-memory.md). A remembered value may be stale, inferred, irrelevant, or inappropriate to disclose even when it reaches context.
 
-**Apply it:** Choose a fact needed for an answer. Trace its source, indexing or storage, retrieval, loading, interpretation, and permitted use. Name the earliest missing observation you would investigate before blaming the model.
-
-**You can move on when:** you can distinguish missing source evidence, missing retrieval, missing context, and unsupported interpretation, and say what would test each possibility.
+**Learning goal:** Distinguish missing source evidence, missing retrieval, missing context, and unsupported interpretation, and explain what evidence would locate the gap.
 
 **Continue:** Choose [Diagnosing missing evidence](PRACTICE_PATHS.md#diagnosing-missing-evidence), [Selective context](PRACTICE_PATHS.md#selective-context), or [Context and memory](PRACTICE_PATHS.md#context-and-memory). For a source-code study of retrieval, the [RAGFlow field note](field-notes/ragflow-hybrid-retrieval.md) traces filtering and ranking without claiming deployed quality gains.
 
@@ -61,4 +55,4 @@ Read the selected section before opening a whole lecture. At each step, answer t
 
 These routes select existing material; [INDEX.md](INDEX.md) remains the full catalog. Add a new note there without automatically adding it to every route. Change a route when a page provides a clearer explanation, fills a prerequisite gap, or adds a useful contrast; keep a short core sequence rather than accumulating required reading. Preserve contributors' credits and evidence limits through the linked cases.
 
-Completion questions describe what a learner should be able to explain, not course grading requirements or a validated assessment. When a route changes, check its local links and keep the README's route descriptions consistent. Keep the concrete engineering-question comparisons in [PRACTICE_PATHS.md](PRACTICE_PATHS.md) rather than duplicating their case lists here.
+Learning goals describe what a reader should be able to explain, not course grading requirements or a validated assessment. When a route changes, check its local links and keep the README's descriptions consistent. Keep concrete engineering-question comparisons and application exercises in [PRACTICE_PATHS.md](PRACTICE_PATHS.md) rather than duplicating them here.

@@ -188,7 +188,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 
 ## Study and reference
 
-- [Thematic study paths](STUDY_PATHS.md) - selected cross-lecture reading sequences for understanding agents, improving reliability, and managing retrieval, context, and memory, with application exercises and completion questions.
+- [Learning Roadmap](LEARNING_ROADMAP.md) - what to read first: cross-lecture sequences, prerequisites, and learning goals for agent foundations, reliability, and information management. For a specific engineering question and case comparison, use Practice Paths below.
 - [Learn from practice](PRACTICE_PATHS.md) - engineering questions covering stopping, approval, recovery, human handoff, control flow, skills, outcomes, missing evidence, context selection, and improvement, with complementary field notes and extended comparisons.
 - [Learn with an AI assistant](LEARN_WITH_AGENT.md) - a study-session prompt and contribution workflow.
 - [Terminology glossary](GLOSSARY.md) - quick definitions of acronyms and technical terms.
