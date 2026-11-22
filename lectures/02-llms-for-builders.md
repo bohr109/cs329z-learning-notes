@@ -66,9 +66,9 @@ The most likely next token does not always produce the best *whole sequence*. Th
 
 Temperature changes how strongly the method favors likely tokens; it does not, by itself, select one. **Technical clarification:** The temperature slide describes dividing probabilities by `T` and renormalizing. In standard decoding, temperature is applied to the *logits* before softmax (equivalently, raise probabilities to the power `1/T` and renormalize). This is why lowering `T` sharpens the distribution rather than leaving it unchanged.
 
-**Practical extension — Temperature and top-p, step by step.** Suppose two possible next tokens, A and B, have probabilities of 80% and 20%. At `T = 0.5`, raise both probabilities to the power `1/T = 2`. The squared weights are 0.64 and 0.04. Divide each weight by their sum, 0.68, to get about 94.1% for A and 5.9% for B.
+**Practical extension — Temperature and top-p.** In a toy distribution, A and B start at 80% and 20%. At `T = 0.5`, square both probabilities. Divide 0.64 and 0.04 by their sum, 0.68, to get about 94.1% for A and 5.9% for B.
 
-Apply `top-p = 0.9` to that adjusted distribution. Add tokens in descending probability order and stop as soon as their cumulative probability reaches 90%. At `T = 0.5`, A alone reaches the threshold. At `T = 1` or `T = 2`, A falls short, so B is included in full. The figure shows the probabilities before filtering. After filtering, renormalize the retained probabilities before sampling.
+At `top-p = 0.9`, A's 94.1% crosses the threshold on its own, so A has 100% of the probability after filtering. At `T = 1` or `T = 2`, retaining B is necessary to reach the threshold. The figure shows the probabilities before filtering.
 
 ![At a fixed top-p threshold of 90%, A alone is retained at T = 0.5. Both A and B are retained at T = 1 and T = 2.](../resources/lecture-02/temperature-and-top-p.svg)
 
