@@ -1,0 +1,96 @@
+# Cheap model first, stronger model when the check fails: choosing a receipt-translation design with paired real-API runs
+
+**Contributor:** [@Francescatai](https://github.com/Francescatai)
+
+**Source type:** Personal experience; experiment or comparison. A change to my own travel-expense app, built in one long coding-agent session with delegated sub-sessions.
+
+**Evidence basis:** The ticket thread (a problem statement and three successive design proposals with measurements), the pull request description, and the session log of the work, 2026-11-08 to 2026-11-11. The numbers come from paired runs I made with a real API key on the project's public test receipts: 25 runs in a first comparison and 112 paired runs in a second. Samples are small, as the limits section says. The session log, the receipts, and raw run outputs are private and not published, so readers cannot rerun this. Counts below are as recorded in the ticket and the pull request.
+
+**Course connections:** [Composing workflow patterns](../concepts/workflow-composition-patterns.md); [Feedback-grounded revision](../concepts/feedback-grounded-revision.md); [Structured output and validation](../concepts/structured-output-and-validation.md); [Evaluation uncertainty and cost](../concepts/evaluation-uncertainty-and-cost.md); [Durable execution and retries](../concepts/durable-execution-and-retries.md).
+
+## Case and context
+
+The app scans a photo of a receipt with a small vision model. It returns the amount, currency, and date, plus a line-by-line transcription of the receipt (`original_text`). When the user asks for a translation, the same call also returned a line-by-line translation into Traditional Chinese.
+
+With translation on, 5 of 20 real photos ended with the output-token cap (4,096) reached. A long supermarket receipt needs about 2,500 to 3,500 tokens just to transcribe, and the translation doubled that. The whole scan then failed and the user lost the amount too. The same photo usually worked with translation off.
+
+The ticket listed three candidate fixes: raise the cap, split recognition and translation into two calls, or retry without translation on failure. The question this note is about: **when a cheap model's output can be checked mechanically, which combination of splitting, retrying, and escalating to a stronger model is worth its cost, and how much testing does it take to decide?**
+
+## Approach and evidence
+
+### How the work was organized
+
+I gave the session a role split: a large model plans and divides the ticket into small tasks, small-model sessions implement them, mid-size-model sessions run the quality gates, and the large model reviews the result. The log records 47 sub-sessions: 26 small-model, 8 mid-size, and 13 large-model (4 of them planning). Each hand-back was treated as a report to check, not as an instruction or as approval.
+
+### The first design, and why it did not survive
+
+My first design made two parallel calls: one for recognition and one that translated straight from the image. The ticket carried a sequence diagram and a table of expected outcomes for each success-or-failure combination. It was implemented and reviewed.
+
+A review of that design listed risks: the translation call could not see the recognized text, so two independent transcriptions might differ by a line and fail the line-count check; the image tokens would be billed twice; and a translation call could keep running, and billing, after recognition had failed. Instead of arguing about the risks, I tested them with a real key.
+
+### Experiments (public test receipts, a small model and a mid-size model)
+
+First comparison, long receipts that hit the cap:
+
+| Design | Amount and date returned | Translation kept |
+| --- | --- | --- |
+| Original single call | 1 of 4 | 0 of 4 |
+| Parallel, both from the image | 8 of 8 | 1 of 8 |
+| Serial: recognize, then translate the recognized text only (no image) | 8 of 8 | 6 of 8 |
+
+The parallel version fixed the amounts but kept almost no translations, because two separate transcriptions rarely had matching lines. Sending the recognized text to the translation call made the two share one source and sent the image only once.
+
+I then asked whether there was a better way than retrying. The proposal was to protect the numbers locally: replace each line's numbers and currency symbols with codes before translating, ask for a JSON array with one element per line, and restore the codes afterward. That removes the failure where the model writes a number twice. I tested four arms on the same recognized texts (112 paired runs, US$0.75 total):
+
+| Translation method | Passed the check | Cost per translation |
+| --- | ---: | ---: |
+| Small model, plain text | 26 / 40 (65%) | about US$0.0015 |
+| Small model, numbers protected locally | 30 / 40 (75%), 8 hit the 4,096 cap | about US$0.0019 |
+| Mid-size model, plain text | 16 / 16 | about US$0.024 |
+| Mid-size model, numbers protected locally | 14 / 16 | about US$0.0135 |
+
+Protection did not clearly beat plain text: with the mid-size model it passed fewer runs (14 versus 16 of 16), and with the small model eight runs hit the output cap. It also added code and tests, so I dropped it. What I chose instead was an escalation: the small model translates; if it fails or the check rejects the result, and enough time remains, the mid-size model translates once. Recognition and translation share one total time budget. Estimated from the measured durations of different calls:
+
+| Total budget | Estimated pass rate | Estimated cost per translation |
+| --- | ---: | ---: |
+| 30 s | 70% | US$0.0025 |
+| 40 s | 92% | US$0.0077 |
+| 45 s | 100% | US$0.0097 |
+
+I chose a 45-second budget. Always using the mid-size model would cost about US$0.024 per translation. The final design is therefore about 40% of that cost on average.
+
+### What the review and checks found
+
+- **A promise in the design that one code path broke.** The design said a translation failure only drops the translation. A review found that unusual exceptions in the translation path would turn the whole request into a server error. This was fixed and tested with nine kinds of failure.
+- **Evidence hygiene.** A background experiment I stopped early still sent a completion notification. I did not use any of its numbers and read the log file itself, since an exit code is not evidence of a valid run.
+
+## Lessons and trade-offs
+
+**A mechanical check is what makes the cheap-first design safe.** The small model's result is accepted only if the line count, the digits on each line, and the currency symbols match the original text. Without that check, falling back would have no trigger, and a wrong translation would pass silently. The check only tests structure, not whether the translation is good.
+
+**Spend a few dollars to choose between designs.** The whole comparison cost under US$1. The design I thought was better in principle (protect numbers locally) was not better in the data, and the design I first built (parallel calls) was worse. Neither judgment would have been reliable without the runs.
+
+**Escalation has a budget and a worst case.** Because recognition and translation share 45 seconds, escalation is skipped when too little time is left; a result is then returned without the translation. The same property creates a cost risk: a user who controls the receipt image can, in principle, make the small model's output fail the check so that every scan escalates. I recorded the worst case as about US$0.045 per scan, about US$0.9 per account per hour at the rate limit, and about US$22 per hour if every slot were saturated. I accepted it and noted that a monthly spend cap at the vendor console, a control outside the code, was still to be set.
+
+**Trade-off.** A longer budget raised the estimated pass rate (70%, 92%, 100% at 30, 40, 45 seconds) and also the worst-case wait that the user sees. I raised the front-end wait limit to 60 seconds and changed the screen text accordingly.
+
+## Course connections
+
+[Composing workflow patterns](../concepts/workflow-composition-patterns.md) names an evaluator-optimizer pattern, where feedback drives another attempt, and says the loop needs a criterion and a stopping rule. Here the criterion is the structural check and the stopping rule is one escalation within a shared time budget. [Feedback-grounded revision](../concepts/feedback-grounded-revision.md) asks for a signal, a scope, and a stop condition before adding a revision loop; this case supplies all three in a small production example.
+
+[Structured output and validation](../concepts/structured-output-and-validation.md) separates a shape check from a meaning check. The translation check is a shape check plus a numbers check, not a meaning check, and I claim no more for it than that. The [OCR-to-ERP note](ocr-to-erp-validation-gates.md) is a neighboring case: there a failed check decides whether to block, substitute, or log; here a failed check triggers a call to a stronger model.
+
+[Evaluation uncertainty and cost](../concepts/evaluation-uncertainty-and-cost.md) says a pass rate should be read with its uncertainty and its resource cost. The tables above report both pass rate and cost per translation, and the limits below say how little data sits behind them. [Durable execution and retries](../concepts/durable-execution-and-retries.md) and Lecture 5's discussion of retries versus waits are related to the shared time budget: a retry that ignores the time left can turn a recoverable failure into a longer one.
+
+These links are my interpretation, not claims made in the course.
+
+## Limits and open questions
+
+- The estimates rest on 4 long receipts, 40 plain small-model runs, and 16 mid-size runs. The 100% figure at 45 seconds is an estimate built by pairing different calls, not a directly measured result for the full pipeline. Real-world pass rates may be lower.
+- I did not test whether the 4-point gap between plain and protected small-model runs (26 versus 30 of 40) is larger than run-to-run variation.
+- The experiments measured translation into Traditional Chinese only. Other target languages and their prompts were not measured.
+- Only structure was checked. I did not measure whether the translations were good, only whether they passed the line, number, and symbol check.
+- Later end-to-end runs on Japanese receipts (30 runs) kept every translation, but in 4 of 8 long-receipt runs the small model needed escalation, so those scans cost more and took longer on average.
+- The worst-case cost depends on a single-process rate limit; with several server processes it would be higher. The vendor-side spend cap was still to be set when the pull request was written.
+- Open: when the check rejects the small model's translation, how often is the problem the translation rather than the check being too strict (for example, a number written differently but correctly)?
+- Open: would a first attempt by the mid-size model on long receipts only, chosen by receipt length, beat escalation after failure?
