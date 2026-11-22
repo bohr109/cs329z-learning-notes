@@ -1,19 +1,14 @@
 # Lecture 2 companion: From input tokens to the next token
 
-**Practical extension.** Follow one sentence through a small decoder-only Transformer. The sentence comes from the lecture. The vectors and weights are made up for hand calculation. This example uses two numbers per token and one attention head, and follows the attention and residual steps of one block. A full Transformer stacks blocks that also include feed-forward networks and normalization. [Sentence, PDF p. 8](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=8) · [Transformer blocks, PDF pp. 50–60](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=50)
+**Practical extension.** The sentence comes from Lecture 2. The token embeddings, position vectors, and projection rules are made up for this hand calculation. All resulting scores and probabilities belong to this toy model. We trace one attention head and its residual step in one block. [Sentence, PDF p. 8](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=8) · [Transformer blocks, PDF pp. 50–60](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=50)
 
 ## 1. Start with a sentence from the lecture
 
-The full sentence is **“The class was about agents.”** Give the model only **`The class was about`** and predict what follows. Here we treat each displayed word and the period as one token.
-
-```text
-The | class | was | about  →  predict agents
-The | class | was | about | agents  →  predict .
-```
+Take **“The class was about agents.”** and give the model **`The class was about`**. Treat each word and the period as one token.
 
 ## 2. Add token and position vectors
 
-Each position starts with a token embedding from a lookup table. Add its position vector, element by element. The resulting row goes into the Transformer. [Lecture 2, PDF pp. 28–31](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=28) · [Original Transformer paper, §3.5](https://papers.nips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf#page=5)
+Add the token embedding and position vector element by element to get the input row. [Lecture 2, PDF pp. 28–31](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=28) · [Original Transformer paper, §3.5](https://papers.nips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf#page=5)
 
 | Position and token | Token embedding | Position vector | Sum |
 | --- | ---: | ---: | ---: |
@@ -24,9 +19,7 @@ Each position starts with a token embedding from a lookup table. Add its positio
 
 ## 3. Use Q, K, and V to read the prefix
 
-Each row produces a **query (Q)** for comparing, a **key (K)** to compare against, and a **value (V)** to mix into the output. The model learns the matrices that produce them. For this example, take Q from the second coordinate, K from the first, and V from the whole row.
-
-The last token, `about`, has **Q = 1**. Multiply it by each visible K for a score. With one-dimensional keys, the usual dot-product scale is 1. Softmax turns the scores into weights. Causal attention lets `about` read all four positions, including itself. If we were updating `class`, only `The` and `class` would be visible. [Lecture 2, PDF pp. 33–40](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=33)
+In this example, Q is the second coordinate, K is the first, and V is the whole row. The last token, `about`, has **Q = 1** and can read all four positions. Multiply its Q by each K and apply softmax to the scores. The dot-product scale is `sqrt(1) = 1` here. [Lecture 2, PDF pp. 33–40](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=33)
 
 | Position `about` can read | K | Score (`Q × K`) | Weight | V |
 | --- | ---: | ---: | ---: | ---: |
@@ -46,7 +39,7 @@ Add this to the original `about` row, `[1, 1]`, to get **`[2.445, 1.472]`**. Thi
 
 ## 4. Predict the next token
 
-The output layer uses the final row to score the vocabulary. In this example, let the first number be the logit for `agents`, the second be the logit for the period, and give the four remaining tokens a logit of 0. With temperature 1, softmax gives:
+In the output layer, use the first number as the logit for `agents`, the second for `.`, and 0 for each of the other four tokens. Apply softmax at temperature 1.
 
 | Vocabulary candidate | Logit | Next-token probability |
 | --- | ---: | ---: |
@@ -58,10 +51,10 @@ Greedy decoding chooses **`agents`**. The first softmax distributed weight over 
 
 ## 5. Reuse the cached keys and values
 
-During **prefill**, the model processes the prompt and can save the K and V for all four positions. To continue after choosing `agents`, append it and compute Q, K, and V for **that position**. Give `agents` the embedding `[-1, 2]` and position vector `[1, 2]`. Their sum is `[0, 4]`, so its new Q is 4, its K is 0, and its V is `[0, 4]`.
+**Prefill** saves the prompt's four pairs of K and V. Once `agents` is chosen, its embedding `[-1, 2]` and position vector `[1, 2]` sum to `[0, 4]`. This new row gives **Q = 4**, K = 0, and V = `[0, 4]`.
 
-For example, its score against the cached K of `class` is now `4 × 2 = 8`. The old K is still 2. The new Q is what changed the score. The four earlier positions still see the same prefixes, so their cached K and V are valid. The new K and V join the cache, and the output layer predicts the token **after** `agents`. With the same example weights, the period has the highest score.
+`agents` scores `4 × 2 = 8` against the same cached K for `class`. Use the four cached pairs and the new pair to compute attention, then store the new pair for the next step. Repeating step 4 gives logits of about **4.020 for `.`** and **1.980 for `agents`**, so greedy decoding chooses the period.
 
-**Why can the first token take longer?** Before the first token can be chosen, the model runs the uncached prompt through its layers. That includes building the K and V cache, computing attention, and running the other parts of each block. A longer uncached prompt usually means more work up front. During decode, the model processes the newly added position and reuses the earlier K and V. [Prefill and decode, PDF p. 123](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=123) · [KV cache and latency, PDF pp. 133–135](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=133) · [Prefill, decode, and the KV cache](../concepts/prefill-decode-and-kv-cache.md)
+**Why can the first token take longer?** All four uncached prompt tokens go through the model before `agents` can be chosen. Building the KV cache is part of that pass, along with attention and the rest of each block. [Prefill and decode, PDF p. 123](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=123) · [KV cache and latency, PDF pp. 133–135](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=133) · [Prefill, decode, and the KV cache](../concepts/prefill-decode-and-kv-cache.md)
 
 **Check your understanding.** When you append `agents`, whose Q is used to predict the period? Which K and V can be read from the cache?
