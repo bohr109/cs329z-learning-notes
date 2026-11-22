@@ -10,6 +10,8 @@ These are editorial sequences, not the course's official order or new course cla
 | Assess outcomes, recovery, permissions, and review | [Make an agent more reliable](#make-an-agent-more-reliable) |
 | Understand retrieval, context selection, and memory | [Manage what an agent knows](#manage-what-an-agent-knows) |
 
+![Three suggested reading sequences: model basics to control flow; outcome checks to oversight; retrieval to appropriate memory use. These are learning sequences, not agent execution flows. The following sections provide source links, prerequisites, and learning goals.](resources/learning-roadmap.svg)
+
 ## Understand how agents work
 
 **Start here if:** you want a foundation before choosing a framework. Basic familiarity with APIs helps; no existing agent is required.
