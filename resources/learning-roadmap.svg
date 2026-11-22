@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1030" viewBox="0 0 640 1030" role="img" aria-labelledby="title description">
+  <title id="title">Three ways into agent engineering</title>
+  <desc id="description">Editorial reading sequences, not runtime execution flows. Understand agents: model basics, agent loop, tool calls, control flow. Improve reliability: outcome checks, artifact evidence, recovery, execution policy, oversight. Manage information: retrieval, context selection, memory loading, loading evidence, appropriate use. Follow the matching text sections for source links, prerequisites, and learning goals. Choose one route; there is no requirement to complete all three.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; }
+    .background { fill: #ffffff; }
+    .heading { fill: #18181b; font-size: 30px; font-weight: 650; }
+    .label { fill: #18181b; font-size: 28px; font-weight: 650; }
+    .step { fill: #27272a; font-size: 26px; }
+    .detail { fill: #52525b; font-size: 23px; }
+    .number { fill: #52525b; font-size: 22px; text-anchor: middle; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .foundation { fill: #eff6ff; }
+    .reliability { fill: #f0fdfa; }
+    .information { fill: #fdf2f8; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      .heading, .label { fill: #fafafa; }
+      .step { fill: #f4f4f5; }
+      .detail, .number { fill: #d4d4d8; }
+      .connector { stroke: #71717a; }
+      .foundation { fill: #172337; }
+      .reliability { fill: #142e2b; }
+      .information { fill: #321f2d; }
+    }
+  </style>
+  <rect class="background" width="640" height="1030" rx="8"/>
+  <text class="heading" x="24" y="43">Three ways into agent engineering</text>
+  <text class="detail" x="24" y="76">Suggested reading order, not execution flow.</text>
+
+  <rect class="foundation" x="24" y="100" width="592" height="254" rx="8"/>
+  <rect x="24" y="100" width="4" height="254" rx="2" fill="#2563eb"/>
+  <text class="label" x="48" y="140">Understand how agents work</text>
+  <text class="detail" x="48" y="170">Who decides the next step?</text>
+  <g class="connector">
+    <path d="M61 207 V219 m-4 -5 4 5 4 -5 M61 247 V259 m-4 -5 4 5 4 -5 M61 287 V299 m-4 -5 4 5 4 -5"/>
+  </g>
+  <text class="number" x="61" y="204">1</text><text class="step" x="90" y="204">Model basics</text>
+  <text class="number" x="61" y="244">2</text><text class="step" x="90" y="244">Agent loop</text>
+  <text class="number" x="61" y="284">3</text><text class="step" x="90" y="284">Tool calls</text>
+  <text class="number" x="61" y="324">4</text><text class="step" x="90" y="324">Control flow</text>
+
+  <rect class="reliability" x="24" y="378" width="592" height="294" rx="8"/>
+  <rect x="24" y="378" width="4" height="294" rx="2" fill="#0f766e"/>
+  <text class="label" x="48" y="418">Make an agent more reliable</text>
+  <text class="detail" x="48" y="448">What verifies, recovers, or stops an action?</text>
+  <g class="connector">
+    <path d="M61 485 V497 m-4 -5 4 5 4 -5 M61 525 V537 m-4 -5 4 5 4 -5 M61 565 V577 m-4 -5 4 5 4 -5 M61 605 V617 m-4 -5 4 5 4 -5"/>
+  </g>
+  <text class="number" x="61" y="482">1</text><text class="step" x="90" y="482">Outcome checks</text>
+  <text class="number" x="61" y="522">2</text><text class="step" x="90" y="522">Artifact evidence</text>
+  <text class="number" x="61" y="562">3</text><text class="step" x="90" y="562">Recovery</text>
+  <text class="number" x="61" y="602">4</text><text class="step" x="90" y="602">Execution policy</text>
+  <text class="number" x="61" y="642">5</text><text class="step" x="90" y="642">Oversight</text>
+
+  <rect class="information" x="24" y="696" width="592" height="294" rx="8"/>
+  <rect x="24" y="696" width="4" height="294" rx="2" fill="#be185d"/>
+  <text class="label" x="48" y="736">Manage what an agent knows</text>
+  <text class="detail" x="48" y="766">What reaches the model, and may it use it?</text>
+  <g class="connector">
+    <path d="M61 803 V815 m-4 -5 4 5 4 -5 M61 843 V855 m-4 -5 4 5 4 -5 M61 883 V895 m-4 -5 4 5 4 -5 M61 923 V935 m-4 -5 4 5 4 -5"/>
+  </g>
+  <text class="number" x="61" y="800">1</text><text class="step" x="90" y="800">Retrieval</text>
+  <text class="number" x="61" y="840">2</text><text class="step" x="90" y="840">Context selection</text>
+  <text class="number" x="61" y="880">3</text><text class="step" x="90" y="880">Memory loading</text>
+  <text class="number" x="61" y="920">4</text><text class="step" x="90" y="920">Loading evidence</text>
+  <text class="number" x="61" y="960">5</text><text class="step" x="90" y="960">Appropriate use</text>
+  <text class="detail" x="24" y="1018">Choose one route. Source links follow below.</text>
+</svg>

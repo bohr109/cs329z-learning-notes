@@ -45,6 +45,8 @@ Use the [concept index](INDEX.md#concepts) for one idea or the [glossary](GLOSSA
 
 An agent queries internal data, drafts a report, and proposes emailing it. The email address is well-formed. Is that enough to send?
 
+![Illustrative policy layer: the agent proposes a report and recipient; a programmatic check uses trusted policy, identity, data scope, and recipient permissions. Only ALLOW sends; DENY blocks; PAUSE waits for authorized resolution of missing evidence. Every send path must enforce the boundary.](resources/policy-before-send.svg)
+
 1. **Understand the concept.** [Lecture 17's privacy discussion](lectures/17-safety-and-risks.md#privacy-leakage-access-does-not-establish-permission-to-share) and [control-flow and data-flow defenses](concepts/control-flow-and-data-flow-defenses.md) distinguish permission to read data from permission to disclose it to a particular recipient.
 2. **Examine an experience.** In [least privilege for a coding agent](field-notes/least-privilege-for-a-coding-agent.md), incidents expose the different limits of instructions, command-pattern checks, and available credentials. It does not implement or evaluate an email-disclosure policy.
 3. **Apply the distinction.** For this hypothetical system, place a programmatic policy check before sending: does the authenticated user have permission to share this data with this recipient? The check needs trusted policy and data-scope information; a valid address alone cannot answer that question. Other send paths must enforce the same boundary.
