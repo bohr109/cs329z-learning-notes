@@ -1,0 +1,101 @@
+# Is it cheaper to read everything at once? An invalid first comparison, then a noisy corrected one
+
+**Contributor:** [@Francescatai](https://github.com/Francescatai)
+
+**Source type:** Personal experience; experiment or comparison. The system studied is a private set of workflow skills for coding-agent CLIs, described here without names.
+
+**Evidence basis:** Saved event logs and per-call token usage from my own runs on 2026-11-01 and 2026-11-03: one offline audit of two earlier runs (no new model calls), then live runs of a corrected design on a small bug-fix task and on a larger one, using two different agent CLIs and, for the second CLI, three model tiers from one vendor family. Every run was scored for task completion, quality checks, and independent acceptance before its tokens counted. The samples are small (1 to 3 pairs per cell), costs are the tools' own reported figures, and the raw logs contain local paths and are not published. Counts below are as recorded.
+
+**Course connections:** [Context engineering](../concepts/context-engineering.md); [Evaluation uncertainty and cost](../concepts/evaluation-uncertainty-and-cost.md); [Evaluating long-running agent tasks](../concepts/evaluating-long-running-agents.md); [Lecture 5: Evaluate the task you actually have](../lectures/05-frameworks-and-orchestration.md#evaluate-the-task-you-actually-have).
+
+## Case and context
+
+Before a coding agent starts editing, a workflow I maintain has it read four files (the workflow's instructions, two reference pages, and the source file to change) and then run three read-only status queries (directory listing, uncommitted changes, current revision). The agent made those reads in two model round trips: files first, then queries.
+
+The idea I wanted to test was simple. The queries do not depend on the file contents, so all seven could go in **one** round trip. One fewer round trip should cost fewer tokens, because every request re-sends the conversation so far.
+
+I compared a baseline (reads split into two rounds) against a variant (one round) on the same task, a boundary bug in a pricing function.
+
+## Approach and evidence
+
+### Step 1: the first comparison was invalid
+
+I did not compare the totals first. I rebuilt each run from its saved event log: which shell commands ran, what the model was actually shown, and the usage reported per request.
+
+| Observation | Split reads | Bundled reads |
+| --- | ---: | ---: |
+| Model requests | 7 | 8 |
+| Tool calls | 13 | 13 |
+| Input tokens (includes cached) | 201,334 | 280,825 |
+| of which cached | 181,376 | 252,800 |
+| Output tokens | 1,128 | 1,518 |
+| Total (input + output) | 202,462 | 282,343 |
+| Same file content printed again by a later command | 0 files | 2 files, 26,143 bytes |
+
+Taken at face value, bundling looks about 40% worse. The audit showed why the table cannot be read that way:
+
+1. **The bundled arm's model-visible output was cut off.** The agent never saw the full text of some files in the first round, so it printed two of them again. The arms were not the same condition: one saw complete input, the other did not. I recorded the comparison as invalid rather than as "bundling costs more."
+2. **A repeated read is not automatically waste.** Because the first view was truncated, the repeat may have been a repair. The 26,143 bytes cannot be subtracted as a saving.
+3. **Cached input is part of input.** The totals count input plus output once; cached tokens are not added again, and they are not free either.
+4. **Not every repeated step was redundant.** Both arms ran the tests twice (fail, edit, pass) and checked repository status before and after the edit. Those serve different purposes and stay in both arms.
+
+### Step 2: the corrected design
+
+In the corrected design both arms receive the same complete content, and the only difference is one round versus two. Before a run counts, the scorer checks that the model-visible output was complete (not truncated), that the reads happened in the expected number of model responses, and that they finished before the first edit. All failed and repaired attempts count toward cost, and no token cutoff stops a run early. A run that breaks the protocol, for example by running an undeclared command, is reported as failed with its cost kept, and is not retried.
+
+One setup mistake belongs in the record. My first smoke run on the second CLI used a flag that added an extra output tool; the harness rejected that tool as unknown, so the run failed even though the work was complete. That was my adapter's error, not a model failure. I fixed the adapter rather than loosening the harness, and kept the failed run's cost in the totals.
+
+### Step 3: results
+
+**First CLI, one model, small task, one pair.** Baseline 235,216 tokens, one-round variant 232,433, a difference of 2,783 (about 1.2%). The cached share differed between the two (213,632 versus 199,296), and a gap of this size falls inside that kind of variation.
+
+**Second CLI, mid-size model, small task, three pairs.**
+
+| Pair | Two-round tokens | One-round tokens | Cost, two-round (USD) | Cost, one-round (USD) |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 218,836 | 191,915 | 0.146 | 0.146 |
+| 2 | 219,252 | 191,439 | 0.146 | 0.145 |
+| 3 | 188,829 | 191,763 | 0.144 | 0.145 |
+| Mean | 208,972 | 191,706 | 0.145 | 0.145 |
+
+On tokens the one-round variant used 8.3% fewer on average, but pair 3 went the other way, and the one-round runs were very stable (191.4k to 191.9k) while the two-round runs ranged from 188.8k to 219.3k. On cost the means are equal. The tokens saved were mostly cheap cache reads. An earlier smoke run and a baseline run that each took 8 model responses differed by 23,216 tokens (about 10%), which is the same size as the claimed saving.
+
+**Second CLI, large-tier model, small task, two pairs.** Means 160,324 (two-round) and 147,420 (one-round), about 8% fewer, but in one pair the one-round run used 1,744 *more* tokens and in the other 27,551 fewer. Costs were within a few thousandths of a dollar.
+
+**Second CLI, small-tier model, small task.** Token use varied widely even within one arm (two two-round runs differed by 261,545 tokens). One pair was complete: 573,533 versus 375,859 (34% fewer), but the other pair's one-round run broke the protocol by running an undeclared command and was recorded as failed, so there is only one comparable pair. That is not enough to say anything.
+
+**Second CLI, mid-size model, larger task, three pairs.** The larger task spans eight modules and requires changes in four of them. Here the one-round variant used **more**: mean 237,103 versus 216,006 tokens (+9.8%) and 0.217 versus 0.207 USD (+5%). The three pairs disagreed in direction, and tokens within one arm ranged from about 191k to 275k. The number of model responses after the initial reads (6 to 9) drove the total, not how the initial reads were done. The initial reads were mostly the three workflow pages (about 41 KB) with only about 5.5 KB of task code, so "larger task" did not much enlarge what was read first.
+
+## Lessons and trade-offs
+
+**Check what the model was shown before comparing what it spent.** A cost difference between two prompts means little if the arms differ in what reached the model. I now require evidence from the model-visible side of each tool result (complete, not truncated) before a run counts, and I do not accept the agent saying it read a file as evidence.
+
+**Compare the difference with the variation inside one arm.** In every cell where I had more than one run, two runs with the same number of model responses differed by about as much as, or more than, the claimed difference between arms. A single pair with a gap of that size could have shown either sign. The small-task pairs would have suggested a modest saving; the large-task pairs suggested a modest loss; the data supports neither.
+
+**Tokens are not cost.** In the repeated small-task runs, the token difference of about 8% became no difference in the tool's reported dollar cost, because what was saved were cached reads.
+
+**What the one-round design did reliably.** It removed one model round trip from the start, and it made usage steadier in the small task. It did not reliably reduce total tokens or cost. The rest of the task (implementation and debugging turns) dominated the totals. I would not present this method as a way to save tokens unless something also reduces the number of turns after the reads.
+
+**Trade-off.** Bundling saves a round trip but makes the first tool result larger, which raises the size of every later request. The data here cannot separate those two effects.
+
+## Course connections
+
+[Context engineering](../concepts/context-engineering.md) asks what belongs in the next model call. This case adds a measurement point: the *form* in which context arrives (one large result versus two smaller ones) can change what the model sees and what it repeats, so a context change needs a check on the delivered content, not only on the request.
+
+[Evaluation uncertainty and cost](../concepts/evaluation-uncertainty-and-cost.md) says a score difference should be read with repeated-run variation and resource use. This note adds a small worked case: in each cell with repeated runs, runs that differed only by chance were about as far apart as the arms, and a token difference disappeared in dollar cost. The concept page's leaderboard example is about scores; here the measured quantity is spend.
+
+[Evaluating long-running agent tasks](../concepts/evaluating-long-running-agents.md) says to count attempts rather than only outcomes. The same applies to comparisons between designs: include failed and repaired attempts in each arm, and report cases where the arms were not comparable instead of dropping them. Lecture 5's advice to evaluate the task you actually have extends to evaluating the comparison itself. The [CLI configuration note](cli-calls-inherit-user-config.md) is a different token case: there extra input came from an unseen configuration layer, here the arms differ in how a fixed input was delivered.
+
+Two nearby pages are about different things. [Lecture 6's observation masking](../lectures/06-agent-design-patterns-and-scaffolds.md) shortens old tool results on purpose, to focus later prompts; the truncation here was accidental and in the *first* result, so it changed the evidence rather than saving space. [Prefill, decode, and the KV cache](../concepts/prefill-decode-and-kv-cache.md) explains why cached input is cheaper to compute but still counted, and the [verification-gates note](agent-pipeline-verification-gates.md) reports a spend breakdown for a pipeline, not a controlled comparison between two designs.
+
+These links are my interpretation, not claims made in the course.
+
+## Limits and open questions
+
+- One bug-fix task of each size, 1 to 3 pairs per cell, synthetic code, tools' own usage figures. Nothing here estimates a general effect, and I did not run the arms in alternating order in every cell.
+- The mid-size and large-tier results came from one tool and one vendor family. The first tool's result is a single pair, and I had no traceable price for it, so it is reported in tokens only.
+- I counted tokens as input (including cache creation and cache reads) plus output so that the two tools' figures line up. Streaming snapshots of output tokens disagreed with the final figure, so I cross-checked only the input side.
+- I did not test whether the change in elapsed time is separate from the change in tokens.
+- The small-tier model broke the declared-commands protocol in 1 of 5 runs and the others did not. That is too few runs to say the model is less compliant.
+- Open: would a task where the initial reads are the larger share of the work (many large files up front) show a consistent saving?
+- Open: does anything that reduces the number of turns after the initial reads change the picture, since those turns dominated the totals here?
