@@ -27,7 +27,7 @@ To let the agent explore safely without inventing requirements, I split the work
 ```mermaid
 flowchart LR
   IMG["Legacy container images"] --> EXT["Bounded static wrappers (secret scan, masked metadata, symbols)"]
-  IMG --> HAR["Sealed container test environment (fake HTTP, broker emulator, deny proxy)"]
+  IMG --> HAR["Controlled container test environment (fake HTTP, broker emulator, deny proxy)"]
   EXT --> EV["Observation notes"]
   HAR --> EV
   EV --> SPEC["Contract spec (low-confidence claims split to open questions)"]
@@ -46,16 +46,16 @@ A secret scanner ran on the extracted binary first and printed only match counts
 
 A symbol-listing script then extracted package and function names from the non-stripped binary, giving the agent a concrete map of web frameworks, broker libraries, and handler names to probe in the next step. Because this repository did not install host-level permission hooks to block direct file or image-inspect commands, keeping secrets out of the model's context relied on the wrappers masking sensitive values in their stdout and on project instructions directing the agent to inspect images only through those scripts.
 
-### Step 2, a sealed container test environment with a deny proxy
+### Step 2, a controlled container test environment with a deny proxy
 
-To observe runtime behavior safely, every external dependency was replaced inside a local container test environment controlled by the test runner.
+To observe runtime behavior safely, every known external dependency was replaced inside a local container test environment controlled by the test runner.
 
 - Configurable HTTP dependencies pointed to local recording fake servers that logged method, path, headers, query strings, and request bodies.
 - The message broker pointed to a local emulator instead of cloud infrastructure.
 - Container startup overrode the entrypoint directly to the binary, so legacy startup scripts could not dial external endpoints with baked-in parameters.
 - Outbound network guards combined two layers. Both `HTTP_PROXY` and `HTTPS_PROXY` pointed to a recording deny proxy that returned 403 for every proxied outbound request, while container host overrides (`--add-host`) mapped known third-party hostnames to loopback so direct connections that ignored proxy variables would still fail locally instead of reaching the internet.
 
-Together, these guards prevented accidental live traffic while making hidden outbound calls observable. For HTTP and HTTPS clients that respect proxy settings, the deny proxy turned silent outbound assumptions into explicit 403 failures and logged every requested host.
+Together, these guards intercepted the traffic paths covered by the setup (the skipped startup script, configurable endpoints, proxy-aware HTTP and HTTPS clients, and mapped hostnames) without blocking container network egress as a whole. For HTTP and HTTPS clients that respect proxy settings, the deny proxy turned silent outbound assumptions into explicit 403 failures and logged every requested host.
 
 Contract tests asserted that the proxy's recorded target list contained only the expected external destinations confirmed from docs and phase-one observation notes. If the legacy binary called an undocumented host over proxy-aware HTTP, the test surfaced that hostname right away.
 
@@ -97,7 +97,7 @@ These connections are my interpretation of the course notes, not claims made by 
 - **Environment and verifier synthesis before execution.** [Verifiable tasks and environment synthesis](../concepts/verifiable-tasks-and-environment-synthesis.md#three-components-make-an-executable-exercise) describes a runnable exercise as task instruction, environment, and verifier, notes in Lecture 10 that tests should check resulting behavior rather than how the agent produced it, and shows in Lecture 10 and Lecture 12 how a reference solution validates the environment and verifier before agent trials run. Here, phase one synthesized the containerized environment and the contract test verifier against the legacy binary as a reference artifact before phase two's rewrite task began.
 - **Separating criteria, evidence, and grader.** [Grader design and evidence](../concepts/grader-design-and-evidence.md#separate-criteria-evidence-and-the-grader) distinguishes the criterion defining success from the evidence inspected during evaluation and the grader that checks it. Here, the contract specification defined the criteria, grounded in numbered phase-one observation notes while unverified guesses were isolated in an open-questions file. During test runs, the code grader (`CONTRACT_IMAGE` test suite) inspected only runtime evidence collected by the container test environment, including HTTP responses, fake-server request logs, broker emulator messages, and deny-proxy records.
 - **Task validity and fair requirements.** [Lecture 12](../lectures/12-data-selection-and-quality.md#part-2-which-tasks-are-worth-training-on-pdf-pages-13-34) warns against tests that enforce unstated details. Keeping the contract suite strictly black-box over HTTP, broker messages, and proxy targets allowed the rewritten service to change internal structure while preserving external compatibility.
-- **Execution boundaries across the agent host and the test container.** [Tool interfaces and execution boundaries](../concepts/tool-interfaces-and-execution-boundaries.md#separate-the-layers) separates what the model requests from what the host application permits and executes. In this workflow, the static wrapper scripts gave the coding agent a masked inspection interface, while reliance on project instructions rather than host permission hooks meant the agent harness did not forcibly block direct file reads. Once the agent triggered a test run, however, the container entrypoint override, loopback host mappings, and deny proxy enforced a hard runtime boundary around the legacy binary so that neither the agent's probes nor the binary's baked-in startup scripts could reach live external services.
+- **Execution boundaries across the agent host and the test container.** [Tool interfaces and execution boundaries](../concepts/tool-interfaces-and-execution-boundaries.md#separate-the-layers) separates what the model requests from what the host application permits and executes. In this workflow, the static wrapper scripts gave the coding agent a masked inspection interface, while reliance on project instructions rather than host permission hooks meant the agent harness did not forcibly block direct file reads. Once the agent triggered a test run, the container entrypoint override, loopback host mappings, and deny proxy enforced runtime controls on the covered traffic paths, skipping the legacy startup script, redirecting listed domain names to loopback, and catching outbound HTTP and HTTPS calls from proxy-aware clients, though the default Docker bridge network still did not block direct connections to unmapped hosts or raw IPs.
 - **Contrast with verification gates.** [Agent pipeline verification gates](agent-pipeline-verification-gates.md) prevents a coding agent from grading its own work when a source codebase exists and separate roles write and gate the tests. This case handles the step before that, when no source codebase remains and the verifier must first be extracted from a legacy artifact.
 
 ## Limits and open questions
