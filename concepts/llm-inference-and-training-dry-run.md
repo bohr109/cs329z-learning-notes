@@ -1,21 +1,22 @@
 # LLM inference and training: a dry run
 
-**Practical extension:** An English translation of the contributor's Heptabase card, [LLM 模型推論與預測Dry run](https://app.heptabase.com/a89a3ce3-b31d-485f-932a-9787a91aaa46/card/8f6737ba-6c9a-4aba-a5e3-a064bba6c668). The candidate probabilities, small network, and two training updates are teaching examples, not Stanford's examples or experimental results. Minor wording and heading edits clarify the original; the calculations are preserved.
+**Practical extension:** The candidate probabilities, small network, and two training updates are contributor-created teaching examples.
 
-**Course connection:** [Lecture 2: LLMs for Builders](../lectures/02-llms-for-builders.md), especially Parts 1–3 on decoding, architecture, and training. Read this after the lecture's explanation of next-token loss, or alongside [Forward pass and backward pass](forward-and-backward-pass.md) when you want to work through the numbers.
+**Course connection:** [Lecture 2: LLMs for Builders](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf)
 
 ## 1. How do inference and training differ?
 
 - **Inference:** Use the existing parameters to predict the next token, then select one and append it.
+
 - **Training:** Use a target from the data to calculate an error, then adjust the parameters.
 
-| Comparison | Inference | The training procedure illustrated here |
-| --- | --- | --- |
+| Comparison | Inference | Training in this example |
+|---|---|---|
 | Main purpose | Generate a continuation | Improve predictions |
 | Compute next-token probabilities? | Yes | Yes |
 | Need a target token from the data? | Not during generation | Yes |
-| Need to select a token? | Yes, during generation | Not to calculate the loss |
-| Update model parameters? | Not during ordinary generation | Yes, using gradients |
+| Need to select a token? | Yes, during generation | Not to calculate this loss |
+| Update model parameters? | No, during ordinary generation | Yes |
 
 ## 2. Inference: predict, then select
 
@@ -64,7 +65,9 @@ Text: The class was about to
 **Boundaries:**
 
 1. The tokenizer converts between text and token IDs.
+
 2. Embedding converts discrete token IDs into vectors; the model produces logits.
+
 3. Generation control selects a token according to the decoding strategy.
 
 ### 2.1 The model predicts the next token
@@ -78,7 +81,9 @@ $$
 Here:
 
 - Let $z_i$ be the logit for candidate token $i$.
+
 - Let $p_i$ be its predicted probability.
+
 - The denominator sums the exponentiated scores of all candidates.
 
 The lecture factors sequence probability into a product of token probabilities conditioned on their prefixes. That is the basis for predicting the next token from context; the candidates and probabilities below are this supplement's own example. [Lecture 2, PDF page 7](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=7).
@@ -86,7 +91,7 @@ The lecture factors sequence probability into a product of token probabilities c
 Suppose we obtain:
 
 | Candidate token | Probability |
-| --- | --- |
+|---|---|
 | ` start` | 50% |
 | ` begin` | 30% |
 | ` end` | 15% |
@@ -98,7 +103,7 @@ For illustration, assume each displayed word is one token, including the leading
 
 Greedy decoding selects the most probable candidate at each step. See [Hugging Face: Greedy search](https://huggingface.co/docs/transformers/generation_strategies#greedy-search).
 
-In our example, ` start` has the highest probability, producing:
+In our example, `start` has the highest probability, producing:
 
 > The class was about to start
 
@@ -109,7 +114,7 @@ Sampling draws from the probability distribution, so it does not always choose t
 For a uniformly drawn random number $r$ between 0 and 1:
 
 | Range of $r$ | Selected token |
-| --- | --- |
+|---|---|
 | $0 \le r < 0.50$ | ` start` |
 | $0.50 \le r < 0.80$ | ` begin` |
 | $0.80 \le r < 0.95$ | ` end` |
@@ -123,12 +128,10 @@ Thus, even with identical predicted probabilities, sampling can produce differen
 
 ### 2.4 Top-k, top-p, and temperature
 
-These settings adjust the candidate set or the sampling weights. For parameter definitions, see [Hugging Face: GenerationConfig](https://huggingface.co/docs/transformers/main_classes/text_generation#transformers.GenerationConfig) and [Holtzman et al., sections 3.1–3.3](https://arxiv.org/html/1904.09751v2).
-
-The lecture lists top-p and top-k on [PDF page 18](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=18), illustrates temperature's effect on the distribution on [page 20](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=20), and discusses sampling and diversity on [page 22](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=22). The precise definitions below follow the documentation and paper; page 20's simplified wording is not used as the temperature formula.
+These settings adjust the candidate set or the sampling weights. For parameter definitions, see  [PDF page 18-22](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=18) and [Hugging Face: GenerationConfig](https://huggingface.co/docs/transformers/main_classes/text_generation#transformers.GenerationConfig) .
 
 | Setting | Effect | Example |
-| --- | --- | --- |
+|---|---|---|
 | Top-k | Keep only the $k$ most probable candidates | With $k=2$, keep start and begin |
 | Top-p | Keep candidates in descending probability order until their cumulative probability reaches the threshold | With $p=0.9$, keep the first three, which total 95% |
 | Temperature | Adjust how concentrated the distribution is | Lower positive temperatures sharpen it; higher temperatures flatten it |
@@ -156,7 +159,7 @@ Here $z_i$ is the original score, and $p_i(T)$ is the adjusted sampling probabil
 This is a separate teaching example, not the earlier 50%, 30%, 15% distribution. Suppose there are only three candidates—start, begin, and end—with logits $[2,1,0]$. Applying the formula and rounding gives:
 
 | Temperature $T$ | Logits divided by temperature | Probability of start | Probability of begin | Probability of end |
-| --- | --- | --- | --- | --- |
+|---|---|---|---|---|
 | $0.5$ | $[4,2,0]$ | 86.7% | 11.7% | 1.6% |
 | $1$ | $[2,1,0]$ | 66.5% | 24.5% | 9.0% |
 | $2$ | $[1,0.5,0]$ | 50.6% | 30.7% | 18.6% |
@@ -168,7 +171,9 @@ P(\text{start})=\frac{e^{2/0.5}}{e^{2/0.5}+e^{1/0.5}+e^{0/0.5}}=\frac{e^4}{e^4+e
 $$
 
 - **Low temperature, $0<T<1$:** Amplify logit differences, giving the leading candidates a larger advantage and concentrating the distribution.
+
 - **$T=1$:** Leave the original logits and their softmax distribution unchanged.
+
 - **High temperature, $T>1$:** Reduce logit differences, giving trailing candidates more probability and flattening the distribution. A finite temperature does not necessarily make it uniform.
 
 **Temperature changes the size of the leader's advantage; it does not change which candidate ranks first.**
@@ -177,7 +182,7 @@ $$
 
 ### 2.5 Append to the context and predict again
 
-Suppose we selected ` begin`. The next round uses:
+Suppose we selected `begin`. The next round uses:
 
 > The class was about to begin
 
@@ -214,8 +219,11 @@ The next question is:
 Training does not directly set a probability to a specified number. Instead:
 
 1. Compute predictions using the current parameters.
+
 2. Calculate a loss using the target from the data.
+
 3. Use backpropagation to compute gradients.
+
 4. Update the parameters using those gradients.
 
 The probabilities change when we recompute them with the updated parameters. The small model below lets us work through this by hand.
@@ -235,7 +243,7 @@ Target token     class   was     about   to      start
 At each position, the task is to predict the following token:
 
 | Prefix available to the model at that position | Target token |
-| --- | --- |
+|---|---|
 | The | class |
 | The class | was |
 | The class was | about |
@@ -255,8 +263,6 @@ about       ✓     ✓     ✓     ✓    ×
 to          ✓     ✓     ✓     ✓    ✓
 ```
 
-[Lecture 2, PDF page 87](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=87) discusses looking back at earlier tokens; the attention diagram on [page 124](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=124) shows a triangular restriction. These provide course connections for the causal constraint. The explicit mask and shifted-target explanation above are supplemental explanations, not a reproduction of those slides. See also the main note's [causal-mask explanation](../lectures/02-llms-for-builders.md#what-attention-does).
-
 ### 3.3 Training and generation: known prefixes or your own continuation?
 
 **During training**, we use the correct prefixes from the data, often called teacher forcing. Because the inputs at all positions are known, a Transformer can compute predictions for multiple positions in parallel in one forward pass, while still respecting the causal mask. Losses from valid positions can be aggregated before the backward pass and parameter update; we do not have to update after every predicted position.
@@ -270,12 +276,13 @@ Next, reduce the candidates to start and end, and calculate a parameter update b
 Our example is:
 
 - Input: `The class was about to`
-- Next token: ` start`
+
+- Next token: `start`
 
 For simplicity, assume only two candidates, start and end. Represent the target as a one-hot vector:
 
 | Candidate | Target value $y_i$ |
-| --- | --- |
+|---|---|
 | start | 1 |
 | end | 0 |
 
@@ -296,9 +303,13 @@ $$
 Here:
 
 - $w$ and $u$ are trainable weights.
+
 - $a$ is the weighted input.
+
 - $h$ is an intermediate feature.
+
 - $z$ denotes the output scores.
+
 - $\operatorname{ReLU}(a)=\max(0,a)$.
 
 Initialize:
@@ -368,7 +379,9 @@ The loss measures how poor the current prediction is. A gradient answers:
 First distinguish three terms:
 
 - **Derivative:** The rate at which a function changes as a single input variable changes.
+
 - **Partial derivative:** The effect of changing one variable while holding the others fixed.
+
 - **Gradient:** A vector of partial derivatives.
 
 Backpropagation follows the computation paths backward and uses the chain rule to calculate these gradients. See [Karpathy, building micrograd, 38:40](https://www.youtube.com/watch?v=VMj-3S1tku0&t=2320s).
@@ -523,7 +536,7 @@ L'=-\ln p'_{\text{start}}\approx0.5759
 $$
 
 | Quantity | Before update | After update |
-| --- | --- | --- |
+|---|---|---|
 | $u$ | 0 | 0.25 |
 | $w$ | 0.5 | 0.5 |
 | Logit for start | 0 | 0.25 |
@@ -607,7 +620,7 @@ p_2=\frac{e^{z_2}}{e^{z_2}+1}\approx0.6391,\qquad L_2=-\ln p_2\approx0.4477
 $$
 
 | Quantity | Initial | After first update | After second update |
-| --- | --- | --- | --- |
+|---|---|---|---|
 | Weight $u$ | 0 | 0.25 | About 0.4689 |
 | Weight $w$ | 0.5 | 0.5 | About 0.6095 |
 | Intermediate feature $h$ | 1 | 1 | About 1.2189 |
