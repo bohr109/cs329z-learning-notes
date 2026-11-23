@@ -46,6 +46,7 @@ Short, reusable explanations. Choose a topic, then scan the questions to find a 
 - [Decoding strategy history](concepts/decoding-strategy-history.md) - How do beam search, top-k, and top-p turn model predictions into generated text?
 - [Prefill, decode, and the KV cache](concepts/prefill-decode-and-kv-cache.md) - Why do long prompts delay the first token, and long answers take time afterward?
 - [Inference-time scaling](concepts/inference-time-scaling.md) - When can extra reasoning, repeated attempts, or verification improve an answer?
+- [Dry run LLM inference and training](concepts/llm-inference-and-training-dry-run.md) - How do token selection, loss, and backpropagation work numerically across two weight updates?
 
 ### Context and memory
 
