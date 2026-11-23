@@ -2,7 +2,7 @@
 
 **Practical extension:** The candidate probabilities, small network, and two training updates are contributor-created teaching examples.
 
-**Course connection:** [Lecture 2: LLMs for Builders](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf)
+**Course connection:** [Lecture 2: LLMs for Builders](02-llms-for-builders.md), especially decoding and next-token training. See the [lecture slides](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf) and the shorter [Forward pass and backward pass](../concepts/forward-and-backward-pass.md) concept guide.
 
 ## 1. How do inference and training differ?
 

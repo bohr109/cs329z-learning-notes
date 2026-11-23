@@ -12,6 +12,7 @@ Start with a lecture to follow the course, or scan the concepts and field notes 
 - [Lecture 1 companion: The Mom Test, question framing, and LLM sycophancy](lectures/01-sycophancy-and-question-framing.md) - prompting examples, measured reductions in expressed sycophancy, and the risk of changing the original task.
 - [Lecture 1 companion: Workflow and agent examples](lectures/01-workflow-and-agent-examples.md) - Agentless, SWE-agent, and AlphaCode 2 from slide 56: who decides the steps, and what each paper reports.
 - [Lecture 2: LLMs for Builders](lectures/02-llms-for-builders.md) - language-model basics, architecture, training, decoding, inference, and agents.
+- [Lecture 2 companion: LLM inference and training dry run](lectures/02-inference-and-training-dry-run.md) - a worked example of token selection, temperature, causal masking, and two rounds of backpropagation and weight updates.
 - [Lecture 3: RAG + Agents](lectures/03-rag-and-agents.md) - RAG pipelines, indexing, retrieval, ranking, agentic search, and failure modes.
 - [Lecture 3 companion: Indexing](lectures/03-indexing.md) - chunks, contextual retrieval, index structures, and PDF pages 24-35.
 - [Lecture 3 companion: Marginalizing over retrieved passages](lectures/03-rag-marginalization.md) - how the negative marginal log-likelihood trains a retriever without passage labels, and what a single-prompt design gives up, on PDF pages 16-17.
@@ -46,7 +47,6 @@ Short, reusable explanations. Choose a topic, then scan the questions to find a 
 - [Decoding strategy history](concepts/decoding-strategy-history.md) - How do beam search, top-k, and top-p turn model predictions into generated text?
 - [Prefill, decode, and the KV cache](concepts/prefill-decode-and-kv-cache.md) - Why do long prompts delay the first token, and long answers take time afterward?
 - [Inference-time scaling](concepts/inference-time-scaling.md) - When can extra reasoning, repeated attempts, or verification improve an answer?
-- [Dry run LLM inference and training](concepts/llm-inference-and-training-dry-run.md) - How do token selection, loss, and backpropagation work numerically across two weight updates?
 
 ### Context and memory
 
