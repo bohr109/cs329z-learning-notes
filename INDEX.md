@@ -12,6 +12,7 @@ Start with a lecture to follow the course, or scan the concepts and field notes 
 - [Lecture 1 companion: The Mom Test, question framing, and LLM sycophancy](lectures/01-sycophancy-and-question-framing.md) - prompting examples, measured reductions in expressed sycophancy, and the risk of changing the original task.
 - [Lecture 1 companion: Workflow and agent examples](lectures/01-workflow-and-agent-examples.md) - Agentless, SWE-agent, and AlphaCode 2 from slide 56: who decides the steps, and what each paper reports.
 - [Lecture 2: LLMs for Builders](lectures/02-llms-for-builders.md) - language-model basics, architecture, training, decoding, inference, and agents.
+- [Lecture 2 companion: From input tokens to the next token](lectures/02-transformer-worked-example.md) - a worked example of embeddings, attention, next-token prediction, and KV-cache reuse.
 - [Lecture 2 companion: LLM inference and training dry run](lectures/02-inference-and-training-dry-run.md) - a worked example of token selection, temperature, causal masking, and two rounds of backpropagation and weight updates.
 - [Lecture 3: RAG + Agents](lectures/03-rag-and-agents.md) - RAG pipelines, indexing, retrieval, ranking, agentic search, and failure modes.
 - [Lecture 3 companion: Indexing](lectures/03-indexing.md) - chunks, contextual retrieval, index structures, and PDF pages 24-35.

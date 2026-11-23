@@ -66,6 +66,12 @@ The most likely next token does not always produce the best *whole sequence*. Th
 
 Temperature changes how strongly the method favors likely tokens; it does not, by itself, select one. **Technical clarification:** The temperature slide describes dividing probabilities by `T` and renormalizing. In standard decoding, temperature is applied to the *logits* before softmax (equivalently, raise probabilities to the power `1/T` and renormalize). This is why lowering `T` sharpens the distribution rather than leaving it unchanged.
 
+**Practical extension — Temperature and top-p.** In a toy distribution, A and B start at 80% and 20%. At `T = 0.5`, square both probabilities. Divide 0.64 and 0.04 by their sum, 0.68, to get about 94.1% for A and 5.9% for B.
+
+At `top-p = 0.9`, A's 94.1% crosses the threshold on its own, so A has 100% of the probability after filtering. At `T = 1` or `T = 2`, retaining B is necessary to reach the threshold. The figure shows the probabilities before filtering.
+
+![At a fixed top-p threshold of 90%, A alone is retained at T = 0.5. Both A and B are retained at T = 1 and T = 2.](../resources/lecture-02/temperature-and-top-p.svg)
+
 In the Q&A, the lecturer adds several points about temperature. The values shown on the slide are not general bounds: temperature is a scaling factor that spreads out or concentrates the distribution, so a particular value such as 5 has no direct interpretation ([lecture video, 11:51](https://youtu.be/Vr1NzH8bT44?t=711)). Asked about changing temperature during generation, the lecturer has not seen much of it and, "off the top of my head", cannot think of a reason it would invalidate the KV cache ([lecture video, 13:28](https://youtu.be/Vr1NzH8bT44?t=808)). The lecturer says temperature is usually not something you learn: it is not used in training and is typically set afterwards, when the model is used, which includes reinforcement learning, where rollouts are sampled from the model. The reason the lecturer offers is that there is no gradient signal for it, since it is used primarily for inference ([lecture video, 14:29](https://youtu.be/Vr1NzH8bT44?t=869)). It also affects reasoning models, and tuning it for one is another design decision ([lecture video, 15:37](https://youtu.be/Vr1NzH8bT44?t=937)).
 
 **Technical clarification:** Both remarks describe the standard setup, not mathematical limits. Standard softmax temperature requires `T > 0`, with greedy decoding as the limit when `T` approaches 0, so what is missing is a universal upper bound. In standard language-model training, sampling temperature is a hyperparameter chosen at inference time, not a parameter being optimized. It could be one: `softmax(logits / T)` is differentiable in `T`, and temperature scaling, a calibration method that fits a single `T` on a validation set, is an established example ([Guo et al., 2017, section 4.2](https://proceedings.mlr.press/v70/guo17a/guo17a.pdf#page=6)).
@@ -104,7 +110,9 @@ flowchart LR
   D --> E["Next-token probabilities"]
 ```
 
-Each token is converted into a vector, called an **embedding**. The model also needs position information: without it, the same token vectors would not tell it whether one word came before another. The slides depict this by adding positional embeddings to token embeddings ([slides 28-31](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=28)). A stack of Transformer blocks then transforms those vectors. Finally, a language-model head produces scores for possible next tokens, which softmax turns into probabilities ([slides 50-60](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=50)). Those are the probabilities discussed in Part 1.
+Each token is converted into a vector, called an **embedding**. The model also needs position information: without it, the same token vectors would not tell it whether one word came before another. The slides depict this by adding positional embeddings to token embeddings ([slides 28-31](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=28), [original Transformer paper, §3.5](https://papers.nips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf#page=5)). A stack of Transformer blocks then transforms those vectors. Finally, a language-model head produces scores for possible next tokens, which softmax turns into probabilities ([slides 50-60](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=50)). Those are the probabilities discussed in Part 1.
+
+**Practical extension.** Follow `The class was about` through token and position vectors, attention, next-token prediction, and the first step that reuses cached keys and values. [Worked Transformer example](02-transformer-worked-example.md)
 
 ### What attention does
 
