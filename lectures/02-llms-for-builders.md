@@ -82,6 +82,8 @@ The [closing slide for this part (slide 22)](https://web.stanford.edu/class/cs32
 
 **Where did these methods come from?** The lecture presents this table as a snapshot; it does not explain why the field moved from one method to the next. For that history, see [encoder-decoder architecture history](../concepts/encoder-decoder-architecture-history.md) (why encoding and decoding exist as separate steps at all, from Shannon 1948 to GPT-1) and [decoding strategy history](../concepts/decoding-strategy-history.md) (why beam search gave way to top-k and top-p, starting around 2016).
 
+**Practical extension:** The [inference and training dry run](02-inference-and-training-dry-run.md#2-inference-predict-then-select) works through greedy selection, sampling, top-k, top-p, and temperature with illustrative token probabilities.
+
 ### What this suggests for agent builders
 
 This part explains why the same prompt need not yield the same action text every run: generation depends on a distribution and the decoding procedure. But reducing sampling diversity alone cannot establish that an action, parameter, or explanation is correct. That is a systems-design implication of the lecture's mechanics; later parts will cover structured I/O and context engineering, where we can examine stronger controls.
@@ -187,6 +189,8 @@ Part 1 described **generation**: the model predicts next-token probabilities, an
 The error measure is called **loss**. For one correct next token, its cross-entropy loss is the negative log of the probability the model assigned to that token. A high probability means a small loss; a low probability means a large loss. Training minimizes this loss over many token positions and examples. Unlike generation, this learning step uses the known text as the target; it does not need to sample a continuation to find out which token came next.
 
 **Arithmetic note:** [Slide 99](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=99) shows `-log(0.0124) = 1.907`. That number uses base-10 logarithms. Cross-entropy is commonly reported with the natural logarithm, for which `-ln(0.0124)` is about `4.39`. The lesson is the same: assigning little probability to the actual next token incurs a larger loss.
+
+**Practical extension:** Continue with the [training dry run](02-inference-and-training-dry-run.md#3-training-where-do-those-probabilities-come-from) for shifted targets and causal masking, followed by two hand-calculated rounds of loss, backpropagation, and parameter updates in a small teaching network.
 
 ### Pretraining: learning from a broad data mix
 
