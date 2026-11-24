@@ -47,7 +47,7 @@ The judge is a second source of truth, and it goes stale silently.
 *Principles:*
 
 - Split the judge into two labeled tiers. The tier pinned to reference passages is more precise but goes stale with the knowledge base; the rubric-only tier is less precise but does not depend on the knowledge-base version.
-- When the knowledge base is revised, checking that the judge's reference passages still exist should be a standard CI step.
+- When the knowledge base is revised, checking that the judge's reference passages still exist should be a standard CI step. Existence alone is not enough, though: an outdated passage can remain reachable under its original ID, so the check can pass while the judge still scores against obsolete rules. Record a version or content hash for each reference against the knowledge-base snapshot the suite targets, and flag every reference whose hash changes for review when the snapshot changes. *(Proposal; the existence check is what I observed in practice.)*
 
 ### 3. Assert on deterministic facts, not proxy signals
 
@@ -89,7 +89,7 @@ A debugging technique: when several processing components share the same error m
 ### 5. Process discipline: what tooling cannot fix
 
 - **Three-way failure triage.** Attach evidence to every failure and classify it as a system defect, an error in the case itself, or a fixture that needs maintenance. Never weaken a case to turn it green. The only legitimate case change is fixing an assertion whose scope was written wrong; the change must target the fact and be signed off by the case owner.
-- **Parallel sweeps find candidates; a single run establishes truth.** Parallel runs quickly surface suspicious cases and wash out some flakiness. But two red runs in a row still do not prove a regression; confirm by comparing across versions.
+- **Parallel sweeps find candidates; a focused run shows a concrete failure.** Parallel runs quickly surface suspicious cases and wash out some flakiness. A focused single run can then produce a trace that demonstrates a specific failure, but it cannot by itself establish a regression in stochastic behavior or attribute a difference to a version change: even one run per version can differ because of sampling or environment variation. When comparing versions, use matched conditions and repeated trials, and keep every outcome rather than selecting a favorable one.
 - **Do not re-run until green.** A red case that passes on a re-run may still be a real regression that shows up only some of the time. Re-running or adjusting until every case passes also overfits the agent to the suite.
 - **Do not pipe test CLI output directly into `head` or `tail`.** Some CLIs exit silently on a broken pipe, leaving a truncated result that looks like a partial pass.
 - **Gate on latency too.** Latency thresholds are part of the suite, not a separate concern; open a dedicated performance lane when needed.
@@ -128,7 +128,7 @@ These connections are my interpretation and are not claims made by the course pa
 ## Limits and open questions
 
 - These are personal observations without a comparison group, and no data can be published. Apart from the address example in section 3, the examples are illustrations.
-- Some recommendations are proposals that have not been fully validated: the division of labor between the two judge tiers, and the sent-versus-heard comparison lane.
+- Some recommendations are proposals that have not been fully validated: the division of labor between the two judge tiers, content-hash checks for judge references, and the sent-versus-heard comparison lane.
 - Section 4 comes mainly from the voice channel. I have not observed whether text-only agents have matching distortions, such as interrupted streaming or front-end truncation.
 - The address example in section 3 rests on a teammate's judgment about how addresses are used locally. I did not check whether any downstream system needed the labeled form.
 - Open questions: can judge staleness be detected automatically, rather than relying on a check when the knowledge base is revised? Is there a better balance between deterministic assertions and implementation coupling than "assert on stable interfaces"?
