@@ -9,11 +9,15 @@ Learn agent engineering with Stanford CS 329Z and 46 community field notes on bu
 
 Read the agent loop in Lecture 1, then try this question: **A tool returns new information. Who decides what happens next, and which steps could your code handle directly?**
 
-**[Start the first lesson](lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components) · [Study with an AI assistant](LEARN_WITH_AGENT.md)**
+**[Start the first lesson](lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components) · [Use AI to study this lesson](#use-ai-to-study-this-lesson)**
 
-For AI-guided study, open this repo in an assistant that can read its files and paste:
+### Use AI to study this lesson
+
+Open this repo in an assistant that can read its files and paste the prompt below.
 
 > Read the agent loop section in lectures/01-introduction-to-agentic-systems.md with me. Ask what I already know, walk me through one example, then ask who decides the next step after a tool returns. Let me answer before giving feedback, and cite the section you read.
+
+Use the [AI study guide](LEARN_WITH_AGENT.md) for prompts that work with any lecture, topic, or field note.
 
 <a id="from-the-field"></a>
 <a id="what-a-study-conversation-can-look-like"></a>
@@ -28,11 +32,11 @@ An AI-assisted editing workflow checked the intended cuts, but the saved editor 
 
 ## Choose what to learn next
 
-| I want to... | Go here |
+| What do you want to do next? | Where to start |
 | --- | --- |
-| Follow the lectures in course order | [Lecture guides](INDEX.md#lectures) |
-| Build a foundation or study a topic in a suggested order | [Learning Roadmap](LEARNING_ROADMAP.md) |
-| Work through a specific engineering question with real cases | [Practice Paths](PRACTICE_PATHS.md) |
+| Follow Stanford's course order | [Browse the lecture guides](INDEX.md#lectures) |
+| Learn a topic such as agent fundamentals, reliability, or memory | [Study by topic](LEARNING_ROADMAP.md) for a suggested reading order. |
+| Tackle an engineering question, such as how to verify an agent finished | [Learn from real cases](PRACTICE_PATHS.md) for field notes and exercises you can apply to your own workflow. |
 
 <a id="inside-the-notebook"></a>
 
