@@ -180,6 +180,21 @@ For the security perspective, continue with [Lecture 17: defense by design](lect
 
 **Apply it:** Map one consequential action through proposal, value validation, authorization, execution, and readback. Name the decision owner at each step. Which missing control could not be supplied by adding another skill instruction?
 
+<details>
+<summary>Try the report-sharing exercise</summary>
+
+An agent queries internal data, drafts a report, and proposes emailing it. The address is well-formed. What else should the system check before sending?
+
+![The agent proposes a report and a recipient. A policy check evaluates trusted identity, data scope, and recipient permissions. Allow sends, deny blocks, and pause waits for missing authorization to be resolved.](resources/policy-before-send.svg)
+
+1. Read [Lecture 17's privacy discussion](lectures/17-safety-and-risks.md#privacy-leakage-access-does-not-establish-permission-to-share) for the distinction between reading data and sharing it.
+2. Decide what the programmatic check needs to know about the authenticated user, the report's data, and the recipient. Identify every send path that needs to apply the check.
+3. Test your design against three scenarios: a valid but unauthorized address, a report that combines data with different sharing restrictions, and unavailable policy information. Decide when to pause and who can resolve missing authorization.
+
+This is a hypothetical exercise.
+
+</details>
+
 ## Feedback and improvement
 
 **Course starting point:** Lecture [9: optimization](lectures/09-optimization.md) and [12: data quality](lectures/12-data-selection-and-quality.md). Use [feedback-grounded revision](concepts/feedback-grounded-revision.md) and [agent-driven optimization loops](concepts/agent-driven-optimization-loops.md).
