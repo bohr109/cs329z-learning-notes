@@ -10,11 +10,11 @@ These are editorial sequences, not the course's official order or new course cla
 | Assess outcomes, recovery, permissions, and review | [Make an agent more reliable](#make-an-agent-more-reliable) |
 | Understand retrieval, context selection, and memory | [Manage what an agent knows](#manage-what-an-agent-knows) |
 
-![Three suggested reading sequences: model basics to control flow; outcome checks to oversight; retrieval to appropriate memory use. These are learning sequences, not agent execution flows. The following sections provide source links, prerequisites, and learning goals.](resources/learning-roadmap.svg)
-
 ## Understand how agents work
 
 **Start here if:** you want a foundation before choosing a framework. Basic familiarity with APIs helps; no existing agent is required.
+
+![Suggested reading order: model basics, agent loop, tool calls, and control flow.](resources/learning-roadmap-foundations.svg)
 
 1. **Start with the model.** Read [Lecture 2: What are language models?](lectures/02-llms-for-builders.md#part-1-what-are-language-models-slides-6-23). What does a next-token distribution provide, and what extra decoding choice is needed to generate text? Use that part's learning checks before continuing; the architecture and training sections can wait.
 2. **Trace one loop.** Read [Lecture 1: The agent loop](lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components) and [ReAct compared with CoT](lectures/01-introduction-to-agentic-systems.md#react-compared-with-chain-of-thought). What new observation could change the next action? The [scripted illustration](examples/react-trace/README.md) can make the sequence concrete, but contains no LLM call.
@@ -29,6 +29,8 @@ These are editorial sequences, not the course's official order or new course cla
 
 **Start here if:** you can already trace an agent's model/tool loop. Otherwise, begin with [the foundation route](#understand-how-agents-work). A hypothetical workflow is enough for the exercises.
 
+![Suggested reading order: outcome checks, artifact evidence, recovery, execution policy, and oversight.](resources/learning-roadmap-reliability.svg)
+
 1. **Define success independently of the report.** Read [Lecture 13: Task formulation](lectures/13-evaluation-fundamentals-and-benchmark-design.md#task-formulation-request-environment-and-verification) and [grader design and evidence](concepts/grader-design-and-evidence.md). Which observable artifact or state establishes each requirement?
 2. **Inspect a success signal that missed the outcome.** Read [video artifact validation](field-notes/agent-video-artifact-validation.md). What was checked in the plan, what was saved, and what played back? This is a firsthand incident, not a controlled estimate of failure rates.
 3. **Plan recovery without repeating side effects.** Read [Lecture 5: Retries and waits](lectures/05-frameworks-and-orchestration.md#retries-and-waits-solve-different-failures) and [durable execution and retries](concepts/durable-execution-and-retries.md). How would you distinguish a failed operation from one that completed before its response was lost?
@@ -42,6 +44,8 @@ These are editorial sequences, not the course's official order or new course cla
 ## Manage what an agent knows
 
 **Start here if:** you can distinguish the model's current input from external tools and storage. For the loop itself, use [the foundation route](#understand-how-agents-work).
+
+![Suggested reading order: retrieval, context selection, memory loading, loading evidence, and appropriate use.](resources/learning-roadmap-information.svg)
 
 1. **Separate finding evidence from using it.** Read [Lecture 3: Why RAG and how the pipeline works](lectures/03-rag-and-agents.md#part-1-why-rag-and-how-the-pipeline-works-slides-9-22) alongside [retrieval evaluation and grounding](concepts/retrieval-evaluation-and-grounding.md). Focus on the pipeline overview and failure diagnosis: did the source exist, was it retrieved, and did it support the answer? The training derivations can wait until you need them.
 2. **Inspect what reaches the next call.** Read [Lecture 6: Context management](lectures/06-agent-design-patterns-and-scaffolds.md#part-4-context-management-patterns-pdf-pages-55-75) and [context engineering](concepts/context-engineering.md). Which instructions and evidence must survive selection or compaction? Fewer tokens alone do not establish better context.
