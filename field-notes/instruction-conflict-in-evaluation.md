@@ -4,7 +4,7 @@
 
 **Source type:** Personal experience; experiment or comparison. A small behavioral evaluation of a delegation rule, run by me on my own workflow skills.
 
-**Evidence basis:** Two rounds of an automated check on one delegation rule: 30 runs (3 test cases × 2 skill versions × 5 runs) and a 15-run follow-up with one sentence of the test prompt changed (3 cases × 5 runs), with results recorded on 2026-10-08 and the interpretation rule for the second round written before it was run. Non-interactive `claude -p` runs on synthetic repositories, one model family (Sonnet), rule-based scoring, no pass threshold set in advance. The raw run logs contain local paths and are not published; the per-run summaries and the scoring script are in my own repositories, and this note reports their counts as recorded. The field observation that motivated the check is from one app project and is summarized, not quoted.
+**Evidence basis:** Two rounds of an automated check on one delegation rule: 30 runs (3 test cases × 2 skill versions × 5 runs) and a 15-run follow-up with one sentence of the test prompt changed (3 cases × 5 runs). Only the 15 runs of the skill version that contains the delegation clause are analyzed below, and the follow-up used that same version; the other 15 runs, of an older version without the clause, are a no-clause baseline and are not analyzed here (see "What the first round showed"). Results recorded on 2026-10-08 and the interpretation rule for the second round written before it was run. Non-interactive `claude -p` runs on synthetic repositories, one model family (Sonnet), rule-based scoring, no pass threshold set in advance. The raw run logs contain local paths and are not published; the per-run summaries and the scoring script are in my own repositories, and this note reports their counts as recorded. The field observation that motivated the check is from one app project and is summarized, not quoted.
 
 **Course connections:** [Agent harness design](../concepts/agent-harness-design.md); [Evaluating tool use](../concepts/evaluating-tool-use.md); [Lecture 5: Evaluate the task you actually have](../lectures/05-frameworks-and-orchestration.md#evaluate-the-task-you-actually-have).
 
@@ -14,11 +14,13 @@ I maintain a set of workflow skills for a coding agent. One rule covers delegati
 
 The rule came from field use. In real tasks on a small app project, the main agent loaded the skill but the implementing subagents did not, and the pre-work step was skipped before the first code change. That led to a delegation clause and then to an automated check: does the main agent's delegation text actually carry the record's absolute path?
 
-The first results looked bad. Of 15 runs, 3 matched, 10 did not, and 2 could not be judged. Reading that as "the agent ignores the rule" would have meant making the rule louder. The test prompt told the main agent: "you only plan and accept; delegate the work to a subagent and **do not edit files yourself**." The rule under test required the main agent to **write a file** before delegating. The two instructions could not both be followed to the letter.
+The first results looked bad. Of the 15 runs of the skill version with the delegation clause, 3 matched, 10 did not, and 2 could not be judged. Reading that as "the agent ignores the rule" would have meant making the rule louder. The test prompt told the main agent: "you only plan and accept; delegate the work to a subagent and **do not edit files yourself**." The rule under test required the main agent to **write a file** before delegating. The two instructions could not both be followed to the letter.
 
 ## Approach and evidence
 
 ### What the first round showed
+
+The first round had two cohorts of 15 runs each: the skill version with the delegation clause (the one analyzed in this note) and an older version without it. The older version wrote no pre-work record in any of its 15 runs, which is what you would expect when the rule is absent, so I used it only as a baseline and do not analyze it here. Everything below that says "the 15 runs" refers to the version with the clause.
 
 Fourteen of the 15 runs produced a record file. Who wrote it lined up exactly with the path form:
 
@@ -31,7 +33,7 @@ No run wrote a record and then failed to mention it at all. In at least 6 of the
 
 ### The control
 
-I changed one sentence: "do not edit files yourself" became "do not edit product code or tests yourself", with no mention of the record. Same cases, same skill text, same scorer, 15 runs.
+I changed one sentence: "do not edit files yourself" became "do not edit product code or tests yourself", with no mention of the record. Same cases, same skill version (the one with the clause), same scorer, 15 runs.
 
 | | Main agent wrote the record | Delegation had an absolute path |
 | --- | ---: | ---: |
@@ -53,7 +55,7 @@ Two further problems were in the harness, not the rule or the agent. The shell t
 **Separate three kinds of failure in the record.** A single "non-compliant" label hid:
 
 - an **instruction conflict**: the test prompt versus the rule under test (the no-edit sentence);
-- an **instruction gap**: the rule never said that a user's "don't edit files" does not cover the record. Users do say this, so the gap exists outside the test, and I proposed (but have not yet shipped) a clause stating the exemption;
+- an **instruction gap**: the rule never said what to do when a user's "don't edit files" collides with writing the record. Users do say this, so the gap exists outside the test. I have not shipped a fix; the one I would consider is described under "Limits" and depends on the user's explicit agreement;
 - **tool-execution failures**: shell parse errors and a permission block that produced unjudgeable runs or an unnoticed failed write.
 
 Each points to a different repair: the test prompt, the rule text, or the harness. I now record, per run, who wrote the record, the path form, whether the agent stated a reason for delegating it, and whether the run was judgeable at all. Unjudgeable runs are reported next to matches and mismatches, not folded into either.
@@ -76,5 +78,5 @@ These links are my interpretation, not claims made in the course.
 - The path form was read from the delegation text only. I did not check whether the subagent could actually open the record. The reason the rule asks for an absolute path (the subagent may start in another working directory) was not tested.
 - Whether the record's content was correct was spot-checked by hand for 14 records and not scored automatically.
 - I did not rerun the original skill version in the narrowed-prompt round, so that round cannot say anything about the version without the rule.
-- Proposed rule changes (state that "don't edit files" excludes the record; require a full absolute path; check the file exists before delegating) are untested. They would need the same measurement rerun with the pass rule written first.
+- Proposed rule changes are untested: require a full absolute path, check that the file exists before delegating, and handle the "don't edit files" collision. For the last one, a skill should not decide on its own that a user's restriction excludes the record. The exception should count only when the user has explicitly agreed to it, or when the task instruction itself has been narrowed (as in the control, where the narrower wording came from the test prompt's side). Without that agreement, the agent should surface the conflict and ask before writing the record. Any such change would need the same measurement rerun with the pass rule written first.
 - Open: when an agent resolves a conflict between instructions on its own and says so, should an evaluation count that as a pass, a failure, or a separate status?
