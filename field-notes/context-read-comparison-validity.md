@@ -4,7 +4,7 @@
 
 **Source type:** Personal experience; experiment or comparison. The system studied is a private set of workflow skills for coding-agent CLIs, described here without names.
 
-**Evidence basis:** Saved event logs and per-call token usage from my own runs on 2026-11-01 and 2026-11-03: one offline audit of two earlier runs (no new model calls), then live runs of a corrected design on a small bug-fix task and on a larger one, using two different agent CLIs and, for the second CLI, three model tiers from one vendor family. Every run was scored for task completion, quality checks, and independent acceptance before its tokens counted. The samples are small (1 to 3 pairs per cell), costs are the tools' own reported figures, and the raw logs contain local paths and are not published. Counts below are as recorded.
+**Evidence basis:** Saved event logs and per-call token usage from my own runs on 2026-11-01 and 2026-11-03: one offline audit of two earlier runs (no new model calls), then live runs of a corrected design on a small bug-fix task and on a larger one, using two different agent CLIs and, for the second CLI, three model tiers from one vendor family. Every run was scored for task completion, quality checks, and independent acceptance. Only runs that passed everything enter the paired means in Step 3; failed and setup runs are not in those means, and their counts and costs are reported separately in Step 4. The samples are small (1 to 3 pairs per cell), costs are the tools' own reported figures, and the raw logs contain local paths and are not published. Counts below are as recorded.
 
 **Course connections:** [Context engineering](../concepts/context-engineering.md); [Evaluation uncertainty and cost](../concepts/evaluation-uncertainty-and-cost.md); [Evaluating long-running agent tasks](../concepts/evaluating-long-running-agents.md); [Lecture 5: Evaluate the task you actually have](../lectures/05-frameworks-and-orchestration.md#evaluate-the-task-you-actually-have).
 
@@ -41,11 +41,13 @@ Taken at face value, bundling looks about 40% worse. The audit showed why the ta
 
 ### Step 2: the corrected design
 
-In the corrected design both arms receive the same complete content, and the only difference is one round versus two. Before a run counts, the scorer checks that the model-visible output was complete (not truncated), that the reads happened in the expected number of model responses, and that they finished before the first edit. All failed and repaired attempts count toward cost, and no token cutoff stops a run early. A run that breaks the protocol, for example by running an undeclared command, is reported as failed with its cost kept, and is not retried.
+In the corrected design both arms receive the same complete content, and the only difference is one round versus two. Before a run counts, the scorer checks that the model-visible output was complete (not truncated), that the reads happened in the expected number of model responses, and that they finished before the first edit. A run that breaks the protocol, for example by running an undeclared command, is reported as failed with its cost recorded, and is not retried; no token cutoff stops a run early. Failed and setup runs are left out of the paired means in Step 3 and counted in the cost totals in Step 4.
 
-One setup mistake belongs in the record. My first smoke run on the second CLI used a flag that added an extra output tool; the harness rejected that tool as unknown, so the run failed even though the work was complete. That was my adapter's error, not a model failure. I fixed the adapter rather than loosening the harness, and kept the failed run's cost in the totals.
+One setup mistake belongs in the record. My first smoke run on the second CLI used a flag that added an extra output tool; the harness rejected that tool as unknown, so the run failed even though the work was complete. That was my adapter's error, not a model failure. I fixed the adapter rather than loosening the harness, and recorded the failed run's cost (Step 4).
 
 ### Step 3: results
+
+Every table and mean in this step covers only valid comparable runs, meaning runs that passed every check. Failed and setup runs are excluded here and reported in Step 4.
 
 **First CLI, one model, small task, one pair.** Baseline 235,216 tokens, one-round variant 232,433, a difference of 2,783 (about 1.2%). The cached share differed between the two (213,632 versus 199,296), and a gap of this size falls inside that kind of variation.
 
@@ -66,6 +68,24 @@ On tokens the one-round variant used 8.3% fewer on average, but pair 3 went the 
 
 **Second CLI, mid-size model, larger task, three pairs.** The larger task spans eight modules and requires changes in four of them. Here the one-round variant used **more**: mean 237,103 versus 216,006 tokens (+9.8%) and 0.217 versus 0.207 USD (+5%). The three pairs disagreed in direction, and tokens within one arm ranged from about 191k to 275k. The number of model responses after the initial reads (6 to 9) drove the total, not how the initial reads were done. The initial reads were mostly the three workflow pages (about 41 KB) with only about 5.5 KB of task code, so "larger task" did not much enlarge what was read first.
 
+### Step 4: all attempts, including failed and setup runs
+
+The means above leave out two failed runs, and the studies also include setup runs. As recorded:
+
+- **Failed runs:** two. One was the adapter error described in Step 2, on the second CLI with the mid-size model (290,797 tokens; the work itself was complete). The other was the small-tier model's one-round run that broke the protocol (280,184 tokens, about US$0.013). There were no quality repairs in any run listed here.
+- **Setup runs:** each model-and-task combination had at least one smoke run before its pairs (the mid-size model on the small task had two), and these are not in the paired means.
+- **Totals by combination, including failed and setup runs:**
+
+| Combination | CLI jobs | Total tokens | Total cost |
+| --- | ---: | ---: | ---: |
+| First CLI, one model, small task | 3 (1 smoke, 1 pair) | 702,857 | not available |
+| Second CLI, mid-size model, small task | 10 | first four jobs: 943,600 | about US$1.25 (8 jobs reported a cost) |
+| Second CLI, large-tier model, small task | 5 | 778,535 | about US$1.42 |
+| Second CLI, small-tier model, small task | 5 | 1,753,842 | about US$0.07 |
+| Second CLI, mid-size model, larger task | 7 | 1,707,350 | about US$1.54 |
+
+The 943,600 figure covers only the first four jobs of that combination (the failed smoke, a second smoke, and the first pair); the cost of the two later repeat pairs is in the US$1.25. Three small probes outside the CLI, each a few cents, are not in any total. These totals show what running the study cost. They are not used in any mean or any comparison between arms.
+
 ## Lessons and trade-offs
 
 **Check what the model was shown before comparing what it spent.** A cost difference between two prompts means little if the arms differ in what reached the model. I now require evidence from the model-visible side of each tool result (complete, not truncated) before a run counts, and I do not accept the agent saying it read a file as evidence.
@@ -76,7 +96,7 @@ On tokens the one-round variant used 8.3% fewer on average, but pair 3 went the 
 
 **What the one-round design did reliably.** It removed one model round trip from the start, and it made usage steadier in the small task. It did not reliably reduce total tokens or cost. The rest of the task (implementation and debugging turns) dominated the totals. I would not present this method as a way to save tokens unless something also reduces the number of turns after the reads.
 
-**Trade-off.** Bundling saves a round trip but makes the first tool result larger, which raises the size of every later request. The data here cannot separate those two effects.
+**Trade-off.** Bundling removes a round trip, but it also makes one tool result larger, and a larger individual result can run into a truncation limit, as it did in the first comparison. After both batches have been read, the two arms hold the same complete results in their conversation history, so a larger first result does not by itself make every later request larger. Total usage then depends on the turns that follow and on caching. My saved traces do not show the bundled arm carrying more content in later requests, so I do not claim that.
 
 ## Course connections
 
@@ -97,5 +117,6 @@ These links are my interpretation, not claims made in the course.
 - I counted tokens as input (including cache creation and cache reads) plus output so that the two tools' figures line up. Streaming snapshots of output tokens disagreed with the final figure, so I cross-checked only the input side.
 - I did not test whether the change in elapsed time is separate from the change in tokens.
 - The small-tier model broke the declared-commands protocol in 1 of 5 runs and the others did not. That is too few runs to say the model is less compliant.
+- Open: if the first result is large enough to be truncated, does the risk of truncation outweigh the saved round trip, or does what follows (later turns, caching) still decide the total?
 - Open: would a task where the initial reads are the larger share of the work (many large files up front) show a consistent saving?
 - Open: does anything that reduces the number of turns after the initial reads change the picture, since those turns dominated the totals here?
