@@ -4,7 +4,7 @@
 
 **Source type:** Personal experience; experiment or comparison. A change to my own travel-expense app, built in one long coding-agent session with delegated sub-sessions.
 
-**Evidence basis:** The ticket thread (a problem statement and three successive design proposals with measurements), the pull request description, and the session log of the work, 2026-11-08 to 2026-11-11. The numbers come from paired runs I made with a real API key on the project's public test receipts: 25 runs in a first comparison and 112 paired runs in a second. Samples are small, as the limits section says. The session log, the receipts, and raw run outputs are private and not published, so readers cannot rerun this. Counts below are as recorded in the ticket and the pull request.
+**Evidence basis:** The ticket thread (a problem statement and three successive design proposals with measurements), the pull request description, and the session log of the work, 2026-11-08 to 2026-11-11. The numbers come from paired runs I made with a real API key on the project's public test receipts: 25 runs in a first comparison (5 receipts, 5 runs each) and 112 runs in a second, which form 56 matched pairs (the same recognized text translated by two methods). Samples are small, as the limits section says. The session log, the receipts, and raw run outputs are private and not published, so readers cannot rerun this. Counts below are as recorded in the ticket and the pull request.
 
 **Course connections:** [Composing workflow patterns](../concepts/workflow-composition-patterns.md); [Feedback-grounded revision](../concepts/feedback-grounded-revision.md); [Structured output and validation](../concepts/structured-output-and-validation.md); [Evaluation uncertainty and cost](../concepts/evaluation-uncertainty-and-cost.md); [Durable execution and retries](../concepts/durable-execution-and-retries.md).
 
@@ -30,7 +30,7 @@ A review of that design listed risks: the translation call could not see the rec
 
 ### Experiments (public test receipts, a small model and a mid-size model)
 
-First comparison, long receipts that hit the cap:
+First comparison. I ran 5 receipts, each once with the original design, twice in parallel, and twice in serial: 25 runs. The table covers the four long receipts (20 runs). The fifth, a short synthetic receipt, succeeded in all five of its runs under every design and is left out. Under the original design, three of the four long receipts reached the output cap; the fourth returned its amount but lost its translation.
 
 | Design | Amount and date returned | Translation kept |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ First comparison, long receipts that hit the cap:
 
 The parallel version fixed the amounts but kept almost no translations, because two separate transcriptions rarely had matching lines. Sending the recognized text to the translation call made the two share one source and sent the image only once.
 
-I then asked whether there was a better way than retrying. The proposal was to protect the numbers locally: replace each line's numbers and currency symbols with codes before translating, ask for a JSON array with one element per line, and restore the codes afterward. That removes the failure where the model writes a number twice. I tested four arms on the same recognized texts (112 paired runs, US$0.75 total):
+I then asked whether there was a better way than retrying. The proposal was to protect the numbers locally: replace each line's numbers and currency symbols with codes before translating, ask for a JSON array with one element per line, and restore the codes afterward. That removes the failure where the model writes a number twice. I tested four arms on the same recognized texts: 8 recognized receipts, each translated 5 times per method by the small model and 2 times per method by the mid-size model. That is 112 runs (40 + 40 + 16 + 16) forming 56 matched pairs: 40 pairs for the small model and 16 for the mid-size model, each pair being plain text versus protected numbers on the same recognized text. Total cost US$0.75:
 
 | Translation method | Passed the check | Cost per translation |
 | --- | ---: | ---: |
@@ -57,7 +57,18 @@ Protection did not clearly beat plain text: with the mid-size model it passed fe
 | 40 s | 92% | US$0.0077 |
 | 45 s | 100% | US$0.0097 |
 
-I chose a 45-second budget. Always using the mid-size model would cost about US$0.024 per translation. The final design is therefore about 40% of that cost on average.
+I chose a 45-second budget. Always using the mid-size model would cost about US$0.024 per translation, the mean of the 16 plain-text mid-size runs. The final design is therefore about 40% of that cost on average (0.0097 divided by 0.024).
+
+### How the budget estimates were computed
+
+I built the table from the 40 plain-text small-model runs and the 16 plain-text mid-size runs, without running the whole pipeline end to end. For each small-model run:
+
+1. **Recognition time enters the budget.** Each recognized text carries the time its own recognition took. The small-model run passes within budget if recognition time plus its translation time is at most the budget. In this data that was always under 28.4 seconds.
+2. **A fallback run is chosen by pairing.** If the small-model run failed, it is paired with a mid-size run on the same recognized text (each text had 5 small-model runs and 2 mid-size runs, so a mid-size run was reused for two or three small-model failures; they are not independent draws). The fallback counts only if recognition time plus the failed small-model time plus that mid-size run's own duration still fits the budget, and it passes if that mid-size run passed. All 16 mid-size runs passed.
+3. **Failures and the pass count.** 14 of the 40 small-model runs did not pass. Escalation fit the budget for 2 of them at 30 seconds, 11 at 40 seconds, and all 14 at 45 seconds, so the pass counts were 28, 37, and 40 of 40 (the 26 first-time passes plus the escalations that fit). The slowest escalation took 43.3 seconds in total.
+4. **Cost includes failures.** The cost of a run is the small-model call (counted whether it passed or failed) plus the mid-size call when it was used. It covers translation only, not recognition. Costs were computed from the recorded input and output tokens with the per-token prices I set in my script, so the dollar values are only as good as those assumed prices. I did not record timeouts as a separate case in this table.
+
+The estimate differs from the shipped rule in one respect: it allows escalation if the mid-size run's actual duration fits, while the shipped design starts the fallback whenever the remaining budget exceeds the first translation call's duration and gives it the remaining time as its timeout. Real behavior can differ from the estimate.
 
 ### What the review and checks found
 
@@ -86,7 +97,7 @@ These links are my interpretation, not claims made in the course.
 
 ## Limits and open questions
 
-- The estimates rest on 4 long receipts, 40 plain small-model runs, and 16 mid-size runs. The 100% figure at 45 seconds is an estimate built by pairing different calls, not a directly measured result for the full pipeline. Real-world pass rates may be lower.
+- The estimates rest on 4 long receipts, 40 plain small-model runs, and 16 mid-size runs, with each mid-size run reused for two or three small-model failures. The 100% figure at 45 seconds is an estimate built by pairing different calls, not a directly measured result for the full pipeline. Real-world pass rates may be lower.
 - I did not test whether the 4-point gap between plain and protected small-model runs (26 versus 30 of 40) is larger than run-to-run variation.
 - The experiments measured translation into Traditional Chinese only. Other target languages and their prompts were not measured.
 - Only structure was checked. I did not measure whether the translations were good, only whether they passed the line, number, and symbol check.
