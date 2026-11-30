@@ -193,6 +193,8 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [Accumulating and scoping code review knowledge across repositories](field-notes/accumulating-and-scoping-code-review-knowledge.md) - thread-triggered `learn:` rule capture merged to a protected branch, path-scoped stack modules with downstream explanations and false-positive lists, and the validation and drift gaps left open.
 - [Before scoring "the agent didn't comply": can the instructions be satisfied together?](field-notes/instruction-conflict-in-evaluation.md) - a delegation test whose prompt and rule contradicted each other, and how to separate instruction conflicts, rule gaps, and tool failures before calling a result non-compliance.
 
+- [The advice was grounded. The commitment was not.](field-notes/assistant-advice-user-commitment.md) - a reported GBrain synthesis failure where source-supported assistant advice became an unsupported user commitment, and the distinction between memory and authorization.
+
 ## Study and reference
 
 - [Learning Roadmap](LEARNING_ROADMAP.md) - what to read first: cross-lecture sequences, prerequisites, and learning goals for agent foundations, reliability, and information management. For a specific engineering question and case comparison, use Practice Paths below.
