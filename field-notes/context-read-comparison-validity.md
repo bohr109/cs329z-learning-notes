@@ -79,12 +79,21 @@ The means above leave out two failed runs, and the studies also include setup ru
 | Combination | CLI jobs | Total tokens | Total cost |
 | --- | ---: | ---: | ---: |
 | First CLI, one model, small task | 3 (1 smoke, 1 pair) | 702,857 | not available |
-| Second CLI, mid-size model, small task | 10 | first four jobs: 943,600 | about US$1.25 (8 jobs reported a cost) |
+| Second CLI, mid-size model, small task | 8 (2 smoke, 3 pairs) | 1,734,883 | about US$1.25 (all 8 jobs) |
 | Second CLI, large-tier model, small task | 5 | 778,535 | about US$1.42 |
 | Second CLI, small-tier model, small task | 5 | 1,753,842 | about US$0.07 |
 | Second CLI, mid-size model, larger task | 7 | 1,707,350 | about US$1.54 |
 
-The 943,600 figure covers only the first four jobs of that combination (the failed smoke, a second smoke, and the first pair); the cost of the two later repeat pairs is in the US$1.25. Three small probes outside the CLI, each a few cents, are not in any total. These totals show what running the study cost. They are not used in any mean or any comparison between arms.
+The earlier count of 10 jobs for the second CLI's mid-size model on the small task was a reporting error. Rechecking the archived final result events gives eight jobs: two smoke runs (one failed) and six valid runs forming three pairs. The approximately US$1.25 includes all eight, including the failed adapter run; it does not refer to eight jobs selected from ten. The breakdown is:
+
+| Runs covered | CLI jobs | Total tokens | Total cost (USD, rounded) |
+| --- | ---: | ---: | ---: |
+| Failed adapter smoke | 1 | 290,797 | 0.196818 |
+| Successful second smoke | 1 | 242,052 | 0.180408 |
+| Three valid pairs in Step 3 | 6 | 1,202,034 | 0.872389 |
+| Total | 8 | 1,734,883 | 1.249615 |
+
+The previously reported 943,600 tokens covered only the first four jobs (both smoke runs and the first pair); the table now includes the later two pairs as well. Three small probes outside the CLI, each a few cents, are not in any total. These totals show what running the study cost. They are not used in any mean or any comparison between arms.
 
 ## Lessons and trade-offs
 
