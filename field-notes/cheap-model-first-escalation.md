@@ -4,7 +4,7 @@
 
 **Source type:** Personal experience; experiment or comparison. A change to my own travel-expense app, built in one long coding-agent session with delegated sub-sessions.
 
-**Evidence basis:** The ticket thread (a problem statement and three successive design proposals with measurements), the pull request description, and the session log of the work, 2026-11-08 to 2026-11-11. The numbers come from paired runs I made with a real API key on the project's public test receipts: 25 runs in a first comparison (5 receipts, 5 runs each) and 112 runs in a second, which form 56 matched pairs (the same recognized text translated by two methods). Samples are small, as the limits section says. The session log, the receipts, and raw run outputs are private and not published, so readers cannot rerun this. Counts below are as recorded in the ticket and the pull request.
+**Evidence basis:** The ticket thread (a problem statement and three successive design proposals with measurements), the pull request description, and the session log of the work, 2026-11-08 to 2026-11-11. The numbers come from paired runs I made with a real API key on test receipts drawn from public sources: 25 runs in a first comparison (5 receipts, 5 runs each) and 112 runs in a second, which form 56 matched pairs (the same recognized text translated by two methods). Samples are small, as the limits section says. The receipt sources are public, but the specific test collection used here, the session log, and raw run outputs have not been published, so readers cannot reproduce these experiments from this note. Counts below are as recorded in the ticket and the pull request.
 
 **Course connections:** [Composing workflow patterns](../concepts/workflow-composition-patterns.md); [Feedback-grounded revision](../concepts/feedback-grounded-revision.md); [Structured output and validation](../concepts/structured-output-and-validation.md); [Evaluation uncertainty and cost](../concepts/evaluation-uncertainty-and-cost.md); [Durable execution and retries](../concepts/durable-execution-and-retries.md).
 
@@ -28,7 +28,9 @@ My first design made two parallel calls: one for recognition and one that transl
 
 A review of that design listed risks: the translation call could not see the recognized text, so two independent transcriptions might differ by a line and fail the line-count check; the image tokens would be billed twice; and a translation call could keep running, and billing, after recognition had failed. Instead of arguing about the risks, I tested them with a real key.
 
-### Experiments (public test receipts, a small model and a mid-size model)
+<a id="experiments-public-test-receipts-a-small-model-and-a-mid-size-model"></a>
+
+### Experiments (receipts from public sources, a small model and a mid-size model)
 
 First comparison. I ran 5 receipts, each once with the original design, twice in parallel, and twice in serial: 25 runs. The table covers the four long receipts (20 runs). The fifth, a short synthetic receipt, succeeded in all five of its runs under every design and is left out. Under the original design, three of the four long receipts reached the output cap; the fourth returned its amount but lost its translation.
 
@@ -54,10 +56,10 @@ Protection did not clearly beat plain text: with the mid-size model it passed fe
 | Total budget | Estimated pass rate | Estimated cost per translation |
 | --- | ---: | ---: |
 | 30 s | 70% | US$0.0025 |
-| 40 s | 92% | US$0.0077 |
+| 40 s | 92.5% | US$0.0077 |
 | 45 s | 100% | US$0.0097 |
 
-I chose a 45-second budget. Always using the mid-size model would cost about US$0.024 per translation, the mean of the 16 plain-text mid-size runs. The final design is therefore about 40% of that cost on average (0.0097 divided by 0.024).
+I chose a 45-second budget. Always using the mid-size model would cost about US$0.024 per translation, the mean of the 16 plain-text mid-size runs. Under this offline estimate, mean translation cost is about 40% of that reference cost (0.0097 divided by 0.024). This excludes recognition cost and is not a measured cost ratio for the shipped pipeline, whose fallback rule differs as explained below.
 
 ### How the budget estimates were computed
 
@@ -85,7 +87,7 @@ The estimate differs from the shipped rule in one respect: it allows escalation 
 
 **Escalation has a budget and a worst case.** Because recognition and translation share 45 seconds, escalation is skipped when too little time is left; a result is then returned without the translation. The same property creates a cost risk: a user who controls the receipt image can, in principle, make the small model's output fail the check so that every scan escalates. I recorded the worst case as about US$0.045 per scan, about US$0.9 per account per hour at the rate limit, and about US$22 per hour if every slot were saturated. I accepted it and noted that a monthly spend cap at the vendor console, a control outside the code, was still to be set.
 
-**Trade-off.** A longer budget raised the estimated pass rate (70%, 92%, 100% at 30, 40, 45 seconds) and also the worst-case wait that the user sees. I raised the front-end wait limit to 60 seconds and changed the screen text accordingly.
+**Trade-off.** A longer budget raised the estimated pass rate (70%, 92.5%, 100% at 30, 40, 45 seconds) and also the worst-case wait that the user sees. I raised the front-end wait limit to 60 seconds and changed the screen text accordingly.
 
 ## Course connections
 
@@ -100,7 +102,7 @@ These links are my interpretation, not claims made in the course.
 ## Limits and open questions
 
 - The estimates rest on 4 long receipt images recognized twice each (8 recognized-text inputs), 40 plain small-model runs, and 16 plain mid-size runs. The 14 failed small-model attempts were paired by attempt index with nine distinct mid-size runs, some reused; neither the eight inputs nor the 14 fallback selections are independent receipt samples. The 100% figure at 45 seconds is an estimate built by pairing different calls, not a directly measured result for the full pipeline. Real-world pass rates may be lower.
-- I did not test whether the 4-point gap between plain and protected small-model runs (26 versus 30 of 40) is larger than run-to-run variation.
+- I did not test whether the difference of four successful runs between plain and protected small-model methods (26 versus 30 of 40, or 65% versus 75%: 10 percentage points) is larger than run-to-run variation.
 - The experiments measured translation into Traditional Chinese only. Other target languages and their prompts were not measured.
 - Only structure was checked. I did not measure whether the translations were good, only whether they passed the line, number, and symbol check.
 - Later end-to-end runs on Japanese receipts (30 runs) kept every translation, but in 4 of 8 long-receipt runs the small model needed escalation, so those scans cost more and took longer on average.
