@@ -1,6 +1,6 @@
 # Lecture 10: Evaluating Agents with Terminal-Bench and Harbor
 
-**Course material:** [Lecture 10 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
+**Course material:** [Lecture 10 slides][lecture-slides] | [Lecture 10 video][lecture-video] | [Course schedule](https://cs329z.stanford.edu/)
 
 **Guest speakers:** Ryan Marten and Alex Shaw (Laude Institute), co-creators of Terminal-Bench. The course schedule lists the session as "Guest Lecture: Terminal-Bench".
 
@@ -140,6 +140,8 @@ A **model card** is a document that a model's developer publishes about a model,
 
 The [timeline slide on PDF page 37](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=37) stacks two dated captions. "First Terminal-Bench Commit (Jan '25)" sits above a GitHub commit titled "Initial commit", authored by alexgshaw on Jan 17, 2025. "Claude Code Released (Feb '25)" sits above the Claude Code research-preview welcome screen. A group photo appears with the logos of Stanford and the Laude Institute; the slide does not say what role either institution played. As the dates show, Terminal-Bench's first commit came before the Claude Code research preview.
 
+**Spoken explanation.** Alex Shaw traces the idea back to the K Prize work on SWE-bench. Building fresh software-engineering tasks prompted the team to ask whether an agent task could cover any work done on a computer. In the Q&A, the speakers explain that SWE-bench tasks could be represented in Terminal-Bench's task format. The benchmarks sample different work: SWE-bench focuses on software engineering in real repositories, while Terminal-Bench also includes tasks such as data science and systems administration. [Lecture video, 20:40](https://youtu.be/7GW-9ug2nvw?t=1240) · [Q&A, 1:00:01](https://youtu.be/7GW-9ug2nvw?t=3601)
+
 ### Anatomy of an example task
 
 The [example-task slide on PDF page 38](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=38) shows a complete task in three parts:
@@ -265,7 +267,9 @@ A task is **flaky** when it passes on some runs and fails on others for reasons 
 
 The [environment-revision slide on PDF page 48](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=48) shows an environment revised after feedback: a target image, a New Year poster, and the set of candidate image assets offered with it. In the original, the assets (`component_0.png` through `component_6.png`) are exactly the pieces that make up the poster: bunting, balloons, a ribbon banner, fireworks, a family on a couch, and a divider line. After feedback, the set runs from `component_0.png` through `component_13.png`. The additions include look-alikes, such as bunting and balloons in other colors, and items that do not appear in the poster at all, such as a man with a laptop, a search bar, and a jack-in-the-box.
 
-**Practical extension:** The slide does not state the task or why the assets were added. One reading, consistent with page 47's call to simulate production, is that a real asset library contains near-misses and irrelevant files. With only the needed pieces supplied, the agent never has to choose; with distractors, choosing the right components becomes part of what the task measures.
+**Spoken explanation.** The goal is to reconstruct an editable graphic from a rendered poster and an asset library. The added assets are plausible members of the same library. Choosing the right components is now part of what the task measures. [Lecture video, 34:23](https://youtu.be/7GW-9ug2nvw?t=2063)
+
+**Classroom Q&A.** To evaluate an agent that asks follow-up questions, Harbor can include a simulated user in the task environment. The speakers describe a setup where a user agent receives the instruction and interacts with the agent being evaluated. This makes it possible to test how the evaluated agent asks for missing information. The user simulator adds another source of variation and may need evaluation of its own. [Q&A, 57:34](https://youtu.be/7GW-9ug2nvw?t=3454)
 
 ### Verifiers
 
@@ -363,9 +367,9 @@ After the roadmap reappears ([PDF page 58](https://web.stanford.edu/class/cs329z
 - **An agent judge** applied to the task.
 - **Agents that attempt the task:** an oracle agent, frontier agents, and cheat agents. A further agent judge reviews the trajectories of the frontier and cheat agents.
 
-The slide does not list the anti-patterns or define the three kinds of agent.
+**Classroom Q&A.** The **oracle agent** executes the reference solution. Frontier-agent traces can reveal that a task is hard for a reason the author did not intend, such as an installed package version that will not work for the task. The speakers also suggest giving agents hints and looking for the smallest hint that lets them finish. That can help locate the step that was blocking them. [Q&A, 49:06](https://youtu.be/7GW-9ug2nvw?t=2946)
 
-**Practical extension:** Read with the rest of the deck, these agents probe different cells of page 49's confusion matrix. The **oracle agent** most plausibly runs the task's reference solution (pages 43 and 53; page 61 also lists "Fix oracle flakiness"). A Terminal-Bench figure shown later in the course, on [PDF page 45 of the Lecture 13 slides](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=45), also describes a task's solution as "an oracle solution". If the oracle fails, the task, its environment, or its verifier is broken. This may also be why page 53 asks the solution to act as an agent would: a solution that writes the answer directly could pass even when the environment lacks something an agent needs. **Frontier agents**, the strongest current agents, show whether failures come from real difficulty or from flaws such as an ambiguous instruction, which a judge can spot in their trajectories. **Cheat agents** try to pass without solving the task; if one succeeds, the verifier has a false positive. Lecture 12 describes comparable controls. [CodeMidas](12-data-selection-and-quality.md#codemidas-validate-generated-coding-environments-by-running-them) runs a reference solution and the unsolved starting state in fresh containers, then drops tasks where adversarial attempts find exposed solutions or a reviewer finds a wrong verifier verdict. The [Verification Horizon](12-data-selection-and-quality.md#the-verification-horizon-a-pass-can-hide-a-shortcut) audits how successful runs reached their result.
+**Practical extension:** These trials probe different failure modes in page 49's confusion matrix. An oracle failure calls for inspecting the solution, environment, and verifier. A reference solution that writes the answer directly could pass even if the environment lacks something an agent needs. **Cheat agents** check whether the verifier awards credit for incomplete or incorrect work. Lecture 12 describes similar controls in [CodeMidas](12-data-selection-and-quality.md#codemidas-validate-generated-coding-environments-by-running-them) and shows how the [Verification Horizon](12-data-selection-and-quality.md#the-verification-horizon-a-pass-can-hide-a-shortcut) audits the path to a passing result.
 
 ### CI/CD: benchmarks are software
 
@@ -390,6 +394,8 @@ Some placements are worth noticing. Fixing a typo in the prompt is a metadata ch
 **Practical extension:** One way to read the labels is as what happens to results already collected. When the agent environment changes, earlier trials were attempts at a different task, so they must be run again. When only the verifier changes, the agents' work still stands, so stored artifacts can be graded again without new agent runs. That relies on page 51's separation, where only the artifact passes to the verifier, and on keeping each trial's artifacts (page 62). When only metadata changes, earlier results can be reused as they are. The (x,y,z) form resembles the major.minor.patch version numbers common in software, but the slide gives each position its own meaning.
 
 ### Results with receipts
+
+**Classroom Q&A.** How do you compare two model releases when the benchmark changes between them? The speakers describe spacing out benchmark updates, preserving historical leaderboard results, and publishing the rewards and records for individual trials. When comparing two scores, start by checking the benchmark versions and then inspect the trials behind the aggregate. [Q&A, 53:45](https://youtu.be/7GW-9ug2nvw?t=3225)
 
 The "RESULTS" slide asks for "FULL RECEIPTS FOR EVERY ROW": the per-trial trajectory, logs, artifacts, and rewards behind each leaderboard entry ([PDF page 62](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=62)). Its left half shows the Terminal-Bench 4.0 leaderboard, described as "A benchmark to measure and evolve with the frontier of agent work". Each row pairs a model, with a setting in parentheses such as (max) or (xhigh), with an agent, and reports a resolution rate with a ± range, a release date, tokens, and cost. The slide does not define these settings. The top three rows:
 
@@ -426,11 +432,11 @@ The last content slide, from the Anthropic article, compares ways to evaluate ag
 
 **Practical extension:** A benchmark such as Terminal-Bench is an automated eval, so the first row's pros and cons apply to it. Read together, page 47's call to simulate production addresses one of that row's cons, the risk of false confidence when an eval does not match real usage, as does Lecture 5's advice to [evaluate the task you actually have](05-frameworks-and-orchestration.md#evaluate-the-task-you-actually-have).
 
-The talk then closes with a questions slide ([PDF page 64](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=64)).
+**Classroom Q&A.** A production observation can help recover the task instruction and some of the starting state. Even a successful trace supplies only one example for a verifier that needs to distinguish acceptable from unacceptable outcomes across many attempts. The speakers suggest using observed behavior to draft offline eval tasks, then having a person review the verifier's pass/fail criteria. Improving a verifier once can affect every trial scored with it. [Q&A, 1:09:30](https://youtu.be/7GW-9ug2nvw?t=4170)
 
 ### Lecture recap
 
-The talk has no summary slide; it ends with questions ([PDF page 64](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=64)). Its main points, in order:
+The deck closes with a questions slide ([PDF page 64](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=64)). The recording continues with [audience Q&A](https://youtu.be/7GW-9ug2nvw?t=3454) on simulated users, benchmark scope, task realism, and turning observations into offline evals. The main points follow the order of the slides:
 
 - Development is shifting from deductive to inductive: people supply examples or objectives, and training or iteration produces the behavior. The talk places models, agents, and agent-written software on the inductive side ([PDF pages 11-22](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=11)).
 - When outputs rather than rules are the source of truth, evaluation takes the place of specification, and the slides ask who the evaluator is ("Evaluator = ?") ([PDF pages 23-28](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=23)).
@@ -459,3 +465,4 @@ Evaluation continues later in the course: the [Lecture 13 slides](https://web.st
 Continue with [Checks and outcomes](../PRACTICE_PATHS.md#checks-and-outcomes).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture10.pdf
+[lecture-video]: https://www.youtube.com/watch?v=7GW-9ug2nvw
