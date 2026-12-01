@@ -80,7 +80,7 @@ The calculation is identical, yet the grader withholds R1 and R2 from 2b. It see
 
 #### 3. Look at each item, not just the total
 
-Answer 3 has the correct calculation. For part (b), it says, “Because visits rose by a smaller percentage than opening hours did.” This repeats the observation the question asks the reader to explain.
+For part (a), Answer 3 says, “(450 − 400) / 400 = 0.125, so visits rose by 12.5%.” For part (b), it says, “Because visits rose by a smaller percentage than opening hours did.” This repeats the observation the question asks the reader to explain.
 
 | | R1 | R2 | R3 | Total |
 | --- | --- | --- | --- | --- |
