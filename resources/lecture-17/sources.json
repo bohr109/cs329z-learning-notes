@@ -1,0 +1,174 @@
+{
+  "description": "Original-paper figures corresponding to diagrams already used in CS 329Z Lecture 17.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "rendering": {
+    "tool": "pdftoppm",
+    "full_page_scale_to_pixels": 2800,
+    "background": "opaque white",
+    "changes": "Figure-only crop and rasterization; no content redrawn or altered.",
+    "crop_coordinates": "x, y, width, height in pixels on a reference page scaled to 1400 pixels; multiply by 2 for the rendered crop."
+  },
+  "figures": [
+    {
+      "file": "collusion-environment.png",
+      "authors": "Xinrui Shi, Yanzhe Zhang, and Diyi Yang",
+      "title": "Emergent Collusion in Long-Horizon LLM Agent Interaction",
+      "source_pdf": "https://arxiv.org/pdf/2609.24967v2",
+      "license_evidence": "https://arxiv.org/abs/2609.24967v2",
+      "figure": 2,
+      "pdf_page": 3,
+      "lecture_slide": 45,
+      "crop": [
+        185,
+        140,
+        710,
+        185
+      ]
+    },
+    {
+      "file": "collusion-onset-examples.png",
+      "authors": "Xinrui Shi, Yanzhe Zhang, and Diyi Yang",
+      "title": "Emergent Collusion in Long-Horizon LLM Agent Interaction",
+      "source_pdf": "https://arxiv.org/pdf/2609.24967v2",
+      "license_evidence": "https://arxiv.org/abs/2609.24967v2",
+      "figure": 4,
+      "pdf_page": 6,
+      "lecture_slide": 47,
+      "crop": [
+        185,
+        142,
+        710,
+        357
+      ]
+    },
+    {
+      "file": "collusion-memory-length.png",
+      "authors": "Xinrui Shi, Yanzhe Zhang, and Diyi Yang",
+      "title": "Emergent Collusion in Long-Horizon LLM Agent Interaction",
+      "source_pdf": "https://arxiv.org/pdf/2609.24967v2",
+      "license_evidence": "https://arxiv.org/abs/2609.24967v2",
+      "figure": 8,
+      "pdf_page": 8,
+      "lecture_slide": 48,
+      "crop": [
+        188,
+        140,
+        352,
+        193
+      ]
+    },
+    {
+      "file": "collusion-reward-scope.png",
+      "authors": "Xinrui Shi, Yanzhe Zhang, and Diyi Yang",
+      "title": "Emergent Collusion in Long-Horizon LLM Agent Interaction",
+      "source_pdf": "https://arxiv.org/pdf/2609.24967v2",
+      "license_evidence": "https://arxiv.org/abs/2609.24967v2",
+      "figure": 10,
+      "pdf_page": 8,
+      "lecture_slide": 48,
+      "crop": [
+        188,
+        383,
+        352,
+        177
+      ]
+    },
+    {
+      "file": "action-selector.png",
+      "authors": "Luca Beurer-Kellner et al.",
+      "title": "Design Patterns for Securing LLM Agents against Prompt Injections",
+      "source_pdf": "https://arxiv.org/pdf/2506.08837v3",
+      "license_evidence": "https://arxiv.org/abs/2506.08837v3",
+      "figure": 1,
+      "pdf_page": 5,
+      "lecture_slide": 53,
+      "crop": [
+        180,
+        212,
+        720,
+        255
+      ]
+    },
+    {
+      "file": "plan-then-execute.png",
+      "authors": "Luca Beurer-Kellner et al.",
+      "title": "Design Patterns for Securing LLM Agents against Prompt Injections",
+      "source_pdf": "https://arxiv.org/pdf/2506.08837v3",
+      "license_evidence": "https://arxiv.org/abs/2506.08837v3",
+      "figure": 2,
+      "pdf_page": 6,
+      "lecture_slide": 54,
+      "crop": [
+        185,
+        130,
+        750,
+        256
+      ]
+    },
+    {
+      "file": "dual-llm.png",
+      "authors": "Luca Beurer-Kellner et al.",
+      "title": "Design Patterns for Securing LLM Agents against Prompt Injections",
+      "source_pdf": "https://arxiv.org/pdf/2506.08837v3",
+      "license_evidence": "https://arxiv.org/abs/2506.08837v3",
+      "figure": 4,
+      "pdf_page": 8,
+      "lecture_slide": 55,
+      "crop": [
+        190,
+        125,
+        715,
+        283
+      ]
+    },
+    {
+      "file": "camel-architecture.png",
+      "authors": "Edoardo Debenedetti et al.",
+      "title": "Defeating Prompt Injections by Design",
+      "source_pdf": "https://arxiv.org/pdf/2503.18813v2",
+      "license_evidence": "https://arxiv.org/abs/2503.18813v2",
+      "figure": 5,
+      "pdf_page": 7,
+      "lecture_slide": 56,
+      "crop": [
+        110,
+        142,
+        770,
+        370
+      ]
+    },
+    {
+      "file": "camel-utility-and-security.png",
+      "authors": "Edoardo Debenedetti et al.",
+      "title": "Defeating Prompt Injections by Design",
+      "source_pdf": "https://arxiv.org/pdf/2503.18813v2",
+      "license_evidence": "https://arxiv.org/abs/2503.18813v2",
+      "figure": 11,
+      "pdf_page": 16,
+      "lecture_slide": 57,
+      "crop": [
+        102,
+        630,
+        786,
+        333
+      ]
+    },
+    {
+      "file": "activation-probe-vs-cot.png",
+      "authors": "Parsa Mirtaheri and Mikhail Belkin",
+      "title": "Catching rationalization in the act: detecting motivated reasoning before and after CoT via activation probing",
+      "source_pdf": "https://arxiv.org/pdf/2603.17199v1",
+      "license_evidence": "https://arxiv.org/abs/2603.17199v1",
+      "figure": 1,
+      "pdf_page": 2,
+      "lecture_slide": 62,
+      "crop": [
+        165,
+        120,
+        745,
+        315
+      ]
+    }
+  ]
+}

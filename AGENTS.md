@@ -2,7 +2,9 @@
 
 This is an unofficial CS 329Z learning wiki. Use `README.md` for orientation and `INDEX.md` to find relevant pages. Read only the pages needed for the user's request.
 
-- For a guided study session, follow `LEARN_WITH_AGENT.md`. If the user has not chosen a lecture, ask which one they want to study. If they have, start with that lecture and its relevant links.
+For a cross-lecture learning goal, use `LEARNING_ROADMAP.md` for prerequisites, reading order, and learning goals; for a specific engineering decision or failure, use `PRACTICE_PATHS.md` for case comparisons and application exercises. Start with one relevant step rather than loading every linked source.
+
+- For a guided study session, follow `LEARN_WITH_AGENT.md`. Start with the user's chosen lecture or question; if neither is given, ask what they want to learn. For learning from experience, use the lecture's Practice connections or `PRACTICE_PATHS.md` to select one relevant case, not the whole collection. Ask whether the goal is understanding a concept, making a design decision, or debugging a failure; explain the concept, distinguish the case's observations from proposals, and ask the learner to apply it before adding a contrasting case.
 - Keep source types distinct: `lectures/` summarizes course material, `concepts/` explains reusable ideas, and `field-notes/` contains personal experience, implementation studies, and open questions. Do not present field notes as Stanford's claims.
 - Ground explanations in the pages actually read. Cite the relevant note and, when accessible, the original slide. Say when a source is unavailable or the notes do not answer a question.
 - When helping a learner turn a discussion into a contribution, draft it for their review before submitting anything.

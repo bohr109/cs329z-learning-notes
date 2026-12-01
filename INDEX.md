@@ -1,172 +1,210 @@
 # Notes index
 
-These notes are organized around questions, with lectures providing a path through the course. Start with a lecture to follow the class, or use the question map to find one idea. The [official CS 329Z site](https://cs329z.stanford.edu/) remains the source for slides and schedule updates.
+Start with a lecture to follow the course, or scan the concepts and field notes for a specific question. Open related pages as needed instead of loading the whole collection at once. The [official CS 329Z site](https://cs329z.stanford.edu/) remains the source for slides and schedule updates.
 
 ## Lectures
 
-- [Lecture 1: Introduction to agentic systems](lectures/01-introduction-to-agentic-systems.md) - an overview of the course landscape.
-- [Lecture 1 companion: Adversarial pop-ups and action validation](lectures/01-adversarial-popups-and-action-validation.md) - a reading guide to the paper behind slide 66.
-- [Lecture 1 companion: History of agents](lectures/01-history-of-agents.md) - from task negotiation and the Society of Mind to 1990s agent definitions.
-- [Lecture 2: LLMs for Builders](lectures/02-llms-for-builders.md) - how language models work, train, and run, with implications for agents.
-- [Lecture 3: RAG + Agents](lectures/03-rag-and-agents.md) - how agents find, use, and evaluate external evidence.
-- [Lecture 3 companion: Indexing](lectures/03-indexing.md) - a detailed guide to the indexing methods on PDF pages 24-35.
-- [Lecture 4: Tool Use](lectures/04-tool-use.md) - why agents call tools, how to connect them, and how to evaluate tool-use workflows.
-- [Lecture 5: Frameworks and Orchestration](lectures/05-frameworks-and-orchestration.md) - how frameworks fit into agent engineering, from DSPy and LangGraph to harnesses, durability, and evaluation.
+- [Lecture 1: Introduction to agentic systems](lectures/01-introduction-to-agentic-systems.md) - agent loops, ReAct, memory, tools, compound systems, and course challenges.
+- [Lecture 1 companion: Adversarial pop-ups and action validation](lectures/01-adversarial-popups-and-action-validation.md) - reading guide and evaluation concepts for the paper behind slide 66.
+- [Lecture 1 companion: History of agents](lectures/01-history-of-agents.md) - early agent definitions, task negotiation, and the Society of Mind.
+- [Lecture 1 companion: PrivacyLens](lectures/01-privacylens.md) - the paper behind slide 67: how it builds privacy test cases, and why models that answer correctly when asked whether sharing is acceptable still leak when they act.
+- [Lecture 1 companion: Reflection and multi-agent coordination](lectures/01-reflection-and-multi-agent-coordination.md) - Reflexion, multi-agent debate, and orchestrators on slides 39-43.
+- [Lecture 1 companion: The Mom Test, question framing, and LLM sycophancy](lectures/01-sycophancy-and-question-framing.md) - prompting examples, measured reductions in expressed sycophancy, and the risk of changing the original task.
+- [Lecture 1 companion: Workflow and agent examples](lectures/01-workflow-and-agent-examples.md) - Agentless, SWE-agent, and AlphaCode 2 from slide 56: who decides the steps, and what each paper reports.
+- [Lecture 2: LLMs for Builders](lectures/02-llms-for-builders.md) - language-model basics, architecture, training, decoding, inference, and agents.
+- [Lecture 2 companion: From input tokens to the next token](lectures/02-transformer-worked-example.md) - a worked example of embeddings, attention, next-token prediction, and KV-cache reuse.
+- [Lecture 2 companion: LLM inference and training dry run](lectures/02-inference-and-training-dry-run.md) - a worked example of token selection, temperature, causal masking, and two rounds of backpropagation and weight updates.
+- [Lecture 3: RAG + Agents](lectures/03-rag-and-agents.md) - RAG pipelines, indexing, retrieval, ranking, agentic search, and failure modes.
+- [Lecture 3 companion: Indexing](lectures/03-indexing.md) - chunks, contextual retrieval, index structures, and PDF pages 24-35.
+- [Lecture 3 companion: Marginalizing over retrieved passages](lectures/03-rag-marginalization.md) - how the negative marginal log-likelihood trains a retriever without passage labels, and what a single-prompt design gives up, on PDF pages 16-17.
+- [Lecture 4: Tool Use](lectures/04-tool-use.md) - tool learning, selection, interfaces, MCP, and evaluation.
+- [Lecture 4 companion: τ²-Bench and dual control](lectures/04-tau2-bench-dual-control.md) - how tool-using users change the evaluation problem, and how ablations separate reasoning from coordination.
+- [Lecture 5: Frameworks and Orchestration](lectures/05-frameworks-and-orchestration.md) - DSPy, LangGraph, harnesses, durable execution, telemetry, and evaluation.
+- [Lecture 6: Agent Design Patterns and Scaffolds](lectures/06-agent-design-patterns-and-scaffolds.md) - workflows versus agents, reasoning and acting, context management, and Pi.
+- [Lecture 7: Agent Memory Architectures](lectures/07-agent-memory-architectures.md) - memory motivation, types, architectures, evaluation, and challenges in retention, trust, privacy, and appropriate use.
+- [Lecture 8: Multi-Agent Systems](lectures/08-multi-agent-systems.md) - architectures, orchestration, communication, A2A, ledgers, G-Memory, workspace isolation, coordination patterns, failure taxonomies, and the compiler-building engineering-swarm case study.
+- [Lecture 9: Optimization](lectures/09-optimization.md) - optimization conditions, few-shot and reflective prompt search, SFT, PPO/GRPO, on-policy distillation, agent-driven experiments, and choosing or combining strategies.
+- [Lecture 10: Evaluating Agents with Terminal-Bench and Harbor](lectures/10-evaluating-agents-terminal-bench-and-harbor.md) - deductive versus inductive development, evals as the source of truth, an example Terminal-Bench task, agent-evaluation vocabulary, the task folder format, writing instructions and verifiers, environment design, reward-hacking defenses, rollout infrastructure, task QA, CI/CD, versioning, and per-trial receipts.
+- [Lecture 11: What Data Do Agents Need?](lectures/11-what-data-do-agents-need.md) - trajectories, demonstrations, mined and synthetic data, verifiable tasks, user/environment simulation, reward hacking, memorization, harness overfitting, and training dynamics.
+- [Lecture 12: Data Selection & Quality](lectures/12-data-selection-and-quality.md) - task validity and difficulty, trajectory selection, labeled failures, curation versus scale, recovery behavior, data diversity, and a selection checklist.
+- [Lecture 13: Evaluation Fundamentals & Benchmark Design](lectures/13-evaluation-fundamentals-and-benchmark-design.md) - benchmark basics, task/environment/verifier design, evaluation protocols, case studies, benchmark quality and lifecycle, reproducibility, uncertainty, cost, and honest reporting.
+- [Lecture 15: LLM-as-Judge & Evaluation Infrastructure](lectures/15-llm-as-judge-and-evaluation-infrastructure.md) - verification and grader types, text/preference/action judges, position and length biases, AutoMetrics, human-grounded validation, pass@k versus pass^k, finite-sample estimates, and deployment-oriented reliability reporting.
+- [Lecture 17: Safety and Risks](lectures/17-safety-and-risks.md) - threat modeling, agent accidents, injection and misuse, insider threats, collusion, adaptive attacks, architectural defenses, CaMeL, simulation, runtime monitoring, scalable oversight, evaluation gaps, and human agency.
 
-### Lecture 1 sections
+## Concepts
 
-- [From agents to LLM agents](lectures/01-introduction-to-agentic-systems.md#from-agents-to-llm-agents)
-- [The agent loop and its components](lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components)
-- [ReAct compared with chain-of-thought](lectures/01-introduction-to-agentic-systems.md#react-compared-with-chain-of-thought)
-- [Agent memory](lectures/01-introduction-to-agentic-systems.md#agent-memory)
-- [Tool use](lectures/01-introduction-to-agentic-systems.md#tool-use)
-- [Compound systems and control](lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control)
-- [Challenges previewed by the course](lectures/01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course)
-- [Questions to carry forward](lectures/01-introduction-to-agentic-systems.md#questions-to-carry-forward)
+Short, reusable explanations. Choose a topic, then scan the questions to find a page. Each concept appears once under its primary topic; follow the page's lecture and related links for other connections.
 
-### Lecture 2 sections
+[Model foundations and inference](#model-foundations-and-inference) · [Context and memory](#context-and-memory) · [Retrieval and grounding](#retrieval-and-grounding) · [Workflows and orchestration](#workflows-and-orchestration)
 
-- [What are language models?](lectures/02-llms-for-builders.md#part-1-what-are-language-models-slides-6-23)
-- [Language model architecture](lectures/02-llms-for-builders.md#part-2-language-model-architecture-slides-24-91)
-- [Language model training](lectures/02-llms-for-builders.md#part-3-language-model-training-slides-92-118)
-- [Language model inference](lectures/02-llms-for-builders.md#part-4-language-model-inference-slides-119-148)
-- [LLMs for agents](lectures/02-llms-for-builders.md#part-5-llms-for-agents-slides-149-173)
+[Tools and execution boundaries](#tools-and-execution-boundaries) · [Evaluation and reliability](#evaluation-and-reliability) · [Learning and optimization](#learning-and-optimization) · [Multi-agent coordination](#multi-agent-coordination) · [Safety and security](#safety-and-security)
 
-### Lecture 3 sections
+<a id="models-and-context"></a>
 
-- [Why RAG and how the pipeline works](lectures/03-rag-and-agents.md#part-1-why-rag-and-how-the-pipeline-works-slides-9-22)
-- [Indexing and retrieval units](lectures/03-rag-and-agents.md#part-2-indexing---what-can-the-retriever-search-pdf-pages-23-38)
-- [Retrieval, ranking, and measurement](lectures/03-rag-and-agents.md#part-3-retrieval-ranking-and-measurement-pdf-pages-40-54)
-- [Agentic RAG](lectures/03-rag-and-agents.md#part-4-agentic-rag---retrieval-inside-the-loop-pdf-pages-56-61)
-- [Where RAG fails](lectures/03-rag-and-agents.md#part-5-where-rag-fails-pdf-page-63)
+### Model foundations and inference
 
-### Lecture 4 sections
+- [Encoder-decoder architecture history](concepts/encoder-decoder-architecture-history.md) - Why did encoding and decoding emerge as separate steps?
+- [Forward pass and backward pass](concepts/forward-and-backward-pass.md) - What happens during each pass, and which one runs when a model generates text?
+- [Decoding strategy history](concepts/decoding-strategy-history.md) - How do beam search, top-k, and top-p turn model predictions into generated text?
+- [Prefill, decode, and the KV cache](concepts/prefill-decode-and-kv-cache.md) - Why do long prompts delay the first token, and long answers take time afterward?
+- [Inference-time scaling](concepts/inference-time-scaling.md) - When can extra reasoning, repeated attempts, or verification improve an answer?
 
-- [From RAG to tools](lectures/04-tool-use.md#part-1-from-rag-to-tools-pdf-pages-4-20)
-- [Learning to call tools](lectures/04-tool-use.md#part-2-learning-to-call-tools-pdf-pages-22-35)
-- [Scaling to many tools](lectures/04-tool-use.md#part-3-scaling-to-many-tools-pdf-pages-37-45)
-- [Standard interfaces](lectures/04-tool-use.md#part-4-standard-interfaces-pdf-pages-47-56)
-- [Evaluating tool use](lectures/04-tool-use.md#part-5-evaluating-tool-use-pdf-pages-58-68)
+### Context and memory
 
-### Lecture 5 sections
+- [Attention and usable context](concepts/attention-and-usable-context.md) - Why can a model overlook a detail that fits inside its context window?
+- [Context engineering](concepts/context-engineering.md) - What should go into the next model call, and what should be retrieved later or compacted?
+- [Stored history and model context](concepts/stored-history-and-model-context.md) - Does saving an agent's history mean the model sees it in the next prompt?
+- [Agent memory types and representations](concepts/agent-memory-types-and-representations.md) - What kinds of facts, experiences, procedures, and working state can an agent retain?
+- [Memory updates and forgetting](concepts/memory-updates-and-forgetting.md) - When should memory be added, revised, deleted, or left unchanged?
+- [Observations and inferred memories](concepts/observations-and-inferred-memories.md) - How do we keep an inferred lesson from becoming an unquestioned fact?
+- [Appropriate use of personal memory](concepts/appropriate-use-of-personal-memory.md) - When is remembered information trustworthy, relevant, and appropriate to disclose?
 
-- [What does it mean to engineer agents?](lectures/05-frameworks-and-orchestration.md#part-1-what-does-it-mean-to-engineer-agents-pdf-pages-9-18)
-- [DSPy: signatures, modules, and optimizers](lectures/05-frameworks-and-orchestration.md#part-2-dspy---signatures-modules-and-optimizers-pdf-pages-19-51)
-- [LangGraph: state, nodes, and edges](lectures/05-frameworks-and-orchestration.md#part-3-langgraph---state-nodes-and-edges-pdf-pages-52-77)
-- [Open-source agent harnesses](lectures/05-frameworks-and-orchestration.md#part-4-open-source-agent-harnesses-pdf-pages-78-89)
-- [Orchestration and telemetry](lectures/05-frameworks-and-orchestration.md#part-5-orchestration-and-telemetry-pdf-pages-90-122)
-- [Best practices and challenges](lectures/05-frameworks-and-orchestration.md#part-6-best-practices-and-challenges-pdf-pages-123-132)
+<a id="retrieval-and-evidence"></a>
 
-## Examples
+### Retrieval and grounding
 
-- [Scripted ReAct illustration](examples/react-trace/README.md) — fixed rules, no language-model call. The short trace is in [Lecture 1](lectures/01-introduction-to-agentic-systems.md#scripted-illustration-no-llm-call).
+- [Retrieval units and indexing](concepts/retrieval-units-and-indexing.md) - Should a search result be a file, section, or chunk, and how do we keep it current?
+- [Lexical, dense, and hybrid retrieval](concepts/lexical-dense-and-hybrid-retrieval.md) - How do BM25, vector search, fusion, and reranking handle exact identifiers and paraphrases?
+- [Retrieval evaluation and answer grounding](concepts/retrieval-evaluation-and-grounding.md) - Did the right evidence reach the model, and does it support the answer?
+- [Agentic retrieval and stopping](concepts/agentic-retrieval-and-stopping.md) - Who decides what to search for, whether to search again, and when the evidence is sufficient?
 
-## Find an answer
+<a id="tools-control-flow-and-reliability"></a>
 
-| Question | Start here |
-| --- | --- |
-| Where can I look up agent acronyms and technical terms? | [Terminology glossary](GLOSSARY.md) |
-| What is an agent loop, and what are its parts? | [Lecture 1: The agent loop](lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components) |
-| How does ReAct differ from chain-of-thought? | [Lecture 1: ReAct compared with chain-of-thought](lectures/01-introduction-to-agentic-systems.md#react-compared-with-chain-of-thought) |
-| How can a search result change the next query? | [Lecture 1: scripted illustration](lectures/01-introduction-to-agentic-systems.md#scripted-illustration-no-llm-call) |
-| What do agents remember, and how do they retrieve it? | [Lecture 1: Agent memory](lectures/01-introduction-to-agentic-systems.md#agent-memory) |
-| What decisions are involved in calling a tool correctly? | [Lecture 1: Tool use](lectures/01-introduction-to-agentic-systems.md#tool-use) |
-| When should code choose the steps, and when should the model? | [Workflows versus agents](concepts/workflows-vs-agents.md) |
-| Who should choose the next check when PDF extraction is uncertain? | [PDF extraction field note](field-notes/pdf-document-extraction.md) |
-| How do retrieval and tools extend a model? | [Lecture 1: Compound systems](lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control) |
-| What can go wrong even when an agent completes a task? | [Lecture 1: Engineering challenges](lectures/01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course) |
-| What should I understand before reading the pop-up paper on slide 66? | [Adversarial pop-ups and action validation](lectures/01-adversarial-popups-and-action-validation.md) |
-| How did early work define and coordinate agents before LLMs? | [History of agents companion](lectures/01-history-of-agents.md) |
-| How do tasks, traces, graders, and metrics help interpret an attack result? | [Evaluation concepts](lectures/01-adversarial-popups-and-action-validation.md#evaluation-concepts) |
-| How do these choices appear in an operational system? | [Alert investigation field note](field-notes/alert-investigation.md) |
-| How do earlier tokens affect a model's next prediction? | [Attention and usable context](concepts/attention-and-usable-context.md) |
-| How do temperature, top-k, top-p, and beam search change generation? | [Lecture 2: Decoding is a design choice](lectures/02-llms-for-builders.md#decoding-is-a-design-choice) |
-| What changes between pretraining, midtraining, and posttraining? | [Training stages](concepts/training-stages.md) |
-| Why are long prompts and long outputs slow in different ways? | [Prefill, decode, and the KV cache](concepts/prefill-decode-and-kv-cache.md) |
-| When is extra reasoning or repeated sampling worth the cost? | [Inference-time scaling](concepts/inference-time-scaling.md) |
-| How can I check whether a model grader's marks are right? | [Model-grader field note](field-notes/model-grader-verification.md) |
-| Is a correctly formatted tool call safe to execute? | [Structured output and validation](concepts/structured-output-and-validation.md) |
-| What information should an agent include in its context? | [Context engineering](concepts/context-engineering.md) |
-| How can repository instructions help a coding assistant find the right directories? | [OpenWrt directory-selection field note](field-notes/openwrt-directory-selection.md) |
-| Who decides where to look when upstream data formats vary? | [Auditor field note](field-notes/auditor-event-extraction.md) |
-| Why retrieve external information, and how does it reach an answer? | [Lecture 3: Why RAG and how the pipeline works](lectures/03-rag-and-agents.md#part-1-why-rag-and-how-the-pipeline-works-slides-9-22) |
-| How does the original RAG model combine evidence from several retrieved passages? | [Lecture 3: The original RAG formulation](lectures/03-rag-and-agents.md#what-the-original-rag-formulation-adds) |
-| Should retrieval return a whole file, section, or chunk? | [Retrieval units and indexing](concepts/retrieval-units-and-indexing.md) |
-| How do chunk boundaries, added context, and index structures affect retrieval? | [Lecture 3 indexing companion](lectures/03-indexing.md) |
-| When should I use BM25, dense search, or both? | [Lexical, dense, and hybrid retrieval](concepts/lexical-dense-and-hybrid-retrieval.md) |
-| How can a vector index find close matches without comparing the query with every vector? | [Lecture 3: Approximate nearest-neighbor search](lectures/03-rag-and-agents.md#search-many-vectors-without-scanning-them-all) |
-| How does a real knowledge-base system combine keyword and vector search? | [RAGFlow hybrid retrieval field note](field-notes/ragflow-hybrid-retrieval.md) |
-| How do cross-encoders and ColBERT compare when ranking passages? | [Lecture 3: Hybrid search and reranking](lectures/03-rag-and-agents.md#hybrid-search-and-reranking) |
-| Did the right evidence reach the answer, and does it support the claims? | [Retrieval evaluation and answer grounding](concepts/retrieval-evaluation-and-grounding.md) |
-| When should an agent search again or stop? | [Agentic retrieval and stopping](concepts/agentic-retrieval-and-stopping.md) |
-| What can fail even when a RAG answer sounds plausible? | [Lecture 3: Where RAG fails](lectures/03-rag-and-agents.md#part-5-where-rag-fails-pdf-page-63) |
-| Why does an agent need tools beyond retrieved text? | [Lecture 4: From RAG to tools](lectures/04-tool-use.md#part-1-from-rag-to-tools-pdf-pages-4-20) |
-| How can a model learn when to call a tool? | [Lecture 4: Learning to call tools](lectures/04-tool-use.md#part-2-learning-to-call-tools-pdf-pages-22-35) |
-| What decisions are involved in learning and selecting tools? | [Learning and selecting tools](concepts/learning-and-selecting-tools.md) |
-| How does Toolformer calculate loss and decide whether a tool call is useful? | [Lecture 4: Toolformer loss and usefulness](lectures/04-tool-use.md#how-are-loss-and-usefulness-calculated) |
-| How does ToolkenGPT learn when to switch to a tool? | [Lecture 4: Toolken training example](lectures/04-tool-use.md#how-does-the-model-know-when-to-switch) |
-| How can an agent select among thousands of APIs? | [Lecture 4: Scaling to many tools](lectures/04-tool-use.md#part-3-scaling-to-many-tools-pdf-pages-37-45) |
-| How can we tell an invented API from an incorrect call to a real one? | [Lecture 4: AST matching](lectures/04-tool-use.md#check-the-calls-structure-not-just-its-appearance) |
-| How do REST, function calling, and MCP fit together? | [Lecture 4: Standard interfaces](lectures/04-tool-use.md#part-4-standard-interfaces-pdf-pages-47-56) |
-| Where do agent skills fit, and who executes a proposed tool call? | [Tool interfaces and execution boundaries](concepts/tool-interfaces-and-execution-boundaries.md) |
-| How do data, system design, and evaluation fit together when engineering an agent? | [Lecture 5: Engineering agents](lectures/05-frameworks-and-orchestration.md#three-pillars-of-an-ai-system) |
-| Where do model, workflow, and agent frameworks fit on the control-flow spectrum? | [Lecture 5: Framework landscape](lectures/05-frameworks-and-orchestration.md#where-does-control-flow-live) |
-| How do DSPy signatures, modules, and optimizers fit together? | [Lecture 5: DSPy](lectures/05-frameworks-and-orchestration.md#part-2-dspy---signatures-modules-and-optimizers-pdf-pages-19-51) |
-| How can an LM program be improved against examples and a metric? | [LM programs and metric-driven optimization](concepts/lm-programs-and-optimization.md) |
-| How do LangGraph state, nodes, and conditional edges form a workflow? | [Lecture 5: LangGraph](lectures/05-frameworks-and-orchestration.md#part-3-langgraph---state-nodes-and-edges-pdf-pages-52-77) |
-| When is a graph-based flow a workflow versus an agent? | [Lecture 5: Agent loop](lectures/05-frameworks-and-orchestration.md#an-agent-loop-uses-a-different-edge-decision) |
-| How does a LangGraph research agent decide to search again or stop? | [Gemini LangGraph research-loop field note](field-notes/gemini-langgraph-research-agent.md) |
-| What can a narrow optimizer metric miss? | [Lecture 5: optimizer metrics](lectures/05-frameworks-and-orchestration.md#optimizers-need-data-and-a-metric) |
-| What does parameter validation miss in a LangGraph alert workflow? | [Alert investigation field note](field-notes/alert-investigation.md#current-review-and-next-step) and [Lecture 5: practical connection](lectures/05-frameworks-and-orchestration.md#practical-connection-a-langgraph-alert-workflow) |
-| Which harness choices change what an agent can see and do? | [Lecture 5: Open-source agent harnesses](lectures/05-frameworks-and-orchestration.md#part-4-open-source-agent-harnesses-pdf-pages-78-89) |
-| What does an agent harness control beyond the model? | [Agent harness design](concepts/agent-harness-design.md) |
-| Can two harnesses using the same model perform differently? | [Lecture 5: The harness can change the result](lectures/05-frameworks-and-orchestration.md#the-harness-can-change-the-result) |
-| How does a multi-step agent run survive failed activities or a long wait? | [Lecture 5: Temporal and durable workflows](lectures/05-frameworks-and-orchestration.md#temporal-keep-progress-outside-a-single-process) |
-| What is the difference between replay and retry? | [Durable execution and retries](concepts/durable-execution-and-retries.md) |
-| How do retries differ from workflow replay, and when can they duplicate an action? | [Lecture 5: Retries and waits](lectures/05-frameworks-and-orchestration.md#retries-and-waits-solve-different-failures) |
-| What can traces show, and what still requires evaluation? | [Lecture 5: What telemetry shows](lectures/05-frameworks-and-orchestration.md#what-telemetry-shows) |
-| How should I decide whether an agent needs a more complex framework? | [Lecture 5: Start with the simplest control flow](lectures/05-frameworks-and-orchestration.md#start-with-the-simplest-control-flow-that-fits) |
-| Why use domain-specific evaluations instead of a general coding benchmark? | [Lecture 5: Evaluate the task you actually have](lectures/05-frameworks-and-orchestration.md#evaluate-the-task-you-actually-have) |
-| How can I make agent failures observable and recoverable? | [Lecture 5: Make failures visible and recoverable](lectures/05-frameworks-and-orchestration.md#make-failures-visible-and-recoverable) |
-| How can an agent discover a tool, understand its result, and verify what it changed? | [Tool legibility concept note](concepts/tool-legibility.md) |
-| Who authorizes an MCP call that accesses another service? | [Lecture 4: Two permission boundaries](lectures/04-tool-use.md#wrapping-a-course-api-two-permission-boundaries) |
-| What do BFCL, ToolBench, and τ-bench measure? | [Lecture 4: Evaluating tool use](lectures/04-tool-use.md#part-5-evaluating-tool-use-pdf-pages-58-68) |
-| How should tool calls, traces, outcomes, and repeatability be checked? | [Evaluating tool use](concepts/evaluating-tool-use.md) |
-| Why measure repeated success with pass^k? | [Lecture 4: Why repeat the same task?](lectures/04-tool-use.md#why-repeat-the-same-task-passk) |
+### Workflows and orchestration
 
-## Concepts and field notes
+- [Workflows versus agents](concepts/workflows-vs-agents.md) - Does code or the model choose the next step, and why does that distinction matter?
+- [Workflow composition patterns](concepts/workflow-composition-patterns.md) - How should we combine model calls when the task has a known structure?
+- [When to decide the next action](concepts/when-to-decide-the-next-action.md) - Should the model replan after each observation or plan several actions before execution?
+- [Agent harness design](concepts/agent-harness-design.md) - Why can agents using the same model behave differently depending on tools, context, permissions, and stopping rules?
+- [Durable execution and retries](concepts/durable-execution-and-retries.md) - How can a workflow survive restarts and waits without repeating completed actions?
 
-- **Concept:** [Workflows versus agents](concepts/workflows-vs-agents.md) explains where decisions live in a compound system.
-- **Concept:** [Attention and usable context](concepts/attention-and-usable-context.md) connects model architecture to long-history tasks.
-- **Concept:** [Pretraining, midtraining, and posttraining](concepts/training-stages.md) distinguishes what each training phase changes.
-- **Concept:** [Prefill, decode, and the KV cache](concepts/prefill-decode-and-kv-cache.md) explains input and output latency.
-- **Concept:** [Inference-time scaling](concepts/inference-time-scaling.md) compares extra reasoning, repeated attempts, and verification.
-- **Concept:** [Structured output and validation](concepts/structured-output-and-validation.md) separates valid format, valid values, and approval.
-- **Concept:** [Context engineering for agents](concepts/context-engineering.md) covers selection, ordering, compaction, and evaluation.
-- **Concept:** [Retrieval units and indexing](concepts/retrieval-units-and-indexing.md) compares files, sections, chunks, and freshness.
-- **Concept:** [Lexical, dense, and hybrid retrieval](concepts/lexical-dense-and-hybrid-retrieval.md) compares exact-term and semantic search with fusion and reranking.
-- **Concept:** [Retrieval evaluation and answer grounding](concepts/retrieval-evaluation-and-grounding.md) separates finding evidence from using and citing it correctly.
-- **Concept:** [Agentic retrieval and stopping](concepts/agentic-retrieval-and-stopping.md) explains search decisions and evidence-sufficiency boundaries.
-- **Concept:** [Learning and selecting tools](concepts/learning-and-selecting-tools.md) separates learning when to call, finding an available tool, filling arguments, and execution policy.
-- **Concept:** [Tool interfaces and execution boundaries](concepts/tool-interfaces-and-execution-boundaries.md) connects REST, function calling, MCP, agent skills, and host authorization.
-- **Concept:** [Making tools legible and operable](concepts/tool-legibility.md) connects an external harness-engineering essay to tool discovery, invocation, recovery, and verification.
-- **Concept:** [Evaluating tool use](concepts/evaluating-tool-use.md) compares call, trace, outcome, and repeatability checks.
-- **Concept:** [LM programs and metric-driven optimization](concepts/lm-programs-and-optimization.md) separates task contracts, execution strategies, and optimization metrics.
-- **Concept:** [Agent harness design](concepts/agent-harness-design.md) compares tool, context, execution, stopping, and permission choices around a model.
-- **Concept:** [Durable execution and retries](concepts/durable-execution-and-retries.md) distinguishes workflow replay, activity retry, durable waits, and duplicate-action protection.
-- **Personal experience:** [Alert investigation with a bounded agent](field-notes/alert-investigation.md) covers runbooks, known query values, human approval, and a proposed evaluation loop.
-- **Personal experience and design reflections:** [PDF extraction: choosing the next verification step](field-notes/pdf-document-extraction.md) uses a fictional report and simplified verification loop to explore decisions involving OCR, abbreviations, events, and images.
-- **Open-source implementation study:** [RAGFlow: tracing hybrid retrieval](field-notes/ragflow-hybrid-retrieval.md) follows a pinned keyword/vector retrieval path and its retrieval-testing workflow, then contrasts weighted scoring with Lecture 3's RRF example.
-- **Open-source implementation study:** [Gemini LangGraph quickstart: tracing a research loop](field-notes/gemini-langgraph-research-agent.md) separates model evidence judgments from code-defined routing and stopping in a research agent.
-- **Personal experience:** [Auditor: reconstructing file-activity records from inconsistent events](field-notes/auditor-event-extraction.md) covers an agent that locates expected fields hidden in unexpected parts of upstream events, and the current gap in automated evaluation.
-- **Personal experience:** [Choosing which directories a coding assistant reads in an OpenWrt-based SDK](field-notes/openwrt-directory-selection.md) covers preparing instruction files that tell a coding assistant what to read, what to skip, and what some directories contain, with missing log entries as an example.
-- **Personal experience and design reflections:** [Checking a model grader's marks](field-notes/model-grader-verification.md) uses one made-up question and rubric to show five ways a model grader's marks can mislead, and one test for each.
+### Tools and execution boundaries
 
-## Learn with an assistant
+- [Learning and selecting tools](concepts/learning-and-selecting-tools.md) - How does a model learn when to call a tool, which one to select, and what arguments to supply?
+- [Tool interfaces and execution boundaries](concepts/tool-interfaces-and-execution-boundaries.md) - How do REST, function calling, MCP, and skills relate to execution and authorization?
+- [Tool legibility](concepts/tool-legibility.md) - What helps an agent discover, invoke, interpret, repair, and verify a tool call?
 
-Use [Learn with an AI assistant](LEARN_WITH_AGENT.md) to choose a page, explore it through questions and examples, and check your understanding. Assistants should cite the relevant note and distinguish course summaries from personal field notes.
+### Evaluation and reliability
 
-Repository-aware assistants can use [agent guidance](AGENTS.md) to find the right pages and preserve those source distinctions.
+- [Benchmark tasks and evaluation protocols](concepts/benchmark-tasks-and-evaluation-protocols.md) - What do task definitions, budgets, tools, attempts, and stopping rules establish about a comparison?
+- [Benchmark quality and lifecycle](concepts/benchmark-quality-and-lifecycle.md) - What makes a benchmark useful, discriminative, and durable, and when does it stop separating systems?
+- [Grader design and evidence](concepts/grader-design-and-evidence.md) - Which code, human, or model grader should verify each requirement, and what can a passing verdict miss?
+- [Model-based judging](concepts/model-based-judging.md) - How do pointwise, pairwise, reference-guided, and agent-as-a-judge evaluations turn evidence into scores or rewards?
+- [Judge biases and validation](concepts/judge-biases-and-validation.md) - How do position, verbosity, self-preference, human calibration, and held-out checks affect trust in an evaluator?
+- [Repeated-trial success and consistency](concepts/repeated-trial-success-and-consistency.md) - What do pass@k and pass^k estimate, and how do retry capability and all-attempt consistency differ?
+- [Reproducible and honest evaluation](concepts/reproducible-and-honest-evaluation.md) - What should we pin and disclose, and how do test-set tuning, cherry-picking, and release mismatches undermine a score?
+- [Evaluation uncertainty and cost](concepts/evaluation-uncertainty-and-cost.md) - Does a higher score establish a better system once repeated-run variation, confidence intervals, and resource use are considered?
+- [Structured output and validation](concepts/structured-output-and-validation.md) - Does valid JSON establish correct parameters, safe execution, or human approval?
+- [Evaluating tool use](concepts/evaluating-tool-use.md) - How do we check calls, traces, outcomes, and repeatability beyond a plausible final answer?
+- [Feedback-grounded revision](concepts/feedback-grounded-revision.md) - When does feedback justify revising an attempt, and how trustworthy is the signal?
+- [Evaluating long-running agent tasks](concepts/evaluating-long-running-agents.md) - When tasks retry, wait, or run for hours, what should we measure beyond whether the last attempt succeeded?
+- [Reward hacking and proxy objectives](concepts/reward-hacking-and-proxy-objectives.md) - How can reward improve without task correctness, and can optimizing a monitor hide failures?
+- [Evaluation contamination and awareness](concepts/evaluation-contamination-and-awareness.md) - How do memorized tasks, leaked fixes, and benchmark recognition change what a score establishes?
+
+### Learning and optimization
+
+- [Training stages](concepts/training-stages.md) - What changes across pretraining, midtraining, and posttraining, including SFT, RL, and distillation?
+- [Agent trajectories and loss masking](concepts/agent-trajectories-and-loss-masking.md) - What does a rollout record, and which agent, task, or tool tokens become SFT prediction targets?
+- [Trajectory quality and segment selection](concepts/trajectory-quality-and-segment-selection.md) - Why can a successful run be a poor demonstration, and which segments should become SFT targets?
+- [Learning from failed trajectories](concepts/learning-from-failed-trajectories.md) - How do outcome labels, intermediate-state continuations, and error masking recover useful behavior from failures?
+- [Data curation, scale, and diversity](concepts/data-curation-scale-and-diversity.md) - Did training improve because of better selection, more examples, or broader task and environment coverage?
+- [Synthetic demonstrations and data provenance](concepts/synthetic-demonstrations-and-data-provenance.md) - Which steps were recorded, executed, inferred through inverse dynamics, or generated through reverse task synthesis?
+- [Verifiable tasks and environment synthesis](concepts/verifiable-tasks-and-environment-synthesis.md) - How do task instructions, runnable environments, and verifiers create practice for agents?
+- [User and environment simulation](concepts/user-and-environment-simulation.md) - What changes when a model simulates a user versus predicting action consequences, and how do simulator errors affect learning?
+- [LM programs and optimization](concepts/lm-programs-and-optimization.md) - How do task contracts and metrics guide the choice between context and weight optimization?
+- [Few-shot demonstrations and bootstrapping](concepts/few-shot-demonstrations-and-bootstrapping.md) - How can we choose or generate worked examples, and how does adding examples differ from training?
+- [Reflective prompt optimization](concepts/reflective-prompt-optimization.md) - How do TextGrad and GEPA use feedback to improve reusable prompts rather than one answer?
+- [Distillation and on-policy learning](concepts/distillation-and-on-policy-learning.md) - How does imitating teacher solutions differ from teacher guidance on the student's own attempts?
+- [Rewards and relative advantages](concepts/rewards-and-relative-advantages.md) - How do PPO and GRPO turn rewards into learning signals using baselines or group comparisons?
+- [Task difficulty and adaptive curricula](concepts/task-difficulty-and-adaptive-curricula.md) - Which tasks give the current policy informative rewards, and when should difficulty screening or new task generation refresh practice?
+- [Learning and reusing procedures](concepts/learning-and-reusing-procedures.md) - How can a successful run become a reusable skill, and when does that skill apply?
+- [Agent-driven optimization loops](concepts/agent-driven-optimization-loops.md) - How can agents propose and test code changes while keeping evaluation authority separate?
+
+<a id="multi-agent-systems-and-coordination"></a>
+
+### Multi-agent coordination
+
+- [Multi-agent orchestration](concepts/multi-agent-orchestration.md) - When is a team worth its cost, and who distributes the work?
+- [Agent communication and delegation](concepts/agent-communication-and-delegation.md) - How do handoffs, agents as tools, shared boards, and A2A differ in who owns the interaction?
+- [Shared state and task ownership](concepts/shared-state-and-task-ownership.md) - How do ledgers and task claims tell agents the current plan and who owns each task?
+- [Workspace isolation and integration](concepts/workspace-isolation-and-integration.md) - What conflicts do separate worktrees or clones prevent, and what still needs integration checks?
+- [Multi-agent coordination failures](concepts/multi-agent-coordination-failures.md) - Why can capable agents fail together through conformity, incompatible goals, or MAST-classified failures?
+
+### Safety and security
+
+- [Agent threat modeling](concepts/agent-threat-modeling.md) - Who can influence an agent, through which channels, and what harm can its access enable? How does STRIDE help enumerate risks?
+- [Prompt injection and trust boundaries](concepts/prompt-injection-and-trust-boundaries.md) - How do direct, indirect, and visual injections acquire instruction authority, and how does knowledge-base poisoning corrupt evidence?
+- [Control-flow and data-flow defenses](concepts/control-flow-and-data-flow-defenses.md) - What do action selectors, fixed plans, dual LLMs, and CaMeL restrict, and what still needs authorization?
+- [Multi-agent collusion and verification](concepts/multi-agent-collusion-and-verification.md) - How can repeated cooperation and incentives weaken evidence requirements even when task answers are correct?
+- [Adaptive attacks and safety evaluation](concepts/adaptive-attacks-and-safety-evaluation.md) - What changes when attackers optimize against a defense, and how do access, budgets, utility, and attack-success measures affect a safety claim?
+- [Runtime monitoring and oversight](concepts/runtime-monitoring-and-oversight.md) - What can action traces, CoT monitors, and activation probes detect, and what intervention and human-review authority are still needed?
+
+## Field notes
+
+Real-world examples and implementation studies. These are distinct from lecture summaries.
+
+- [Alert investigation with a bounded agent](field-notes/alert-investigation.md) - runbooks, fixed query values, human approval, and evaluation plans.
+- [Agent video artifact validation](field-notes/agent-video-artifact-validation.md) - source-time mapping and media checks that escaped plan validation.
+- [When a dispatch times out but agent work has started](field-notes/ambiguous-agent-dispatch-timeout.md) - two overlapping CLI-agent sessions, cross-layer timeout evidence, and the limit of inferring retries from incomplete traces.
+- [PDF extraction and verification](field-notes/pdf-document-extraction.md) - deciding what to check when OCR, abbreviations, events, or images are uncertain.
+- [RAGFlow hybrid retrieval](field-notes/ragflow-hybrid-retrieval.md) - keyword/vector search, weighted scoring, and retrieval testing.
+- [Gemini LangGraph research agent](field-notes/gemini-langgraph-research-agent.md) - evidence judgments, routing, and stopping in a research loop.
+- [Tax AI: feedback-driven improvement](field-notes/tax-ai-feedback-driven-improvement.md) - public case study of practitioner corrections, reviewed failure patterns, evaluated code changes, and the connection to Meta-Harness-style optimization.
+- [Auditor event extraction](field-notes/auditor-event-extraction.md) - finding fields in inconsistent upstream events and evaluating the result.
+- [OpenWrt directory selection](field-notes/openwrt-directory-selection.md) - instructing a coding assistant what to read or skip in an SDK.
+- [Understanding a fast-growing codebase through specifications with AI assistance](field-notes/code-specs-for-agent-assisted-development.md) - using code-derived specifications to understand architecture, reuse validation, and expose existing interfaces to coding agents.
+- [Testing and observing a non-deterministic agent](field-notes/testing-non-deterministic-agents.md) - CI/CD for a production ops agent: graders, LLM judges, a pass-rate gate, and the call/trace/outcome/repeatability levels.
+- [The judge never assessed one item, but the ticket passed](field-notes/missing-judge-verdict.md) - How can a multi-round QA gate distinguish a missing judge verdict from an item legitimately carried from an earlier round?
+- [Checking a model grader's marks](field-notes/model-grader-verification.md) - How can a grader award the right total while getting two rubric items wrong?
+- [Gates that keep coding agents from grading their own work](field-notes/agent-pipeline-verification-gates.md) - write whitelists, red and mutation gates, three-state reports, and a re-verifying orchestrator in a PM/SA/PG/QA pipeline.
+- [What a separate verifier agent rejected, and what it missed](field-notes/verifier-agent-rejections-and-misses.md) - 368 verifier checks of one person's agent work: how its rejections ended, how many rounds a fix took, and a confirmed lesson that was still wrong.
+- [What a separate plan reviewer asked me to change before any code existed](field-notes/plan-reviewer-before-implementation.md) - 94 plan reviews of one person's agent work: the six kinds of blocker a reviewer raised, and how many rounds a plan took.
+- [Skill Layering: From One Workflow File to Separate Stages and Skills](field-notes/skill-layering.md) - separating the workflow entry point, stage documents, and reusable skills to manage growth and reduce duplicated implementation rules.
+- [A personal agent OS's memory: what was designed and what was read](field-notes/personal-agent-os-memory.md) - a consolidation pipeline, a mistaken auto-loading assumption, transcript evidence distinguishing file mentions from reads, and the per-project handoff files used in practice.
+- [Approving a memory correction did not verify the claim](field-notes/inferred-attribution-in-durable-memory.md): What happened when an agent changed the inferred actor from one organization to another, and the author identified a joint team?
+- [When the critic fails: gating memory writes fail-closed](field-notes/fail-closed-memory-critic.md) - what a failed critic call should permit, measured with fail-open and fail-closed defaults in a small 7B experiment.
+- [Testing code-review rules with planted defects](field-notes/code-review-rules-planted-defects.md) - a fixture with known answers to check whether new review rules route pre-existing problems and stop repeat findings, and how a required read-scope line in the report compared with the same rule as a workflow step.
+- [An app's `claude --print` calls inherited my personal Claude Code configuration](field-notes/cli-calls-inherit-user-config.md) - a subprocess call to an interactive CLI loaded about 74,000 tokens of user-level configuration per call; how it surfaced, the one-flag fix, and what the A/B measured.
+- [From observation to rule: a promotion pipeline with a separate evaluation stage](field-notes/observation-to-rule-promotion.md) - a promotion threshold, routing by memory role, rules loaded like skills, an evaluation stage kept out of the promotion job's inputs, and the missing retirement step.
+- [One compiled wiki shared by several agents](field-notes/shared-compiled-wiki-citation-recheck.md) - what happens when a shared wiki's sources change: stale pages, lexical citation checks, discarded replacements, and revision cards for automatic updates to hand-edited pages.
+- [I corrected one sentence, but its copies elsewhere stayed](field-notes/correction-copies-and-lexical-search.md): When an AI has reworded, translated, and shortened a fact across many notes, how many of those copies can a text search find?
+- [False greens in an eval harness](field-notes/eval-harness-false-greens.md) - why a customer-service agent's regression suite passed while launch still surfaced errors: harness-injected signals, wrong verdict sources, a stale LLM judge, proxy assertions, expected values set by local knowledge, and voice transcripts that record what was sent rather than heard.
+- [Two-stage intent routing and dynamic tool gating in a production travel agent](field-notes/two-stage-intent-routing-and-dynamic-tool-gating.md) - regex rules, then a 31B classifier with a one-second timeout when they miss, choose which tool schemas the flagship model sees each turn; latency and token savings, maintenance costs, and why the measurements are not a matched A/B trial.
+- [Choosing a fixed workflow over a plan-first agent in production customer service](field-notes/choosing-fixed-workflow-over-plan-first-agent.md) - a production travel customer-service system compared a ReAct baseline with a code-defined workflow on the same internal regression suite; why a dependency-aware planner was considered but not built, which decisions remained model-owned, and why the latency change cannot be attributed to orchestration alone.
+- [Bug-fixing agent: verifying each stage against external evidence](field-notes/bug-fixing-agent.md) - tiered confidence with real-time deployment checks, skill files as bounded instructions, and three failure patterns caught by harness-level verification.
+- [When a bug-fixing agent pipeline fails silently](field-notes/silent-failures-in-a-bug-fixing-pipeline.md) - a coding agent kept receiving an empty context because a log lookup returned success with nothing in it; how an alert on the step's outcome exposed it, three wrong guesses that all explained the empty result, and a query path that reports errors.
+- [OCR without a per-field confidence: which checks block an ERP entry and which only leave a log line](field-notes/ocr-to-erp-validation-gates.md) - code-derived consistency checks without per-field confidence, block versus substitute versus log decisions, and what 206 batch rows and 19 log files showed.
+- [Investigating a required address masked by a two-path pipeline](field-notes/redaction-rules-and-downstream-extraction.md): How can detector outputs and rendered masks help distinguish a policy error from a mask-placement error after partial improvement?
+- [The nearer store wins: an older memory note was read instead of a freshly verified wiki page](field-notes/nearer-store-wins.md) - seven ways to point an agent at the newest record, 50 runs each: brief wording, a pointer in the old note, and a pointer in the always-loaded `MEMORY.md`, plus a conflict between two memory stores and why an instruction already in context still lost.
+- [Hooks as guardrails, skills as advice: deciding where a rule lives](field-notes/hooks-as-guardrails-skills-as-advice.md) - host-run hooks versus model-selected skills in a coding-agent plugin for non-programmers: block, ask, and inform strengths, a skill that silently failed to load, and a host that could not ask the user.
+- [Least privilege for a coding agent that runs as me](field-notes/least-privilege-for-a-coding-agent.md) - when a coding agent holds its user's full identity, which limits hold without relying on the agent? Three incidents compared across instructions, harness permission checks, and narrower credentials.
+- [Agree on the problem before the agent builds: a first-principles document against drift](field-notes/first-principles-document-against-drift.md): How can a person keep an agent-built proof of concept from drifting into a different product, and who decides what is a MUST?
+
+- [Where did the reference answer come from?](field-notes/extraction-scores-and-changing-ground-truth.md): How do omitted labels, business filling rules, and back-office data call for different repairs to an extraction evaluation?
+- [When User-Story Boundaries Do Not Match Engineering Change Boundaries](field-notes/user-story-and-engineering-change-boundaries.md) - what shared business-rule and implementation-dependency context an assistant should receive, and which ticket or pull-request boundaries a person should confirm, when visible acceptance areas share one rule.
+- [An agent wrote 655 exercises: which answers could its own tests confirm?](field-notes/agent-written-answer-keys.md) - answers computed from a program's actual run versus stored answer keys that tests checked only for format, with a spot-check of an agent-built Python tutor.
+- [A voice agent's one-second budget: which clock, and what is left after the LLM is fast?](field-notes/voice-agent-latency-budget.md) - two latency clocks per turn (from the VAD decision and from the caller's last word) on a self-hosted Mandarin phone agent, prefix caching and thinking-off that made the LLM a minor cost, a 600 ms end-silence that faster hardware could not touch, and the pass rate observed under those settings, with no thinking-on baseline to call it a cost.
+
+- [Worktrees isolated the code, but not the test database](field-notes/worktree-test-database-isolation.md) - a shared database rebuild invalidated another coding agent's test baseline; task-scoped databases, migration inputs, cleanup ownership, and the limits of the verification.
+- [What should an agent's memory match on? A job-search agent silently dropped new postings by matching titles](field-notes/job-search-dedup-key.md) - what a deduplication key should store, how two agents maintaining halves of one identity rule drifted apart and silently blocked distinct postings, and a week of checking which rules the model followed when they lived only in the prompt.
+- [qmd: tracing a local hybrid-search pipeline up to the agent handoff](field-notes/qmd-local-hybrid-search-for-agents.md) - which RAG stages a local Markdown search tool owns and what it leaves to the agent; scored chunk boundaries, the lecture's RRF formula with list weights and a top-rank bonus, a rank blend that keeps reranking from displacing the fused first place, and where the README and the code disagree.
+- [What a cost guardrail blocks when LLM-written SQL is almost always right](field-notes/sql-cost-guardrail-what-it-blocks.md) - a preregistered 810-call experiment on BigQuery: when generated SQL is 98.9% correct, what does a pre-execution byte and `SELECT *` guardrail block, how often is the blocked query correct, and what does a cost note in the prompt change?
+- [Parse once, read by section: keeping course PDFs out of an agent's context](field-notes/course-pdfs-parsed-once-for-agents.md) - which PDF work should leave a reading agent's context: one-time conversion, reading by section through two commands, visual markers for page renders, instructions kept in tool help and errors, and an agent-planned textbook split that the user approves.
+- [Black-box contract tests as an oracle when an agent rewrites a service without source code](field-notes/black-box-contract-tests-as-an-oracle.md) - when a service's source repository is lost and only compiled container images remain, how to synthesize a controlled container test environment and freeze a black-box contract verifier against the legacy binary before letting a coding agent rewrite the service.
+- [Accumulating and scoping code review knowledge across repositories](field-notes/accumulating-and-scoping-code-review-knowledge.md) - thread-triggered `learn:` rule capture merged to a protected branch, path-scoped stack modules with downstream explanations and false-positive lists, and the validation and drift gaps left open.
+- [Before scoring "the agent didn't comply": can the instructions be satisfied together?](field-notes/instruction-conflict-in-evaluation.md) - a delegation test whose prompt and rule contradicted each other, and how to separate instruction conflicts, rule gaps, and tool failures before calling a result non-compliance.
+
+- [The advice was grounded. The commitment was not.](field-notes/assistant-advice-user-commitment.md) - a reported GBrain synthesis failure where source-supported assistant advice became an unsupported user commitment, and the distinction between memory and authorization.
+
+## Study and reference
+
+- [Learning Roadmap](LEARNING_ROADMAP.md) - what to read first: cross-lecture sequences, prerequisites, and learning goals for agent foundations, reliability, and information management. For a specific engineering question and case comparison, use Practice Paths below.
+- [Learn from practice](PRACTICE_PATHS.md) - engineering questions covering stopping, approval, recovery, human handoff, control flow, skills, outcomes, missing evidence, context selection, and improvement, with complementary field notes and extended comparisons.
+- [Learn with an AI assistant](LEARN_WITH_AGENT.md) - a study-session prompt and contribution workflow.
+- [Terminology glossary](GLOSSARY.md) - quick definitions of acronyms and technical terms.
+- [Scripted ReAct illustration](examples/react-trace/README.md) - a fixed-rule trace with no language-model call.
+- [Fail-open versus fail-closed critic](examples/fail-closed-critic/README.md) - a small local 7B experiment and its raw results, supporting the fail-closed field note.
+- [Agent guidance](AGENTS.md) - repository instructions for assistants.
 
 ## Contributing
 

@@ -2,17 +2,23 @@
 
 **Contributor:** [@ken1438](https://github.com/ken1438)
 
-**Type:** Personal experience and design reflections
+**Source type:** Personal experience and design reflections
 
-**Course connections:** [Inference-time scaling](../concepts/inference-time-scaling.md); [Structured output and validation](../concepts/structured-output-and-validation.md); [Evaluating tool use](../concepts/evaluating-tool-use.md); [Lecture 1 companion: Evaluation concepts](../lectures/01-adversarial-popups-and-action-validation.md#evaluation-concepts); [Lecture 5: Optimizers need data and a metric](../lectures/05-frameworks-and-orchestration.md#optimizers-need-data-and-a-metric)
+**Evidence basis:** I tested a model grader on a small set of prepared answers. The library question, rubric, answers, and grader outputs below are fictional.
 
-## The question
+**Course connections:** [Lecture 15 on validating a judge](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#practical-extension-validate-a-judge-before-using-it-as-a-gate), [Inference-time scaling](../concepts/inference-time-scaling.md), [Structured output and validation](../concepts/structured-output-and-validation.md), [Evaluating tool use](../concepts/evaluating-tool-use.md), [Lecture 1 companion on evaluation concepts](../lectures/01-adversarial-popups-and-action-validation.md#evaluation-concepts), and [Lecture 5 on metrics](../lectures/05-frameworks-and-orchestration.md#optimizers-need-data-and-a-metric).
+
+## Case and context
+
+### The question
 
 A model is often used as a grader: it marks answers against a rubric, or judges whether an agent's output is good enough. The [Lecture 5 notes](../lectures/05-frameworks-and-orchestration.md#three-pillars-of-an-ai-system) list "an LLM judge" among the ways to tell whether a system works ([PDF page 13](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=13)). The [inference-time scaling](../concepts/inference-time-scaling.md) page calls this role the verifier and makes two points: trying many times only helps if the verifier can spot a good answer, and several runs can agree and still share the same mistake ([PDF pages 145-148](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=145)).
 
 So if a model is doing the grading, how do you check its grades?
 
-## About the sources
+## Approach and evidence
+
+### About the sources
 
 - **My experience:** I have built and tested a model that grades open-ended answers against a rubric. The five lessons below come from that work, and each has a short "In my case" line.
 - **Made up for this note:** the question, rubric, answers, and grader outputs are invented to show each lesson. They do not come from my system.
@@ -20,7 +26,7 @@ So if a model is doing the grading, how do you check its grades?
 
 "Grader" is used as in the [evaluation vocabulary of the Lecture 1 companion](../lectures/01-adversarial-popups-and-action-validation.md#evaluation-concepts): a procedure that applies a check or judgment. Here the procedure is a model following a rubric.
 
-## A made-up question and rubric
+### A made-up question and rubric
 
 > A library extends its opening hours from 8 to 10 hours a day. Average daily visitors rise from 400 to 450.
 >
@@ -36,9 +42,11 @@ So if a model is doing the grading, how do you check its grades?
 
 Opening hours rose by 25%, so part (b) asks why visitors rose by only half as much.
 
-## Five lessons
+## Lessons and trade-offs
 
-### 1. Getting the same result every time doesn't make it right
+### Five lessons
+
+#### 1. Getting the same result every time doesn't make it right
 
 Answer 1 shows the correct working and ends with "So visitors rose by 12.5%." The grader is run three times. All three runs withhold R1, each saying the answer gives no percentage.
 
@@ -48,9 +56,14 @@ The runs agree, and all three are wrong. The rubric already says what earns R1, 
 
 **Course link:** self-consistency treats agreement as a signal, not proof ([PDF pages 147-148](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=147)). The repeatability level in [evaluating tool use](../concepts/evaluating-tool-use.md), measured with [`pass^k`](../lectures/04-tool-use.md#why-repeat-the-same-task-passk), asks whether every repeated try at an agent task succeeds. Applied to a grader (my extension, not the lecture's): a grader can be completely repeatable and still wrong, so repeated runs need to be compared with answers whose correct marks you already know.
 
-### 2. A weak part can drag down a good part
+#### 2. A weak part can drag down a good part
 
-Answers 2a and 2b have the same correct calculation. Answer 2a gives a good reason for part (b). Answer 2b says only "Because the library is boring."
+Answers 2a and 2b give the same response to part (a): “(450 − 400) / 400 = 0.125, so visits rose by 12.5%.” Only part (b) changes.
+
+- **2a:** “The extra hours were early in the morning, before most visitors could get there.”
+- **2b:** “The library has a front door.”
+
+Both answers earn R1 and R2. Only 2a earns R3. It explains why the extra hours drew few visitors. The front door tells us nothing about who could visit during those hours.
 
 | | R1 | R2 | R3 | Total |
 | --- | --- | --- | --- | --- |
@@ -65,9 +78,9 @@ The calculation is identical, yet the grader withholds R1 and R2 from 2b. It see
 
 **Course link:** this is the meaning check in [structured output and validation](../concepts/structured-output-and-validation.md). A required reply format can insist on one mark per item, but it cannot make those marks independent of each other.
 
-### 3. Look at each item, not just the total
+#### 3. Look at each item, not just the total
 
-Answer 3 has the correct calculation, but its reason only repeats the question: "Because not everyone came during the extra hours."
+Answer 3 has the correct calculation. For part (b), it says, “Because visits rose by a smaller percentage than opening hours did.” This repeats the observation the question asks the reader to explain.
 
 | | R1 | R2 | R3 | Total |
 | --- | --- | --- | --- | --- |
@@ -80,7 +93,7 @@ The grader makes two mistakes: it withholds R1, which was earned, and awards R3,
 
 **Course link:** Lecture 5's calendar example has a similar blind spot. Its metric checks the date, start time, and duration but never the event name, so a perfect score does not mean perfect extraction ([Lecture 5: Optimizers need data and a metric](../lectures/05-frameworks-and-orchestration.md#optimizers-need-data-and-a-metric)). Whatever a check does not compare, it cannot catch.
 
-### 4. Test the grader the same way it runs for real
+#### 4. Test the grader the same way it runs for real
 
 In this made-up setup, the grader must reply in a fixed format: a mark of 0 or 1 for each of R1, R2, and R3, plus a short reason for each. A reply "can't be read" if the program cannot turn it into exactly those fields with those allowed values.
 
@@ -93,7 +106,7 @@ The test then measures something different from what real users get. Keep "no gr
 
 **Course link:** this is the shape check in [structured output and validation](../concepts/structured-output-and-validation.md): can the program read the reply at all? An unreadable reply is a different failure from a wrong mark, and a test should report it separately.
 
-### 5. Test with wrong answers too, and decide which mistake you can live with
+#### 5. Test with wrong answers too, and decide which mistake you can live with
 
 Correct answers show whether the grader unfairly marks people down. Answers with known mistakes show whether it lets mistakes through. For part (a), a test set might include:
 
@@ -111,7 +124,15 @@ A grader can be too strict, marking down a correct answer, or too lenient, letti
 
 **Course link:** putting a grader into use, with its known mistakes, is the kind of decision the authority check in [structured output and validation](../concepts/structured-output-and-validation.md) leaves to people rather than to a reply format or a model. It also follows the [inference-time scaling](../concepts/inference-time-scaling.md) advice to let the task's cost of mistakes guide the choice.
 
-## Questions to explore
+## Course connections
+
+[Lecture 15’s checklist for validating a judge](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#practical-extension-validate-a-judge-before-using-it-as-a-gate) recommends comparing judgments with human reference labels and inspecting individual errors. In the fictional Answer 3, both totals are 2/3. Comparing the three marks with the rubric reveals an earned mark withheld on R1 and an unearned mark awarded on R3.
+
+## Limits and open questions
+
+The prepared answers helped me identify particular grading mistakes. The small set leaves open how often those mistakes occur on other answers.
+
+### Questions to explore
 
 1. If a grader gives the same mark three times, what else would convince you the mark is right?
 2. Why could a test that only checks total marks miss a grader that gets individual items wrong?

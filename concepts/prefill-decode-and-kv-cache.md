@@ -23,6 +23,15 @@ For full-attention models, a **KV cache** stores previously computed keys and va
 
 An agent may repeatedly send a growing history and receive many short responses. That pattern can make prefill cost important even when each answer is brief. Measure both phases before deciding whether to shorten inputs, change model or serving setup, or optimize output generation. [Inference-time scaling](inference-time-scaling.md) addresses a different question: whether to spend *more* computation to improve an answer.
 
+## Connection to practice
+
+Two field notes describe input that was sent with every call:
+
+- The [CLI configuration field note](../field-notes/cli-calls-inherit-user-config.md#course-connections) describes a web app whose Claude Code CLI calls carried the author's personal configuration as well as the app's prompt. In a one-day, 10-run A/B on the development machine, skipping that configuration with `--safe-mode` cut input tokens per call by about 74,000, or 66% to 84% depending on the prompt type; the note reports these figures from a summary that was not independently verified. The author did not measure latency and reads the cut as "an input-side saving; nothing about the model's generation changed."
+- The [two-stage routing field note](../field-notes/two-stage-intent-routing-and-dynamic-tool-gating.md#1-prefill-latency-penalty-the-kv-cache-tax) describes a first release that sent six tool schemas with every message, which made up over 98% of the input context for short mobile prompts. On cloud API endpoints, the author reports that prefilling them raised median time to first token from 340 ms to 2,180 ms, and the router now sends no tool schemas with conversational messages. The note's evidence basis says its cohorts and configurations differ and "the comparisons are not a matched A/B trial."
+
+These are contributor systems, not course examples.
+
 ## Check your understanding
 
 An agent waits a long time before printing its first word, then finishes quickly. Which phase would you investigate first? What changes if it starts immediately but prints each word slowly?

@@ -1,12 +1,57 @@
-# CS 329Z learning notes
+# CS 329Z Learning Wiki
 
-Unofficial notes on [Stanford CS 329Z: Engineering AI Agents](https://cs329z.stanford.edu/), with reflections from building agent systems in practice. These notes are independent of Stanford and may contain mistakes.
+Learn agent engineering with Stanford CS 329Z and 46 community field notes on building, testing, and debugging agents.
 
-## Start here
+<a id="start-here"></a>
+<a id="bring-your-question-to-an-agent"></a>
 
-- **Follow the course:** Start with [Lecture 1: Introduction to agentic systems](lectures/01-introduction-to-agentic-systems.md), then follow the [lecture list](INDEX.md#lectures) in order.
-- **Look up a question:** Use the [notes index](INDEX.md) to jump to a lecture section, concept, or field note.
-- **Study with an assistant:** Follow [Learn with an AI assistant](LEARN_WITH_AGENT.md) for a guided session with examples, questions, and source citations.
-- **Read a scripted trace:** [Lecture 1](lectures/01-introduction-to-agentic-systems.md#scripted-illustration-no-llm-call) walks through one CoT and ReAct comparison. The [runnable copy](examples/react-trace/README.md) is a scripted illustration and does not call a model.
+## Start with one agent loop
 
-The Markdown files are the source of truth. Lecture pages follow the course; concept pages explain reusable ideas; field notes document experience and open questions. Each page links to its sources and distinguishes course material from personal interpretation and future plans.
+Read the agent loop in Lecture 1, then try this question: **A tool returns new information. Who decides what happens next, and which steps could your code handle directly?**
+
+**[Start the first lesson](lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components) · [Use AI to study this lesson](#use-ai-to-study-this-lesson)**
+
+### Use AI to study this lesson
+
+Open this repo in an assistant that can read its files and paste the prompt below.
+
+> Read the agent loop section in lectures/01-introduction-to-agentic-systems.md with me. Ask what I already know, walk me through one example, then ask who decides the next step after a tool returns. Let me answer before giving feedback, and cite the section you read.
+
+Use the [AI study guide](LEARN_WITH_AGENT.md) for prompts that work with any lecture, topic, or field note.
+
+<a id="from-the-field"></a>
+<a id="what-a-study-conversation-can-look-like"></a>
+
+## From the field: The video check passed. Why did playback show the wrong clip?
+
+An AI-assisted editing workflow checked the intended cuts, but the saved editor project pointed to a different part of the recording. The contributor read back the saved timeline to verify the source ranges and watched the final video before accepting it.
+
+**Try it on your own workflow:** What is the equivalent of the saved timeline in your system? Which check would tell you whether the user got the result they asked for?
+
+[Read the field note](field-notes/agent-video-artifact-validation.md#the-transferable-distinction) · [Explore other ways to verify outcomes](PRACTICE_PATHS.md#successful-calls-and-wrong-outcomes)
+
+## Choose what to learn next
+
+| What do you want to do next? | Where to start |
+| --- | --- |
+| Follow Stanford's course order | [Browse the lecture guides](INDEX.md#lectures) |
+| Learn a topic such as agent fundamentals, reliability, or memory | [Study by topic](LEARNING_ROADMAP.md) for a suggested reading order. |
+| Tackle an engineering question, such as how to verify an agent finished | [Learn from real cases](PRACTICE_PATHS.md) for field notes and exercises you can apply to your own workflow. |
+
+<a id="inside-the-notebook"></a>
+
+## How the wiki fits together
+
+![A possible reading path: lectures explain the course, concepts explain reusable ideas, field notes examine implementation evidence, and you apply the questions to your own project.](resources/wiki-learning-map.svg)
+
+Use the [full index](INDEX.md) to browse [concepts](INDEX.md#concepts) and [field notes](INDEX.md#field-notes), or the [glossary](GLOSSARY.md) to look up a term. For a runnable example, the [scripted ReAct illustration](examples/react-trace/README.md) uses fixed Python rules to show how an observation changes the next action.
+
+These unofficial community notes are independent of Stanford. Lecture guides link to the course material, and practical extensions and contributor observations are labeled in the notes. The [official Stanford CS 329Z site](https://cs329z.stanford.edu/) has the slides and schedule.
+
+## Contribute your experience
+
+Share one concrete decision, failure, investigation, or open question grounded in a system you built or studied. Partial results and failed approaches are welcome. Explain the situation, what you observed, the course connection, and what remains uncertain. Anonymize sensitive details.
+
+Start an issue to discuss an idea, or use the [field-note guide](field-notes/README.md) for a pull request. Contributors are credited in each note. Corrections, clearer examples, and improvements to the learning routes are also welcome.
+
+See the guides for [lectures](lectures/README.md), [concepts](concepts/README.md), and [field notes](field-notes/README.md). Link new pages from [INDEX.md](INDEX.md).

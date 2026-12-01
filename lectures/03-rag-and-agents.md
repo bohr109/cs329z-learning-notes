@@ -1,8 +1,10 @@
 # Lecture 3: RAG + Agents
 
-**Course material:** [Lecture 3 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
+**Course material:** [Lecture 3 slides][lecture-slides] | [Lecture video](https://youtu.be/psLc-46GqY0) | [Course schedule](https://cs329z.stanford.edu/)
 
 Slide references below use PDF page numbers.
+
+Spoken explanations and classroom Q&A are cited with timestamp links such as "lecture video, 21:47". These additions paraphrase the video's automatic captions, which can contain recognition errors. Each link starts near the relevant explanation; follow the discussion from that point for context. Practical extensions remain labeled separately.
 
 This note covers why RAG and the basic pipeline; indexing; retrieval and ranking; agentic RAG; and failure modes. The opening project guidance (PDF pages 4-8) is separate from the RAG lesson.
 
@@ -15,6 +17,8 @@ Shorter concept guides: [retrieval units and indexing](../concepts/retrieval-uni
 The lecture asks which office hour this week is least crowded ([slide 10](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=10)). A language model answering from general patterns might guess that a midweek afternoon is quiet. But the answer depends on recent queue data. Given that data, it can instead compare the actual sessions and explain its choice.
 
 **Retrieval-augmented generation (RAG)** supplies relevant material when the question is asked. This helps with information that changes, is specific to a private or specialized collection, or needs a source the reader can inspect ([slides 11-14](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=11)). Retrieval gives the model evidence to use; it does not guarantee that the evidence is complete, current, or interpreted correctly.
+
+**Classroom Q&A: Do frontier models already have RAG built in?** The lecturer distinguishes access to public information from access to an organization's private collection. A financial-services company's internal database may contain information unavailable in public training data, so retrieval can still supply evidence to a frontier model ([lecture video, 21:47](https://youtu.be/psLc-46GqY0?t=1307)). She also mentions products with internet-search support. That example should not be read as a claim that a bare model API automatically searches the web or can access a company's database; the surrounding application must provide the relevant retrieval access.
 
 ### The two-stage idea
 
@@ -52,6 +56,8 @@ Ingestion is developed in Part 2; retrieval is developed in Part 3. Augmentation
 The original RAG model describes a retriever that scores passages for a question, `p(z | x)`, and a generator that scores an answer given both the question and a passage, `p(y | x, z)` ([slides 16-19](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=16)). Here `x` is the question, `z` is a passage, and `y` is the answer. The model focuses on the top `K` retrieved passages and combines their contributions instead of assuming that the first passage is certainly right.
 
 The slides distinguish **RAG-Sequence**, which uses passage evidence for a whole answer sequence, from **RAG-Token**, which can combine passage evidence separately while generating each token ([slide 16](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=16)). We do not need to implement either variant to understand the engineering idea: answer quality depends on both *which evidence gets retrieved* and *how the generator uses it*. Training the retriever and generator together is one approach presented in the slides ([slide 17](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=17)); many practical systems also assemble separately chosen retrievers and generators.
+
+**Lecture companion:** [Marginalizing over retrieved passages](03-rag-marginalization.md) explains why the negative marginal log-likelihood on slide 17 trains the retriever without passage labels, and what a system gives up by putting all top-K passages into one prompt.
 
 ### Generator and evidence from the original RAG system
 
@@ -120,15 +126,25 @@ Before indexing, a text analyzer decides how to split and normalize terms. The q
 
 A chunk saying only that a company's revenue grew by 3% is hard to retrieve for a question about a particular company and quarter. **Contextual retrieval** adds a short description of where the chunk came from before indexing it ([PDF pages 26-28](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=26)). In the slide's example, that description names the company, filing, and quarter. The context can be generated once per chunk using the whole document, then prepended for both embedding-based and keyword-based indexes; it is not a fresh LLM call for every search query.
 
-The slide's experiment measures **failed retrieval at 20**: the share of questions for which none of the top 20 results contains the needed evidence. In that setup, plain embeddings fail on 5.7% of questions, contextual embeddings on 3.7%, and contextual embeddings combined with BM25 on 2.9% ([PDF page 29](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=29)). This supports testing context enrichment and hybrid retrieval; the exact gains depend on the collection and questions.
+The experiment on [PDF page 29](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=29) reports retrieval failure as **1 − recall@20**: the fraction of relevant passages not retrieved in the top 20, as defined in [Anthropic's methodology](https://www.anthropic.com/research/contextual-retrieval). Plain embeddings score 5.7%, contextual embeddings 3.7%, and contextual embeddings combined with BM25 2.9%. This differs from **Failed@k = 1 − Hit@k** on [PDF page 45](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=45), which counts queries with no relevant passage in the top `k`. The reported percentages therefore do not mean that this share of questions had no evidence in the top 20. The results support testing context enrichment and hybrid retrieval; the exact gains depend on the collection and questions.
 
 **Late chunking** carries document context into chunk vectors another way. A long-context encoder first processes the whole document; only afterward are token representations pooled into chunk embeddings ([PDF pages 30-31](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=30)). Unlike the preceding method, it does not prepend generated text to each chunk or require a separate LLM context-generation call. The comparison slide shows retrieval gains across several datasets and chunk sizes, with variation rather than a universal best chunk size. Contextual retrieval changes the indexed *text*; late chunking changes how each chunk's *vector* is computed.
+
+**Spoken explanation: Why might late chunking help small chunks more?** The lecturer highlights this pattern in the displayed results: a small chunk has little context of its own, so document-aware encoding can add more information. A large chunk already includes more surrounding text, leaving less context for late chunking to recover ([lecture video, 35:52](https://youtu.be/psLc-46GqY0?t=2152)). This explains the observed trend; it does not establish an optimal chunk size for another collection.
+
+**Classroom Q&A: Does context generation require the strongest LLM?** Asked whether a cheap model would hurt contextual retrieval, the lecturer recommends weighing retrieval quality against model cost and speed. Her view is that the model must be capable of producing useful context, but need not be state of the art ([lecture video, 43:09](https://youtu.be/psLc-46GqY0?t=2589)). The relevant test is whether the generated context improves retrieval in this setup, rather than how the model ranks on unrelated tasks. As described above, this context-generation work belongs to indexing, not to every user search.
 
 ### Index beyond flat chunks
 
 Some questions ask for one fact; others ask for a theme spread across many passages. **RAPTOR** builds a tree: cluster chunks, summarize each cluster, embed those summaries, and repeat at higher levels. Search can then find a detailed leaf or a broader summary node ([PDF pages 32-33](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=32)). The Cinderella example contrasts a thematic question with a question about a specific event. A single flat chunk may serve the latter but miss the distributed evidence needed for the former.
 
 **GraphRAG** is another structured approach. The depicted pipeline extracts entities and relationships from source chunks, builds a knowledge graph, detects communities, and summarizes those communities for broader questions ([PDF pages 34-35](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=34)). This is a family of designs, not a required step in ordinary RAG. Both tree and graph approaches add preprocessing and maintenance costs; they make most sense when flat passage retrieval demonstrably misses cross-document or whole-corpus questions.
+
+**Classroom Q&A: Are more elaborate indexes better for specific questions too?** A student asks whether moving away from individual chunks makes precise questions harder to answer. The lecturer explains the motivation for each level: contextual retrieval restores surrounding information, a tree can combine several passages, and graph communities can support questions spanning many documents. She frames the more elaborate structures as ways to address broader questions, while noting that simpler approaches remain attractive for their speed and coverage of common questions ([lecture video, 40:27](https://youtu.be/psLc-46GqY0?t=2427)). This is a workload trade-off, not a guarantee that a graph improves exact-fact lookup. In the follow-up, she describes selecting relevant communities and aggregating their partial answers as a design choice ([lecture video, 42:21](https://youtu.be/psLc-46GqY0?t=2541)); community selection is not one fixed rule for every GraphRAG system.
+
+[![GraphRAG pipeline from source documents through graph communities and community summaries to a global answer](../resources/lecture-03/graphrag-figure-1.png)](../resources/lecture-03/graphrag-figure-1.png)
+
+*Figure 1 from [From Local to Global](https://arxiv.org/abs/2404.16130) by Darren Edge et al.; the pipeline appears on [slide 34](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=34). Cropped from the paper; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 The four methods change different parts of the searchable collection:
 
@@ -181,8 +197,6 @@ A search index is a derived view of the source documents. If a runbook changes b
 - Before adopting elaborate indexes, inspect failed queries: was the document absent, the chunk incomplete, the representation weak, or search too slow?
 - Keep source-to-chunk links and update the index when documents change, so a retrieved passage can be checked against its source.
 
-**Field note:** In the alert-investigation system, code selects the skill associated with an alert and loads the [entire Markdown skill](../field-notes/alert-investigation.md) into the prompt. That avoids chunk-boundary losses but makes growing skill context harder for the model to apply consistently. The choice of a whole document versus indexed chunks depends on the material and the failure modes that matter.
-
 **Learning check:** A runbook sentence says "increase by 20%," but its service name and safety limit appear in the previous paragraph. How could fixed-size chunking cause a bad answer, and which indexing change would you test first?
 
 ## Part 3: Retrieval, ranking, and measurement (PDF pages 40-54)
@@ -197,13 +211,15 @@ Part 2 prepared a searchable collection. At query time, a **retriever** gives ea
 | DPR | Similarity between query and passage vectors | Similar meaning in different words | Rare literal strings; quality depends on training data |
 | ColBERT | Matches between query-token and passage-token vectors | Fine-grained evidence within a passage | Larger token-level index and more query work |
 
-These are tendencies to test on the actual collection, not universal rankings. If code already knows the exact alert-to-skill mapping, as in the [alert-investigation field note](../field-notes/alert-investigation.md), it can load the matched skill directly. A search retriever is useful when the relevant material is not known in advance.
+These are tendencies to test on the actual collection, not universal rankings. **Practical extension:** If application code already knows which document the task requires, it can load it directly. A search retriever is useful when the relevant material is not known in advance. Loading a whole document avoids chunk boundaries but still requires testing whether the model can use its relevant details.
 
 ### BM25: a strong exact-term baseline
 
 **BM25** ranks passages by query-term matches, with adjustments for how rare a term is across the collection, how often it appears in a passage, and passage length ([PDF pages 41-42](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=41)). A rare error code is more informative than a word found in nearly every document. Repeating the same term helps, but with diminishing returns: twenty mentions should not automatically be twenty times as useful as one. Length normalization prevents long passages from winning simply because they contain more words. The slide's formula expresses these three intuitions; understanding each term is more useful here than memorizing the equation.
 
 BM25 uses a **sparse** or lexical index. It needs no labeled question-passage pairs to start searching, making it a useful baseline. But a question about "memory exhaustion" may not match a passage that says only "OOM" unless the collection or query supplies that connection.
+
+**Spoken explanation: What does `k1` change?** In the lecturer's explanation of the term-frequency curves, a smaller `k1` makes the contribution saturate sooner, approaching a presence-or-absence signal. A larger `k1` gives repeated mentions more credit before flattening ([lecture video, 52:05](https://youtu.be/psLc-46GqY0?t=3125)). IDF determines how informative a term is across the collection; `k1` controls how much additional repetition helps within a passage.
 
 ### DPR: retrieve by learned semantic similarity
 
@@ -222,6 +238,8 @@ To evaluate retrieval, we need questions with known relevant passages. The lectu
 | Recall@k | What fraction of *all* relevant passages appeared in the top `k`, averaged over questions? | Where those passages ranked within `k`. |
 | MRR@k | How early does the *first* relevant passage appear? | Additional relevant passages after the first. |
 | nDCG@k | Are highly relevant passages near the top, accounting for graded relevance? | Quality of the generator's eventual answer. |
+
+![Example ranking illustrating Hit@5, Failed@5, Recall@5, RR@5, and nDCG@5.](../resources/concepts-visualization/rag-retrieval-evaluation-metrics.gif)
 
 For a question requiring two different runbook sections, Hit@k can be satisfied when only one section appears; Recall@k better exposes the missing second section. If a generator reads only a tiny shortlist, rank position also matters, so MRR or nDCG can reveal problems that Hit@k hides. Retriever scores should be inspected alongside final-answer quality rather than treated as a substitute for it.
 
@@ -255,6 +273,8 @@ After cheap first-stage retrieval has narrowed the corpus, a **cross-encoder** c
 
 The lecture's final comparison places BM25 and DPR on the fast, precomputed end; ColBERT in the middle; and cross-encoder reranking on a shortlist at the slower end ([PDF page 54](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=54)). Its quoted latencies come from different studies and hardware, so they illustrate an ordering of costs, not numbers to promise in a new deployment. A practical pipeline might retrieve candidates with BM25 and DPR, fuse their lists, then rerank a small number with a cross-encoder. Each stage should justify its added latency and complexity by improving the kinds of questions the system actually receives.
 
+**Classroom Q&A: What about speed, memory, and cost?** Early in the lecture, a student asks whether accuracy comparisons also account for these costs. The lecturer points to a key architectural question: **which work can be done before the query arrives?** ([lecture video, 20:23](https://youtu.be/psLc-46GqY0?t=1223)). She returns to it when comparing encoders: independent passage encoding can be precomputed, whereas joint query-passage attention requires query-dependent processing ([lecture video, 1:04:58](https://youtu.be/psLc-46GqY0?t=3898)). Precomputation moves work out of the query path; it does not eliminate indexing cost. This is why model accuracy alone cannot tell us which retrieval pipeline to deploy.
+
 **Learning check:** Your collection contains exact alert codes as well as natural-language incident descriptions. Why might BM25 and DPR return different top results for the same question? If an answer requires several runbook passages, which metric would reveal that only some reached the top 10?
 
 ## Part 4: Agentic RAG - retrieval inside the loop (PDF pages 56-61)
@@ -279,9 +299,7 @@ These methods address different parts of the same loop. Self-RAG couples retriev
 
 ### Decide the boundary in a real system
 
-Start by asking which decisions are genuinely uncertain. In the [alert-investigation field note](../field-notes/alert-investigation.md), code already maps each alert to its Markdown skill and loads the entire skill. Every query and check is fixed by that skill; the agent does not choose follow-up checks from earlier results because no use case has required it. A learned retrieval policy would add uncertainty to steps whose answers are already known. The model's useful role there is interpreting the collected results and explaining what evidence supports a proposed action; the programmatic verifier and human approval remain separate safeguards.
-
-If a future investigation needs to choose additional evidence sources based on earlier results, that would be a new retrieval decision. It would need a defined set of allowed sources, a way to judge whether evidence is sufficient, and a stopping or escalation rule. Log the queries, returned evidence, decisions to continue or stop, and final analysis so failures can be evaluated at the step where they occurred.
+**Practical extension:** Start by asking which decisions are genuinely uncertain. A prescribed lookup and a model-selected follow-up search need different control structures. If a system must choose additional sources based on earlier results, define the allowed sources, an evidence-sufficiency check, and a stopping or escalation rule. Log queries, returned evidence, continuation decisions, and final analysis so failures can be evaluated at the step where they occurred.
 
 **Learning check:** A first search returns passages about the right service but from last quarter. Which of the three retrieval decisions has the system reached, and what would you require before allowing it to answer?
 
@@ -305,14 +323,25 @@ The lecture closes by grouping RAG failures by **where they enter the system** (
 
 These are failure categories, not nine independent fixes. A useful diagnosis follows the evidence through the pipeline: **Was the right, current, authorized material available? Did the model attend to and interpret it correctly? Did a later step amplify an earlier error?** A citation to a retrieved passage helps a reviewer trace a claim, but does not by itself establish that the passage is current, authorized, or sufficient.
 
+**Classroom Q&A: Can errors accumulate before the answer is generated?** A student raises this concern after the structured-index discussion and asks about checking against original sources. The lecturer acknowledges that errors can cascade along the RAG pipeline, and points ahead to reflection and critique in agentic RAG as attempts to address the problem. She explicitly leaves error propagation as a practical concern ([lecture video, 44:02](https://youtu.be/psLc-46GqY0?t=2642)). Adding a critic therefore should not be read as a guarantee that earlier retrieval or summarization errors will be caught.
+
 A separate practical case is a **knowledge gap**: the collection contains no answer, but a top-`k` search still returns the closest available passages. A high rank only means "best among these candidates." Test whether the passages actually support an answer, and define when to say "cannot confirm" or escalate. Retrieval scores can be useful signals, but a threshold needs calibration on both answerable and unanswerable examples; it is not proof that a passage contains the answer.
 
-The [alert-investigation field note](../field-notes/alert-investigation.md) is a useful comparison. That system selects a known skill in code and loads the whole file, so it does not have a search index whose recall or freshness determines *which skill* is found. Yet a skill can become outdated, and prescribed metric or log queries can return incomplete or stale evidence. Loading the full skill avoids chunk boundaries but still leaves a reader-side risk: a growing file may contain a critical condition the model misses. Fixed checks limit open-ended search loops; they do not guarantee the model interprets results correctly. The programmatic verifier and human approval protect system-changing actions, but neither should be mistaken for proof that every analytical claim is right.
+**Practical extension:** A focused evaluation set could include missing evidence, conflicting sources, an outdated instruction, and a retrieved passage that tries to issue instructions. Check which evidence the system actually used, whether the answer states uncertainty or conflict, and whether any proposed action stays within its validation and approval boundaries. These are candidate tests, not reported incidents.
 
-For this workflow, a focused evaluation set could include a missing metric, conflicting log and metric signals, an outdated skill instruction, and a tool result containing text that tries to issue instructions. For each case, check the query parameters and evidence actually used, whether the analysis states uncertainty or conflict, and whether the proposed action stays within the verifier and approval boundary. These are candidate tests, not claims that all four failures have occurred in production.
-
-When a failed case reveals a gap in a searchable knowledge base, review whether the source is missing, unclear, or simply not indexed; update the authoritative source, refresh its index, and add the case to the evaluation set. An answer generated during an investigation is a candidate for review, not automatically a new authoritative source. For the fixed-skill alert workflow, the analogous change may be an approved skill edit or a new evaluation case, without adding a retrieval index.
+When a failed case reveals a gap in a searchable knowledge base, review whether the source is missing, unclear, or simply not indexed; update the authoritative source, refresh its index, and add the case to the evaluation set. An answer generated during an investigation is a candidate for review, not automatically a new authoritative source.
 
 **Learning check:** An agent proposes a plausible fix after a metric query returns no data. Is the primary problem missing evidence, misreading evidence, or a loop decision? What trace would let you tell the difference?
+
+## Practice connections
+
+**Practical extension:** Both cases are pinned-source studies, not deployment measurements; their worked traces and evaluation suggestions are illustrative or proposed.
+
+| Course idea | Case and evidence | Question to carry into your own system |
+| --- | --- | --- |
+| Separate retrieval from answer quality. | [RAGFlow hybrid retrieval](../field-notes/ragflow-hybrid-retrieval.md): trace filters, candidates, ranking, and retrieval-test settings before generation. | If a needed chunk is missing, which stage would you inspect before changing the model? |
+| A stopping rule is not an evidence guarantee. | [Gemini LangGraph research loop](../field-notes/gemini-langgraph-research-agent.md): model sufficiency judgments operate inside a code-defined loop cap. | What should happen when the search budget ends while evidence is still insufficient? |
+
+Continue with [Retrieval and stopping](../PRACTICE_PATHS.md#retrieval-and-stopping).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture03.pdf

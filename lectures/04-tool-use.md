@@ -1,8 +1,10 @@
 # Lecture 4: Tool Use
 
-**Course material:** [Lecture 4 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
+**Course material:** [Lecture 4 slides][lecture-slides] | [Lecture video](https://youtu.be/s0S38lz6O7M) | [Course schedule](https://cs329z.stanford.edu/)
 
 Slide links below use PDF page numbers. This note covers five parts: why tools help, how models learn to call them, how tool use scales, standard interfaces, and evaluation.
+
+Spoken explanations and classroom Q&A are cited with timestamp links such as "lecture video, 28:36". These additions paraphrase the video's automatic captions, which can contain recognition errors. Each link starts near the relevant explanation; follow the discussion from that point for context. Practical extensions remain labeled separately.
 
 ## Part 1: From RAG to tools (PDF pages 4-20)
 
@@ -16,9 +18,39 @@ Lecture 3 described how to retrieve evidence and use it in an answer. Lecture 4 
 | **Reading** | A relevant fact is buried in a long context, nearby irrelevant text distracts the model, or sources conflict. | Did the model use the evidence correctly? |
 | **The loop** | An early error affects later choices, the system lacks a stopping rule, or retrieved text tries to redirect its behavior. | Did the system know when to continue, stop, or reject an instruction from a source? |
 
-Adding more documents does not solve all three problems. In the [position experiment (PDF page 6)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=6), answer accuracy changes with the relevant document's position. In the [retrieval-count experiment (PDF page 7)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=7), retriever recall improves as more documents are returned, but answer performance for the plotted models levels off much earlier. These are results for those experimental setups, not a universal rule to retrieve a particular number of documents. The [needle-in-a-haystack examples (PDF pages 11-12)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=11) make the same practical point: fitting a fact into the context window does not ensure the model will use it.
+Adding more documents does not solve all three problems. Three experiments in the slides show why.
 
-The [citation slide (PDF page 9)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=9) adds another warning. An answer can look fluent and useful while its generated citations do not consistently support it. Check both whether the cited source exists and whether the cited passage supports the specific claim. See [retrieval evaluation and answer grounding](../concepts/retrieval-evaluation-and-grounding.md) for that distinction.
+**Position experiment ([PDF pages 5-6](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=5))**
+
+- **Setup:** One passage contains the answer; the rest are related distractors. Each question gets 10, 20, or 30 passages (about 2K, 4K, or 6K tokens), and the answer passage is moved to different positions (x-axis on page 6).
+- **Question:** When the answer is guaranteed to be in the context, do its position and the surrounding distractors affect whether the model uses it?
+- **Result:** Two baselines frame the curves: with no documents (closed-book), the best model, GPT-3.5-Turbo, scores about 56%; with only the answer passage (oracle), it scores about 88.5%. With distractors added, accuracy is highest when the answer passage is near the beginning or end of the context and drops when it is in the middle. In the 20- and 30-document settings, GPT-3.5-Turbo's worst position scores below the closed-book baseline. Extended-context versions of the models perform nearly the same as their standard versions ([Liu et al., 2023](https://arxiv.org/abs/2307.03172)).
+- **[PDF page 4](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=4) issues (practical extension):** Reader-side — Lost in the middle, Distraction.
+
+**Retrieval-count experiment ([PDF page 7](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=7))**
+
+- **Setup:** A retriever (Contriever) returns the top *k* passages for each question, with *k* from 5 to 50 (x-axis). The yellow line is retriever recall; the other lines are the models' answer accuracy.
+- **Question:** If the system retrieves more passages, does answer accuracy keep improving?
+- **Result:** Retriever recall keeps rising as *k* grows, but answer performance for the plotted models levels off after roughly 10-20 passages; the paper reports only about 1-1.5% more from going beyond 20 ([Liu et al., 2023](https://arxiv.org/abs/2307.03172)). These are results for those experimental setups, not a universal rule to retrieve a particular number of documents.
+- **[PDF page 4](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=4) issues (practical extension):** Retrieval-side — Recall ceiling; Reader-side — Lost in the middle, Distraction.
+
+**Citation study ([PDF pages 8-9](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=8))**
+
+- **Setup:** Four generative search engines (Bing Chat, NeevaAI, perplexity.ai, YouChat) answer the same queries, and people rate the responses ([Liu, Zhang, and Liang, 2023](https://arxiv.org/abs/2304.09848)).
+- **Question:** RAG answers can cite their sources, but the citations are themselves generated by the model. How often do they actually support the answer?
+- **Result:** YouChat received the highest ratings for perceived utility (4.62 out of 5) and fluency (4.59), yet only 11.1% of its generated sentences were fully supported by their citations (citation recall), and 63.6% of its citations supported their associated sentence (citation precision). An answer can look fluent and useful while its generated citations do not consistently support it. Check both whether the cited source exists and whether the cited passage supports the specific claim.
+- **Related concept:** [Retrieval evaluation and answer grounding](../concepts/retrieval-evaluation-and-grounding.md).
+- **Additional reading ([PDF page 10](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=10)):** The same problem has reached research publishing. [GPTZero](https://gptzero.me/news/neurips/) reported at least 100 hallucinated citations in NeurIPS 2025 accepted papers. [ICLR 2026](https://blog.iclr.cc/2026/03/31/a-retrospective-on-the-iclr-2026-review-process/) checked submissions' references against bibliographic databases and web search, had flagged papers reviewed by at least three people because the automated check produced many false positives, and desk-rejected papers with confirmed hallucinated references.
+
+**Needle-in-a-haystack test ([PDF pages 11-12](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=11))**
+
+- **Setup:** One fact is placed at different depths in the document (y-axis) across context lengths of 1K-200K tokens for Claude 2.1 and 1K-128K for GPT-4 (x-axis). Green cells mean the model retrieved the fact.
+- **Question:** If a fact fits within the context window, will the model find and use it?
+- **Result:** Claude 2.1's accuracy fell as context length grew. GPT-4's began to degrade at large context lengths when the fact was placed 10-50% of the way into the document. Fitting a fact into the context window does not ensure the model will use it.
+- **Practical extension:** Anthropic later reported that Claude 2.1's misses partly reflected a reluctance to answer from an out-of-place sentence, which it traced to training against unsupported answers; adding one sentence to the start of the model's response raised accuracy from 27% to 98% ([Anthropic](https://claude.com/resources/articles/claude-2-1-prompting)).
+- **[PDF page 4](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=4) issues (practical extension):** Reader-side — Lost in the middle.
+
+**Classroom Q&A: Why does position affect the answer?** Asked for an intuition, the lecturer points to difficulty handling long-range dependencies and observed position biases, using human recency bias as an analogy ([lecture video, 14:56](https://youtu.be/s0S38lz6O7M?t=896)). These are suggested explanations, not a demonstrated causal account of every model's behavior. In the next exchange, she still recommends retrieval for external knowledge, together with task-specific ablations and validity checks for position effects and unsafe retrieved content ([lecture video, 16:13](https://youtu.be/s0S38lz6O7M?t=973)). The failure examples motivate testing the pipeline rather than abandoning retrieval.
 
 ### Why give a model tools?
 
@@ -46,6 +78,10 @@ For the [calculator example (PDF page 20)](https://web.stanford.edu/class/cs329z
 
 The model's request is not the execution itself. The surrounding application decides which tools are available and passes their results back. In a more constrained [workflow](../concepts/workflows-vs-agents.md), code can choose the call and let the model interpret the result; who chooses the call is a separate design decision.
 
+**Classroom Q&A: What happened to type checking and interface versioning?** A student asks whether textual tool calls lose the protections of typed interfaces, especially when semantics change. The lecturer acknowledges that a model can invent function names or arguments just as it can invent citations; an external type check may reject the generated call ([lecture video, 28:36](https://youtu.be/s0S38lz6O7M?t=1716)). The exchange identifies a failure mode, without providing a complete semantic-versioning solution. Describing a tool in text does not remove the need for the host's checks; Parts 3-4 distinguish structural validation from the interface used to expose the tool.
+
+**Classroom Q&A: Can the model create a tool itself?** The lecturer says that generating an interface or program on the fly is possible, rather than always choosing a pre-existing tool. She immediately cautions that generated tools can contain hallucinations, and that apparent invention may reproduce something learned earlier ([lecture video, 29:46](https://youtu.be/s0S38lz6O7M?t=1786)). This is a broader possibility than the fixed-tool examples below. **Practical extension:** Generated code still needs an execution boundary, testing, and appropriate permissions; proposing a new tool does not authorize running it.
+
 ### What to carry forward
 
 - More retrieved text can improve the chance of finding evidence without improving the model's ability to use it.
@@ -66,9 +102,13 @@ Part 1 showed the shape of a tool call. This part asks how a model can learn **w
 2. **Execute them.** The APIs return actual results. The Pittsburgh question returns "Steel City"; another candidate question returns "United States."
 3. **Filter by usefulness.** Compare how well the model predicts the *real continuation* with the result against predicting it without that result. Keep a call when its returned information helps enough, then fine-tune on the retained examples.
 
+The [method diagram (PDF page 24)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=24) follows those three steps through to the augmented training data.
+
 #### How are loss and usefulness calculated?
 
 Toolformer already has the actual continuation from its training text. At each next token, it checks the probability the model assigned to the *correct* token given the text before it. The token's loss is `-log(probability of the correct token)`: a higher probability gives a lower loss. The [filtering formula (PDF page 27)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=27) combines weighted token losses over the following text. No person assigns the loss values.
+
+**Spoken explanation: Why weight the following tokens?** The lecturer explains that the weights decay with distance: tokens immediately after the call count more, while distant tokens count less ([lecture video, 38:24](https://youtu.be/s0S38lz6O7M?t=2304)). In plain language, the filter emphasizes whether the returned information helps with the text the model is about to write, rather than giving every later token equal importance.
 
 In the [worked example (PDF page 28)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=28), the actual continuation is "the Steel City." Toolformer calculates its loss three times, changing what the model sees beforehand:
 
@@ -79,6 +119,8 @@ In the [worked example (PDF page 28)](https://web.stanford.edu/class/cs329z/slid
 | The same text plus the call and its answer, "Steel City" | `0.8` |
 
 The proposed question alone may hint at the next words, even if the tool returns nothing. To measure what the *answer* adds, Toolformer compares the executed call with the better (lower-loss) of the two baselines: `min(2.5, 2.1) - 0.8 = 1.3`. This improvement is called **usefulness**. If it meets the filtering threshold, Toolformer keeps the call in its training data. A result such as "United States" does not help predict "the Steel City" and would be filtered out. Usefulness is a **training-data selection score**, not a factuality check, a safety check, or a score used to approve live actions.
+
+**Classroom Q&A: Does this depend on what the API actually returns?** A student asks about robustness when an external server may serve cached answers. The lecturer confirms that the calls really execute and that filtering uses the returned result; she also raises server outages, malformed requests, errors, and wrong values as complications ([lecture video, 41:12](https://youtu.be/s0S38lz6O7M?t=2472)). She does not establish a cache-freshness guarantee or a recovery policy here. The filtering score reflects the observed response's effect on prediction, so it should not be treated as independent verification of the external service.
 
 The [results (PDF pages 29-31)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=29) show gains on several evaluated tasks, including fact completion, question answering, and math. The charts also show that gains vary by task and model size; they do not establish that Toolformer always beats a larger model or that tool use helps every question.
 
@@ -108,6 +150,8 @@ At inference time, the model chooses its next token from both ordinary words and
 
 The [comparison (PDF page 35)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=35) reports ToolkenGPT results on math and function-calling tasks and plots performance as the number of available tools grows. These are benchmark results for the paper's setup, not a guarantee that adding more tools will preserve accuracy in another system.
 
+**Classroom Q&A: Why is multi-hop tool use harder?** Here, *multi-hop* means needing a sequence of tools rather than one call. The lecturer offers two reasons for the difficulty: the number of possible call sequences grows rapidly, and training examples often show individual calls rather than the longer sequences expected at deployment. She emphasizes the size of the search space as a major concern ([lecture video, 49:11](https://youtu.be/s0S38lz6O7M?t=2951)). This explains why success on isolated calls does not establish competence at choosing and completing a whole chain; it does not identify one proven cause of every multi-hop failure.
+
 ### Compare the two approaches
 
 | | Toolformer | ToolkenGPT |
@@ -115,6 +159,8 @@ The [comparison (PDF page 35)](https://web.stanford.edu/class/cs329z/slides/lect
 | How tool use is learned | Generate candidate calls, run them, keep calls whose *results* help predict text, then fine-tune. | Learn a special token for each tool; predicting that token switches the model into tool mode. |
 | Where arguments appear | In the sampled API call that is retained as training text. | Filled in after the toolken is selected, using the tool-mode prompt. |
 | What the application still does | Executes requested tools and returns results. | Switches modes, executes the selected tool, and returns its result. |
+
+**Classroom Q&A: Is token-level tool use the same as an agent loop?** A student asks whether current agents switch to a tool inside generation or choose tools across turns. The lecturer distinguishes the token-triggered methods being introduced from broader agentic systems that select a tool, inspect its result, and may try another ([lecture video, 43:54](https://youtu.be/s0S38lz6O7M?t=2634)). These describe different levels of the system: how a model emits a request, and how repeated requests and observations are organized. Learning one call representation does not by itself specify the surrounding agent's control flow.
 
 **Builder takeaway:** Learning to request a tool and deciding whether an application should honor that request are separate concerns. If a workflow already knows which tool or query to run, that choice can remain in code; the model can focus on interpreting the returned evidence. See [workflows versus agents](../concepts/workflows-vs-agents.md) for the broader design choice.
 
@@ -139,6 +185,8 @@ The [ToolLLM diagrams (PDF pages 37-38)](https://web.stanford.edu/class/cs329z/s
 3. **The API retriever** recommends relevant APIs for a new instruction. ToolLLaMA then works with the retrieved candidates, potentially making multiple calls before its final answer.
 
 The retriever matters because the model need not receive the entire API catalog in every prompt. This resembles [Lecture 3's retrieval pipeline](03-rag-and-agents.md): find a useful subset first, then let the model use it. It also creates a dependency: if the retriever misses the needed API, the model may never see its documentation.
+
+**Classroom Q&A: Can a smaller model learn from a larger model without its hidden reasoning?** Asked about building domain-specific training data when internal reasoning traces are unavailable, the lecturer describes a staged synthetic-data process: generate a user request involving selected tools, ask a capable model how it would solve that concrete task, and use the resulting examples for supervised fine-tuning (SFT). She distinguishes this use of *distillation* from classic knowledge distillation and explicitly says that the process need not access internal reasoning traces ([lecture video, 53:26](https://youtu.be/s0S38lz6O7M?t=3206)). A generated task walkthrough is an output used as a demonstration, not privileged access to the model's internal computation. The discussion proposes a way to construct data; it does not guarantee that the student will match the teacher or that synthetic demonstrations are correct.
 
 ### Gorilla: use documentation without blindly trusting it
 
@@ -189,6 +237,8 @@ The [tool-legibility concept note](../concepts/tool-legibility.md) extends this 
 
 In the [architecture diagram (PDF page 52)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=52), the **host** is the AI application, an **MCP client** manages a connection from that host, and an **MCP server** exposes capabilities. A host can connect to multiple local or remote servers. Servers can expose tools, resources, and prompts; this part of the lecture follows tools.
 
+**Spoken diagram clarification: Do four clients mean four users?** The lecturer stresses that the four clients in the diagram represent connections, not four people. Two of those connections can point to the same server. The client handles protocol work such as handshaking, listing tools, forwarding calls, and returning results ([lecture video, 1:10:14](https://youtu.be/s0S38lz6O7M?t=4214)). Read the diagram as connection management inside AI applications, rather than as a count of users or independent agents.
+
 The tool flow has two steps:
 
 1. **Discover:** `tools/list` returns available tools with names, descriptions, and input schemas ([PDF page 53](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=53)). This tells the host what arguments each tool expects.
@@ -198,7 +248,7 @@ The protocol standardizes discovery and invocation across compatible clients and
 
 ### Practical extension: MCP and agent skills
 
-An **agent skill** supplies task-specific instructions, such as when to run checks and how to interpret their results. **MCP** supplies a standard way for a host to discover and invoke capabilities exposed by a server. They answer different questions and can be combined: a skill may tell an agent how to investigate a problem while the checks are available through MCP, another tool interface, or application code. Neither a skill nor MCP alone validates a proposed action or grants permission to perform it. In the [alert-investigation system](../field-notes/alert-investigation.md), code maps each alert to a skill and handles deterministic steps; the model interprets the collected evidence.
+An **agent skill** supplies task-specific instructions, such as when to run checks and how to interpret their results. **MCP** supplies a standard way for a host to discover and invoke capabilities exposed by a server. They answer different questions and can be combined: a skill may tell an agent how to investigate a problem while the checks are available through MCP, another tool interface, or application code. Neither a skill nor MCP alone validates a proposed action or grants permission to perform it.
 
 ### Wrapping a course API: two permission boundaries
 
@@ -237,6 +287,8 @@ ToolBench's [API hierarchy (PDF page 62)](https://web.stanford.edu/class/cs329z/
 
 In the [airline example (PDF page 63)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=63), a user asks to change a flight. The agent reads the reservation and discovers that the fare cannot be changed. It explains the available alternative and asks the user; after the user narrows the request to cancellation, the agent calls the cancellation tool. A good evaluation must account for the **policy**, the **user's updated instruction**, and the **resulting reservation state**, not merely whether `cancel_reservation` had well-formed arguments. The original [τ-bench paper](https://arxiv.org/abs/2406.12045) primarily scores the final database state against an annotated goal; that final-state check alone does not prove that every intermediate step was safe.
 
+**Practical extension:** [τ²-Bench: When Users Can Act Through Tools Too](04-tau2-bench-dual-control.md) extends this single-control setup with a telecom domain where the simulated user can also act through tools. Its ablations compare the agent working alone, collaborating with a user, and following an oracle plan to help distinguish reasoning from coordination failures.
+
 ### Why repeat the same task? `pass^k`
 
 The [reliability slide (PDF pages 64-65)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=64) distinguishes two questions about `k` attempts:
@@ -245,6 +297,8 @@ The [reliability slide (PDF pages 64-65)](https://web.stanford.edu/class/cs329z/
 - **`pass^k`:** Did *all* `k` attempts succeed? This rewards repeatability.
 
 For a simple illustration, suppose one task succeeds in three of four recorded runs. Choosing two of those runs gives `pass^2 = C(3,2) / C(4,2) = 3/6 = 0.5`, while `pass@2 = 1` because no pair consists of two failures. The [slide's formulas](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=64) average such estimates across tasks. A high `pass@k` can therefore coexist with unreliable behavior on any one run. The [evolution slide (PDF page 66)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=66) also shows that the τ-bench family has expanded beyond its original retail and airline setup; compare results only within a clearly named version and domain.
+
+See [evaluating long-running agent tasks](../concepts/evaluating-long-running-agents.md#count-attempts-not-only-outcomes) for how repeated trials of a task differ from retries inside one run.
 
 ### Failure modes to test explicitly
 
@@ -269,5 +323,16 @@ The [tool-legibility concept note](../concepts/tool-legibility.md#results-and-re
 See [evaluating tool use](../concepts/evaluating-tool-use.md) for a compact comparison of these checks.
 
 **Learning check:** An agent calls a real tool with valid JSON but uses the wrong account ID, then writes a convincing summary. Which checks in this section would detect the wrong action? Would one successful rerun be enough to trust it?
+
+## Practice connections
+
+**Practical extension:** These contributor cases apply interface and validation ideas beyond the lecture's benchmarks.
+
+| Course idea | Case and evidence | Question to carry into your own system |
+| --- | --- | --- |
+| Instructions and execution gates have different authority. | [Hooks versus skills](../field-notes/hooks-as-guardrails-skills-as-advice.md): a plugin's simulated scenario and host tests distinguish advice, blocking, and asking. | Which part of your rule does the host enforce, and which part still depends on the model or a person? |
+| A valid value can still require review. | [OCR-to-ERP validation](../field-notes/ocr-to-erp-validation-gates.md): private batch and code evidence shows one flow blocking an unknown bank while another substitutes a value and only logs a warning. | Does the approver see substituted fields before the robot writes them? |
+
+Continue with [Control and authority](../PRACTICE_PATHS.md#control-and-authority).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture04.pdf

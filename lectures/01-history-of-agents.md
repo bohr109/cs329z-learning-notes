@@ -58,4 +58,4 @@ Each item maps onto a Lecture 1 design question:
 - Wooldridge, M., and Jennings, N. R., "Intelligent agents: theory and practice," *The Knowledge Engineering Review*, 1995.
 - Russell, S., and Norvig, P., *Artificial Intelligence: A Modern Approach*, Prentice Hall, 1995.
 
-[lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture01.pdf
+[lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=20
