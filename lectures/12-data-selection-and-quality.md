@@ -1,6 +1,8 @@
 # Lecture 12: Data Selection & Quality
 
-**Course material:** [Lecture 12 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
+**Course material:** [Lecture 12 slides][lecture-slides] | [Lecture recording][lecture-video] | [Course schedule](https://cs329z.stanford.edu/)
+
+The recording title says “Lecture 11.” This note follows the course slide numbering.
 
 Slide links below use PDF page numbers. The five study parts follow the [lecture roadmap on PDF page 4](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=4): motivation, which tasks are worth training on, which trajectories are worth imitating, more data versus better data, and takeaways. All five parts are drafted below.
 
@@ -105,6 +107,8 @@ The lecture describes a review by **93 Python developers of 1,699 randomly sampl
 
 The categories overlap; their percentages should not be added. The [16% versus 33.2% GPT-4o comparison on PDF page 18](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=18) contrasts the original benchmark with SWE-bench Verified. It illustrates how task quality changes measured performance, not a training intervention that improved the same model on an unchanged test set. In training, the corresponding concern is that an unfair test can penalize acceptable behavior and supply a wrong reward.
 
+**Spoken explanation.** Some quality criteria, such as acceptable code style, depend on the collection's goals. If a team uses such a rule, it should check whether reviewers or automated checks can apply it consistently across tasks. [Recording, 20:49](https://youtu.be/y2cwbmOy12U?t=1249)
+
 ### APIGen: automate several different checks
 
 [APIGen on PDF page 19](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=19) generates query/function-call examples and verifies them in three stages:
@@ -135,6 +139,8 @@ The [CodeMidas pipeline on PDF page 20](https://web.stanford.edu/class/cs329z/sl
 | Task with the reference solution, four times | All pass. | The task, tests, reference solution, or execution setup may be inconsistent. |
 
 The task is retained only when all six outcomes match expectations. These checks establish useful controls; passing them does not prove that every possible alternative correct solution will be accepted.
+
+**Spoken explanation.** A test is flaky when the same solution sometimes passes and sometimes fails. The lecturer gives race conditions during parallel test execution as one possible cause. Rerunning the same reference solution helps catch inconsistent results before they become training rewards. A flaky test can still pass every run in a small sample. [Recording, 26:32](https://youtu.be/y2cwbmOy12U?t=1592)
 
 **Inspect what happens during real attempts.** The next three filters operate after rollouts ([PDF page 23](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=23)):
 
@@ -195,6 +201,8 @@ WebRL combines a self-evolving task curriculum with an outcome-supervised reward
 
 The lecture reports Llama-3.1-8B improving from 4.8% to 42.4% on WebArena-Lite, with the 70B model reaching 47.3% ([PDF page 34](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=34)). Those scores describe WebRL's overall training setup, so the slide alone does not isolate how much improvement comes from curriculum generation versus the other components.
 
+**Classroom Q&A.** Can an adaptive curriculum contaminate its own evaluation? A generator that sees a held-out web task could create a near-copy by changing a site name while keeping the steps the same. That would give the learner practice on something very close to a test item. The lecturer uses this hypothetical to explain why benchmark separation also applies to the task generator. [Q&A, 46:54](https://youtu.be/y2cwbmOy12U?t=2814)
+
 **What to carry forward:** A useful training task must first be valid, then provide informative practice for the current model. Verify instructions, execution, and scoring; screen difficulty; and revisit the selection as the policy changes. The next part asks which behavior from those attempts is worth retaining as a demonstration.
 
 **Learning check:** A task passes its environment checks and the reference solution succeeds reliably, but the current model fails all four sampled attempts. Which checks has it passed, and why might LEGO-RL still exclude it? If all attempts instead succeed, why might DAPO exclude that group too?
@@ -253,6 +261,8 @@ The diagram's final panel says that only selected segments are used for loss com
 
 The lecture reports that training on the selected **10% subset** beats training on all successful trajectories, with relative gains up to 12.2% on SWE-bench Pro and 24.2% on SWE-bench Verified ([PDF page 44](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=44)). These are relative improvements, not percentage-point increases. The result supports process-aware selection in that setup; it does not establish that discarding 90% is generally optimal.
 
+**Spoken explanation.** An agent might repeatedly send malformed tool calls, recover, and still complete the task. Training on every action in that successful run gives the model practice reproducing the formatting errors too. Segment selection lets the trainer choose which actions to use as targets. [Recording, 1:00:02](https://youtu.be/y2cwbmOy12U?t=3602)
+
 ### NAT: retain failures with an explicit outcome label
 
 The [NAT example on PDF page 45](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=45) contrasts successful and failed tool-using attempts. A failed attempt can contain reasonable intermediate actions, yet success-only filtering removes the whole record.
@@ -260,6 +270,8 @@ The [NAT example on PDF page 45](https://web.stanford.edu/class/cs329z/slides/le
 **NAT means negative-aware training.** Its pipeline retains positive and negative trajectories, cleans the data, and reformats it so that success or failure is explicit through a prefix or suffix ([PDF page 46](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=46)). The outcome label distinguishes failed behavior from a demonstration presented as successful.
 
 The [explanation on PDF page 47](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=47) is that failed trajectories mix useful information with errors; labeling improves the trade-off between learning that information and absorbing the mistakes. The label does not identify exactly which action was wrong, and this is not a claim that adding the word "failed" makes any trace safe or useful to train on. The lecture presents an outcome-aware way to use negative data, rather than blindly pooling it with successful demonstrations.
+
+**Spoken explanation.** Suppose you can afford 100 expert rollouts and only 10 succeed. Success-only filtering leaves just 10 demonstrations, concentrated on tasks the expert can already solve. Labeled failures offer one way to retain information from harder tasks when collecting more attempts is expensive. The numbers are a classroom example. [Recording, 1:02:06](https://youtu.be/y2cwbmOy12U?t=3726)
 
 ### EEF: identify useful actions inside failed expert runs
 
@@ -342,6 +354,8 @@ All entries are resolve rates in percent. Read a **row** to compare selection st
 
 That supports the lecture's emphasis on scale in this setting. It does not establish that arbitrary low-quality or contaminated data helps, or that selection never matters. The comparison is among the studied strategies over the available candidate data, under a fixed model and recipe.
 
+**Spoken explanation.** For a coding agent specialized in PyTorch, a useful mix could cover varied tasks across projects similar to PyTorch. The intended workload guides which repositories and checks to prioritize. A general-purpose coding agent would need to demonstrate transfer across a wider range of projects. [Recording, 1:10:22](https://youtu.be/y2cwbmOy12U?t=4222)
+
 ### AgentRefine: train for unfamiliar situations and recovery
 
 The [comparison on PDF page 61](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=61) separates **held-in** settings, represented by the training environment distribution, from **held-out** settings used to test transfer beyond it. Strong performance on familiar kinds of tasks does not establish equally strong performance in new environments. Held-in does not necessarily mean the exact evaluation task appeared in training.
@@ -403,6 +417,8 @@ Read the first two rows to compare selection at a fixed sample count: filtering 
 
 The lecture uses this result to reconcile the emphasis on curation in LIMI with the emphasis on scale in Orchard. Selection is especially useful when the amount of data we can use is constrained. When more candidate data is available, discarding it may lose useful information or coverage along with undesirable examples. Neither comparison establishes a universal filtering threshold or an optimal dataset size, and the full set's result does not justify keeping broken verifiers or leaked solutions indiscriminately.
 
+**Classroom Q&A.** When is the extra filtering effort worth it? If the compute budget limits how many tasks a model can train on, curation can help allocate those updates to more useful tasks. Judge the benefit on the intended downstream workloads and alongside the effort required to filter. [Q&A, 44:07](https://youtu.be/y2cwbmOy12U?t=2647)
+
 ### The lecture's five-step selection checklist
 
 The [checklist on PDF page 69](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=69) summarizes the decisions developed throughout the lecture:
@@ -445,3 +461,4 @@ The next lecture asks how to tell whether an agent actually improved. Better-sel
 Continue with [Checks and outcomes](../PRACTICE_PATHS.md#checks-and-outcomes).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture12.pdf
+[lecture-video]: https://www.youtube.com/watch?v=y2cwbmOy12U
