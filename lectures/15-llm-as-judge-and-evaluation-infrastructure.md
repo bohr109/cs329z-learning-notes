@@ -1,6 +1,8 @@
 # Lecture 15: LLM-as-Judge & Evaluation Infrastructure
 
-**Course material:** [Lecture 15 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
+**Course material:** [Lecture 15 slides][lecture-slides] | [Lecture recording][lecture-video] | [Course schedule](https://cs329z.stanford.edu/)
+
+The recording title says “Lecture 13.” This note follows the course slide numbering.
 
 Slide links below use PDF page numbers. The five study parts follow the [lecture roadmap on PDF page 2](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=2): motivation, grader types, LM-as-a-judge, biases and validating judgment, and handling nondeterminism. All five parts are drafted below.
 
@@ -155,6 +157,8 @@ The [examples on PDF page 18](https://web.stanford.edu/class/cs329z/slides/lectu
 
 The lecture treats human judgment as an important reference for what people value, while [PDF page 19](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=19) emphasizes its costs and variability. New evaluations require more rater time; two people can disagree; and later evaluations may involve different people or contexts. **Inter-annotator agreement** measures how consistently raters judge the same items. Reporting it helps readers interpret the reference labels rather than assuming every human verdict is unanimous.
 
+**Spoken explanation.** Consider a task that asks for a spreadsheet analyzing a company filing. A fixed filename and column order would make the artifact easier to test, but those requirements would also narrow what counts as a valid deliverable. A domain expert can assess whether different layouts answer the original question. The lecturer also notes that even the same human grader can give different verdicts at different times. [Recording, 25:50](https://youtu.be/J61-q-mk9y0?t=1550)
+
 ### LM judges: specify what judgment is being delegated
 
 An **LM-as-a-judge** uses a language model to assess work according to a prompt and a **rubric**, an explicit set of grading criteria. The [four formats on PDF page 20](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=20) ask different questions:
@@ -251,6 +255,8 @@ The study by Chiang and Lee on [PDF pages 33-35](https://web.stanford.edu/class/
 
 The [paper](https://aclanthology.org/2023.acl-long.870/) examines story generation and adversarial attacks. The lecture highlights alignment with expert rankings and stability under the studied instruction and sampling changes, alongside greater leniency toward unnatural text. The result supports studying model judges as human-evaluation proxies in those settings; it does not establish that human review can be removed from every task.
 
+**Classroom Q&A.** What might “unnatural text” look like to a grader? The lecturer gives an illustrative summary that repeats the same sentence several times. A judge that favors longer answers could reward the repetition even though the summary conveys the same information. This example also shows how a preference bias can become a training incentive if the judge supplies rewards. [Q&A, 43:35](https://youtu.be/J61-q-mk9y0?t=2615)
+
 ### Phase 2: Human preferences (PDF pages 36-53)
 
 #### A judge can measure performance or supply a training reward
@@ -345,6 +351,8 @@ Keep two measurements separate:
 
 The lecture also reports an automatic aggregate success estimate of about **57.1%**, close to the human-rated 59.1%, while individual websites can differ by over ten percentage points. Similar overall rates do not imply that the graders agreed on every task: false positives and false negatives can offset one another. The practical question is both how well the judge tracks outcomes overall and where its errors concentrate.
 
+**Spoken explanation.** Treat the evidence supplied to the judge as an evaluation variable. Comparing verdicts on the same runs with and without screenshots can show whether visual evidence helps the judge assess task completion. If the verdicts change, check both against the human reference to see which evidence helps. [Recording, 1:06:06](https://youtu.be/J61-q-mk9y0?t=3966)
+
 #### Autonomous evaluation and refinement: use verdicts as feedback
 
 On [PDF pages 60-63](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=60), Pan et al. evaluate digital agents from task instructions and screenshots of their trajectories. The evaluator predicts success or failure. An **oracle metric** here is a benchmark-provided reference check, not a claim of an infallible judge for arbitrary tasks.
@@ -358,6 +366,8 @@ The prompt distinguishes information seeking, navigation, and content modificati
 The lecture reports **74.4-92.9% agreement** with oracle metrics across the tested settings. It also reports improvement when these evaluators supply feedback for agent refinement: about **29% relative improvement on WebArena** and **75% on an iOS agent**. The [study](https://arxiv.org/abs/2404.06474) examines autonomous evaluation and refinement, including using evaluation feedback to improve behavior. A relative improvement of 29% means multiplying a baseline rate by 1.29; it does not mean adding 29 percentage points.
 
 This returns to the evaluation-versus-training distinction: the same kind of verdict can report how an agent performed or become a signal used to improve it. A useful feedback signal can still make individual mistakes. Improving against that signal therefore does not remove the need to validate the evaluator against the intended outcome.
+
+**Spoken explanation.** In the example discussed in class, an agent posts the requested comment and then stops with an exception. The evaluator can still mark the task successful when the trajectory shows the comment was posted. If the task also requires a clean finish, that condition belongs in the grading criteria. [Recording, 1:09:08](https://youtu.be/J61-q-mk9y0?t=4148)
 
 #### Agent-as-a-Judge: let the evaluator gather evidence
 
@@ -470,6 +480,8 @@ In plain language, instead of assuming one generic judge captures quality, the s
 The [paper](https://arxiv.org/abs/2512.17267) reports **up to 33.4% improvement in Kendall correlation** with human ratings over LLM-as-a-Judge across five studied tasks, using fewer than 100 feedback points. The slide's shorthand omits "up to"; the reported gain is not uniform across tasks. **Kendall correlation** measures agreement in the relative ordering of items. A relative improvement in correlation is neither 33.4 percentage points of accuracy nor a guarantee for a new application.
 
 The lecture also highlights using the learned metric as a proxy reward during optimization. That is evidence about the reported experiment, not that human-aligned metrics and executable outcome checks are interchangeable for every task. See [reward hacking and proxy objectives](../concepts/reward-hacking-and-proxy-objectives.md) for why optimizing a signal requires checking what it actually rewards.
+
+**Spoken explanation.** Think of AutoMetrics as a bank of candidate measures. A small labeled set helps identify which measures track the judgments of a particular group of raters for a particular task. When the task or rater population changes, the selected measures may need to change too. [Recording, 1:15:06](https://youtu.be/J61-q-mk9y0?t=4506)
 
 ### Practical extension: validate a judge before using it as a gate
 
@@ -616,3 +628,4 @@ The lecture moves from defining the verification problem to selecting graders, b
 Continue with [Checks and outcomes](../PRACTICE_PATHS.md#checks-and-outcomes).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture15.pdf
+[lecture-video]: https://www.youtube.com/watch?v=J61-q-mk9y0
