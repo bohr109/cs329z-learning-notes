@@ -35,7 +35,9 @@ The label also overlaps the photo across its entire 420 × 96 pixel area. The me
 
 The distinction is between measuring a property and deciding whether it violates a requirement. I made out-of-bounds placement a pass-or-fail criterion and treated overlap measurements as evidence for visual review rather than as failures in themselves.
 
-The layout check now runs after every model edit. The revision loop continues until no out-of-bounds issues remain, at which point the model reviews the rendered slide for readability, design intent, and other issues the layout check cannot resolve. I have since applied the same division of responsibilities to UI verification.
+The layout check now runs after every model edit. Because element sizes and positions are directly adjustable, most out-of-bounds issues can be resolved, so the loop aims to clear all out-of-bounds warnings before the model reviews the rendered slide for readability, design intent, and other issues the check cannot catch.
+
+If the same warning persists after three edit attempts, the workflow stops editing and has the model inspect the rendered image to analyze the cause—including the possibility of a false positive from the check—and present options for user intervention. Until the user makes a decision, the slide is not marked as passing. I have since applied the same division of responsibilities to UI verification.
 
 ## Lessons and trade-offs
 
