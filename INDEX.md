@@ -30,6 +30,7 @@ Start with a lecture to follow the course, or scan the concepts and field notes 
 - [Lecture 13: Evaluation Fundamentals & Benchmark Design](lectures/13-evaluation-fundamentals-and-benchmark-design.md) - benchmark basics, task/environment/verifier design, evaluation protocols, case studies, benchmark quality and lifecycle, reproducibility, uncertainty, cost, and honest reporting.
 - [Lecture 15: LLM-as-Judge & Evaluation Infrastructure](lectures/15-llm-as-judge-and-evaluation-infrastructure.md) - verification and grader types, text/preference/action judges, position and length biases, AutoMetrics, human-grounded validation, pass@k versus pass^k, finite-sample estimates, and deployment-oriented reliability reporting.
 - [Lecture 17: Safety and Risks](lectures/17-safety-and-risks.md) - threat modeling, agent accidents, injection and misuse, insider threats, collusion, adaptive attacks, architectural defenses, CaMeL, simulation, runtime monitoring, scalable oversight, evaluation gaps, and human agency.
+- [Lecture 18: Coding & Software Agents](lectures/18-coding-and-software-agents.md) - terminal-based coding agents, program synthesis, HumanEval, InterCode, SWE-bench, SWE-agent's interface design, and newer benchmarks for terminal work, program construction, and bug discovery.
 
 ## Concepts
 
@@ -83,12 +84,14 @@ Short, reusable explanations. Choose a topic, then scan the questions to find a 
 - [Learning and selecting tools](concepts/learning-and-selecting-tools.md) - How does a model learn when to call a tool, which one to select, and what arguments to supply?
 - [Tool interfaces and execution boundaries](concepts/tool-interfaces-and-execution-boundaries.md) - How do REST, function calling, MCP, and skills relate to execution and authorization?
 - [Tool legibility](concepts/tool-legibility.md) - What helps an agent discover, invoke, interpret, repair, and verify a tool call?
+- [Agent-computer interfaces for coding](concepts/agent-computer-interfaces-for-coding.md) - How can terminal commands, search results, file views, and edit feedback help a coding agent recover and make progress?
 
 ### Evaluation and reliability
 
 - [Benchmark tasks and evaluation protocols](concepts/benchmark-tasks-and-evaluation-protocols.md) - What do task definitions, budgets, tools, attempts, and stopping rules establish about a comparison?
 - [Benchmark quality and lifecycle](concepts/benchmark-quality-and-lifecycle.md) - What makes a benchmark useful, discriminative, and durable, and when does it stop separating systems?
 - [Grader design and evidence](concepts/grader-design-and-evidence.md) - Which code, human, or model grader should verify each requirement, and what can a passing verdict miss?
+- [Execution-based evaluation of code](concepts/execution-based-evaluation-of-code.md) - What do behavior tests, fail-to-pass checks, and regression tests establish about a generated function, patch, or program?
 - [Model-based judging](concepts/model-based-judging.md) - How do pointwise, pairwise, reference-guided, and agent-as-a-judge evaluations turn evidence into scores or rewards?
 - [Judge biases and validation](concepts/judge-biases-and-validation.md) - How do position, verbosity, self-preference, human calibration, and held-out checks affect trust in an evaluator?
 - [Repeated-trial success and consistency](concepts/repeated-trial-success-and-consistency.md) - What do pass@k and pass^k estimate, and how do retry capability and all-attempt consistency differ?
