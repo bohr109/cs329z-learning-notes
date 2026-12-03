@@ -198,6 +198,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [Before scoring "the agent didn't comply": can the instructions be satisfied together?](field-notes/instruction-conflict-in-evaluation.md) - a delegation test whose prompt and rule contradicted each other, and how to separate instruction conflicts, rule gaps, and tool failures before calling a result non-compliance.
 
 - [The advice was grounded. The commitment was not.](field-notes/assistant-advice-user-commitment.md) - a reported GBrain synthesis failure where source-supported assistant advice became an unsupported user commitment, and the distinction between memory and authorization.
+- [Which checks belong in code, and which need a model? A case from HTML slides](field-notes/html-slide-layout-checks.md) - one slide's acceptance requirements split between a layout check in code and a model reviewing the rendered slide: out-of-bounds as a pass-or-fail rule, overlap as evidence for visual review, and when the layout check is not worth keeping.
 
 ## Study and reference
 
