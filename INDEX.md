@@ -31,6 +31,7 @@ Start with a lecture to follow the course, or scan the concepts and field notes 
 - [Lecture 15: LLM-as-Judge & Evaluation Infrastructure](lectures/15-llm-as-judge-and-evaluation-infrastructure.md) - verification and grader types, text/preference/action judges, position and length biases, AutoMetrics, human-grounded validation, pass@k versus pass^k, finite-sample estimates, and deployment-oriented reliability reporting.
 - [Lecture 17: Safety and Risks](lectures/17-safety-and-risks.md) - threat modeling, agent accidents, injection and misuse, insider threats, collusion, adaptive attacks, architectural defenses, CaMeL, simulation, runtime monitoring, scalable oversight, evaluation gaps, and human agency.
 - [Lecture 18: Coding & Software Agents](lectures/18-coding-and-software-agents.md) - terminal-based coding agents, program synthesis, HumanEval, InterCode, SWE-bench, SWE-agent's interface design, and newer benchmarks for terminal work, program construction, and bug discovery.
+- [Lecture 19: Proactive Agents](lectures/19-proactive-agents.md) - mixed-initiative help, always-on observation, GUM and GUMBO, next-action prediction with NAPsack and LongNAP, intervention evaluation with ProactiveBench, ProAgentBench, and Coco, and privacy boundaries for local observers.
 
 ## Concepts
 
@@ -58,7 +59,8 @@ Short, reusable explanations. Choose a topic, then scan the questions to find a 
 - [Agent memory types and representations](concepts/agent-memory-types-and-representations.md) - What kinds of facts, experiences, procedures, and working state can an agent retain?
 - [Memory updates and forgetting](concepts/memory-updates-and-forgetting.md) - When should memory be added, revised, deleted, or left unchanged?
 - [Observations and inferred memories](concepts/observations-and-inferred-memories.md) - How do we keep an inferred lesson from becoming an unquestioned fact?
-- [Appropriate use of personal memory](concepts/appropriate-use-of-personal-memory.md) - When is remembered information trustworthy, relevant, and appropriate to disclose?
+- [Appropriate use of personal memory](concepts/appropriate-use-of-personal-memory.md) - When is personal or bystander information appropriate to capture, retain, use, or disclose?
+- [Next-action prediction](concepts/next-action-prediction.md) - How do labeled events and retrieved history help a model predict what the user will do next?
 
 <a id="retrieval-and-evidence"></a>
 
@@ -78,6 +80,8 @@ Short, reusable explanations. Choose a topic, then scan the questions to find a 
 - [When to decide the next action](concepts/when-to-decide-the-next-action.md) - Should the model replan after each observation or plan several actions before execution?
 - [Agent harness design](concepts/agent-harness-design.md) - Why can agents using the same model behave differently depending on tools, context, permissions, and stopping rules?
 - [Durable execution and retries](concepts/durable-execution-and-retries.md) - How can a workflow survive restarts and waits without repeating completed actions?
+- [Always-on agent architecture](concepts/always-on-agent-architecture.md) - How do triggers, short runs, and persistent sessions keep an agent available between model calls?
+- [Mixed-initiative interaction and interruption timing](concepts/mixed-initiative-interaction-and-interruption-timing.md) - When should a proactive agent stay quiet, ask a question, offer help, or act?
 
 ### Tools and execution boundaries
 
@@ -99,6 +103,7 @@ Short, reusable explanations. Choose a topic, then scan the questions to find a 
 - [Evaluation uncertainty and cost](concepts/evaluation-uncertainty-and-cost.md) - Does a higher score establish a better system once repeated-run variation, confidence intervals, and resource use are considered?
 - [Structured output and validation](concepts/structured-output-and-validation.md) - Does valid JSON establish correct parameters, safe execution, or human approval?
 - [Evaluating tool use](concepts/evaluating-tool-use.md) - How do we check calls, traces, outcomes, and repeatability beyond a plausible final answer?
+- [Evaluating proactive assistance](concepts/evaluating-proactive-assistance.md) - How do we measure intervention timing, relevance, boundaries, and outcomes separately?
 - [Feedback-grounded revision](concepts/feedback-grounded-revision.md) - When does feedback justify revising an attempt, and how trustworthy is the signal?
 - [Evaluating long-running agent tasks](concepts/evaluating-long-running-agents.md) - When tasks retry, wait, or run for hours, what should we measure beyond whether the last attempt succeeded?
 - [Reward hacking and proxy objectives](concepts/reward-hacking-and-proxy-objectives.md) - How can reward improve without task correctness, and can optimizing a monitor hide failures?

@@ -34,6 +34,12 @@ A private job search may be accurately remembered but unsuitable for the email. 
 
 These are design questions, not a complete defense against poisoning or privacy failures. User inspection, correction, and disclosure review can help, but their effectiveness needs evaluation. [Observations and inferred memories](observations-and-inferred-memories.md) addresses another trust issue: distinguishing user-confirmed facts from model-derived interpretations.
 
+## Continuous observation and bystander data
+
+Lecture 19 extends contextual integrity to the point of capture. An always-on assistant may see a colleague's private message while its user is working. Whether it may retain that message, infer something from it, or include it in a shared summary depends on the purpose, audience, and expectations of the people involved. Local processing reduces exposure of raw observations. The observer's handoff and any later disclosure still need their own checks. [Lecture 19: Privacy and open questions](../lectures/19-proactive-agents.md#part-6-privacy-and-open-questions-pdf-pages-52-58) · [PDF pages 52–54](https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=52)
+
+The lecture discusses collecting the minimum needed, redacting third-party data, requiring opt-in for sensitive topics, and confirming what will be shared and with whom. In the private-message example, the observer can keep unrelated content out of the handoff, and the execution agent can check the recipient and content before sharing. [Always-on agent architecture](always-on-agent-architecture.md)
+
 ## Connection to practice
 
 In the [fail-closed memory critic field note](../field-notes/fail-closed-memory-critic.md#lessons-and-trade-offs), an agent writes a result to long-term memory only after a critic approves it. Treating a failed critic call as a pass, as the author's project did, "turns an infrastructure error into an approval, and the stored memory looks the same as one the critic actually approved." A wrong answer that is written "stays and can be retrieved into later contexts", which the author reads as "a non-malicious form of the poisoning risk". This is a contributor's system, not a course example.
