@@ -41,9 +41,11 @@ The product began as a fixed-order workflow and now runs as a loop of model call
 | Step | Fixed-order workflow | Model-and-tools loop |
 | --- | --- | --- |
 | Choose the next step | Code, in a fixed order, with one fixed-format question to the model at each step | Model |
-| Decide whether to let a request through | Code, by matching words and sentence patterns in the user's message | Model, by judging what the user means, while the checks in the last row still ran at first |
+| Decide what the user asks for, and whether the request goes on to the approval step | Code, by matching words and sentence patterns in the user's message, for example to stop a request to delete | Model, by judging what the user means and which action to propose, while the checks in the last row still ran at first |
 | Tool permission check, loop limits, approval step that the user confirms, write, read-back | Code | Code |
 | Ten groups of checks around the model, such as a check on the intent of each message and gates on each kind of action | Code | Code at first, until the experiment below removed most of them |
+
+The second row is about meaning: what the user asks for, and whether the request goes on to the approval step as a proposed action. It does not authorize a write. The third row does that: code checks the tool permission, and the user confirms each write on the approval step.
 
 The next two sections give the evidence behind the first two rows and the third row.
 
@@ -53,7 +55,7 @@ The next two sections give the evidence behind the first two rows and the third 
 
 1. In a read-only run of one creation task against real data, a reference name from the test data did not exist in the real data, and the task could not build its preview.
 2. In my notes, I wrote that the gap between the real environment and the test data explained the failures. We had built many tests, but the task did not work. The code should not be hardcoded, and it should still work when a user does not type the exact sentence we expected.
-3. I ruled that code must not match words or sentence patterns in the user's message to decide its meaning: what to do, which field, which record, and whether to allow it. The model judges the meaning, and the approval step and a read-back of the record check whether the result is right. Presentation, such as the reply language, may read the message but must not affect routing, fields or writes. This item is translated from my ruling.
+3. I ruled that code must not match words or sentence patterns in the user's message to decide its meaning: what to do, which field, which record, and whether to let the request go on to the approval step. The model judges the meaning, and the approval step and a read-back of the record check whether the result is right. Presentation, such as the reply language, may read the message but must not affect routing, fields or writes. This item is translated from my ruling.
 4. On two tasks that create or switch on a business rule, I recorded three problems. The model took "activate" as an order to carry out the whole task. When code asked a second fixed-format question, the model could not answer "this action is not available". The reply did not tell the user that the action was not done.
 5. I stopped all running work on the fixed-order design, because I had a new design in mind and the repair work no longer matched it.
 
@@ -88,7 +90,7 @@ A rule told the coding agent to reply in the language that the session uses. Ove
 
 **Result.** After the change, far fewer runs stopped at a code check or a limit, and more runs reached a backend tool and failed there. I do not publish the counts or the success rates. The measurement has these limits:
 
-- **Two changes at once.** The model, the checks and the limits all changed together, so the measurement cannot say which change made the difference. I did not run the small model in the minimal loop, which is the run that would separate them.
+- **Two changes at once.** The model, the checks and the limits all changed together, so the measurement cannot say which change made the difference. A run of the small model in the minimal loop, with the same raised limits, would separate the model from the other two changes, but the removed checks and the raised limits would still be bundled with each other. To measure the checks alone, a run would keep the model and the limits fixed and remove only the checks. I ran neither.
 - **One run per guide.** When the "before" setup ran again on some guides, several end states changed. The "after" setup was not run again, so its variation is unknown. A small difference is inside the variation that was measured.
 - **Fewer limit stops mostly reflect raised limits.** Before the change, most limit stops hit the context-size limit, and the rest hit the time limit or the spend cap. The change removed or loosened all three.
 - **Grading gaps.** Some runs could not be graded, because the grading key had gaps. Almost all of them are in the "after" setup.
@@ -102,6 +104,7 @@ A rule told the coding agent to reply in the language that the session uses. Ove
 - **A reminder is not control.** [Hooks as guardrails, skills as advice](../field-notes/hooks-as-guardrails-skills-as-advice.md#lessons-and-trade-offs) says "Hooks can only enforce what code can detect" and "Block, ask, and inform are different strengths". My reminder only informed, and the model still decided. In the product, the approval step asks a person before each write. What my cases add is a product that moved steps from code to the model, and the record of what that move kept in code.
 - **A move to the model can take a checkable step with it.** The model now checks whether a new name is in use, a step that code could do with a read filtered by name. I read it as a candidate to move back.
 - **Checks sized for one model can become the main place where work stops.** Before the experiment, many runs ended at a check or a limit, so the grader never saw how the model would finish them. I take this as a reason to measure the model without its checks before adding more. It is not evidence that fewer checks are better, because the model and the limits changed at the same time.
+- **We built around a small model before we measured a larger one.** The product started on a small, low-cost model. When it made mistakes, we tuned the task guides and prompts and added checks around it. We did not first run a more capable model to see which of those mistakes it would also make. Next time I would start the other way. OpenAI's [practical guide to building agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) suggests building the prototype "with the most capable model for every task to establish a performance baseline", and then trying smaller models. [Lecture 9](../lectures/09-optimization.md#what-benefits-are-we-looking-for) lists "Maintaining quality with a smaller model, shorter prompts, or fewer tool calls" as what an improvement in cost and latency could look like. This is a judgment from how the work went, not a measured result, because the experiment changed the checks and the limits together with the model.
 - **The opposite move can also be right.** The [fixed-workflow customer-service note](../field-notes/choosing-fixed-workflow-over-plan-first-agent.md#move-stable-control-flow-to-the-harness) moved control flow from the model into the harness. Its system "uses code where the route and operational boundary are known" and model judgment "where the uncertainty is semantic". My product moved the other way, because the user's wording is open and I ruled that code must not judge its meaning. Both notes changed several things at once and keep their figures private. As I read them, the two notes ask the same question: is the route known in advance, or does it depend on what the user means?
 
 ## Course connections
@@ -121,5 +124,5 @@ The product is still in development. The move to the loop was not compared with 
 Open questions:
 
 - Which steps that moved to the model, such as the name check, should move back to code, and what evidence should trigger that move?
-- Which of the removed checks does a small model need, and which can a larger model do without? Only a comparison with the same model can answer this.
+- Which of the removed checks does a small model need, and which can a larger model do without? Answering it needs, for each model, runs with and without each group of checks at the same limits.
 - The [fixed-workflow customer-service note](../field-notes/choosing-fixed-workflow-over-plan-first-agent.md#focused-context-mattered-alongside-orchestration) judges focused context to be its most important change, without an ablation study. The experiment went the other way: it removed the context filters and let the request size grow, while it also changed the model. Neither note tells me which context choice fits which constraint.
