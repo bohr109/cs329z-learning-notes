@@ -271,12 +271,13 @@ The [limitations slide (PDF page 129)](https://web.stanford.edu/class/cs329z/sli
 
 ## Practice connections
 
-**Practical extension:** These are firsthand operational accounts, not results supplied by a framework or by the slides.
+**Practical extension:** These cases draw on firsthand operational accounts and a contributor's controlled prompt change in a synthetic evaluation.
 
 | Course idea | Case and evidence | Question to carry into your own system |
 | --- | --- | --- |
 | Make failures visible, including missing evidence. | [Silent enrichment failures](../field-notes/silent-failures-in-a-bug-fixing-pipeline.md): a private permissions incident returned empty context while the surrounding pipeline kept running. | Which signal distinguishes a healthy empty lookup from evidence that could not be read? |
 | Telemetry and evaluation answer different questions. | [Testing a non-deterministic agent](../field-notes/testing-non-deterministic-agents.md): a production account documents call/trace graders and a remaining final-state verification gap. | Could valid calls and grounded narration still describe an action on the wrong account? |
+| Check that a task's instructions can be satisfied together before scoring compliance. | [Instruction conflict in evaluation](../field-notes/instruction-conflict-in-evaluation.md) reports a synthetic delegation test where narrowing one conflicting instruction changed which behavior the runner observed. Some failures persisted on the same skill version. | What one instruction would you change and rerun to distinguish a conflicting task from a failure to follow the skill? |
 
 Continue with [Checks and outcomes](../PRACTICE_PATHS.md#checks-and-outcomes).
 
