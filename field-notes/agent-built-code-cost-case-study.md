@@ -4,7 +4,7 @@
 
 **Source type:** Personal experiment with measurements, not an official case study. Building software during one quarter of 2026 with a custom multi-agent workflow that runs as a Claude Code plugin. The views and figures are my own and do not represent any employer, client, or organization. The numbers describe that workflow, in the versions it went through during that quarter. They are not the cost of Claude Code used by itself, and not a figure for agent coding in general.
 
-**Evidence basis:** Cost tables that my workflow writes into each pull request description, computed from the agents' own transcripts. I counted the tables at the end of that quarter with a small script: 453 merged changes across five private repositories, 383 with a cost table, 340 with a total my script could read, 332 analyzed after removing eight tables that held a whole session's running total. Dollar figures are token counts multiplied by published per-token rates. They are not invoices, and the transcripts and repositories are not published. The workflow itself is described only as far as needed to read the numbers.
+**Evidence basis:** Cost tables that my workflow writes into each pull request description, computed from the agents' own transcripts. I counted the tables at the end of that quarter with a small script: 453 merged changes across five private repositories, 383 with a cost table, 340 with a total my script could read, 332 analyzed after removing eight tables that held a whole session's running total. Dollar figures are estimates from the workflow's meter, using the rates it applied. The note reports a separate correction for one miscopied rate. The transcripts and repositories are private. The workflow itself is described only as far as needed to read the numbers.
 
 **Course connections:** [Lecture 8: What the team costs](../lectures/08-multi-agent-systems.md#what-the-team-costs) and [compare task fit and cost](../lectures/08-multi-agent-systems.md#compare-task-fit-and-cost-not-just-agent-count); [Lecture 13: A reporting checklist](../lectures/13-evaluation-fundamentals-and-benchmark-design.md#a-reporting-checklist); [Lecture 5: What telemetry shows](../lectures/05-frameworks-and-orchestration.md#what-telemetry-shows); [Evaluation uncertainty and cost](../concepts/evaluation-uncertainty-and-cost.md#treat-resources-as-part-of-the-result); [Prefill, decode, and the KV cache](../concepts/prefill-decode-and-kv-cache.md#why-it-matters-for-agents); [Multi-agent orchestration](../concepts/multi-agent-orchestration.md).
 
@@ -49,7 +49,7 @@ A reader new to this needs four definitions before any number makes sense.
 | **Dispatch** | One agent started for one job. One row of a cost table. |
 | **Change** | One merged pull request. The unit I report. |
 | **Session** | One conversation with the supervising agent. It can carry one change or many. |
-| **Cost** | For each dispatch, the tokens in its transcript (fresh input, cached input that is read again, cache writes, output) multiplied by the published rate for each kind, then summed over the change's dispatches. |
+| **Cost** | For each dispatch, the tokens in its transcript (fresh input, cached input that is read again, cache writes, output) multiplied by the rate the meter applied for each kind, then summed over the change's dispatches. |
 
 The cost includes rework and repeated checker runs for that change. It excludes my own time, automated test runs on the build server, hosting, and any work thrown away before a pull request existed.
 
@@ -221,7 +221,7 @@ The lecture note on [task fit and cost](../lectures/08-multi-agent-systems.md#co
 
 ### Growing history and repeated reading
 
-The [prefill and KV cache concept](../concepts/prefill-decode-and-kv-cache.md#why-it-matters-for-agents) describes an agent that "may repeatedly send a growing history and receive many short responses." The 226 to 1 ratio of cached input to output tokens is that pattern at the scale of 332 changes. Cached reads are priced far below fresh input, and they were still the largest single part of the spend, about 45%. The concept page is about inference phases and latency; applying it to a dollar total is my extension.
+The [prefill and KV cache concept](../concepts/prefill-decode-and-kv-cache.md#why-it-matters-for-agents) describes an agent that "may repeatedly send a growing history and receive many short responses." The 226 to 1 ratio of cached input to output tokens is that pattern at the scale of 332 changes. Cached reads are priced far below fresh input. Among the 2,121 dispatch rows with a known model, they were the largest single part of estimated spend, about 45%. The concept page is about inference phases and latency; applying it to a dollar total is my extension.
 
 ### Costs belong in the report
 
@@ -238,7 +238,7 @@ The [prefill and KV cache concept](../concepts/prefill-decode-and-kv-cache.md#wh
 - **These are the costs of one workflow, not a general figure.** The workflow is a custom multi-agent system running as a Claude Code plugin. Another team's design, or Claude Code used without such a system, would give different numbers, and I have not measured either.
 - **It is a snapshot of a workflow in progress.** The roles, checks, and models changed during the quarter and will change again. There is plenty to improve.
 - **It is a personal experiment.** One person's records over one quarter. It is not an official or enterprise case study, and nobody else has checked the figures.
-- **The dollars are computed, not billed.** They are token counts at published prices, for merged work only. Abandoned attempts cost money and appear nowhere.
+- **The dollars are computed, not billed.** They are meter estimates for merged work, using the applied rates unless a repriced figure is explicitly labeled. Abandoned attempts cost money and appear nowhere.
 
 ### Open questions
 
