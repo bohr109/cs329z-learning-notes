@@ -4,6 +4,8 @@
 
 Slide references below use PDF page numbers.
 
+**Reading time:** about 5 minutes.
+
 ## In brief
 
 The history slides place LLM agents in a longer line. In the 1980s, work asked how agents split tasks (the Contract Net Protocol) and what minds are made of (the Society of Mind). In the 1990s, work defined and designed agents: Maes on building autonomous agents, Wooldridge and Jennings on what counts as intelligent, and Russell and Norvig on the agent as the organizing idea for all of AI.

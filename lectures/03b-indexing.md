@@ -2,6 +2,8 @@
 
 **Course connection:** [Lecture 3: Indexing](03-rag-and-agents.md#part-2-indexing---what-can-the-retriever-search-pdf-pages-23-38) | [PDF pages 24-35](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=24)
 
+**Reading time:** about 5 minutes.
+
 ## The question
 
 How do chunk boundaries, added context, and index structures affect the evidence a RAG system can retrieve?

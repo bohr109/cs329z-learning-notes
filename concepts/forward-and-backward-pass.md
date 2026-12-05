@@ -35,7 +35,7 @@ A **backward pass** (backpropagation) starts from the loss computed after a forw
 
 During ordinary inference with frozen weights, generation does not update the model's parameters -- better responses within a conversation do not, by themselves, demonstrate weight updates. (Some systems deliberately break this by training during serving -- see [test-time training](https://arxiv.org/abs/2305.18466), which fine-tunes on retrieved examples for each test input -- but that is a particular design choice, not something ordinary inference does.) It also explains a cost asymmetry: inference (forward pass only) is cheaper than training (forward plus backward), part of why using a model is far cheaper than training one.
 
-**Practical extension:** For a numerical walkthrough, see the [Lecture 2 inference and training dry run](../lectures/02-inference-and-training-dry-run.md#4-forward-compute-the-current-prediction), which calculates the forward pass, loss, chain-rule gradients, and two weight updates in a small teaching network.
+**Practical extension:** For a numerical walkthrough, see the [Lecture 2 inference and training dry run](../lectures/02b-inference-and-training-dry-run.md#4-forward-compute-the-current-prediction), which calculates the forward pass, loss, chain-rule gradients, and two weight updates in a small teaching network.
 
 ## Check your understanding
 

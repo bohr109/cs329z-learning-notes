@@ -14,23 +14,13 @@ For example, an incident system can route an alert to a runbook in code, execute
 
 This diagram illustrates that hybrid arrangement; it is an interpretation of the course distinction, not a reproduction of a course slide:
 
-```mermaid
-flowchart TD
-  I["Alert"] --> C["Code: select skill"]
-  C --> Q["Code: run prescribed checks"]
-  Q --> M["Model: interpret evidence"]
-  M --> D{"System change?"}
-  D -->|yes| H["Human approval"]
-  H -->|approved| X["Execute action"]
-  H -->|declined| R["Report findings"]
-  D -->|no| R["Report findings"]
-```
+![A hybrid incident system: code selects the skill and runs the prescribed checks, the model interprets the evidence, and a proposed system change goes to human approval. Approved changes are executed; declined changes, and cases with no proposed change, end in a report of the findings.](../resources/workflow-agent-hybrid.svg)
 
 The [PDF extraction field note](../field-notes/pdf-document-extraction.md) explores another decision boundary: when extracted information is uncertain, should code prescribe the next check or should the model choose it from the evidence? It draws on implementation experience and uses a simplified teaching example to explain how code and the model can share verification decisions.
 
 ## Lecture 1's examples
 
-The [slide on PDF page 56](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=56) names three systems. **Agentless** and **AlphaCode 2** are workflows: code fixes the steps. **SWE-agent** is an agent: the LLM decides the steps. Agentless and SWE-agent are evaluated on the same benchmark, SWE-bench, where each problem is a real GitHub issue to resolve. The [Lecture 1 companion on workflow and agent examples](../lectures/01-workflow-and-agent-examples.md) walks through all three sources and their results.
+The [slide on PDF page 56](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=56) names three systems. **Agentless** and **AlphaCode 2** are workflows: code fixes the steps. **SWE-agent** is an agent: the LLM decides the steps. Agentless and SWE-agent are evaluated on the same benchmark, SWE-bench, where each problem is a real GitHub issue to resolve. The [Lecture 1 companion on workflow and agent examples](../lectures/01c-workflow-and-agent-examples.md) walks through all three sources and their results.
 
 ## Lecture 5's LangGraph examples
 

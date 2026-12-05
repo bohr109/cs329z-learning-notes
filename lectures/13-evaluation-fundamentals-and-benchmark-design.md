@@ -2,13 +2,22 @@
 
 **Course material:** [Lecture 13 slides][lecture-slides] | [Lecture recording][lecture-video] | [Course schedule](https://cs329z.stanford.edu/)
 
-The recording title says “Lecture 12.” This note follows the course slide numbering.
+**Reading time:** about 35 minutes. **Helpful first:** [Lecture 1: The agent loop](01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components) and [Lecture 4: What happens in a tool call?](04-tool-use.md#what-happens-in-a-tool-call).
 
-Slide links below use PDF page numbers. The five study parts follow the [lecture roadmap on PDF page 2](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=2): what a benchmark is, why benchmarks matter, agent benchmarks, what makes a benchmark good, and what makes a score trustworthy. All five parts are drafted below.
+The five study parts follow the [lecture roadmap on PDF page 2](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=2): what a benchmark is, why benchmarks matter, agent benchmarks, what makes a benchmark good, and what makes a score trustworthy. All five parts are drafted below.
 
 Related reading: [Lecture 2: LLMs for Builders](02-llms-for-builders.md); [Lecture 12: Data Selection & Quality](12-data-selection-and-quality.md); [evaluating tool use](../concepts/evaluating-tool-use.md); [verifiable tasks and environment synthesis](../concepts/verifiable-tasks-and-environment-synthesis.md).
 
 Concept references: [benchmark tasks and evaluation protocols](../concepts/benchmark-tasks-and-evaluation-protocols.md); [benchmark quality and lifecycle](../concepts/benchmark-quality-and-lifecycle.md); [reproducible and honest evaluation](../concepts/reproducible-and-honest-evaluation.md); [evaluation uncertainty and cost](../concepts/evaluation-uncertainty-and-cost.md).
+
+<details>
+<summary>How this page cites sources</summary>
+
+The recording title says “Lecture 12.” This note follows the course slide numbering.
+
+Slide links below use PDF page numbers.
+
+</details>
 
 ## Part 1: What is a benchmark? (PDF pages 3-24)
 

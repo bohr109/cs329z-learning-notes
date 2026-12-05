@@ -2,7 +2,15 @@
 
 A community learning wiki for Stanford CS 329Z, with **17 lecture guides** and **50+ field notes** on building, testing, and debugging agents.
 
-**[Start the first lesson](#start-with-one-agent-loop) · [Study with AI](#use-ai-to-study-this-lesson) · [Explore real cases](#from-the-field)**
+**New to AI agents?** You don't need to be enrolled in the course or have built an agent before. Basic familiarity with APIs helps. Pick the row that fits you:
+
+| You are… | Start here |
+| --- | --- |
+| New to agents | [The agent loop in Lecture 1](#start-with-one-agent-loop), then the [foundations reading route](LEARNING_ROADMAP.md#understand-how-agents-work) |
+| Building or debugging an agent | A [Practice Path](PRACTICE_PATHS.md) that matches your problem, such as [knowing when to stop](PRACTICE_PATHS.md#stopping-and-completion) |
+| Following the course | [All lecture guides in course order](INDEX.md#lectures) |
+
+Prefer a guided session? [Study with an AI assistant](#use-ai-to-study-this-lesson) using the prompts in this wiki.
 
 ![CS 329Z at a glance: foundations (1–2), building agents (3–8), data and optimization (9–12), evaluation and safety (13, 15, 17), and coding and proactive agents (18–19). Numbers refer to lecture guides.](resources/cs329z-course-map.svg)
 

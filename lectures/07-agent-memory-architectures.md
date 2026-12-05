@@ -2,9 +2,18 @@
 
 **Course material:** [Lecture 7 slides][lecture-slides] | [Lecture video](https://youtu.be/qh5tP6PBZ6U) | [Course schedule](https://cs329z.stanford.edu/)
 
-Slide links below use PDF page numbers. The five parts follow the lecture's sequence: why agents need memory, types of memory, memory architectures, evaluation, and challenges ([PDF page 7](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=7)).
+**Reading time:** about 65 minutes. **Helpful first:** [Lecture 1: The agent loop](01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components) and [Lecture 6, Part 4: Context management](06-agent-design-patterns-and-scaffolds.md#part-4-context-management-patterns-pdf-pages-55-75).
+
+The five parts follow the lecture's sequence: why agents need memory, types of memory, memory architectures, evaluation, and challenges ([PDF page 7](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=7)).
+
+<details>
+<summary>How this page cites sources</summary>
+
+Slide links below use PDF page numbers.
 
 Spoken explanations and classroom Q&A are cited with timestamp links such as "lecture video, 11:49". These additions paraphrase the video's automatic captions, which can contain recognition errors. Each link starts near the relevant explanation; follow the discussion from that point for context. Practical extensions remain labeled separately. Opinions, recollections, and proposed extensions are attributed to the lecturer rather than treated as verified implementation details or universal results.
+
+</details>
 
 ## Part 1: Why agents need memory (PDF pages 8-13)
 
@@ -677,7 +686,7 @@ This is not necessarily a false-memory problem. The information can be accurate,
 
 **Practical extension:** For a work-summary assistant, distinguish what it can retain, what it may use to reason, and what it may disclose to the recipient. Useful controls could let the user inspect and correct memories, specify sensitive information, and review an outgoing summary. Stored material should not grant itself authority to send data or change the user's instructions. These are design considerations motivated by the lecture's risks, not defenses demonstrated as sufficient by these slides.
 
-The paper behind the example on PDF page 99 is covered in the [Lecture 1 companion on PrivacyLens](01-privacylens.md).
+The paper behind the example on PDF page 99 is covered in the [Lecture 1 companion on PrivacyLens](01e-privacylens.md).
 
 ### Appropriate use: a true memory can still be irrelevant
 

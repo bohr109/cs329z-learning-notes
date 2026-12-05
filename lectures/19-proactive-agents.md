@@ -2,9 +2,18 @@
 
 **Course material:** [Lecture 19 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
 
-Slide links use PDF page numbers. The [overview on PDF page 3](https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=3) organizes the lecture into six parts: why proactive agents now, perceive, model, predict, act, and privacy and open questions. The lecture asks how an agent can use context to decide when to help and how we can evaluate that decision.
+**Reading time:** about 20 minutes. **Helpful first:** [Lecture 7: Agent Memory Architectures](07-agent-memory-architectures.md).
+
+The [overview on PDF page 3](https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=3) organizes the lecture into six parts: why proactive agents now, perceive, model, predict, act, and privacy and open questions. The lecture asks how an agent can use context to decide when to help and how we can evaluate that decision.
 
 Related reading: [Lecture 7: Agent Memory Architectures](07-agent-memory-architectures.md), [appropriate use of personal memory](../concepts/appropriate-use-of-personal-memory.md), and [tool interfaces and execution boundaries](../concepts/tool-interfaces-and-execution-boundaries.md).
+
+<details>
+<summary>How this page cites sources</summary>
+
+Slide links use PDF page numbers.
+
+</details>
 
 ## Part 1: Why proactive agents now? (PDF pages 4-13)
 

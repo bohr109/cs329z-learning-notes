@@ -2,9 +2,18 @@
 
 **Course material:** [Lecture 5 slides][lecture-slides] | [Lecture video](https://youtu.be/q0Q-Hy8TTps) | [Course schedule](https://cs329z.stanford.edu/)
 
-Slide links below use PDF page numbers. The six parts follow the lecture's framing, DSPy, LangGraph, open-source agent harnesses, orchestration and telemetry, and closing best practices.
+**Reading time:** about 30 minutes. **Helpful first:** [Lecture 1: The agent loop](01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components) and [Lecture 4: What happens in a tool call?](04-tool-use.md#what-happens-in-a-tool-call).
+
+The six parts follow the lecture's framing, DSPy, LangGraph, open-source agent harnesses, orchestration and telemetry, and closing best practices.
+
+<details>
+<summary>How this page cites sources</summary>
+
+Slide links below use PDF page numbers.
 
 Spoken explanations and classroom Q&A are cited with timestamp links such as "lecture video, 12:43". These additions paraphrase the video's automatic captions, which can contain recognition errors. Each link starts near the relevant explanation; follow the discussion from that point for context. Practical extensions remain labeled separately. Descriptions of library behavior refer to the lecture's demonstrated setup, not a promise about every version or configuration.
+
+</details>
 
 ## Part 1: What does it mean to engineer agents? (PDF pages 9-18)
 

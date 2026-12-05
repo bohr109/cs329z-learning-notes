@@ -2,15 +2,24 @@
 
 **Course material:** [Lecture 15 slides][lecture-slides] | [Lecture recording][lecture-video] | [Course schedule](https://cs329z.stanford.edu/)
 
-The recording title says “Lecture 13.” This note follows the course slide numbering.
+**Reading time:** about 55 minutes. **Helpful first:** [Lecture 13: Evaluation Fundamentals & Benchmark Design](13-evaluation-fundamentals-and-benchmark-design.md).
 
-Slide links below use PDF page numbers. The five study parts follow the [lecture roadmap on PDF page 2](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=2): motivation, grader types, LM-as-a-judge, biases and validating judgment, and handling nondeterminism. All five parts are drafted below.
-
-Some points come from what the lecturer said rather than from the slides. These cite the [lecture recording][lecture-video] with a timestamp link, such as "recording, 9:30". Citations at a whole or half minute come from the recording's automatic captions, grouped into one line per 30 seconds, so the cited point begins within 30 seconds after the linked time. Because the captions are machine-generated and contain recognition errors, spoken content is paraphrased, and only short, unambiguous phrases are quoted. The lecturer's opinions and hedged remarks are attributed as such, not presented as reported findings.
+The five study parts follow the [lecture roadmap on PDF page 2](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=2): motivation, grader types, LM-as-a-judge, biases and validating judgment, and handling nondeterminism. All five parts are drafted below.
 
 Related reading: [Lecture 13: Evaluation Fundamentals & Benchmark Design](13-evaluation-fundamentals-and-benchmark-design.md); [benchmark tasks and evaluation protocols](../concepts/benchmark-tasks-and-evaluation-protocols.md); [evaluating tool use](../concepts/evaluating-tool-use.md); [evaluation uncertainty and cost](../concepts/evaluation-uncertainty-and-cost.md).
 
 Concept references: [grader design and evidence](../concepts/grader-design-and-evidence.md); [model-based judging](../concepts/model-based-judging.md); [judge biases and validation](../concepts/judge-biases-and-validation.md); [repeated-trial success and consistency](../concepts/repeated-trial-success-and-consistency.md).
+
+<details>
+<summary>How this page cites sources</summary>
+
+The recording title says “Lecture 13.” This note follows the course slide numbering.
+
+Slide links below use PDF page numbers.
+
+Some points come from what the lecturer said rather than from the slides. These cite the [lecture recording][lecture-video] with a timestamp link, such as "recording, 9:30". Citations at a whole or half minute come from the recording's automatic captions, grouped into one line per 30 seconds, so the cited point begins within 30 seconds after the linked time. Because the captions are machine-generated and contain recognition errors, spoken content is paraphrased, and only short, unambiguous phrases are quoted. The lecturer's opinions and hedged remarks are attributed as such, not presented as reported findings.
+
+</details>
 
 ## Part 1: Motivation (PDF pages 3-11)
 

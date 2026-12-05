@@ -2,13 +2,22 @@
 
 **Course material:** [Lecture 11 slides][lecture-slides] | [Lecture recording][lecture-video] | [Course schedule](https://cs329z.stanford.edu/)
 
-The recording title says “Lecture 10.” This note follows the course slide numbering.
+**Reading time:** about 50 minutes. **Helpful first:** [Lecture 2, Part 3: Language model training](02-llms-for-builders.md#part-3-language-model-training-slides-92-118) and [Lecture 9, Part 3: Weight optimization](09-optimization.md#part-3-weight-optimization-pdf-pages-70-104).
 
-Slide links below use PDF page numbers. The eight study parts follow the [lecture roadmap on PDF page 3](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=3): motivation, types of agent data, five approaches to collecting or generating data, and what agent data accidentally teaches. The five data-source parts belong to the lecture's larger "Where does Agent Data come from?" section. All eight parts are drafted below.
+The eight study parts follow the [lecture roadmap on PDF page 3](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=3): motivation, types of agent data, five approaches to collecting or generating data, and what agent data accidentally teaches. The five data-source parts belong to the lecture's larger "Where does Agent Data come from?" section. All eight parts are drafted below.
 
 Related reading: [Lecture 2: LLMs for Builders](02-llms-for-builders.md); [Lecture 9: Optimization](09-optimization.md); [training stages](../concepts/training-stages.md).
 
 Lecture 11 concept guides: [trajectories and loss masking](../concepts/agent-trajectories-and-loss-masking.md); [synthetic demonstrations and provenance](../concepts/synthetic-demonstrations-and-data-provenance.md); [verifiable tasks and environment synthesis](../concepts/verifiable-tasks-and-environment-synthesis.md); [user and environment simulation](../concepts/user-and-environment-simulation.md); [reward hacking and proxy objectives](../concepts/reward-hacking-and-proxy-objectives.md); [evaluation contamination and awareness](../concepts/evaluation-contamination-and-awareness.md).
+
+<details>
+<summary>How this page cites sources</summary>
+
+The recording title says “Lecture 10.” This note follows the course slide numbering.
+
+Slide links below use PDF page numbers.
+
+</details>
 
 ## Part 1: Motivation (PDF pages 4-11)
 

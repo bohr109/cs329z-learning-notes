@@ -6,6 +6,8 @@
 
 Slide references below use PDF page numbers.
 
+**Reading time:** about 5 minutes.
+
 ## The question
 
 The original RAG model sums over the top-K retrieved passages ([PDF page 16][p16]) and is trained to minimize the negative marginal log-likelihood of correct answers ([PDF page 17][p17]). No training example says which passage is correct. How does this objective still teach the retriever which passages help? And what does a system give up when it instead puts all top-K passages into one prompt?

@@ -2,13 +2,22 @@
 
 **Course material:** [Lecture 10 slides][lecture-slides] | [Lecture 10 video][lecture-video] | [Course schedule](https://cs329z.stanford.edu/)
 
+**Reading time:** about 45 minutes. **Helpful first:** [Lecture 4: Tool Use](04-tool-use.md) and [Lecture 5: Frameworks and Orchestration](05-frameworks-and-orchestration.md).
+
 **Guest speakers:** Ryan Marten and Alex Shaw (Laude Institute), co-creators of Terminal-Bench. The course schedule lists the session as "Guest Lecture: Terminal-Bench".
 
 **Course readings:** [Terminal-Bench project site](https://www.tbench.ai/) (leaderboard, tasks, and harness); Merrill et al., [Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces](https://arxiv.org/abs/2601.11868), ICLR 2026.
 
-Slide links below use PDF page numbers. The [title slide on PDF page 1](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=1) names the talk "EVALUATING AGENTS", with the subtitle "TERMINAL-BENCH AND HARBOR", and dates it October 26, 2026. The seven study parts follow the talk's order: from deductive to inductive development; from specification to evaluation; Terminal-Bench as an example; from Terminal-Bench to Harbor; writing tasks; evaluation and rollout infrastructure; and maintaining a benchmark. The deck has no agenda slide. The first four parts begin at slides that introduce a new topic, and Parts 5 to 7 line up with the three phases of a roadmap slide shown on pages 55 and 58 (see [Part 6](#a-roadmap-for-building-evals)). All seven parts are drafted below.
+The [title slide on PDF page 1](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=1) names the talk "EVALUATING AGENTS", with the subtitle "TERMINAL-BENCH AND HARBOR", and dates it October 26, 2026. The seven study parts follow the talk's order: from deductive to inductive development; from specification to evaluation; Terminal-Bench as an example; from Terminal-Bench to Harbor; writing tasks; evaluation and rollout infrastructure; and maintaining a benchmark. The deck has no agenda slide. The first four parts begin at slides that introduce a new topic, and Parts 5 to 7 line up with the three phases of a roadmap slide shown on pages 55 and 58 (see [Part 6](#a-roadmap-for-building-evals)). All seven parts are drafted below.
 
 Related reading: [Lecture 4: Tool Use](04-tool-use.md); [Lecture 5: Frameworks and Orchestration](05-frameworks-and-orchestration.md); [Lecture 9: Optimization](09-optimization.md); [Lecture 11: What Data Do Agents Need?](11-what-data-do-agents-need.md); [Lecture 12: Data Selection & Quality](12-data-selection-and-quality.md); [verifiable tasks and environment synthesis](../concepts/verifiable-tasks-and-environment-synthesis.md); [reward hacking and proxy objectives](../concepts/reward-hacking-and-proxy-objectives.md); [evaluating tool use](../concepts/evaluating-tool-use.md); [evaluating long-running agent tasks](../concepts/evaluating-long-running-agents.md); [agent harness design](../concepts/agent-harness-design.md).
+
+<details>
+<summary>How this page cites sources</summary>
+
+Slide links below use PDF page numbers.
+
+</details>
 
 ## Part 1: From deductive to inductive development (PDF pages 2-22)
 

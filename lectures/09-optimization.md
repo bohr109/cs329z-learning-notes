@@ -2,13 +2,22 @@
 
 **Course material:** [Lecture 9 slides][lecture-slides] | [Lecture video](https://www.youtube.com/watch?v=e_m99aR7_3Q) | [Course schedule](https://cs329z.stanford.edu/)
 
-Slide links below use PDF page numbers. The five parts follow the [lecture agenda on PDF page 6](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=6): conditions for optimization, context optimization, weight optimization, optimization with agents, and choosing a strategy. All five parts are drafted below.
+**Reading time:** about 50 minutes. **Helpful first:** [Lecture 5, Part 2: DSPy](05-frameworks-and-orchestration.md#part-2-dspy---signatures-modules-and-optimizers-pdf-pages-19-51).
 
-Spoken explanations and classroom Q&A below are paraphrased from the video's automatic captions, which can contain recognition errors. Timestamp links start near the relevant discussion; follow it from that point for context. Practical extensions remain labeled separately, and the lecturer's opinions are distinguished from reported findings.
+The five parts follow the [lecture agenda on PDF page 6](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=6): conditions for optimization, context optimization, weight optimization, optimization with agents, and choosing a strategy. All five parts are drafted below.
 
 Related reading: [Lecture 5: Frameworks and Orchestration](05-frameworks-and-orchestration.md); [LM programs and metric-driven optimization](../concepts/lm-programs-and-optimization.md).
 
 Lecture 9 concept guides: [few-shot demonstrations and bootstrapping](../concepts/few-shot-demonstrations-and-bootstrapping.md); [reflective prompt optimization](../concepts/reflective-prompt-optimization.md); [distillation and on-policy learning](../concepts/distillation-and-on-policy-learning.md); [rewards and relative advantages](../concepts/rewards-and-relative-advantages.md); [agent-driven optimization loops](../concepts/agent-driven-optimization-loops.md).
+
+<details>
+<summary>How this page cites sources</summary>
+
+Slide links below use PDF page numbers.
+
+Spoken explanations and classroom Q&A below are paraphrased from the video's automatic captions, which can contain recognition errors. Timestamp links start near the relevant discussion; follow it from that point for context. Practical extensions remain labeled separately, and the lecturer's opinions are distinguished from reported findings.
+
+</details>
 
 ## Part 1: Conditions for optimization (PDF pages 3-11)
 

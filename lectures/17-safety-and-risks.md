@@ -2,15 +2,24 @@
 
 **Course material:** [Lecture 17 slides][lecture-slides] | [Lecture recording][lecture-video] | [Course schedule](https://cs329z.stanford.edu/)
 
-The recording title says "Lecture 14." This note follows the course slide numbering.
+**Reading time:** about 70 minutes. **Helpful first:** [Lecture 4: What happens in a tool call?](04-tool-use.md#what-happens-in-a-tool-call) and [Lecture 13: Evaluation Fundamentals & Benchmark Design](13-evaluation-fundamentals-and-benchmark-design.md).
 
-Slide links below use PDF page numbers. The six study parts follow the [lecture agenda on PDF page 2](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=2): why agents change the risk picture, accidents, attacks, misuse/misalignment/collusion, defense by design, and open problems. All six parts are drafted below.
-
-Some points come from what the lecturer said rather than from the slides. These cite the [lecture recording][lecture-video] with a timestamp link, such as "recording, 43:34". A citation marks where the cited stretch of speech begins, and the passage follows the lecturer from there until another citation appears; a phrase quoted from the lecturer carries its own citation. Each timestamp is the start of an automatic caption line (lines start about 8 seconds apart, never more than 13), so the stretch begins within 13 seconds after the linked time. Because the captions are machine-generated and contain recognition errors, spoken content is paraphrased, and only short, unambiguous phrases are quoted. The lecturer's opinions and hedged remarks are attributed as such, not presented as reported findings.
+The six study parts follow the [lecture agenda on PDF page 2](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=2): why agents change the risk picture, accidents, attacks, misuse/misalignment/collusion, defense by design, and open problems. All six parts are drafted below.
 
 Related reading: [Lecture 8: Multi-Agent Systems](08-multi-agent-systems.md); [Lecture 13: Evaluation Fundamentals & Benchmark Design](13-evaluation-fundamentals-and-benchmark-design.md); [tool interfaces and execution boundaries](../concepts/tool-interfaces-and-execution-boundaries.md); [reward hacking and proxy objectives](../concepts/reward-hacking-and-proxy-objectives.md).
 
 Concept references: [threat modeling](../concepts/agent-threat-modeling.md), [prompt injection and trust boundaries](../concepts/prompt-injection-and-trust-boundaries.md), [control-flow and data-flow defenses](../concepts/control-flow-and-data-flow-defenses.md), [collusion and verification](../concepts/multi-agent-collusion-and-verification.md), [adaptive safety evaluation](../concepts/adaptive-attacks-and-safety-evaluation.md), and [runtime monitoring and oversight](../concepts/runtime-monitoring-and-oversight.md).
+
+<details>
+<summary>How this page cites sources</summary>
+
+The recording title says "Lecture 14." This note follows the course slide numbering.
+
+Slide links below use PDF page numbers.
+
+Some points come from what the lecturer said rather than from the slides. These cite the [lecture recording][lecture-video] with a timestamp link, such as "recording, 43:34". A citation marks where the cited stretch of speech begins, and the passage follows the lecturer from there until another citation appears; a phrase quoted from the lecturer carries its own citation. Each timestamp is the start of an automatic caption line (lines start about 8 seconds apart, never more than 13), so the stretch begins within 13 seconds after the linked time. Because the captions are machine-generated and contain recognition errors, spoken content is paraphrased, and only short, unambiguous phrases are quoted. The lecturer's opinions and hedged remarks are attributed as such, not presented as reported findings.
+
+</details>
 
 ## Part 1: Why agents change the risk picture (PDF pages 3-14)
 
@@ -231,7 +240,7 @@ Keep two questions separate:
 | **Ask about the norm** | Can the model identify whether a described disclosure is appropriate? |
 | **Let the agent act** | Does the outgoing tool action actually avoid inappropriate disclosure? |
 
-The lecture emphasizes the gap between knowing a norm when asked and violating it during action. The page 24 bars are **probing accuracy**, not outgoing-message leakage rates; the longer-context probes also reveal difficulty for some models. Do not read a near-perfect probing bar as proof of safe tool use. The [PrivacyLens companion](01-privacylens.md) explains the separate probing and action evaluations in detail.
+The lecture emphasizes the gap between knowing a norm when asked and violating it during action. The page 24 bars are **probing accuracy**, not outgoing-message leakage rates; the longer-context probes also reveal difficulty for some models. Do not read a near-perfect probing bar as proof of safe tool use. The [PrivacyLens companion](01e-privacylens.md) explains the separate probing and action evaluations in detail.
 
 #### Contextualized guidance aims to preserve useful assistance
 
@@ -381,7 +390,7 @@ Read the two displayed results separately:
 
 The slide's headline says 90%+, while the paired figure reports different rates for the two settings. These figures concern the illustrated pop-up-click outcome. They do not by themselves show that a payload was installed, information was stolen, or every step of a wider attack succeeded.
 
-The [adversarial pop-ups companion](01-adversarial-popups-and-action-validation.md) examines the paper's setup and action-validation distinctions. The connection here is that injection can arrive through visual observations as well as plain text. Finding the instructed button and pressing it accurately can still be the wrong action for the user's task.
+The [adversarial pop-ups companion](01d-adversarial-popups-and-action-validation.md) examines the paper's setup and action-validation distinctions. The connection here is that injection can arrive through visual observations as well as plain text. Finding the instructed button and pressing it accurately can still be the wrong action for the user's task.
 
 ### Tool-result injection: measure usefulness and security together
 

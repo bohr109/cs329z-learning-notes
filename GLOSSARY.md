@@ -14,7 +14,7 @@ While [INDEX.md](INDEX.md) is organized around questions, this glossary is organ
 
 ### SWE-agent (and Mini SWE-Agent)
 - A coding agent for resolving GitHub issues, evaluated on SWE-bench. It is Lecture 1's example of an agent: the LLM, not code, decides the steps. In the SWE-agent paper, the model produces a thought and a command at each step, following ReAct. Lecture 11 shows the same coding action in SWE-agent, Mini SWE-Agent, and Terminus 2 formats and notes that a model trained in one harness keeps its conventions. Mini SWE-Agent (mini-swe-agent in Lecture 11) is a separate harness with only a bash tool, a linear history, and an independent subprocess per action (Lecture 5).
-- *Course reference:* [Lecture 1 companion: SWE-agent](lectures/01-workflow-and-agent-examples.md#swe-agent-the-model-decides-the-steps) | [Lecture 5: Four different design choices](lectures/05-frameworks-and-orchestration.md#four-different-design-choices) | [Lecture 11: Harness overfitting](lectures/11-what-data-do-agents-need.md#harness-overfitting-learning-the-interface-along-with-the-skill) | [Workflows versus agents](concepts/workflows-vs-agents.md)
+- *Course reference:* [Lecture 1 companion: SWE-agent](lectures/01c-workflow-and-agent-examples.md#swe-agent-the-model-decides-the-steps) | [Lecture 5: Four different design choices](lectures/05-frameworks-and-orchestration.md#four-different-design-choices) | [Lecture 11: Harness overfitting](lectures/11-what-data-do-agents-need.md#harness-overfitting-learning-the-interface-along-with-the-skill) | [Workflows versus agents](concepts/workflows-vs-agents.md)
 
 ### ReAct (Reasoning and Acting)
 - An agent paradigm that interleaves natural language reasoning traces ("thoughts") with action commands to external tools, allowing the model to plan, track state, and adapt based on observations.
@@ -26,7 +26,7 @@ While [INDEX.md](INDEX.md) is organized around questions, this glossary is organ
 
 ### Reflexion
 - An agent pattern that improves across attempts: an actor attempts the task, an evaluator judges the attempt, and a self-reflection step turns the feedback into a short written lesson that is stored for the next attempt. Nothing is retrained: the lesson is text placed in the next prompt. The loop helps when the evaluator can identify a real failure that the next attempt can address.
-- *Course reference:* [Lecture 1 companion: Reflexion](lectures/01-reflection-and-multi-agent-coordination.md#reflexion-learn-from-failed-attempts) | [Feedback-grounded revision](concepts/feedback-grounded-revision.md#a-revision-needs-a-signal)
+- *Course reference:* [Lecture 1 companion: Reflexion](lectures/01b-reflection-and-multi-agent-coordination.md#reflexion-learn-from-failed-attempts) | [Feedback-grounded revision](concepts/feedback-grounded-revision.md#a-revision-needs-a-signal)
 
 ### MCP (Model Context Protocol)
 - An open standard protocol introduced to standardize how client applications and agent hosts expose tools, resources, and prompt context to language models through a client-server architecture.
@@ -114,7 +114,7 @@ While [INDEX.md](INDEX.md) is organized around questions, this glossary is organ
 
 ### Chunking
 - Dividing documents into smaller passages that become a retriever's search units, created during indexing. Lecture 3's slides compare fixed-size chunks (split after a set number of tokens), fixed-size chunks with overlap between neighbors, splits at headings, paragraphs, or topic boundaries, and chunks that add identifying context or have a model choose the boundaries. A boundary can separate a fact from its qualifier, as in Lecture 3's deadline example, where one split separates a due date from the rule that late days cannot be used. The Lecture 3 note's test is whether the smallest retrieved unit still contains enough evidence for the questions people ask.
-- *Course reference:* [Lecture 3: Chunking changes what can be found](lectures/03-rag-and-agents.md#chunking-changes-what-can-be-found) | [Lecture 3 companion: Chunking methods](lectures/03-indexing.md#chunking-methods) | [Retrieval units and indexing](concepts/retrieval-units-and-indexing.md#the-design-choice)
+- *Course reference:* [Lecture 3: Chunking changes what can be found](lectures/03-rag-and-agents.md#chunking-changes-what-can-be-found) | [Lecture 3 companion: Chunking methods](lectures/03b-indexing.md#chunking-methods) | [Retrieval units and indexing](concepts/retrieval-units-and-indexing.md#the-design-choice)
 
 ### Marginalization (over retrieved passages)
 - Summing out a variable that is not observed. In the RAG-Sequence formulation, the original RAG model weights each top-K passage's answer probability by the probability the retriever assigns to that passage, `p(y | x) ≈ Σ_z p(z | x) p(y | x, z)`; RAG-Token instead marginalizes over passages separately for each generated token. Training minimizes the negative marginal log-likelihood. Because the passage is treated as a latent variable, training needs question-answer pairs but no label saying which passage is correct ([Lewis et al., 2020](https://arxiv.org/abs/2005.11401)).

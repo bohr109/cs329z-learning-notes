@@ -2,13 +2,20 @@
 
 **Course material:** [Lecture 3 slides][lecture-slides] | [Lecture video](https://youtu.be/psLc-46GqY0) | [Course schedule](https://cs329z.stanford.edu/)
 
-Slide references below use PDF page numbers.
-
-Spoken explanations and classroom Q&A are cited with timestamp links such as "lecture video, 21:47". These additions paraphrase the video's automatic captions, which can contain recognition errors. Each link starts near the relevant explanation; follow the discussion from that point for context. Practical extensions remain labeled separately.
+**Reading time:** about 30 minutes. **Helpful first:** [Lecture 2, Part 1: What are language models?](02-llms-for-builders.md#part-1-what-are-language-models-slides-6-23).
 
 This note covers why RAG and the basic pipeline; indexing; retrieval and ranking; agentic RAG; and failure modes. The opening project guidance (PDF pages 4-8) is separate from the RAG lesson.
 
 Shorter concept guides: [retrieval units and indexing](../concepts/retrieval-units-and-indexing.md); [lexical, dense, and hybrid retrieval](../concepts/lexical-dense-and-hybrid-retrieval.md); [retrieval evaluation and answer grounding](../concepts/retrieval-evaluation-and-grounding.md); [agentic retrieval and stopping](../concepts/agentic-retrieval-and-stopping.md).
+
+<details>
+<summary>How this page cites sources</summary>
+
+Slide references below use PDF page numbers.
+
+Spoken explanations and classroom Q&A are cited with timestamp links such as "lecture video, 21:47". These additions paraphrase the video's automatic captions, which can contain recognition errors. Each link starts near the relevant explanation; follow the discussion from that point for context. Practical extensions remain labeled separately.
+
+</details>
 
 ## Part 1: Why RAG and how the pipeline works (slides 9-22)
 
@@ -57,7 +64,7 @@ The original RAG model describes a retriever that scores passages for a question
 
 The slides distinguish **RAG-Sequence**, which uses passage evidence for a whole answer sequence, from **RAG-Token**, which can combine passage evidence separately while generating each token ([slide 16](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=16)). We do not need to implement either variant to understand the engineering idea: answer quality depends on both *which evidence gets retrieved* and *how the generator uses it*. Training the retriever and generator together is one approach presented in the slides ([slide 17](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=17)); many practical systems also assemble separately chosen retrievers and generators.
 
-**Lecture companion:** [Marginalizing over retrieved passages](03-rag-marginalization.md) explains why the negative marginal log-likelihood on slide 17 trains the retriever without passage labels, and what a system gives up by putting all top-K passages into one prompt.
+**Lecture companion:** [Marginalizing over retrieved passages](03a-rag-marginalization.md) explains why the negative marginal log-likelihood on slide 17 trains the retriever without passage labels, and what a system gives up by putting all top-K passages into one prompt.
 
 ### Generator and evidence from the original RAG system
 
@@ -173,7 +180,7 @@ flowchart TD
   G --> H["Index graph communities and summaries"]
 ```
 
-**Lecture companion:** [Choosing chunks and index structures](03-indexing.md) explains the methods from PDF pages 24-35 in more detail, with diagrams and source links.
+**Lecture companion:** [Choosing chunks and index structures](03b-indexing.md) explains the methods from PDF pages 24-35 in more detail, with diagrams and source links.
 
 ### Search many vectors without scanning them all
 

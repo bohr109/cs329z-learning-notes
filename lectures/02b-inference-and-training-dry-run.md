@@ -4,6 +4,8 @@
 
 **Course connection:** [Lecture 2: LLMs for Builders](02-llms-for-builders.md), especially decoding and next-token training. See the [lecture slides](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf) and the shorter [Forward pass and backward pass](../concepts/forward-and-backward-pass.md) concept guide.
 
+**Reading time:** about 15 minutes.
+
 ## 1. How do inference and training differ?
 
 - **Inference:** Use the existing parameters to predict the next token, then select one and append it.

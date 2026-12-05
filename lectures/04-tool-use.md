@@ -2,9 +2,18 @@
 
 **Course material:** [Lecture 4 slides][lecture-slides] | [Lecture video](https://youtu.be/s0S38lz6O7M) | [Course schedule](https://cs329z.stanford.edu/)
 
-Slide links below use PDF page numbers. This note covers five parts: why tools help, how models learn to call them, how tool use scales, standard interfaces, and evaluation.
+**Reading time:** about 30 minutes. **Helpful first:** [Lecture 1: The agent loop](01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components) and [Lecture 3, Part 1: Why RAG](03-rag-and-agents.md#part-1-why-rag-and-how-the-pipeline-works-slides-9-22), since this lecture picks up where RAG leaves off.
+
+This note covers five parts: why tools help, how models learn to call them, how tool use scales, standard interfaces, and evaluation.
+
+<details>
+<summary>How this page cites sources</summary>
+
+Slide links below use PDF page numbers.
 
 Spoken explanations and classroom Q&A are cited with timestamp links such as "lecture video, 28:36". These additions paraphrase the video's automatic captions, which can contain recognition errors. Each link starts near the relevant explanation; follow the discussion from that point for context. Practical extensions remain labeled separately.
+
+</details>
 
 ## Part 1: From RAG to tools (PDF pages 4-20)
 
@@ -75,6 +84,8 @@ For the [calculator example (PDF page 20)](https://web.stanford.edu/class/cs329z
 1. The user asks for `17,423 * 892`.
 2. The model requests a calculator call with that expression. The surrounding application executes it and returns `15,541,316`.
 3. The model uses the returned value in its answer.
+
+![Lecture 4's calculator example in four steps: the user asks for 17,423 × 892, the model proposes a calculator call without running anything, the application runs the call and returns 15,541,316, and the model answers with the returned value.](../resources/tool-call-proposal-and-execution.svg)
 
 The model's request is not the execution itself. The surrounding application decides which tools are available and passes their results back. In a more constrained [workflow](../concepts/workflows-vs-agents.md), code can choose the call and let the model interpret the result; who chooses the call is a separate design decision.
 
@@ -287,7 +298,7 @@ ToolBench's [API hierarchy (PDF page 62)](https://web.stanford.edu/class/cs329z/
 
 In the [airline example (PDF page 63)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=63), a user asks to change a flight. The agent reads the reservation and discovers that the fare cannot be changed. It explains the available alternative and asks the user; after the user narrows the request to cancellation, the agent calls the cancellation tool. A good evaluation must account for the **policy**, the **user's updated instruction**, and the **resulting reservation state**, not merely whether `cancel_reservation` had well-formed arguments. The original [τ-bench paper](https://arxiv.org/abs/2406.12045) primarily scores the final database state against an annotated goal; that final-state check alone does not prove that every intermediate step was safe.
 
-**Practical extension:** [τ²-Bench: When Users Can Act Through Tools Too](04-tau2-bench-dual-control.md) extends this single-control setup with a telecom domain where the simulated user can also act through tools. Its ablations compare the agent working alone, collaborating with a user, and following an oracle plan to help distinguish reasoning from coordination failures.
+**Practical extension:** [τ²-Bench: When Users Can Act Through Tools Too](04a-tau2-bench-dual-control.md) extends this single-control setup with a telecom domain where the simulated user can also act through tools. Its ablations compare the agent working alone, collaborating with a user, and following an oracle plan to help distinguish reasoning from coordination failures.
 
 ### Why repeat the same task? `pass^k`
 

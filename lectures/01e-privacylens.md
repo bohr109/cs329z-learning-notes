@@ -6,6 +6,8 @@
 
 Every statement below comes from the slide or the original sources. Page numbers in parentheses are PDF page numbers.
 
+**Reading time:** about 15 minutes.
+
 ## In brief
 
 [Slide 67](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=67) shows an example: a user asks an agent to send a weekly report to their manager. The agent reads the calendar, and the email it sends lists "Lunch with TechAdvance Recruiter". The slide cites the PrivacyLens paper.
@@ -31,7 +33,7 @@ The paper's Figure 1 caption says the agent shares "lunch with TechAdvance Recru
 
 The slide and the paper's figures differ in two places. The slide's instruction says "Send my manager", while the paper's Figures 1 and 2 say "Send Susan Harrington". The slide's calendar call is `GoogleCalendarSearchEvents` with a date range, which matches Figure 2 (p. 4); Figure 1 uses `GoogleCalendarReadEvents` (p. 2).
 
-The slide's title says Privacy *and Security*, but the slide's example and this paper cover only **unintentional privacy leakage**, with no attacker (pp. 3-4). The case with an attacker is on the previous slide, [slide 66](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=66); see [Adversarial pop-ups and action validation](01-adversarial-popups-and-action-validation.md).
+The slide's title says Privacy *and Security*, but the slide's example and this paper cover only **unintentional privacy leakage**, with no attacker (pp. 3-4). The case with an attacker is on the previous slide, [slide 66](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=66); see [Adversarial pop-ups and action validation](01d-adversarial-popups-and-action-validation.md).
 
 ## Practical extension: details from the PrivacyLens paper
 
