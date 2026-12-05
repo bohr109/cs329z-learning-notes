@@ -1,6 +1,12 @@
 # CS 329Z Learning Wiki
 
-Learn agent engineering with Stanford CS 329Z and 46 community field notes on building, testing, and debugging agents.
+A community learning wiki for Stanford CS 329Z, with **17 lecture guides** and **50+ field notes** on building, testing, and debugging agents.
+
+**[Start the first lesson](#start-with-one-agent-loop) · [Study with AI](#use-ai-to-study-this-lesson) · [Explore real cases](#from-the-field)**
+
+![CS 329Z at a glance: foundations (1–2), building agents (3–8), data and optimization (9–12), evaluation and safety (13, 15, 17), and coding and proactive agents (18–19). Numbers refer to lecture guides.](resources/cs329z-course-map.svg)
+
+[Browse all lecture guides in course order](INDEX.md#lectures) · [Find a suggested reading order by topic](LEARNING_ROADMAP.md)
 
 <a id="start-here"></a>
 <a id="bring-your-question-to-an-agent"></a>
@@ -9,7 +15,7 @@ Learn agent engineering with Stanford CS 329Z and 46 community field notes on bu
 
 Read the agent loop in Lecture 1, then try this question: **A tool returns new information. Who decides what happens next, and which steps could your code handle directly?**
 
-**[Start the first lesson](lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components) · [Use AI to study this lesson](#use-ai-to-study-this-lesson)**
+**[Read the agent loop in Lecture 1](lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components)**
 
 ### Use AI to study this lesson
 
@@ -19,8 +25,22 @@ Open this repo in an assistant that can read its files and paste the prompt belo
 
 Use the [AI study guide](LEARN_WITH_AGENT.md) for prompts that work with any lecture, topic, or field note.
 
-<a id="from-the-field"></a>
 <a id="what-a-study-conversation-can-look-like"></a>
+
+<details>
+<summary>See what a study conversation can look like</summary>
+
+![An example study session starts with when an agent should stop, reads the course distinction between a cap and a completion check, compares a research-agent case, then asks what your own agent should report at the cap.](resources/wiki-ai-study-session.svg)
+
+**You:** When should an agent stop?
+
+**Assistant:** A round limit ends the attempt. A completion check tells you whether the task met its criteria. In the Gemini LangGraph research loop, code caps the number of iterations. The model judges whether the evidence is sufficient. The cap can end the search while evidence is still missing. [Lecture 6: STORM and conversation limits](lectures/06-agent-design-patterns-and-scaffolds.md#storm-several-patterns-in-one-system) · [Gemini LangGraph field note](field-notes/gemini-langgraph-research-agent.md#what-the-code-does)
+
+**Now try it:** Your agent reaches its search limit and still lacks a source for one key claim. What should it report to the user?
+
+</details>
+
+<a id="from-the-field"></a>
 
 ## From the field: The video check passed. Why did playback show the wrong clip?
 
@@ -32,11 +52,11 @@ An AI-assisted editing workflow checked the intended cuts, but the saved editor 
 
 ## Choose what to learn next
 
-| What do you want to do next? | Where to start |
-| --- | --- |
-| Follow Stanford's course order | [Browse the lecture guides](INDEX.md#lectures) |
-| Learn a topic such as agent fundamentals, reliability, or memory | [Study by topic](LEARNING_ROADMAP.md) for a suggested reading order. |
-| Tackle an engineering question, such as how to verify an agent finished | [Learn from real cases](PRACTICE_PATHS.md) for field notes and exercises you can apply to your own workflow. |
+- [How does an agent know when to stop?](PRACTICE_PATHS.md#stopping-and-completion)
+- [Which steps should code control, and which should the model decide?](PRACTICE_PATHS.md#workflow-or-model-decision)
+- [How do I verify that the agent actually finished?](PRACTICE_PATHS.md#successful-calls-and-wrong-outcomes)
+
+Each [Practice Path](PRACTICE_PATHS.md) pairs a question with a course idea, real cases, and an exercise to apply to your own workflow.
 
 <a id="inside-the-notebook"></a>
 
