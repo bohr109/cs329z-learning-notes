@@ -1,0 +1,9 @@
+[project]
+name = "langgraph-orchestration"
+version = "0.1.0"
+description = "Runnable LangGraph example for CS 329Z Lecture 5 learning notes"
+requires-python = ">=3.12"
+dependencies = [
+    "langgraph>=1.2.25",
+    "notebook>=7.6.6",
+]
