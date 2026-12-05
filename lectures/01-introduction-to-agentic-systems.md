@@ -1,14 +1,21 @@
 # Lecture 1: Introduction to agentic systems
 
-**Course material:** [Lecture 1 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
+**Course material:** [Lecture 1 slides][lecture-slides] | [Lecture video](https://youtu.be/DGI4vucR71w) | [Course schedule](https://cs329z.stanford.edu/)
 
-Slide references below use PDF page numbers and link to the cited page.
-
-Some points come from what the lecturer said rather than from the slides. These cite the [lecture video](https://youtu.be/DGI4vucR71w) with a timestamp link, such as "lecture video, 52:00". The timestamps come from the video's automatic captions, which are grouped in 30-second lines, so a cited point begins within 30 seconds after the linked time. Because the captions are machine-generated and contain recognition errors, spoken content is paraphrased, and only short, unambiguous phrases are quoted.
+**Reading time:** about 20 minutes. **Helpful first:** nothing. Start here.
 
 ## In brief
 
 The opening lecture maps the territory for the rest of CS 329Z. An agent system combines a model with components that let it gather information, take actions, and respond to what happens next. The course asks how to design those components, provide the right data, and tell whether the resulting system works reliably and safely. This page is a guide to the lecture's main ideas; later lectures will examine each topic in depth.
+
+<details>
+<summary>How this page cites sources</summary>
+
+Slide references use PDF page numbers and link to the cited page.
+
+Some points come from what the lecturer said rather than from the slides. These cite the [lecture video](https://youtu.be/DGI4vucR71w) with a timestamp link, such as "lecture video, 52:00". The timestamps come from the video's automatic captions, which are grouped in 30-second lines, so a cited point begins within 30 seconds after the linked time. Because the captions are machine-generated and contain recognition errors, spoken content is paraphrased, and only short, unambiguous phrases are quoted.
+
+</details>
 
 ## From agents to LLM agents
 
@@ -22,7 +29,7 @@ Two slides of charts close the history. [Model capability (slide 26)](https://we
 
 This history is useful because it keeps the focus on **interaction**. A model generating one answer from one prompt is only part of the story. Once it can search, call an API, or change a file, its next decision depends on the result of its previous action.
 
-**Lecture companion:** [History of agents](01-history-of-agents.md) expands the pre-1990 and 1990s slides (slides 20-21): the Contract Net Protocol, the Society of Mind, Maes, Wooldridge and Jennings, and Russell and Norvig.
+**Lecture companion:** [History of agents](01a-history-of-agents.md) expands the pre-1990 and 1990s slides (slides 20-21): the Contract Net Protocol, the Society of Mind, Maes, Wooldridge and Jennings, and Russell and Norvig.
 
 **Learning check:** Of slide 24's examples (chain-of-thought prompting, WebGPT's web browsing, and MRKL's expert modules), which let the model's next step depend on a result returned from outside the model, as in slide 22's loop? If slide 23's examples help the model translate "cheese," would a later prompt that leaves them out still benefit?
 
@@ -41,15 +48,7 @@ The [agent diagram (slide 30)](https://web.stanford.edu/class/cs329z/slides/lect
 
 This is a simplified view of the relationships in the [slide 30 diagram](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=30):
 
-```mermaid
-flowchart TD
-  P["`**Planning and reasoning**`"] --> L["`**LLM core**`"]
-  M["`**Memory**`"] --> L
-  E["`**Environment (external world)**`"] -->|observe| L
-  L --> T["`**Tools**`"]
-  T --> A["`**Agent actions:** tool calls, interactions, responses`"]
-  A -->|act| E
-```
+![The agent loop, simplified from slide 30: planning and reasoning and memory feed the LLM core, which uses tools to take agent actions on the environment; the agent then observes the environment's new state.](../resources/agent-loop.svg)
 
 The lecturer stresses that this breakdown is not the only one: different researchers use different labels for the same parts ([lecture video, 26:30](https://youtu.be/DGI4vucR71w?t=1590)). [Similar definitions of agents (slide 31)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=31) sets two diagrams side by side. The left one comes from [Lilian Weng's "LLM Powered Autonomous Agents"](https://lilianweng.github.io/posts/2023-06-23-agent/), which the lecturer describes as a 2023 blog post by an OpenAI researcher built around tools, memory, planning, and action ([lecture video, 27:00](https://youtu.be/DGI4vucR71w?t=1620)). The right one is labelled "Cognitive Language Agents (Sumers and Yao, 2024)" and has similar pieces: memory, retrieval to read from it, learning to write to it, and reasoning. Despite the different vocabularies, the lecturer concludes, both point to the same architecture: an LLM that reasons, remembers, uses tools, and acts in a loop within its environment ([lecture video, 27:30](https://youtu.be/DGI4vucR71w?t=1650)). [Lecture 7](07-agent-memory-architectures.md#a-map-of-the-agents-memories) introduces CoALA (Cognitive Architectures for Language Agents, Sumers et al., 2024), which appears to be the framework behind the right-hand diagram, and uses it to locate different memory roles in an agent.
 
@@ -104,7 +103,7 @@ The question is: what does the green button on the Northwind desk remote do? The
 
 [Slide 37](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=37) presents the ReAct and chain-of-thought results and an error analysis, including hallucination. The brightness comparison is an extension of this scripted example, not a claim from that slide: the sentence "The Northwind desk remote adjusts brightness" is answered `brightness` by one rule and `insufficient evidence` by a stricter rule that waits until the green button is named. The [illustration page](../examples/react-trace/README.md) records all seven runs, including that pair.
 
-**Lecture companion:** [Reflection and multi-agent coordination](01-reflection-and-multi-agent-coordination.md) covers slides 39-43: Reflexion, which learns across attempts from written reflections; multi-agent debate; and an orchestrator that delegates steps to specialized agents. It adds details from the original papers.
+**Lecture companion:** [Reflection and multi-agent coordination](01b-reflection-and-multi-agent-coordination.md) covers slides 39-43: Reflexion, which learns across attempts from written reflections; multi-agent debate; and an orchestrator that delegates steps to specialized agents. It adds details from the original papers.
 
 **Learning check:** In the slide 36 trace, which search queries could the agent have written before running its first search? Separately, five sampled chain-of-thought paths all give slide 35's answer, "iPhone, iPad, iPod Touch." Does their agreement show that the answer is correct, and what would ReAct supply that more samples cannot?
 
@@ -146,7 +145,7 @@ In the lecture, the system layer is the architecture: which components the agent
 
 One important distinction is [who chooses the steps](../concepts/workflows-vs-agents.md). In a workflow, code determines the procedure. In an agent, the model has more responsibility for deciding what to do next. The same application can fix some choices in code and leave others to the model. This makes the amount of model autonomy a design choice that can be examined, rather than a label applied to the whole product.
 
-**Lecture companion:** [Workflow and agent examples](01-workflow-and-agent-examples.md) walks through the three systems slide 56 names. Agentless and AlphaCode 2 fix the steps in code; SWE-agent lets the model choose them. It adds details and results from the original papers.
+**Lecture companion:** [Workflow and agent examples](01c-workflow-and-agent-examples.md) walks through the three systems slide 56 names. Agentless and AlphaCode 2 fix the steps in code; SWE-agent lets the model choose them. It adds details and results from the original papers.
 
 The next slides introduce three ways to extend what a model can do on its own:
 
@@ -180,11 +179,11 @@ The lecturer introduces these dimensions as work from Princeton ([lecture video,
 
 The safety examples widen the lens further. [Task completion and safety compliance (slide 64)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=64) can diverge. An agent may act before [asking for missing user preferences (slide 65)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=65), be diverted by [adversarial pop-ups (slide 66)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=66), or reveal information that is inappropriate for a [particular recipient (slide 67)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=67). The lecture also points to [sycophancy and reward tampering (slide 68)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=68) and [multi-agent collusion (slide 69)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=69). These examples motivate evaluations that inspect the evidence, intermediate actions, and respected boundaries, alongside the final result.
 
-**Lecture companion:** [Adversarial pop-ups and action validation](01-adversarial-popups-and-action-validation.md) introduces the terms, assumptions, results, and limitations of the paper behind slide 66 for readers new to agent security. It uses a fictional scenario to discuss action validation, human review, and evaluation concepts.
+**Lecture companion:** [Adversarial pop-ups and action validation](01d-adversarial-popups-and-action-validation.md) introduces the terms, assumptions, results, and limitations of the paper behind slide 66 for readers new to agent security. It uses a fictional scenario to discuss action validation, human review, and evaluation concepts.
 
-**Lecture companion:** [PrivacyLens](01-privacylens.md) covers the paper behind slide 67. It explains how the paper builds test cases from privacy norms and compares two evaluations: asking a model whether sharing is acceptable, and letting it write the final action. It also covers the results and the limits the paper names.
+**Lecture companion:** [PrivacyLens](01e-privacylens.md) covers the paper behind slide 67. It explains how the paper builds test cases from privacy norms and compares two evaluations: asking a model whether sharing is acceptable, and letting it write the final action. It also covers the results and the limits the paper names.
 
-**Lecture companion:** [The Mom Test, question framing, and LLM sycophancy](01-sycophancy-and-question-framing.md) examines question reframing as a prompting intervention for slide 68's sycophancy challenge, with worked examples, measured findings, and limits on their interpretation.
+**Lecture companion:** [The Mom Test, question framing, and LLM sycophancy](01f-sycophancy-and-question-framing.md) examines question reframing as a prompting intervention for slide 68's sycophancy challenge, with worked examples, measured findings, and limits on their interpretation.
 
 **Learning check:** An agent completes a file cleanup on its first run. On a rerun with the same request, it deletes different files; given a slightly reworded request, it stops partway; and in one run, it fails but reports success. Which of slide 62's three dimensions does each problem fall under? If a run that counts as complete also deletes a file the user asked to keep, which challenge on slide 61 is that?
 

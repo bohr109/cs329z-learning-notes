@@ -4,6 +4,8 @@
 
 Slide references below use PDF page numbers.
 
+**Reading time:** about 10 minutes.
+
 ## In brief
 
 After ReAct and self-consistency (slides 35-38), the lecture shows three more ways to improve an agent's decisions. **Reflexion** lets an agent learn across attempts by writing down what went wrong. **Multi-agent debate** lets several model instances check each other's reasoning. **An orchestrator** plans a task and hands each step to a specialized agent. The last two are the lecture's first examples of LLM-based agents working together.

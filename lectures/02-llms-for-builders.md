@@ -2,13 +2,20 @@
 
 **Course material:** [Lecture 2 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
 
-Slide references below use PDF page numbers and link to the cited page.
-
-Some points come from what the lecturer said rather than from the slides. These cite the [lecture video](https://youtu.be/Vr1NzH8bT44) with a timestamp link, such as "lecture video, 52:13". The timestamps come from the video's automatic captions, whose lines start about 8 seconds apart (never more than 15), so a cited point begins within 15 seconds after the linked time. Because the captions are machine-generated and contain recognition errors, spoken content is paraphrased, and only short, unambiguous phrases are quoted.
+**Reading time:** about 30 minutes. **Helpful first:** nothing. It starts from what a language model is.
 
 This lecture has five parts: what language models are, language model architecture, training, inference, and LLMs for agents. All five parts are drafted below; this page is still under review.
 
 Shorter concept guides: [attention and usable context](../concepts/attention-and-usable-context.md); [training stages](../concepts/training-stages.md); [forward pass and backward pass](../concepts/forward-and-backward-pass.md); [prefill, decode, and the KV cache](../concepts/prefill-decode-and-kv-cache.md); [inference-time scaling](../concepts/inference-time-scaling.md); [structured output and validation](../concepts/structured-output-and-validation.md); [context engineering](../concepts/context-engineering.md); [encoder-decoder architecture history](../concepts/encoder-decoder-architecture-history.md); [decoding strategy history](../concepts/decoding-strategy-history.md).
+
+<details>
+<summary>How this page cites sources</summary>
+
+Slide references below use PDF page numbers and link to the cited page.
+
+Some points come from what the lecturer said rather than from the slides. These cite the [lecture video](https://youtu.be/Vr1NzH8bT44) with a timestamp link, such as "lecture video, 52:13". The timestamps come from the video's automatic captions, whose lines start about 8 seconds apart (never more than 15), so a cited point begins within 15 seconds after the linked time. Because the captions are machine-generated and contain recognition errors, spoken content is paraphrased, and only short, unambiguous phrases are quoted.
+
+</details>
 
 ## LLM Stack
 
@@ -82,7 +89,7 @@ The [closing slide for this part (slide 22)](https://web.stanford.edu/class/cs32
 
 **Where did these methods come from?** The lecture presents this table as a snapshot; it does not explain why the field moved from one method to the next. For that history, see [encoder-decoder architecture history](../concepts/encoder-decoder-architecture-history.md) (why encoding and decoding exist as separate steps at all, from Shannon 1948 to GPT-1) and [decoding strategy history](../concepts/decoding-strategy-history.md) (why beam search gave way to top-k and top-p, starting around 2016).
 
-**Practical extension:** The [inference and training dry run](02-inference-and-training-dry-run.md#2-inference-predict-then-select) works through greedy selection, sampling, top-k, top-p, and temperature with illustrative token probabilities.
+**Practical extension:** The [inference and training dry run](02b-inference-and-training-dry-run.md#2-inference-predict-then-select) works through greedy selection, sampling, top-k, top-p, and temperature with illustrative token probabilities.
 
 ### What this suggests for agent builders
 
@@ -112,7 +119,7 @@ flowchart LR
 
 Each token is converted into a vector, called an **embedding**. The model also needs position information: without it, the same token vectors would not tell it whether one word came before another. The slides depict this by adding positional embeddings to token embeddings ([slides 28-31](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=28), [original Transformer paper, §3.5](https://papers.nips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf#page=5)). A stack of Transformer blocks then transforms those vectors. Finally, a language-model head produces scores for possible next tokens, which softmax turns into probabilities ([slides 50-60](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=50)). Those are the probabilities discussed in Part 1.
 
-**Practical extension.** Follow `The class was about` through token and position vectors, attention, next-token prediction, and the first step that reuses cached keys and values. [Worked Transformer example](02-transformer-worked-example.md)
+**Practical extension.** Follow `The class was about` through token and position vectors, attention, next-token prediction, and the first step that reuses cached keys and values. [Worked Transformer example](02a-transformer-worked-example.md)
 
 ### What attention does
 
@@ -190,7 +197,7 @@ The error measure is called **loss**. For one correct next token, its cross-entr
 
 **Arithmetic note:** [Slide 99](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=99) shows `-log(0.0124) = 1.907`. That number uses base-10 logarithms. Cross-entropy is commonly reported with the natural logarithm, for which `-ln(0.0124)` is about `4.39`. The lesson is the same: assigning little probability to the actual next token incurs a larger loss.
 
-**Practical extension:** Continue with the [training dry run](02-inference-and-training-dry-run.md#3-training-where-do-those-probabilities-come-from) for shifted targets and causal masking, followed by two hand-calculated rounds of loss, backpropagation, and parameter updates in a small teaching network.
+**Practical extension:** Continue with the [training dry run](02b-inference-and-training-dry-run.md#3-training-where-do-those-probabilities-come-from) for shifted targets and causal masking, followed by two hand-calculated rounds of loss, backpropagation, and parameter updates in a small teaching network.
 
 ### Pretraining: learning from a broad data mix
 

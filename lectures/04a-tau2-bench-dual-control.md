@@ -6,6 +6,8 @@
 
 **Question:** When users also need to act through tools to complete a task, how can we evaluate whether an agent guides them effectively, rather than only whether the agent can reason and call tools on its own?
 
+**Reading time:** about 5 minutes.
+
 ## PDF pages 63–66: τ-bench in the lecture
 
 Lecture 4 introduces τ-bench after BFCL and ToolBench as an evaluation of multi-turn tool use. PDF page 63 shows a simulated user, an agent, domain tools, and a policy the agent must follow while responding to the user's request. PDF page 64 distinguishes pass@k from pass<sup>k</sup>: the first asks whether at least one of k sampled runs succeeds; the second asks whether all k runs succeed. PDF page 66 notes that the τ-bench family has since been extended, so scores across versions or domains should not be compared without accounting for those differences.

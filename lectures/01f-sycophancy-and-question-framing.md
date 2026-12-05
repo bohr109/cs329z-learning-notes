@@ -6,6 +6,8 @@
 
 **Course connection:** [Lecture 1: Challenges](01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course), especially [slide 68](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=68).
 
+**Reading time:** about 5 minutes.
+
 ## Capable models can still be sycophantic
 
 Lecture 1 introduces sycophancy through an example of insincere praise. What can someone using an existing model change to reduce this behavior?

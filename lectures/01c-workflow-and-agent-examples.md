@@ -4,6 +4,8 @@
 
 Every statement below comes from the slide or the original sources. Page numbers in parentheses are PDF page numbers.
 
+**Reading time:** about 10 minutes.
+
 ## In brief
 
 The title of [slide 56](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=56) is **"Workflows vs. Agents: Who Decides the Steps?"**

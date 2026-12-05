@@ -2,17 +2,26 @@
 
 **Course material:** [Lecture 18 slides][lecture-slides] | [Lecture recording][lecture-video] | [Course schedule](https://cs329z.stanford.edu/)
 
-The recording title says "Lecture 15." This note follows the course slide numbering.
+**Reading time:** about 45 minutes. **Helpful first:** [Lecture 6: ReAct](06-agent-design-patterns-and-scaffolds.md#react-think-act-observe-repeat) and [Lecture 13: Evaluation Fundamentals & Benchmark Design](13-evaluation-fundamentals-and-benchmark-design.md).
 
-Slide links use PDF page numbers. The [lecture roadmap on PDF page 2](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf#page=2) has five parts: what a coding agent is, a brief history of machines that code, early evaluation, coding agents and harness design, and newer benchmarks.
-
-Some points come from what the lecturer said rather than from the slides. These cite the [lecture recording][lecture-video] with a timestamp link, such as "recording, 47:38". A citation marks where the cited stretch of speech begins, and the passage follows the lecturer from there until another citation appears; a phrase quoted from the lecturer carries its own citation. Each timestamp is the start of an automatic caption line (lines start about 8 seconds apart, and never more than 13 after a cited line), so the stretch begins within 13 seconds after the linked time. Because the captions are machine-generated and contain recognition errors, spoken content is paraphrased, and only short, unambiguous phrases are quoted. The lecturer's opinions and hedged remarks are attributed as such, not presented as reported findings.
+The [lecture roadmap on PDF page 2](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf#page=2) has five parts: what a coding agent is, a brief history of machines that code, early evaluation, coding agents and harness design, and newer benchmarks.
 
 **Spoken explanation: how to read this lecture.** The lecturer notes that the class already knows benchmarks such as HumanEval, SWE-bench and Terminal-Bench from the homework ([recording, 1:22](https://youtu.be/kx6314HoVPI?t=82)), and asks students to read the lecture less as new material than as the overarching research thesis and how it evolved, which explains why one benchmark followed another. The simple harness students use now, mini-SWE-agent, does not mean complex harnesses were never tried: many variations of SWE-agent tooling were explored, and arriving at the simple harness was intentional.
 
 Related reading: [Lecture 6 on ReAct](06-agent-design-patterns-and-scaffolds.md#react-think-act-observe-repeat), [agent harness design](../concepts/agent-harness-design.md), and [benchmark tasks and evaluation protocols](../concepts/benchmark-tasks-and-evaluation-protocols.md).
 
 Concept references: [execution-based evaluation of code](../concepts/execution-based-evaluation-of-code.md) and [agent-computer interfaces for coding](../concepts/agent-computer-interfaces-for-coding.md).
+
+<details>
+<summary>How this page cites sources</summary>
+
+The recording title says "Lecture 15." This note follows the course slide numbering.
+
+Slide links use PDF page numbers.
+
+Some points come from what the lecturer said rather than from the slides. These cite the [lecture recording][lecture-video] with a timestamp link, such as "recording, 47:38". A citation marks where the cited stretch of speech begins, and the passage follows the lecturer from there until another citation appears; a phrase quoted from the lecturer carries its own citation. Each timestamp is the start of an automatic caption line (lines start about 8 seconds apart, and never more than 13 after a cited line), so the stretch begins within 13 seconds after the linked time. Because the captions are machine-generated and contain recognition errors, spoken content is paraphrased, and only short, unambiguous phrases are quoted. The lecturer's opinions and hedged remarks are attributed as such, not presented as reported findings.
+
+</details>
 
 ## Part 1: What is a coding agent? (PDF pages 3-11)
 

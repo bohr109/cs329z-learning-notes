@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="688" viewBox="0 0 640 688" role="img" aria-labelledby="title description">
+  <title id="title">Proposing a tool call is not running it</title>
+  <desc id="description">Lecture 4's calculator example, PDF page 20. One: the user asks what 17,423 times 892 is. Two: the model proposes a calculator call; nothing has run yet. Three: the surrounding application, which decides which tools are available, runs the call outside the model and returns 15,541,316. Four: the model answers using the returned value.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; }
+    .background { fill: #ffffff; }
+    .heading { fill: #18181b; font-size: 28px; font-weight: 650; }
+    .title { fill: #18181b; font-size: 26px; font-weight: 650; }
+    .detail { fill: #52525b; font-size: 20px; }
+    .code { fill: #1e3a8a; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 20px; }
+    .result { fill: #115e59; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 20px; font-weight: 700; }
+    .number { fill: #ffffff; font-size: 19px; font-weight: 700; text-anchor: middle; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .user { fill: #fafafa; stroke: #d4d4d8; }
+    .model { fill: #eff6ff; stroke: #bfdbfe; }
+    .app { fill: #f0fdfa; stroke: #99f6e4; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      .heading, .title { fill: #fafafa; }
+      .detail { fill: #d4d4d8; }
+      .code { fill: #bfdbfe; }
+      .result { fill: #5eead4; }
+      .connector { stroke: #71717a; }
+      .user { fill: #27272a; stroke: #52525b; }
+      .model { fill: #172337; stroke: #38577c; }
+      .app { fill: #142e2b; stroke: #32645a; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="688" rx="8"/>
+  <text class="heading" x="24" y="46">Proposing a call is not running it</text>
+  <text class="detail" x="24" y="78">Lecture 4's calculator example (PDF page 20).</text>
+
+  <g class="connector">
+    <path d="M48 184 V274 m-5 -6 5 6 5 -6"/>
+    <path d="M48 332 V422 m-5 -6 5 6 5 -6"/>
+    <path d="M48 480 V570 m-5 -6 5 6 5 -6"/>
+  </g>
+
+  <rect class="user" x="92" y="104" width="524" height="116" rx="8"/>
+  <rect x="92" y="128" width="4" height="68" rx="2" fill="#52525b"/>
+  <circle cx="48" cy="162" r="22" fill="#52525b"/>
+  <text class="number" x="48" y="169">1</text>
+  <text class="title" x="116" y="142">The user asks</text>
+  <text class="detail" x="116" y="174">What is 17,423 × 892?</text>
+  <text class="detail" x="116" y="200">Exact arithmetic in text can be brittle.</text>
+
+  <rect class="model" x="92" y="252" width="524" height="116" rx="8"/>
+  <rect x="92" y="276" width="4" height="68" rx="2" fill="#2563eb"/>
+  <circle cx="48" cy="310" r="22" fill="#2563eb"/>
+  <text class="number" x="48" y="317">2</text>
+  <text class="title" x="116" y="290">The model proposes a call</text>
+  <text class="code" x="116" y="322">calculator("17423 * 892")</text>
+  <text class="detail" x="116" y="348">A request only. Nothing has run yet.</text>
+
+  <rect class="app" x="92" y="400" width="524" height="116" rx="8"/>
+  <rect x="92" y="424" width="4" height="68" rx="2" fill="#0f766e"/>
+  <circle cx="48" cy="458" r="22" fill="#0f766e"/>
+  <text class="number" x="48" y="465">3</text>
+  <text class="title" x="116" y="438">The application runs it</text>
+  <text class="detail" x="116" y="470">It decides which tools are available,</text>
+  <text class="detail" x="116" y="496">runs the call, and returns <tspan class="result">15,541,316</tspan>.</text>
+
+  <rect class="model" x="92" y="548" width="524" height="116" rx="8"/>
+  <rect x="92" y="572" width="4" height="68" rx="2" fill="#2563eb"/>
+  <circle cx="48" cy="606" r="22" fill="#2563eb"/>
+  <text class="number" x="48" y="613">4</text>
+  <text class="title" x="116" y="586">The model answers</text>
+  <text class="detail" x="116" y="618">It uses the returned value in its answer:</text>
+  <text class="detail" x="116" y="644">17,423 × 892 = <tspan class="result">15,541,316</tspan>.</text>
+</svg>

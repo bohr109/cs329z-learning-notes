@@ -2,9 +2,18 @@
 
 **Course material:** [Lecture 6 slides][lecture-slides] | [Lecture video](https://youtu.be/JC_pLC5EX_w) | [Course schedule](https://cs329z.stanford.edu/)
 
-Slide links below use PDF page numbers. This note follows the lecture's five-part sequence: workflows versus agents, workflow design, reasoning and acting, context management, and the Pi case study ([PDF page 7](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=7)).
+**Reading time:** about 30 minutes. **Helpful first:** [Lecture 1: ReAct compared with chain-of-thought](01-introduction-to-agentic-systems.md#react-compared-with-chain-of-thought) and [Lecture 4: What happens in a tool call?](04-tool-use.md#what-happens-in-a-tool-call).
+
+This note follows the lecture's five-part sequence: workflows versus agents, workflow design, reasoning and acting, context management, and the Pi case study ([PDF page 7](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=7)).
+
+<details>
+<summary>How this page cites sources</summary>
+
+Slide links below use PDF page numbers.
 
 Spoken explanations and classroom Q&A are cited with timestamp links such as "lecture video, 19:37". These additions paraphrase the video's automatic captions, which can contain recognition errors. Each link starts near the relevant explanation; follow the discussion from that point for context. Practical extensions remain labeled separately. Recollections and design suggestions in the discussion are attributed to the lecturer rather than treated as verified implementation details or universal results.
+
+</details>
 
 ## Part 1: Workflows versus agents (PDF pages 1-12)
 

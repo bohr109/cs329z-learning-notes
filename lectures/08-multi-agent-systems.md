@@ -2,13 +2,22 @@
 
 **Course material:** [Lecture 8 slides][lecture-slides] | [Lecture video](https://www.youtube.com/watch?v=TlX_ft_PQIM) | [Course schedule](https://cs329z.stanford.edu/)
 
-Slide links below use PDF page numbers. The six parts follow the [lecture agenda on PDF page 6](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=6): single versus multi-agent systems, orchestration, communication, coordination, failures, and an optional engineering-swarm case study. All six parts are drafted below.
+**Reading time:** about 50 minutes. **Helpful first:** [Lecture 6, Part 1: Workflows versus agents](06-agent-design-patterns-and-scaffolds.md#part-1-workflows-versus-agents-pdf-pages-1-12).
 
-Spoken explanations and classroom Q&A below are paraphrased from the video's automatic captions, which can contain recognition errors. Timestamp links start near the relevant discussion; follow it from that point for context. Practical extensions remain labeled separately, and the lecturer's opinions are distinguished from reported findings.
+The six parts follow the [lecture agenda on PDF page 6](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=6): single versus multi-agent systems, orchestration, communication, coordination, failures, and an optional engineering-swarm case study. All six parts are drafted below.
 
 Related concept guides: [workflows versus agents](../concepts/workflows-vs-agents.md); [agent harness design](../concepts/agent-harness-design.md); [evaluating tool use](../concepts/evaluating-tool-use.md).
 
 Lecture 8 concept guides: [multi-agent orchestration](../concepts/multi-agent-orchestration.md); [communication and delegation](../concepts/agent-communication-and-delegation.md); [shared state and task ownership](../concepts/shared-state-and-task-ownership.md); [workspace isolation and integration](../concepts/workspace-isolation-and-integration.md); [coordination failures](../concepts/multi-agent-coordination-failures.md).
+
+<details>
+<summary>How this page cites sources</summary>
+
+Slide links below use PDF page numbers.
+
+Spoken explanations and classroom Q&A below are paraphrased from the video's automatic captions, which can contain recognition errors. Timestamp links start near the relevant discussion; follow it from that point for context. Practical extensions remain labeled separately, and the lecturer's opinions are distinguished from reported findings.
+
+</details>
 
 ## Part 1: Single vs. multi-agent systems (PDF pages 7-15)
 

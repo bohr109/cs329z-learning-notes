@@ -2,6 +2,8 @@
 
 **Practical extension.** The sentence comes from Lecture 2. The token embeddings, position vectors, and projection rules are made up for this hand calculation. All resulting scores and probabilities belong to this toy model. We trace one attention head and its residual step in one block. [Sentence, PDF p. 8](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=8) · [Transformer blocks, PDF pp. 50–60](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=50)
 
+**Reading time:** about 5 minutes.
+
 ## 1. Start with a sentence from the lecture
 
 Take **“The class was about agents.”** and give the model **`The class was about`**. Treat each word and the period as one token.
