@@ -66,18 +66,22 @@ Without these, the dollar figures cannot be compared with anyone else's. Every a
 
 The effort column is what the workflow's agent definitions said when I checked at the end of the quarter. I did not confirm it held for the whole period.
 
-The tables price tokens with these rates, in US dollars per million tokens. They are a copy of the provider's public price page, read during the same period, and I did not check them again for this note.
+The tables price tokens with these rates, in US dollars per million tokens. They are the rates the workflow's meter applied, copied from the provider's public price page during the same period. One was copied wrong, as explained under the table.
 
 | Model | Fresh input | Cached input, read again | Output |
 | --- | --- | --- | --- |
 | Claude Fable 5.2 | $8 | $0.20 | $40 |
 | Claude Opus 5.5 | $4 | $0.20 | $20 |
-| Claude Sonnet 5.5 | $2 | $0.20 | $10 |
+| Claude Sonnet 5.5 | $2 | $0.20 applied (public price: $0.10) | $10 |
 | Claude Haiku 4.5 | $1 | $0.10 | $5 |
 
 Writing to the cache is charged at 1.25 times the fresh-input rate for a five-minute cache and 2 times for a one-hour cache.
 
-One checker dispatch, worked through on Sonnet 5.5:
+**One applied rate was wrong.** The public price for reading cached input on Sonnet 5.5 is $0.10 per million tokens, not $0.20. A reviewer caught this. The other three rates in the table match the public page. Sonnet 5.5 ran mostly in the code quality checkers, so the effect is small. Repricing those rows lowers the total for the 332 changes from about $13,311 to about $13,267 (0.3%), and no single change moves by more than $3.66. The median stays $22.43, the mean moves from $40.09 to $39.96, the changes at $100 or more go from 36 to 35, and the checkers' median per change goes from $2.47 to $2.27. The figures in the rest of this note are as the meter wrote them, not repriced.
+
+As a separate check, I repriced 566 dispatch rows from the raw usage records still on my machine, at public prices. They came to 0.6% less than the tables, and every row that differed by more than 1% was a Sonnet 5.5 row.
+
+One checker dispatch, worked through on Sonnet 5.5 at the applied rates:
 
 ```text
 cached input read    849,370 tokens x $0.20 per million  = $0.17
@@ -86,6 +90,8 @@ output                11,381 tokens x $10 per million    = $0.11
 fresh input               26 tokens                      = $0.00
                                                   total  = $0.51
 ```
+
+At the public cached-read price of $0.10, the first line is $0.08 and the total is $0.43.
 
 A change's cost is the sum of such rows.
 
@@ -141,10 +147,10 @@ Some supervising rows say they include part of a session shared with another cha
 
 Two observations follow.
 
-- **Coordination cost more than building.** The agent that writes no product code was the largest line. This is the "coordination overhead" Lecture 8 lists, seen as dollars.
+- **The supervising session was the largest line.** The agent that writes no product code cost more than the builder. This is a share by role. The session's spend covers preparing the task, reviewing results, and opening the pull request as well as coordinating the other agents. The "coordination overhead" Lecture 8 lists is one contributor to it, and these tables cannot separate it from the rest.
 - **Checking was the cheap part.** 106 tables list checker dispatches. In those, the checkers together cost a median of $2.47, about 9% of the change. I had assumed independent review would be the expensive addition. In this data it was not.
 
-Across 2,258 dispatch rows that list token counts, the agents read 28.5 billion cached input tokens and wrote 126 million output tokens, about 226 to 1. Most of the spend is agents reading their own growing history again on each step, not writing.
+Across the dispatch rows that list token counts, the agents read 28.5 billion cached input tokens and wrote 126 million output tokens, about 226 to 1. That is a ratio of token counts, not of dollars, because cached input is priced far below output. In dollars, for the 2,121 rows where the model is known, reading cached input was about 45% of the spend, writing to the cache about 34%, and output about 21%. Reading history again was the largest single part, but not most of the spend.
 
 ### Cost by how complex the work was
 
@@ -199,7 +205,7 @@ Twelve tables had no rows my script could count and are missing from this table.
 - **A cost per change is a property of the workflow, not of the task.** The same task under another team's agents would cost something else. What may carry over is the method: one table per change, a stated unit, and a check on the meter.
 - **A cost meter is a measuring instrument and needs its own check.** The 77% miss was found by a person noticing that a large job looked cheap. I now compare the number of rows in a table with the number of agents that ran.
 - **What I would improve first.** The supervising session costs more than the builder, a second pass roughly triples a small change, and the meter still needs a person to notice when it is wrong. Those are the three weak points of this workflow today.
-- **The supervisor is the first place to look for savings, not the checkers.** Removing all checking would have saved about 4%. Keeping supervising sessions short addresses the largest line.
+- **The supervisor is the first place to look for savings, not the checkers.** The checkers' direct share was about 4%. That is not what removing them would save: without checks the workflow itself would change, and I did not measure that. Keeping supervising sessions short addresses the largest line.
 - **Fresh session per task trades context for attribution and price.** A new session must be briefed again and can lose a decision made earlier. In exchange, its history is short and its cost belongs to one change.
 - **Cost says nothing about whether the change was right.** These tables record what was spent on changes that merged. They do not record whether a cheaper route would have produced the same result, or whether an expensive change was worth it.
 
@@ -207,15 +213,15 @@ Twelve tables had no rows my script could count and are missing from this table.
 
 ### Coordination overhead, in dollars
 
-[Lecture 8 (PDF page 12)](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=12) lists coordination overhead first among the drawbacks of adding agents, and [PDF page 14](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=14) recommends measuring whether added agents outweigh it. In my tables the supervising session took 46% to 53% of spend. That measures the overhead. It does not complete the lecture's comparison, because I have no single-agent baseline on the same tasks. Calling the checkers "worth it" at about 4% is my judgment, not a measured result.
+[Lecture 8 (PDF page 12)](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=12) lists coordination overhead first among the drawbacks of adding agents, and [PDF page 14](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=14) recommends measuring whether added agents outweigh it. In my tables the supervising session took 46% to 53% of spend. That is the role's whole share. It includes coordination and also the session's own work, so it is an upper bound on the overhead, not a measure of it. It does not complete the lecture's comparison, because I have no single-agent baseline on the same tasks. Calling the checkers "worth it" at a direct share of about 4% is my judgment, not a measured result.
 
 ### Calls are not dollars
 
-The lecture note on [task fit and cost](../lectures/08-multi-agent-systems.md#compare-task-fit-and-cost-not-just-agent-count) points out that call counts alone do not establish dollar cost. The same holds here in another form. Across changes, more agents did go with a higher bill. Inside one change, a count treats every agent as equal, and they were far from equal: all the checkers on a change together cost a fraction of its supervising session, because cost followed how much history each agent read again.
+The lecture note on [task fit and cost](../lectures/08-multi-agent-systems.md#compare-task-fit-and-cost-not-just-agent-count) points out that call counts alone do not establish dollar cost. The same holds here in another form. Across changes, more agents did go with a higher bill. Inside one change, a count treats every agent as equal, and they were far from equal: all the checkers on a change together cost a fraction of its supervising session, because cost followed how much history each agent carried.
 
 ### Growing history and repeated reading
 
-The [prefill and KV cache concept](../concepts/prefill-decode-and-kv-cache.md#why-it-matters-for-agents) describes an agent that "may repeatedly send a growing history and receive many short responses." The 226 to 1 ratio of cached input to output is that pattern at the scale of 332 changes. Cached reads are priced far below fresh input, and they were still most of the spend. The concept page is about inference phases and latency; applying it to a dollar total is my extension.
+The [prefill and KV cache concept](../concepts/prefill-decode-and-kv-cache.md#why-it-matters-for-agents) describes an agent that "may repeatedly send a growing history and receive many short responses." The 226 to 1 ratio of cached input to output tokens is that pattern at the scale of 332 changes. Cached reads are priced far below fresh input, and they were still the largest single part of the spend, about 45%. The concept page is about inference phases and latency; applying it to a dollar total is my extension.
 
 ### Costs belong in the report
 
