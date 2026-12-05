@@ -1,41 +1,40 @@
 # LangGraph orchestration: a runnable notebook
 
-<!-- TODO: Replace this line with one or two sentences on what the notebook demonstrates and who it is for. -->
+Lecture 5 builds a small calendar workflow in LangGraph: read a request, check that it has a title, date, and time, then add it to a calendar. This notebook rebuilds that workflow in code you can run and change. You don't need a model API key. The two steps that call a model in the lecture are replaced by simple Python stand-ins.
 
-**Contributor example, not a course lab.** This notebook was written for these notes. It follows the LangGraph concepts in [Lecture 5, Part 3](../../lectures/05-frameworks-and-orchestration.md#part-3-langgraph---state-nodes-and-edges-pdf-pages-52-77) and the durability questions in [Part 5](../../lectures/05-frameworks-and-orchestration.md#part-5-orchestration-and-telemetry-pdf-pages-90-122). The lecture demonstrates durability with Temporal, not LangGraph. The human-approval pause in section 6 uses LangGraph checkpointing and interrupts. That section is a practical extension, not something the slides demonstrate.
+**This is a contributor example, not a course lab.** It was written for these notes and follows [Lecture 5, Part 3](../../lectures/05-frameworks-and-orchestration.md#part-3-langgraph---state-nodes-and-edges-pdf-pages-52-77). Section 6, where the run stops and waits for a person to approve the calendar write, goes beyond the slides. The lecture covers that kind of durability with Temporal, not LangGraph ([Part 5](../../lectures/05-frameworks-and-orchestration.md#part-5-orchestration-and-telemetry-pdf-pages-90-122)).
 
-Parts of the notebook are adapted from [LangChain Academy](https://github.com/langchain-ai/langchain-academy) (MIT License). See [Sources and license](#sources-and-license).
+Some of the code is adapted from [LangChain Academy](https://github.com/langchain-ai/langchain-academy) under the MIT License. Details are under "Sources and license" below.
 
 Contributed by [@Chu-c-git](https://github.com/Chu-c-git).
 
 ## Purpose
 
-<!--
-TODO: State the one question this notebook answers. Examples:
-- How do state, nodes, and edges map to running code?
-- Who chooses the next step: a Python routing function or the model?
-- What happens to a run's progress when a step fails or the process stops?
-Pick one or two. A narrow notebook is easier to read than a full tour.
--->
+The notebook helps you answer two questions:
 
-## What it shows
+- In this workflow, who decides what happens next: Python code, a person, or the model?
+- How can a run stop right before it writes to the calendar, wait for a person, and then pick up where it left off?
 
-<!-- TODO: Keep only the rows the notebook actually demonstrates. -->
+<details>
+<summary><strong>What it shows</strong></summary>
 
-| Notebook section | Lecture concept | Where the lecture covers it |
+| Notebook section | What you learn | Where the lecture covers it |
 | --- | --- | --- |
-| Define state, nodes, and edges | State as a shared workspace; nodes return partial updates | [Part 3](../../lectures/05-frameworks-and-orchestration.md#part-3-langgraph---state-nodes-and-edges-pdf-pages-52-77), [PDF pages 53-64](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=53) |
-| Conditional route | Python decides the branch, so the graph is a workflow | [A conditional calendar workflow](../../lectures/05-frameworks-and-orchestration.md#a-conditional-calendar-workflow), [PDF pages 66-71](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=66) |
-| Visualize the graph | Making the control flow explicit | TODO |
-| Pause before a side effect for human approval | A person approves, edits, or stops the run before the calendar write | Practical extension. The lecture notes say a workflow could "pause for approval" ([Recap](../../lectures/05-frameworks-and-orchestration.md#recap-dspy-langgraph-and-langchain)) and that the prebuilt agent example does not mean a model may act without validation or approval ([agent loop](../../lectures/05-frameworks-and-orchestration.md#an-agent-loop-uses-a-different-edge-decision)) |
+| 1. State, 2. Nodes | The state is shared data every step can read. Each step returns only the fields it changes. | [Part 3](../../lectures/05-frameworks-and-orchestration.md#part-3-langgraph---state-nodes-and-edges-pdf-pages-52-77), [PDF pages 53-64](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=53) |
+| 3. Conditional route, 5. Run both paths | A Python function picks the next step, so the graph is a workflow, not an agent. | [A conditional calendar workflow](../../lectures/05-frameworks-and-orchestration.md#a-conditional-calendar-workflow), [PDF pages 66-71](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=66) |
+| 4. Visualize the graph | A picture of every path the graph allows. | The route diagram in [A conditional calendar workflow](../../lectures/05-frameworks-and-orchestration.md#a-conditional-calendar-workflow) |
+| 6. Pause for human approval | A person approves, edits, or rejects the event before it is written. | Not in the slides. The lecture notes say a workflow could "pause for approval" ([Recap](../../lectures/05-frameworks-and-orchestration.md#recap-dspy-langgraph-and-langchain)), and that the prebuilt agent example does not mean a model may act without checks or approval ([agent loop](../../lectures/05-frameworks-and-orchestration.md#an-agent-loop-uses-a-different-edge-decision)). |
+
+</details>
 
 ## Run it
 
-Requirements:
+You need:
 
-- [uv](https://docs.astral.sh/uv/). It reads `.python-version` and downloads Python 3.13 if you do not have it.
-- Two packages: `langgraph` and `notebook`. They are listed in `pyproject.toml`, and `uv.lock` pins the exact versions that were tested.
-- TODO: Does it need a model API key? If it does, say which one, and give a way to run it without a key, such as a stub node.
+- [uv](https://docs.astral.sh/uv/). It reads `.python-version` and downloads Python 3.13 for you if needed.
+- An internet connection, only for drawing the graph pictures.
+
+That's all. `uv sync` installs the two packages, `langgraph` and `notebook`, at the exact versions in `uv.lock`.
 
 From the repository root:
 
@@ -45,7 +44,7 @@ uv sync                              # create .venv and install the locked versi
 uv run jupyter notebook langgraph_orchestration.ipynb
 ```
 
-Without uv, use Python 3.12 or later. `requirements.txt` lists the same two packages:
+No uv? Use Python 3.12 or later and `requirements.txt`:
 
 ```sh
 python -m venv .venv
@@ -54,39 +53,35 @@ pip install -r requirements.txt
 jupyter notebook langgraph_orchestration.ipynb
 ```
 
-A test install on 2026-12-05 resolved Python 3.13.18, langgraph 1.2.25, langchain-core 1.9.1, pydantic 2.14.4, and notebook 7.6.6.
+Tested on 2026-12-05 with Python 3.13.18, langgraph 1.2.25, langchain-core 1.9.1, pydantic 2.14.4, and notebook 7.6.6.
 
-Section 4 draws the graph. `draw_mermaid_png()` sends the diagram to an online renderer by default, so it needs a network connection. `draw_mermaid()` returns the diagram text without a network connection.
+The graph pictures come from `draw_mermaid_png()`, which sends the diagram to an online service. If you're offline, `print(graph.get_graph().draw_mermaid())` prints the diagram as text instead.
 
-## What you should see
+<details>
+<summary><strong>Run it in VS Code</strong></summary>
 
-<!--
-TODO: Describe the expected output of each section before the reader runs it, then show the recorded output or a graph image.
-Put images in an `images/` folder next to this README, like examples/react-trace/.
--->
+If you open the whole repository in VS Code, the kernel picker won't show this folder's `.venv`. VS Code only looks for one at the top of the folder you opened. Point it there once:
 
-## What this does not show
+1. Run `uv sync` in this folder, so `.venv` exists.
+2. Open the Command Palette, run **Python: Select Interpreter**, and choose **Enter interpreter path...**.
+3. Enter `examples/langgraph-orchestration/.venv/Scripts/python.exe` on Windows, or `examples/langgraph-orchestration/.venv/bin/python` on macOS and Linux.
+4. In the notebook, open the kernel picker and choose **Select Another Kernel** → **Python Environments** → `langgraph-orchestration`. If it isn't listed, refresh the list.
 
-<!-- TODO: State the limits honestly. For example: -->
+Or skip these steps: open `examples/langgraph-orchestration` itself as your VS Code folder, and VS Code finds `.venv` on its own.
 
-- TODO: One small graph, not a production deployment.
-- TODO: The pause in section 6 keeps its checkpoint in memory (`MemorySaver`). If the process stops, the checkpoint is gone. That is different from the Temporal durability in Lecture 5, where progress survives a worker crash. See [durable execution and retries](../../concepts/durable-execution-and-retries.md).
-- TODO: Human approval shows who may allow a side effect. It does not by itself check that the approved values are correct.
-- TODO: A routing check confirms that fields are present. It does not confirm that their values are correct.
+</details>
 
-## Sources and license
+<details>
+<summary><strong>Sources and license</strong></summary>
 
-The notebook adapts code and ideas from these [LangChain Academy](https://github.com/langchain-ai/langchain-academy) notebooks. The adaptation changes the examples so they follow the Lecture 5 calendar workflow.
+Parts of the notebook come from these [LangChain Academy](https://github.com/langchain-ai/langchain-academy) notebooks, reworked to follow the Lecture 5 calendar workflow.
 
-<!-- TODO: Keep only the sources you actually adapt, and update the "Adapted in" column. -->
-
-| Source notebook | Adapted in | Change |
+| Source notebook | Used in | What changed |
 | --- | --- | --- |
-| [Module 2: `state-schema.ipynb`](https://github.com/langchain-ai/langchain-academy/blob/main/module-2/state-schema.ipynb) | 1. State, 3. Conditional route | The random mood route is replaced by a check that the required fields are present. |
-| [Module 2: `state-reducers.ipynb`](https://github.com/langchain-ai/langchain-academy/blob/main/module-2/state-reducers.ipynb) | 2. Nodes | TODO |
-| [Module 3: `dynamic-breakpoints.ipynb`](https://github.com/langchain-ai/langchain-academy/blob/main/module-3/dynamic-breakpoints.ipynb), [`breakpoints.ipynb`](https://github.com/langchain-ai/langchain-academy/blob/main/module-3/breakpoints.ipynb), [`edit-state-human-feedback.ipynb`](https://github.com/langchain-ai/langchain-academy/blob/main/module-3/edit-state-human-feedback.ipynb) | 6. Human approval | The pause is moved from a model-driven tool loop to the step before the calendar write. No model API key is needed. |
+| [Module 2: `state-schema.ipynb`](https://github.com/langchain-ai/langchain-academy/blob/main/module-2/state-schema.ipynb) | 1. State, 2. Nodes, 3. Conditional route | Section 2 keeps the random "mood" graph as a warm-up, with the state renamed `MoodState`. Section 3 swaps the random choice for a check that the calendar fields are filled in. |
+| [Module 3: `dynamic-breakpoints.ipynb`](https://github.com/langchain-ai/langchain-academy/blob/main/module-3/dynamic-breakpoints.ipynb), [`breakpoints.ipynb`](https://github.com/langchain-ai/langchain-academy/blob/main/module-3/breakpoints.ipynb), [`edit-state-human-feedback.ipynb`](https://github.com/langchain-ai/langchain-academy/blob/main/module-3/edit-state-human-feedback.ipynb) | 6. Human approval | The originals pause a model that is calling tools. Here the pause sits right before the calendar write, and no model API key is needed. |
 
-LangChain Academy is distributed under the MIT License. A copy is in [LICENSE-langchain-academy](LICENSE-langchain-academy). It covers the adapted LangChain Academy code, not this whole folder.
+LangChain Academy uses the MIT License. A copy is in [LICENSE-langchain-academy](LICENSE-langchain-academy). It covers the adapted LangChain Academy code, not this whole folder.
 
 <details>
 <summary>MIT License text</summary>
@@ -114,6 +109,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+</details>
 
 </details>
 

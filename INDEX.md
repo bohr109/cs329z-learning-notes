@@ -204,7 +204,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [Terminology glossary](GLOSSARY.md) - quick definitions of acronyms and technical terms.
 - [Scripted ReAct illustration](examples/react-trace/README.md) - a fixed-rule trace with no language-model call.
 - [Fail-open versus fail-closed critic](examples/fail-closed-critic/README.md) - a small local 7B experiment and its raw results, supporting the fail-closed field note.
-- [LangGraph orchestration notebook](examples/langgraph-orchestration/README.md) - a runnable LangGraph example of state, nodes, edges, and routing from Lecture 5. (Draft)
+- [LangGraph orchestration notebook](examples/langgraph-orchestration/README.md) - a runnable LangGraph example of state, nodes, edges, and routing from Lecture 5, with a human-approval pause before the calendar write. Needs no model API key.
 - [Agent guidance](AGENTS.md) - repository instructions for assistants.
 
 ## Contributing
