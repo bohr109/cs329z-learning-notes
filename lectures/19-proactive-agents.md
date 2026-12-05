@@ -276,7 +276,7 @@ The lecture closes by connecting the loop. The agent **perceives** activity, **m
 
 | Course idea | Case and evidence | Question to carry into your own system |
 | --- | --- | --- |
-| Preserve the uncertainty behind a user model's inferences. | [Approving a memory correction did not verify the claim](../field-notes/inferred-attribution-in-durable-memory.md) describes a firsthand incident where an ambiguous meeting statement became a durable attribution, then surfaced in shared answers. | What evidence and uncertainty should survive when an observer compresses an ambiguous event into memory? |
+| Preserve whether the user accepted prior advice. | [The advice was grounded. The commitment was not.](../field-notes/assistant-advice-user-commitment.md) reports a memory-consolidation failure reproduced in GBrain and illustrates it with a synthetic transcript. A remembered recommendation became a supposed user commitment. | What evidence would let the agent resurface the suggestion, and what would it need before acting on it? |
 | Scope permissions at the point of execution. | [Least privilege for a coding agent that runs as me](../field-notes/least-privilege-for-a-coding-agent.md) reports three firsthand incidents and the limits the contributor added to their own workflow. | If a proactive observer can read a wider range of data than the execution agent needs, what should the handoff contain and which permissions should the executor receive? |
 
 Continue with [Control and authority](../PRACTICE_PATHS.md#control-and-authority) for a related exercise on checking a report's audience before sending it.
