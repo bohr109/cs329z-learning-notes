@@ -74,7 +74,7 @@ Each [Practice Path](PRACTICE_PATHS.md) pairs a question with a course idea, rea
 
 Use the [full index](INDEX.md) to browse [concepts](INDEX.md#concepts) and [field notes](INDEX.md#field-notes), or the [glossary](GLOSSARY.md) to look up a term. For a runnable example, the [scripted ReAct illustration](examples/react-trace/README.md) uses fixed Python rules to show how an observation changes the next action.
 
-These unofficial community notes are independent of Stanford. Lecture guides link to the course material, and practical extensions and contributor observations are labeled in the notes. The [official Stanford CS 329Z site](https://cs329z.stanford.edu/) has the slides and schedule.
+These unofficial community notes are independent of Stanford. Lecture guides link to the course material, and practical extensions and contributor observations are labeled in the notes. The [official Stanford CS 329Z site](https://cs329z.stanford.edu/) has the slides and schedule, and Stanford Online collects the recordings in the [CS 329Z lecture playlist](https://www.youtube.com/playlist?list=PLPRcF5HR02_U).
 
 ## Contribute your experience
 

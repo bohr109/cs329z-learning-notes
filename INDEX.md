@@ -1,6 +1,6 @@
 # Notes index
 
-Start with a lecture to follow the course, or scan the concepts and field notes for a specific question. Open related pages as needed instead of loading the whole collection at once. The [official CS 329Z site](https://cs329z.stanford.edu/) remains the source for slides and schedule updates.
+Start with a lecture to follow the course, or scan the concepts and field notes for a specific question. Open related pages as needed instead of loading the whole collection at once. The [official CS 329Z site](https://cs329z.stanford.edu/) remains the source for slides and schedule updates, and Stanford Online's [CS 329Z lecture playlist](https://www.youtube.com/playlist?list=PLPRcF5HR02_U) collects the recordings. Each lecture guide links its own video.
 
 ## Lectures
 
