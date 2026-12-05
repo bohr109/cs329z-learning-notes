@@ -60,13 +60,19 @@ The distinction between **observation** and **state change** matters. A director
 
 The [historical overview on PDF pages 12-15](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf#page=12) begins with compilers as an early form of automatic programming. A compiler takes a program someone has written in a higher-level language, such as Fortran, and translates it into a lower-level representation, such as assembly. **Program synthesis** starts with a description of the behavior wanted and produces a program that satisfies the description. The kind of description determines what the system has to infer and how it can check its result.
 
-### Inductive synthesis: search for a program that fits examples
+### Inductive and deductive synthesis
+
+| | Inductive synthesis | Deductive synthesis |
+| --- | --- | --- |
+| **Core principle** | Search for a program that fits examples. | Derive a program from a formal specification. |
+| **What the system gets** | Input/output examples, such as `1 → 2`, `2 → 5`, and `3 → 10`. | A formal specification, such as “For every integer `x`, return `x*x + 1`.” |
+| **How it produces a program** | Search a space of possible programs and check candidates against the examples. | Use proofs or correctness-preserving rewrites to guide the derivation. |
+| **What it guarantees** | The program matches the given examples. | A valid derivation shows that the program satisfies the specification. |
+| **Challenge** | Examples may not fully express the intended behavior. | The formal specification itself may not correctly express the intended behavior. |
 
 In **inductive synthesis**, the specification consists of input/output examples. The system searches a space of possible programs and checks candidates against the examples. The [sequence on PDF pages 16-18](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf#page=16) starts with recursive Lisp programs, shows a related use of genetic programming for patch search, and then illustrates how combining pieces of two candidates can produce a better one.
 
 On [PDF page 18](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf#page=18), the target pairs are `1 → 2`, `2 → 5`, and `3 → 10`. The candidates `x*x + x` and `x + 1` each match only the first pair. The diagram takes the squared term from the first candidate and the constant from the second to produce `x*x + 1`, which matches all three. This illustrates search guided by a score: keep promising candidates, vary their structure, and check them again. Matching the examples establishes how the program behaves on those inputs. Other programs could fit those same examples and behave differently on new inputs.
-
-### Deductive synthesis: derive a program from a formal specification
 
 On [PDF page 19](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf#page=19), **deductive synthesis** starts with formal requirements, such as constraints or invariants. An invariant is a property that must stay true at designated points in a computation. Proofs or correctness-preserving rewrites guide the derivation. **Correct by construction** means correctness follows from that derivation with respect to the stated specification and assumptions. The specification still has to capture the behavior the user wants.
 
