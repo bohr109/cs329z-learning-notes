@@ -208,6 +208,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [The advice was grounded. The commitment was not.](field-notes/assistant-advice-user-commitment.md) - a reported GBrain synthesis failure where source-supported assistant advice became an unsupported user commitment, and the distinction between memory and authorization.
 - [Which checks belong in code, and which need a model? A case from HTML slides](field-notes/html-slide-layout-checks.md) - one slide's acceptance requirements split between a layout check in code and a model reviewing the rendered slide: out-of-bounds as a pass-or-fail rule, overlap as evidence for visual review, and when the layout check is not worth keeping.
 - [Each layer signs only as itself: deciding who owns which approval in a hierarchy of agent sessions](field-notes/approval-ownership-in-agent-hierarchies.md) - when a supervising agent session passes down "the requester approved this", who may record that approval and in whose name, and a table of which approvals each layer owns.
+- [What does agent-built code cost? A personal case study of a multi-agent harness](field-notes/agent-built-code-cost-case-study.md) - cost tables from 332 merged changes in a builder-plus-checkers workflow running as a Claude Code plugin: a $22 median with a long tail, cost by complexity band, the supervising session as the largest share, and two ways the meter misreported.
 
 ## Study and reference
 
