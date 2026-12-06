@@ -1,6 +1,6 @@
 # Lecture 2: LLMs for Builders
 
-**Course material:** [Lecture 2 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
+**Course material:** [Lecture 2 slides][lecture-slides] | [Lecture video](https://youtu.be/Vr1NzH8bT44) | [Course schedule](https://cs329z.stanford.edu/)
 
 **Reading time:** about 30 minutes. **Helpful first:** nothing. It starts from what a language model is.
 
