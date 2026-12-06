@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img" aria-labelledby="title description">
+  <title id="title">Within one attempt, or across attempts</title>
+  <desc id="description">An interpretation, not a reproduction of the course slides. ReAct revises within one attempt: a thought leads to an action, the observation informs the next thought, and the loop continues. Reflexion carries a lesson across attempts: an evaluator checks each attempt. On success, the task is done. On failure, self-reflection writes a lesson into a bounded list of stored reflections, which the next attempt reads. The lesson is text in the next prompt; nothing is retrained.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="640" rx="8"/>
+  <text class="heading" x="24" y="46">Within one attempt, or across attempts</text>
+  <text class="sub muted" x="24" y="80">An interpretation, not a reproduction of the slides.</text>
+  <text class="label c-blue" x="24" y="132">ReAct revises within one attempt</text>
+  <rect class="f-neutral" x="40" y="152" width="150" height="56" rx="8"/>
+  <text class="label" x="115" y="187" text-anchor="middle">Thought</text>
+  <rect class="f-neutral" x="245" y="152" width="150" height="56" rx="8"/>
+  <text class="label" x="320" y="187" text-anchor="middle">Act</text>
+  <rect class="f-neutral" x="450" y="152" width="150" height="56" rx="8"/>
+  <text class="label" x="525" y="187" text-anchor="middle">Observe</text>
+  <path class="connector" d="M190 180 L243 180"/>
+  <path class="connector" d="M234.0 185.5 L243 180 L234.0 174.5"/>
+  <path class="connector" d="M395 180 L448 180"/>
+  <path class="connector" d="M439.0 185.5 L448 180 L439.0 174.5"/>
+  <path class="connector" d="M525 208 L525 240 L115 240 L115 210"/>
+  <path class="connector" d="M120.5 219.0 L115 210 L109.5 219.0"/>
+  <text class="small muted" x="320" y="266" text-anchor="middle">Each new observation informs the next thought.</text>
+  <path class="rule" d="M24 294 L616 294"/>
+  <text class="label c-blue" x="24" y="336">Reflexion carries a lesson across attempts</text>
+  <rect class="f-neutral" x="40" y="370" width="150" height="56" rx="8"/>
+  <text class="label" x="115" y="405" text-anchor="middle">Attempt</text>
+  <path class="f-neutral" d="M320 350 L430 398 L320 446 L210 398 Z"/>
+  <text class="small muted" x="320" y="391.9" text-anchor="middle">Evaluator:</text>
+  <text class="bodyb" x="320" y="414.7" text-anchor="middle">success?</text>
+  <rect class="f-neutral" x="486" y="370" width="130" height="56" rx="8"/>
+  <text class="label" x="551" y="405" text-anchor="middle">Done</text>
+  <path class="connector" d="M190 398 L208 398"/>
+  <path class="connector" d="M199.0 403.5 L208 398 L199.0 392.5"/>
+  <path class="connector" d="M430 398 L484 398"/>
+  <path class="connector" d="M475.0 403.5 L484 398 L475.0 392.5"/>
+  <text class="tag muted" x="457" y="388" text-anchor="middle">yes</text>
+  <rect class="f-neutral" x="230" y="492" width="180" height="70" rx="8"/>
+  <text class="label" x="320" y="522.3" text-anchor="middle">Self-reflection</text>
+  <text class="body muted" x="320" y="546.3" text-anchor="middle">writes a lesson</text>
+  <path class="connector" d="M320 446 L320 490"/>
+  <path class="connector" d="M314.5 481.0 L320 490 L325.5 481.0"/>
+  <text class="tag muted" x="332" y="474">no</text>
+  <rect class="f-blue" x="24" y="492" width="182" height="70" rx="8"/>
+  <text class="label" x="115" y="522.3" text-anchor="middle">Stored lessons</text>
+  <text class="body muted" x="115" y="546.3" text-anchor="middle">a bounded list</text>
+  <path class="connector" d="M230 527 L208 527"/>
+  <path class="connector" d="M217.0 521.5 L208 527 L217.0 532.5"/>
+  <path class="connector" d="M115 492 L115 428"/>
+  <path class="connector" d="M120.5 437.0 L115 428 L109.5 437.0"/>
+  <text class="small muted" x="126" y="458">read before</text>
+  <text class="small muted" x="126" y="477">next attempt</text>
+  <text class="body muted" x="24" y="604">The lesson is text in the next prompt. Nothing is retrained.</text>
+</svg>

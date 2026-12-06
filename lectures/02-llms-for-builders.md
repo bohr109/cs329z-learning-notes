@@ -21,25 +21,7 @@ Some points come from what the lecturer said rather than from the slides. These 
 
 Although CS 329Z focuses on agents at the application layer of the LLM stack, understanding the layers below helps us choose models and design agent systems around their strengths and limitations.
 
-```mermaid
-flowchart BT
-    subgraph ENG["LLM Engineering"]
-        direction LR
-        E1[Distributed Compute] ~~~ E2[Architectures] ~~~ E3[GPU Kernels] ~~~ E4[Scaling Laws] ~~~ E5[Post-training] ~~~ E6[Pretraining] ~~~ E7[RL] ~~~ E8[Tokenizer]
-    end
-
-    subgraph ADP["LLM Adaptation"]
-        direction LR
-        A1[Finetuning] ~~~ A2[Distillation] ~~~ A3[In-Context Learning] ~~~ A4[LoRA] ~~~ A5["Learning from Feedback (RLHF/DPO)"]
-    end
-
-    subgraph APP["LLM Applications"]
-        direction LR
-        P1[Agents] ~~~ P2[Chatbots] ~~~ P3[RAG]
-    end
-
-    ENG --> ADP --> APP
-```
+![The LLM stack: applications (agents, chatbots, RAG) build on adaptation (finetuning, distillation, in-context learning, LoRA, learning from feedback), which builds on engineering (tokenizer, architectures, pretraining, post-training, RL, scaling laws, GPU kernels, distributed compute).](../resources/llm-stack.svg)
 
 ## Part 1: What are language models? (slides 6-23)
 
@@ -107,15 +89,7 @@ The word *decoder* here names part of the model's architecture. A *decoding meth
 
 ### From tokens to a next-token distribution
 
-The lecture briefly traces language models from n-grams through recurrent networks and LSTMs to Transformers ([slides 25-27](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=25)). It then builds a **decoder-only Transformer** step by step ([slides 28-60](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=28)). Here is the path through that build-up:
-
-```mermaid
-flowchart LR
-  A["Input tokens"] --> B["Token and position information"]
-  B --> C["Transformer blocks, repeated"]
-  C --> D["Language-model head"]
-  D --> E["Next-token probabilities"]
-```
+The lecture briefly traces language models from n-grams through recurrent networks and LSTMs to Transformers ([slides 25-27](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=25)). It then builds a **decoder-only Transformer** step by step ([slides 28-60](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=28)). Along the way, input tokens become token and position information, pass through repeated Transformer blocks, and reach a language-model head that outputs next-token probabilities. The diagram after the attention example below shows the whole loop.
 
 Each token is converted into a vector, called an **embedding**. The model also needs position information: without it, the same token vectors would not tell it whether one word came before another. The slides depict this by adding positional embeddings to token embeddings ([slides 28-31](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=28), [original Transformer paper, §3.5](https://papers.nips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf#page=5)). A stack of Transformer blocks then transforms those vectors. Finally, a language-model head produces scores for possible next tokens, which softmax turns into probabilities ([slides 50-60](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=50)). Those are the probabilities discussed in Part 1.
 
@@ -129,17 +103,7 @@ The slides construct attention with three learned projections of the input vecto
 
 **Worked example:** Take "The worker crashed because it ran out of memory" and look at the position holding "it". Its query is compared with the keys of every eligible position up through "it" (the causal mask excludes anything after "it"); suppose the resulting raw scores are 0.5 for "The", 4.0 for "worker", 1.0 for "crashed", 0.3 for "because", and 1.2 for "it" itself. **This is where softmax comes in:** it exponentiates each score (`e^0.5 ≈ 1.65`, `e^4.0 ≈ 54.6`, `e^1.0 ≈ 2.72`, `e^0.3 ≈ 1.35`, `e^1.2 ≈ 3.32`, summing to about `63.6`) and divides each exponentiated score by that sum, turning the five raw scores into weights that sum to 1 — about 0.03, 0.86, 0.04, 0.02, and 0.05. Because exponentiation amplifies differences between scores, "worker"'s modest lead in raw score (4.0 versus the next-highest 1.2) becomes a dominant share of the weight. "It"'s new representation is then the weighted sum of the five value vectors using those weights, so it ends up carrying mostly "worker"'s information. **This attention calculation happens inside every stacked Transformer block, not once before them** — each block has its own learned Q/K/V projections, so "it"'s representation is refined across all the layers. After the last block, the language-model head takes only the final position's resulting vector — a single vector, not the handful of candidate positions compared above — and compares it against every word in the vocabulary to produce the next-token scores.
 
-```mermaid
-flowchart LR
-  A["prefix"] --> B["Token embedding + position"]
-  B --> C["Transformer blocks, repeated<br/>(each layer: Q·K scores → softmax → weighted V)"]
-  C --> D["Final position's vector"]
-  D --> E["Language-model head<br/>(compared against the whole vocabulary)"]
-  E --> F["Softmax<br/>&rarr; next-token probabilities"]
-  F --> G["Decoding method selects a token"]
-  G --> H["Token appended to the prefix"]
-  H -.->|new prefix, repeat| B
-```
+![The generation loop: the prefix becomes token embeddings plus position, passes through repeated Transformer blocks, and the language-model head scores the final position's vector to give next-token probabilities. A decoding method outside the model picks a token, which is appended to the prefix before the loop repeats.](../resources/next-token-loop.svg)
 
 The **causal mask** prevents a position from attending to tokens that come after it ([slide 37](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=37)). During next-token prediction, the model must not peek at future tokens. The course also uses the word *mask* for two other mechanisms, Lecture 6's observation masking and Lecture 11's loss mask, which do different jobs. See [how the three masks differ](../concepts/agent-trajectories-and-loss-masking.md#three-masks-do-different-jobs).
 

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="580" viewBox="0 0 640 580" role="img" aria-labelledby="title description">
+  <title id="title">Contextual Retrieval changes the indexed text</title>
+  <desc id="description">Before indexing, an LLM reads the whole document and one chunk, 'Revenue grew by 3%', and writes a short prefix: 'From Orion Cloud's Q2 2025 report.' The prefix and the chunk are indexed together, in both an embedding index and a BM25 index. This happens once per chunk.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="580" rx="8"/>
+  <text class="heading" x="24" y="46">Contextual Retrieval changes the indexed text</text>
+  <text class="sub muted" x="24" y="80">An LLM writes context once per chunk, before indexing.</text>
+  <rect class="f-neutral" x="24" y="112" width="250" height="64" rx="8"/>
+  <text class="bodyb" x="149" y="150.3" text-anchor="middle">Whole document</text>
+  <rect class="f-neutral" x="366" y="112" width="250" height="64" rx="8"/>
+  <text class="bodyb" x="491" y="138.6" text-anchor="middle">Chunk</text>
+  <text class="body muted" x="491" y="162" text-anchor="middle">Revenue grew by 3%</text>
+  <rect class="f-blue" x="150" y="222" width="340" height="64" rx="8"/>
+  <text class="bodyb" x="320" y="249.9" text-anchor="middle">LLM writes a short context</text>
+  <text class="small muted" x="320" y="271.3" text-anchor="middle">once per chunk</text>
+  <path class="connector" d="M149 178 L149 198 L260 198 L260 220"/>
+  <path class="connector" d="M254.5 211.0 L260 220 L265.5 211.0"/>
+  <path class="connector" d="M430 178 L430 198 L380 198 L380 220"/>
+  <path class="connector" d="M374.5 211.0 L380 220 L385.5 211.0"/>
+  <rect class="f-neutral" x="24" y="336" width="592" height="100" rx="8"/>
+  <text class="tag muted" x="40" y="366">Indexed text: prefix + chunk</text>
+  <text class="bodyb c-blue" x="40" y="396">From Orion Cloud's Q2 2025 report.</text>
+  <text class="body" x="40" y="422">Revenue grew by 3%</text>
+  <path class="connector" d="M320 288 L320 334"/>
+  <path class="connector" d="M314.5 325.0 L320 334 L325.5 325.0"/>
+  <text class="small muted" x="332" y="316">prefix</text>
+  <path class="connector" d="M580 178 L580 334"/>
+  <path class="connector" d="M574.5 325.0 L580 334 L585.5 325.0"/>
+  <text class="small muted" x="570" y="262" text-anchor="end">chunk</text>
+  <rect class="f-teal" x="24" y="486" width="286" height="56" rx="8"/>
+  <text class="bodyb" x="167" y="520.3" text-anchor="middle">Embedding index</text>
+  <rect class="f-teal" x="330" y="486" width="286" height="56" rx="8"/>
+  <text class="bodyb" x="473" y="520.3" text-anchor="middle">BM25 index</text>
+  <path class="connector" d="M167 438 L167 484"/>
+  <path class="connector" d="M161.5 475.0 L167 484 L172.5 475.0"/>
+  <path class="connector" d="M473 438 L473 484"/>
+  <path class="connector" d="M467.5 475.0 L473 484 L478.5 475.0"/>
+</svg>

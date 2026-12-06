@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="612" viewBox="0 0 640 612" role="img" aria-labelledby="title description">
+  <title id="title">RAPTOR builds a tree of summaries</title>
+  <desc id="description">Four leaf nodes are original chunks: Orion Q2 revenue growth, Nova Q2 revenue growth, Orion Q2 rising costs, and Nova Q2 rising costs. The two revenue chunks are summarized as revenue growth across companies, and the two cost chunks as cost changes across companies. Both summaries feed a root summary of overall Q2 performance. A detail question, 'What was Orion Cloud's growth in Q2?', matches a leaf. A theme question, 'What are the growth patterns across all reports?', matches a summary.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="612" rx="8"/>
+  <text class="heading" x="24" y="46">RAPTOR builds a tree of summaries</text>
+  <text class="sub muted" x="24" y="80">Higher nodes are broader. A question can match any level.</text>
+  <rect class="f-pink" x="140" y="112" width="360" height="56" rx="8"/>
+  <text class="bodyb" x="320" y="146.3" text-anchor="middle">Root: overall Q2 performance</text>
+  <rect class="f-pink" x="24" y="218" width="286" height="56" rx="8"/>
+  <text class="body" x="167" y="252.3" text-anchor="middle">Revenue growth across companies</text>
+  <rect class="f-pink" x="330" y="218" width="286" height="56" rx="8"/>
+  <text class="body" x="473" y="252.3" text-anchor="middle">Cost changes across companies</text>
+  <rect class="f-neutral" x="24" y="326" width="136" height="60" rx="8"/>
+  <text class="bodyb" x="92" y="351.9" text-anchor="middle">Orion Q2</text>
+  <text class="small muted" x="92" y="373.3" text-anchor="middle">revenue growth</text>
+  <path class="connector" d="M92 324 L127 276"/>
+  <path class="connector" d="M126.1 286.5 L127 276 L117.3 280.0"/>
+  <rect class="f-neutral" x="176" y="326" width="136" height="60" rx="8"/>
+  <text class="bodyb" x="244" y="351.9" text-anchor="middle">Nova Q2</text>
+  <text class="small muted" x="244" y="373.3" text-anchor="middle">revenue growth</text>
+  <path class="connector" d="M244 324 L207 276"/>
+  <path class="connector" d="M216.9 279.8 L207 276 L208.1 286.5"/>
+  <rect class="f-neutral" x="328" y="326" width="136" height="60" rx="8"/>
+  <text class="bodyb" x="396" y="351.9" text-anchor="middle">Orion Q2</text>
+  <text class="small muted" x="396" y="373.3" text-anchor="middle">rising costs</text>
+  <path class="connector" d="M396 324 L433 276"/>
+  <path class="connector" d="M431.9 286.5 L433 276 L423.1 279.8"/>
+  <rect class="f-neutral" x="480" y="326" width="136" height="60" rx="8"/>
+  <text class="bodyb" x="548" y="351.9" text-anchor="middle">Nova Q2</text>
+  <text class="small muted" x="548" y="373.3" text-anchor="middle">rising costs</text>
+  <path class="connector" d="M548 324 L513 276"/>
+  <path class="connector" d="M522.7 280.0 L513 276 L513.9 286.5"/>
+  <path class="connector" d="M167 216 L280 170"/>
+  <path class="connector" d="M273.7 178.5 L280 170 L269.6 168.3"/>
+  <path class="connector" d="M473 216 L360 170"/>
+  <path class="connector" d="M370.4 168.3 L360 170 L366.3 178.5"/>
+  <text class="small muted" x="24" y="416">Leaves are the original chunks.</text>
+  <rect class="s-blue" x="22" y="324" width="140" height="64" rx="10" fill="none" stroke-width="3"/>
+  <rect class="s-blue" x="22" y="216" width="290" height="60" rx="10" fill="none" stroke-width="3"/>
+  <circle class="c-blue" cx="162" cy="324" r="13"/>
+  <text class="tag on-accent" x="162" y="330" text-anchor="middle">1</text>
+  <circle class="c-blue" cx="312" cy="216" r="13"/>
+  <text class="tag on-accent" x="312" y="222" text-anchor="middle">2</text>
+  <path class="rule" d="M24 446 L616 446"/>
+  <circle class="c-blue" cx="37" cy="484" r="13"/>
+  <text class="tag on-accent" x="37" y="490" text-anchor="middle">1</text>
+  <text class="bodyb" x="62" y="490">“What was Orion Cloud's growth in Q2?”</text>
+  <text class="small muted" x="62" y="516">A detail question matches a leaf.</text>
+  <circle class="c-blue" cx="37" cy="550" r="13"/>
+  <text class="tag on-accent" x="37" y="556" text-anchor="middle">2</text>
+  <text class="bodyb" x="62" y="556">“What are the growth patterns across all reports?”</text>
+  <text class="small muted" x="62" y="582">A theme question matches a summary.</text>
+</svg>
