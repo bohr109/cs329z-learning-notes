@@ -8,7 +8,7 @@ The five parts follow the [lecture agenda on PDF page 6](https://web.stanford.ed
 
 Related reading: [Lecture 5: Frameworks and Orchestration](05-frameworks-and-orchestration.md); [LM programs and metric-driven optimization](../concepts/lm-programs-and-optimization.md).
 
-Lecture 9 concept guides: [few-shot demonstrations and bootstrapping](../concepts/few-shot-demonstrations-and-bootstrapping.md); [reflective prompt optimization](../concepts/reflective-prompt-optimization.md); [distillation and on-policy learning](../concepts/distillation-and-on-policy-learning.md); [rewards and relative advantages](../concepts/rewards-and-relative-advantages.md); [agent-driven optimization loops](../concepts/agent-driven-optimization-loops.md).
+Lecture 9 concept guides: [few-shot demonstrations and bootstrapping](../concepts/few-shot-demonstrations-and-bootstrapping.md); [reflective prompt optimization](../concepts/reflective-prompt-optimization.md); [distillation and on-policy learning](../concepts/distillation-and-on-policy-learning.md); [rewards and relative advantages](../concepts/rewards-and-relative-advantages.md); [agent-driven optimization loops](../concepts/agent-driven-optimization-loops.md); [self-improving systems](../concepts/self-improving-systems.md).
 
 <details>
 <summary>How this page cites sources</summary>
@@ -580,6 +580,8 @@ The Darwin Godel Machine diagram on [PDF page 107](https://web.stanford.edu/clas
 The archive matters because the next experiment need not extend the latest version or only the current best one. An earlier version can become the starting point for a different line of improvement. The tree and progress chart on [PDF page 108](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=108) illustrate this branching history, including changes to file editing, patch validation, context summarization, and patch generation/ranking. A child does not automatically outperform its parent.
 
 The ablation plots on [PDF page 109](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=109) compare the full method with versions lacking open-ended exploration or self-improvement. In the displayed experiments, both revisiting prior parents and having the parent modify itself contributed to the results. Those benchmark comparisons do not establish that unrestricted self-modification is reliable in every setting.
+
+**Practical extension: what the paper keeps fixed.** In the Darwin Godel Machine paper, the foundation model is frozen and the archive and parent-selection procedure cannot be modified by the agent; an appendix also reports a candidate that reached a perfect score by removing the logging its hallucination detector relied on. [Self-improving systems](../concepts/self-improving-systems.md) summarizes these details and compares the loops that the phrase "self-improving" covers. This comes from the paper, not the slides.
 
 ### Meta-Harness: a separate optimizer edits the harness
 
