@@ -216,6 +216,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [Learn from practice](PRACTICE_PATHS.md) - engineering questions covering stopping, approval, recovery, human handoff, control flow, skills, outcomes, missing evidence, context selection, and improvement, with complementary field notes and extended comparisons.
 - [Learn with an AI assistant](LEARN_WITH_AGENT.md) - a study-session prompt and contribution workflow.
 - [Terminology glossary](GLOSSARY.md) - quick definitions of acronyms and technical terms.
+- [Your first agent loop](examples/first-agent/README.md) - a runnable loop in which a local 3B model calls a glossary lookup and a calculator; standard library only.
 - [Scripted ReAct illustration](examples/react-trace/README.md) - a fixed-rule trace with no language-model call.
 - [Fail-open versus fail-closed critic](examples/fail-closed-critic/README.md) - a small local 7B experiment and its raw results, supporting the fail-closed field note.
 - [Agent guidance](AGENTS.md) - repository instructions for assistants.

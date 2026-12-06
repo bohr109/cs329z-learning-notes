@@ -72,7 +72,7 @@ Each [Practice Path](PRACTICE_PATHS.md) pairs a question with a course idea, rea
 
 ![A possible reading path: lectures explain the course, concepts explain reusable ideas, field notes examine implementation evidence, and you apply the questions to your own project.](resources/wiki-learning-map.svg)
 
-Use the [full index](INDEX.md) to browse [concepts](INDEX.md#concepts) and [field notes](INDEX.md#field-notes), or the [glossary](GLOSSARY.md) to look up a term. For a runnable example, the [scripted ReAct illustration](examples/react-trace/README.md) uses fixed Python rules to show how an observation changes the next action.
+Use the [full index](INDEX.md) to browse [concepts](INDEX.md#concepts) and [field notes](INDEX.md#field-notes), or the [glossary](GLOSSARY.md) to look up a term. To run an agent yourself, [your first agent loop](examples/first-agent/README.md) has a small local model call two tools, with no Python packages to install. The [scripted ReAct illustration](examples/react-trace/README.md) shows the same idea with fixed Python rules and no model.
 
 These unofficial community notes are independent of Stanford. Lecture guides link to the course material, and practical extensions and contributor observations are labeled in the notes. The [official Stanford CS 329Z site](https://cs329z.stanford.edu/) has the slides and schedule.
 

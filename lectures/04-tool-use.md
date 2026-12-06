@@ -87,6 +87,8 @@ For the [calculator example (PDF page 20)](https://web.stanford.edu/class/cs329z
 
 ![Lecture 4's calculator example in four steps: the user asks for 17,423 × 892, the model proposes a calculator call without running anything, the application runs the call and returns 15,541,316, and the model answers with the returned value.](../resources/tool-call-proposal-and-execution.svg)
 
+**Practical extension:** [Your first agent loop](../examples/first-agent/README.md) runs this exchange with a local model, a calculator, and a glossary lookup, and prints each proposed call and its result.
+
 The model's request is not the execution itself. The surrounding application decides which tools are available and passes their results back. In a more constrained [workflow](../concepts/workflows-vs-agents.md), code can choose the call and let the model interpret the result; who chooses the call is a separate design decision.
 
 **Classroom Q&A: What happened to type checking and interface versioning?** A student asks whether textual tool calls lose the protections of typed interfaces, especially when semantics change. The lecturer acknowledges that a model can invent function names or arguments just as it can invent citations; an external type check may reject the generated call ([lecture video, 28:36](https://youtu.be/s0S38lz6O7M?t=1716)). The exchange identifies a failure mode, without providing a complete semantic-versioning solution. Describing a tool in text does not remove the need for the host's checks; Parts 3-4 distinguish structural validation from the interface used to expose the tool.
