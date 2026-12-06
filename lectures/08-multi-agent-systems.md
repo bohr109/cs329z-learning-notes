@@ -779,6 +779,6 @@ The [closing summary on PDF pages 90-91](https://web.stanford.edu/class/cs329z/s
 
 **Optional case on workspace isolation:** [Worktrees isolated the code, but not the test database](../field-notes/worktree-test-database-isolation.md) describes a shared database rebuild that invalidated another coding agent's test baseline after working files were already separate. The note records task-scoped databases and the limits of their verification. **Apply it:** Which mutable test resources do your workers still share, and who may rebuild or clean them up?
 
-Continue with [Checks and outcomes](../PRACTICE_PATHS.md#checks-and-outcomes).
+Continue with [Checks and outcomes](../STUDY_GUIDE.md#checks-and-outcomes).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture08.pdf

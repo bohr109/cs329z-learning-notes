@@ -1,12 +1,74 @@
-# Learn from practice
+# Study guide
 
-Have a specific engineering question? Start here to connect a concept with contrasting cases and apply it to your situation. If you want to learn a topic in a suggested order first, use the [Learning Roadmap](LEARNING_ROADMAP.md) for prerequisites, reading sequences, and learning goals.
+This guide suggests what to read next. There are two ways in:
 
-Choose a question rather than reading every field note. Each path connects a course idea to a few contrasting cases, then asks you to apply it. Start with the concept and one case; open the next case only when you can explain what the first establishes and what it leaves open.
+- **[Learn a topic in order](#learn-a-topic-in-order).** Three short reading routes build one idea at a time, starting from the basics.
+- **[Answer a specific question](#answer-a-specific-question).** Ten paths start from a problem you might hit while building an agent, then compare real cases.
 
-Use the engineering questions below for a focused decision or debugging problem. Each entry names the distinction to investigate and two or three complementary cases in reading order. The [extended comparisons](#extended-comparisons) offer longer learning sequences; they are optional, not another checklist to complete.
+Read one step at a time, skip what you already know, and come back when you find a gap. There is no timetable.
 
-These are curated learning routes, not new course claims or rankings of contributors. The linked notes retain their contributor credits and evidence boundaries. A firsthand account, a source-code study, and a small experiment support different conclusions. The [full catalog](INDEX.md#field-notes) remains the place to discover other experiences.
+The wiki's editors chose these sequences; they are not the course's official order. Field notes are contributors' own experience, and each says what it shows and what it does not. For every lecture guide in course order, use the [index](INDEX.md#lectures). To study with an AI assistant, use the [AI study guide](LEARN_WITH_AGENT.md).
+
+## Learn a topic in order
+
+| Goal | Route |
+| --- | --- |
+| See how models, loops, tools, and control flow fit together | [Understand how agents work](#understand-how-agents-work) |
+| Check outcomes, recover from failures, and limit what an agent can do | [Make an agent more reliable](#make-an-agent-more-reliable) |
+| See how retrieval, context, and memory decide what an agent knows | [Manage what an agent knows](#manage-what-an-agent-knows) |
+
+### Understand how agents work
+
+**Start here if:** you want the basics before choosing a framework. Knowing what an API is helps. You don't need to have built an agent.
+
+![Suggested reading order: model basics, agent loop, tool calls, and control flow.](resources/learning-roadmap-foundations.svg)
+
+1. **Start with the model.** Read [Lecture 2: What are language models?](lectures/02-llms-for-builders.md#part-1-what-are-language-models-slides-6-23) The model gives a probability for every possible next token. What else is needed to pick one and generate text? Do that part's learning checks before moving on. The architecture and training sections can wait.
+2. **Trace one loop.** Read [Lecture 1: The agent loop](lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components) and [ReAct compared with CoT](lectures/01-introduction-to-agentic-systems.md#react-compared-with-chain-of-thought). What new observation could change the next action? To watch a real loop, run [your first agent loop](examples/first-agent/README.md). The [scripted illustration](examples/react-trace/README.md) shows the same steps without a model.
+3. **Find where a call runs.** Read [Lecture 4: What happens in a tool call?](lectures/04-tool-use.md#what-happens-in-a-tool-call) and [tool interfaces and execution boundaries](concepts/tool-interfaces-and-execution-boundaries.md). The model proposes a call. Who runs it, and who can refuse it?
+4. **Find who decides.** Read [Lecture 5: Where does control flow live?](lectures/05-frameworks-and-orchestration.md#where-does-control-flow-live) and [workflows versus agents](concepts/workflows-vs-agents.md). Then read [choosing a fixed workflow in production customer service](field-notes/choosing-fixed-workflow-over-plan-first-agent.md). The contributor first deployed a ReAct agent and later replaced it with a fixed workflow; a plan-first design was considered but never built. Prompts and context changed at the same time, so the results don't show the effect of control flow alone.
+
+**You should be able to:** trace one loop, tell proposing a call apart from running it, and say whether code or the model makes each decision. A framework's name doesn't tell you who decides.
+
+**Next:** for a practical comparison, try [Workflow or model decision](#workflow-or-model-decision). To see what can go wrong, continue with the reliability route.
+
+### Make an agent more reliable
+
+**Start here if:** you can already trace an agent's loop of model calls and tool calls. If not, begin with [the first route](#understand-how-agents-work). An imagined workflow is enough for the exercises.
+
+![Suggested reading order: outcome checks, artifact evidence, recovery, execution policy, and oversight.](resources/learning-roadmap-reliability.svg)
+
+1. **Define success apart from the agent's report.** Read [Lecture 13: Task formulation](lectures/13-evaluation-fundamentals-and-benchmark-design.md#task-formulation-request-environment-and-verification) and [grader design and evidence](concepts/grader-design-and-evidence.md). For each requirement, which file, state, or other result would show that it was met?
+2. **Look at a success signal that missed.** Read [video artifact validation](field-notes/agent-video-artifact-validation.md). What did the plan say, what was saved, and what played back? This is one person's incident, not a measure of how often this goes wrong.
+3. **Recover without repeating side effects.** Read [Lecture 5: Retries and waits](lectures/05-frameworks-and-orchestration.md#retries-and-waits-solve-different-failures) and [durable execution and retries](concepts/durable-execution-and-retries.md). How would you tell an operation that failed from one that finished but whose response was lost?
+4. **Limit what the agent can do and share.** Read [Lecture 17: Threat modeling](lectures/17-safety-and-risks.md#threat-modeling-four-questions-before-choosing-an-evaluation) and [control-flow and data-flow defenses](concepts/control-flow-and-data-flow-defenses.md). Compare them with [least privilege for a coding agent](field-notes/least-privilege-for-a-coding-agent.md): what did instructions, command-pattern checks, and removing credentials each limit? Its incidents were accidents, so they don't show how the setup would hold up against a deliberate attack.
+5. **Connect detection to action.** Read [runtime monitoring and oversight](concepts/runtime-monitoring-and-oversight.md). If a detector or a person flags a problem, can the system stop before the action happens? What should happen when the evidence needed to decide is missing?
+
+**You should be able to:** explain what outcome checks, recovery rules, and permission checks each show, what they miss, and which part of the system stops or pauses an action. Finishing this route doesn't mean an agent is ready for production.
+
+**Next:** pick [Successful calls and wrong outcomes](#successful-calls-and-wrong-outcomes), [Tool failure and recovery](#tool-failure-and-recovery), or [Approval before execution](#approval-before-execution), depending on the gap you found.
+
+### Manage what an agent knows
+
+**Start here if:** you can tell what is in the model's current input from what lives in external tools and storage. For the loop itself, begin with [the first route](#understand-how-agents-work).
+
+![Suggested reading order: retrieval, context selection, memory loading, loading evidence, and appropriate use.](resources/learning-roadmap-information.svg)
+
+1. **Separate finding evidence from using it.** Read [Lecture 3: Why RAG and how the pipeline works](lectures/03-rag-and-agents.md#part-1-why-rag-and-how-the-pipeline-works-slides-9-22) with [retrieval evaluation and grounding](concepts/retrieval-evaluation-and-grounding.md). Focus on the pipeline overview and on diagnosing failures: did the source exist, was it retrieved, and did it support the answer? The training math can wait until you need it.
+2. **Check what reaches the next model call.** Read [Lecture 6: Context management](lectures/06-agent-design-patterns-and-scaffolds.md#part-4-context-management-patterns-pdf-pages-55-75) and [context engineering](concepts/context-engineering.md). Which instructions and evidence must survive when context is trimmed or summarized? Fewer tokens don't by themselves make better context.
+3. **Tell storage apart from usable memory.** Read [Lecture 7: Why agents need memory](lectures/07-agent-memory-architectures.md#part-1-why-agents-need-memory-pdf-pages-8-13) and [stored history and model context](concepts/stored-history-and-model-context.md). What has to happen for a stored fact to appear in a later prompt?
+4. **Follow one real investigation.** Read [a personal agent OS's memory](field-notes/personal-agent-os-memory.md). What evidence supported the author's conclusion about what was loaded, and why did the file-read counts need correcting? This is one setup, not a measure of all memory systems.
+5. **Ask whether information should be used.** Read [appropriate use of personal memory](concepts/appropriate-use-of-personal-memory.md). A remembered fact can be out of date, guessed, irrelevant, or private, even when it reaches the model.
+
+**You should be able to:** tell apart a missing source, a failed retrieval, missing context, and a conclusion the evidence doesn't support, and say what evidence would show which one happened.
+
+**Next:** pick [Diagnosing missing evidence](#diagnosing-missing-evidence), [Selective context](#selective-context), or [Context and memory](#context-and-memory). For a source-code study of retrieval, the [RAGFlow field note](field-notes/ragflow-hybrid-retrieval.md) traces filtering and ranking; it does not measure quality in a deployment.
+
+## Answer a specific question
+
+Pick the question closest to yours. Each path names the distinction to look for, links a lecture or concept page, and lists two or three cases in reading order. Read the concept and the first case, and open the next case only when you can say what the first one shows and what it leaves open. Each path ends with **Apply it**, an exercise for your own system or an imagined one.
+
+Cases support different kinds of conclusions: a firsthand account, a source-code study, and a small experiment each show different things. Every case keeps its contributor's credit and states its limits. The selection is not a ranking of contributors. To browse every field note, use the [full catalog](INDEX.md#field-notes).
 
 | Your question | Path |
 | --- | --- |
@@ -21,7 +83,7 @@ These are curated learning routes, not new course claims or rankings of contribu
 | How do I provide enough context without loading the whole repository? | [Selective context](#selective-context) |
 | Did my prompt or skill change actually improve behavior? | [Checking an improvement](#checking-an-improvement) |
 
-## Stopping and completion
+### Stopping and completion
 
 **Distinguish:** a model turn ending, the task meeting its acceptance criteria, and a budget or iteration limit ending the attempt. Use [agent harness design](concepts/agent-harness-design.md) for the control boundary. These cases address task-level stopping; they are not a provider-specific API loop reference.
 
@@ -31,7 +93,7 @@ These are curated learning routes, not new course claims or rankings of contribu
 
 **Apply it:** Define separate outcomes for verified completion, exhausted budget, and blocked verification. What evidence establishes completion? For a longer comparison, use [checks and outcomes](#checks-and-outcomes).
 
-## Approval before execution
+### Approval before execution
 
 **Distinguish:** a model proposing an action, valid parameter values, and an authorized operation. Start with [structured output and validation](concepts/structured-output-and-validation.md#three-distinct-checks).
 
@@ -40,7 +102,7 @@ These are curated learning routes, not new course claims or rankings of contribu
 
 **Apply it:** For a refund requiring a supervisor above a threshold, identify where code would check the amount, approver authority, and approval of the exact proposed action before execution. List alternative execution paths that must enforce the same rule. This is a transfer exercise, not a refund system implemented by either note. Continue with [control and authority](#control-and-authority).
 
-## Tool failure and recovery
+### Tool failure and recovery
 
 **Distinguish:** a legitimate empty result, denied access, a transient failure, and an operation whose execution state is unknown. Use [durable execution and retries](concepts/durable-execution-and-retries.md) for recovery semantics.
 
@@ -50,7 +112,7 @@ These are curated learning routes, not new course claims or rankings of contribu
 
 **Apply it:** For each error class, specify what the tool must report, whether retry can help, and what ends recovery. For side effects, explain how you would avoid duplicate execution. These cases do not supply a universal error taxonomy or a tested three-failure threshold.
 
-## Returning control to a person
+### Returning control to a person
 
 **Distinguish:** approval of an already proposed action from a situation where the system cannot justify a reliable next step. Start with [agent harness design](concepts/agent-harness-design.md); this question applies to coding, operations, and data workflows as well as customer support.
 
@@ -59,7 +121,7 @@ These are curated learning routes, not new course claims or rankings of contribu
 
 **Apply it:** Define observable reasons to return control, such as an explicit human request, an uncovered policy case, missing required evidence, or repeated lack of progress. State what findings, attempted actions, and unresolved decisions accompany the handoff. These are candidate policies to test, not an established trigger set from the cases; model confidence alone does not resolve their evidence gaps.
 
-## Workflow or model decision
+### Workflow or model decision
 
 **Distinguish:** code selecting the allowed next steps from the model supplying a judgment used by that code. Start with [workflows versus agents](concepts/workflows-vs-agents.md).
 
@@ -68,7 +130,7 @@ These are curated learning routes, not new course claims or rankings of contribu
 
 **Apply it:** Pick one branching decision. Which inputs and rules are known beforehand, which require judgment, and which model outputs need validation? Using the same framework does not establish the same decision owner. Continue with [control and authority](#control-and-authority).
 
-## Skill loading and enforcement
+### Skill loading and enforcement
 
 **Distinguish:** a skill existing, being selected, reaching context, being followed, and having its constraints enforced. Use [context engineering](concepts/context-engineering.md) and [tool interfaces and execution boundaries](concepts/tool-interfaces-and-execution-boundaries.md#where-agent-skills-fit).
 
@@ -78,7 +140,7 @@ These are curated learning routes, not new course claims or rankings of contribu
 
 **Apply it:** Choose one missed instruction and trace selection, loading, interpretation, and enforcement separately. What observation would locate the failure? Continue with [context and memory](#context-and-memory).
 
-## Successful calls and wrong outcomes
+### Successful calls and wrong outcomes
 
 **Distinguish:** a successful tool response, the intended state change, and acceptance of the final result. Use [evaluating tool use](concepts/evaluating-tool-use.md#evaluate-at-several-levels).
 
@@ -88,7 +150,7 @@ These are curated learning routes, not new course claims or rankings of contribu
 
 **Apply it:** Name one result your current success signal could wrongly accept. What independent readback or requirement-specific check would expose it? Continue with [checks and outcomes](#checks-and-outcomes).
 
-## Diagnosing missing evidence
+### Diagnosing missing evidence
 
 **Distinguish:** unavailable source data, unreadable data, missing candidates, poor ranking, and evidence that never reaches the model. Start with [retrieval evaluation and grounding](concepts/retrieval-evaluation-and-grounding.md).
 
@@ -98,7 +160,7 @@ These are curated learning routes, not new course claims or rankings of contribu
 
 **Apply it:** Choose the earliest boundary you can test and a known-answer probe for it. What result would justify investigating the next layer rather than repeating the same search? Continue with [retrieval and stopping](#retrieval-and-stopping).
 
-## Selective context
+### Selective context
 
 **Distinguish:** discovering relevant material, loading it at the right time, and confirming that necessary evidence survives selection. Start with [context engineering](concepts/context-engineering.md).
 
@@ -108,7 +170,7 @@ These are curated learning routes, not new course claims or rankings of contribu
 
 **Apply it:** Define the minimal entry context, the signal for loading more, and a check that selection has not hidden required evidence. Do not assume more files or fewer tokens alone proves better context. Continue with [context and memory](#context-and-memory).
 
-## Checking an improvement
+### Checking an improvement
 
 **Distinguish:** a changed instruction, a changed measurement, and improved behavior on comparable tasks. Use [feedback-grounded revision](concepts/feedback-grounded-revision.md).
 
@@ -120,7 +182,7 @@ These are curated learning routes, not new course claims or rankings of contribu
 
 ## Extended comparisons
 
-Use these existing sequences when you want a broader comparison after choosing a focused question. Their anchors remain stable for links from lecture notes and study instructions.
+These longer sequences are optional. Use them for a broader comparison after you have worked through a focused question.
 
 | Learning focus | Sequence |
 | --- | --- |
@@ -130,7 +192,7 @@ Use these existing sequences when you want a broader comparison after choosing a
 | Decision owners and execution boundaries | [Control and authority](#control-and-authority) |
 | Feedback, evaluation, and release decisions | [Feedback and improvement](#feedback-and-improvement) |
 
-## Checks and outcomes
+### Checks and outcomes
 
 **Course starting point:** Lectures [10: verifiers](lectures/10-evaluating-agents-terminal-bench-and-harbor.md#verifiers), [12: task validation](lectures/12-data-selection-and-quality.md#codemidas-validate-generated-coding-environments-by-running-them), and [13: task formulation](lectures/13-evaluation-fundamentals-and-benchmark-design.md#task-formulation-request-environment-and-verification). Use [evaluating tool use](concepts/evaluating-tool-use.md#evaluate-at-several-levels) to distinguish calls, traces, outcomes, and repeatability.
 
@@ -142,7 +204,7 @@ Use these existing sequences when you want a broader comparison after choosing a
 
 **Apply it:** Pick one requirement in your own system. Write the evidence that would establish it, one incomplete result the current check might accept, and a control that should fail. A hypothetical system works too.
 
-## Context and memory
+### Context and memory
 
 **Course starting point:** Lectures [2: context engineering](lectures/02-llms-for-builders.md#context-engineering-choosing-what-the-model-sees), [6: context management](lectures/06-agent-design-patterns-and-scaffolds.md#part-4-context-management-patterns-pdf-pages-55-75), and [7: evaluating memory](lectures/07-agent-memory-architectures.md#what-should-a-memory-evaluation-test), followed by its [practical extension on diagnosing memory failures](lectures/07-agent-memory-architectures.md#practical-extension-diagnose-where-a-memory-failure-occurred). Start with [stored history and model context](concepts/stored-history-and-model-context.md).
 
@@ -154,7 +216,7 @@ Use these existing sequences when you want a broader comparison after choosing a
 
 **Apply it:** Trace one fact from its source through storage, loading, and interpretation. Mark what you can observe at each boundary and where your knowledge ends. Do not infer use from storage or a file mention alone.
 
-## Retrieval and stopping
+### Retrieval and stopping
 
 **Course starting point:** Lecture [3: retrieval, ranking, and measurement](lectures/03-rag-and-agents.md#part-3-retrieval-ranking-and-measurement-pdf-pages-40-54). Use [retrieval evaluation and grounding](concepts/retrieval-evaluation-and-grounding.md) and [agentic retrieval and stopping](concepts/agentic-retrieval-and-stopping.md).
 
@@ -166,7 +228,7 @@ Use these existing sequences when you want a broader comparison after choosing a
 
 **Apply it:** For a missing answer, choose the first boundary to inspect: source availability/access, indexing, candidate retrieval, ranking, interpretation, or stopping. State the observation that would make you move to the next boundary.
 
-## Control and authority
+### Control and authority
 
 **Course starting point:** Lectures [1: compound systems](lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control), [4: tool use](lectures/04-tool-use.md), and [8: multi-agent systems](lectures/08-multi-agent-systems.md). Start with [workflows versus agents](concepts/workflows-vs-agents.md) and [structured output and validation](concepts/structured-output-and-validation.md#three-distinct-checks).
 
@@ -195,7 +257,7 @@ This is a hypothetical exercise.
 
 </details>
 
-## Feedback and improvement
+### Feedback and improvement
 
 **Course starting point:** Lecture [9: optimization](lectures/09-optimization.md) and [12: data quality](lectures/12-data-selection-and-quality.md). Use [feedback-grounded revision](concepts/feedback-grounded-revision.md) and [agent-driven optimization loops](concepts/agent-driven-optimization-loops.md).
 
@@ -209,14 +271,16 @@ This is a hypothetical exercise.
 
 ## Use a path with an assistant
 
-Follow the [study guide](LEARN_WITH_AGENT.md#learn-from-a-field-note). Say whether you want to understand a concept, make a design decision, or debug a failure. Read one case at a time, explain its evidence boundary in your own words, and compare your proposed decision with a contrasting case. Stop when you can justify one decision and name the evidence still missing; reading every linked page is not the goal.
+Follow the [AI study guide](LEARN_WITH_AGENT.md#learn-from-a-field-note). Say whether you want to understand a concept, make a design decision, or debug a failure. Read one case at a time, explain in your own words what its evidence does and does not show, and compare your decision with a contrasting case. Stop when you can justify one decision and name the evidence still missing; reading every linked page is not the goal.
 
-## Maintaining the paths
+<a id="maintaining-the-paths"></a>
+<a id="keeping-the-routes-useful"></a>
 
-- Add every new field note to [INDEX.md](INDEX.md#field-notes). Inclusion in a curated path is selective, not automatic.
-- Keep about three core cases per path. Add or replace a case when it contributes a different failure mode, constraint, design choice, or clearer explanation. Update the comparison question and application exercise when the learning sequence changes.
-- Prefer replacing a redundant selection to growing the core sequence. A short, clearly labeled optional alternative can serve a different learner situation without becoming required reading; use the catalog for the full collection.
-- Create a new path only for a distinct learning question that the existing paths do not serve. Include a course starting point, complementary cases, and an application exercise, then update the question table above.
-- For a focused engineering question, state the distinction to investigate, link a relevant concept or lecture, and select two or three cases with their evidence limits. Reuse an extended comparison for deeper reading instead of copying its whole sequence. Keep stopping, authorization, recovery, and returning a decision to a person distinct even when they share cases.
-- Preserve contributor credit through the source links and keep each case's evidence boundary visible. Reviewers assess selection quality; CI checks catalog coverage, not editorial merit. A PR may state "No curated update needed" and explain why.
-- Update README navigation, assistant instructions, and the study guide when the learning process or entry points change, not for every new case.
+## Maintaining this guide
+
+- Add every new page to [INDEX.md](INDEX.md), which stays the full catalog. Adding a page to a route or path is a separate, selective choice.
+- Keep each topic route to a short core sequence and each question path to about three cases. Add or replace a case when it brings a different failure, constraint, design choice, or a clearer explanation. Prefer replacing a case to growing the list. A short, clearly labeled optional alternative is fine when it serves a different reader. Update the question and the **Apply it** exercise when the sequence changes.
+- Create a new path only for a learning question that no existing path serves. Give it a course starting point, two or three cases with their limits, and an exercise, then add it to the question table. Keep stopping, authorization, recovery, and returning a decision to a person as separate paths even when they share cases. For deeper reading, point to an extended comparison instead of copying it.
+- "You should be able to" lines describe what a reader can explain. They are not course grading requirements or a validated assessment.
+- Keep each contributor's credit and each case's evidence limits visible through the linked notes. Reviewers judge what gets selected; CI checks only that new pages are in the index. A pull request may say "No curated update needed" and explain why.
+- When a route or entry point changes, check its links and update the [README](README.md), [AGENTS.md](AGENTS.md), and the [AI study guide](LEARN_WITH_AGENT.md) to match. A new case alone doesn't need those updates.

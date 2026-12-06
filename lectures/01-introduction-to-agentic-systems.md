@@ -204,6 +204,6 @@ The safety examples widen the lens further. [Task completion and safety complian
 | Who chooses the next step? | [Bounded alert investigation](../field-notes/alert-investigation.md): firsthand practice combining fixed routing and values with model interpretation and human approval. | Which decisions are already known, and which genuinely require judgment? |
 | A plausible plan is not the outcome. | [Video artifact validation](../field-notes/agent-video-artifact-validation.md): a firsthand incident where approved cuts disagreed with the saved timeline and playback. | What would you inspect after a successful tool call to establish that the intended result exists? |
 
-Continue with [Control and authority](../PRACTICE_PATHS.md#control-and-authority).
+Continue with [Control and authority](../STUDY_GUIDE.md#control-and-authority).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture01.pdf

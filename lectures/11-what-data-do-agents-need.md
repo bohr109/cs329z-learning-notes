@@ -704,7 +704,7 @@ The [closing slide on PDF page 75](https://web.stanford.edu/class/cs329z/slides/
 | Track the origin and meaning of expected outputs. | [Extraction scores and changing ground truth](../field-notes/extraction-scores-and-changing-ground-truth.md): private reviews separated visible document facts, business defaults, and external records. | Which fields in your examples are observed, derived, or supplied by a rule the model may not have received? |
 | Curate feedback before treating it as a learning signal. | [Tax AI](../field-notes/tax-ai-feedback-driven-improvement.md): a published workflow turns corrections into reviewed findings and evaluated code changes. | What must be adjudicated before a practitioner edit becomes a trusted target or regression case? |
 
-Continue with [Feedback and improvement](../PRACTICE_PATHS.md#feedback-and-improvement).
+Continue with [Feedback and improvement](../STUDY_GUIDE.md#feedback-and-improvement).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture11.pdf
 [lecture-video]: https://www.youtube.com/watch?v=HbgZFwWj4vY

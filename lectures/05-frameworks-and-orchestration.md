@@ -288,6 +288,6 @@ The [limitations slide (PDF page 129)](https://web.stanford.edu/class/cs329z/sli
 | Telemetry and evaluation answer different questions. | [Testing a non-deterministic agent](../field-notes/testing-non-deterministic-agents.md): a production account documents call/trace graders and a remaining final-state verification gap. | Could valid calls and grounded narration still describe an action on the wrong account? |
 | Check that a task's instructions can be satisfied together before scoring compliance. | [Instruction conflict in evaluation](../field-notes/instruction-conflict-in-evaluation.md) reports a synthetic delegation test where narrowing one conflicting instruction changed which behavior the runner observed. Some failures persisted on the same skill version. | What one instruction would you change and rerun to distinguish a conflicting task from a failure to follow the skill? |
 
-Continue with [Checks and outcomes](../PRACTICE_PATHS.md#checks-and-outcomes).
+Continue with [Checks and outcomes](../STUDY_GUIDE.md#checks-and-outcomes).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture05.pdf

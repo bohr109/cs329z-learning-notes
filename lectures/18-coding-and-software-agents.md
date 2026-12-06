@@ -317,7 +317,7 @@ The [closing summary on PDF pages 83-84](https://web.stanford.edu/class/cs329z/s
 | Use known outcomes to evaluate a change to the harness. | [Testing code-review rules with planted defects](../field-notes/code-review-rules-planted-defects.md): a small fixture compared versions of a review rule with seven known issues. It showed changes in how findings were routed and repeated, with limited evidence about recall. | Which outcomes would distinguish better defect detection from better reporting of the same defects? |
 | Use observed behavior as the reference for a rewrite. | [Black-box contract tests](../field-notes/black-box-contract-tests-as-an-oracle.md) describes a firsthand service rewrite. The team ran the same contract suite against the legacy and rewritten services. The suite covers selected behaviors and the underlying records are private. | Which responses and side effects would you capture from the original service before the agent starts implementing its replacement? |
 
-Continue with [Checking an improvement](../PRACTICE_PATHS.md#checking-an-improvement) for a related evaluation exercise.
+Continue with [Checking an improvement](../STUDY_GUIDE.md#checking-an-improvement) for a related evaluation exercise.
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture18.pdf
 [lecture-video]: https://www.youtube.com/watch?v=kx6314HoVPI

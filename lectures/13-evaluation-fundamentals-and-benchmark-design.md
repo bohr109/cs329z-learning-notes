@@ -490,7 +490,7 @@ The lecture also emphasizes that no single evaluation covers every capability. A
 | Align the request, environment, and verification rule. | [Extraction scores and changing ground truth](../field-notes/extraction-scores-and-changing-ground-truth.md): expected values depended on different sources and business rules; the proposed review format is untested. | Does your reference answer require information or a convention absent from the agent's task? |
 | State what each score covers. | [Testing a non-deterministic agent](../field-notes/testing-non-deterministic-agents.md): call and trace metrics coexist with a missing final-state check, and partial-credit thresholds can admit an incorrect parameter. | What incorrect outcome could still pass your aggregate score, and which separate check would detect it? |
 
-Continue with [Checks and outcomes](../PRACTICE_PATHS.md#checks-and-outcomes).
+Continue with [Checks and outcomes](../STUDY_GUIDE.md#checks-and-outcomes).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture13.pdf
 [lecture-video]: https://www.youtube.com/watch?v=_iVIugwpiUI
