@@ -717,6 +717,6 @@ The [closing agenda on PDF page 124](https://web.stanford.edu/class/cs329z/slide
 | Turn feedback into evaluated candidate changes. | [Tax AI](../field-notes/tax-ai-feedback-driven-improvement.md): a published case study of reviewed practitioner corrections and coding-agent changes, not an audit of the private implementation. | Who decides that feedback is valid, and what must remain outside the optimizer's authority? |
 | Measure the behavior you intend to improve. | [Planted-defect review tests](../field-notes/code-review-rules-planted-defects.md): a small private fixture comparison changed finding routing and repeats without establishing a bug-recall gain. | What would justify a claim of better detection rather than simply fewer findings? |
 
-Continue with [Feedback and improvement](../PRACTICE_PATHS.md#feedback-and-improvement).
+Continue with [Feedback and improvement](../STUDY_GUIDE.md#feedback-and-improvement).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture09.pdf

@@ -349,6 +349,6 @@ When a failed case reveals a gap in a searchable knowledge base, review whether 
 | Separate retrieval from answer quality. | [RAGFlow hybrid retrieval](../field-notes/ragflow-hybrid-retrieval.md): trace filters, candidates, ranking, and retrieval-test settings before generation. | If a needed chunk is missing, which stage would you inspect before changing the model? |
 | A stopping rule is not an evidence guarantee. | [Gemini LangGraph research loop](../field-notes/gemini-langgraph-research-agent.md): model sufficiency judgments operate inside a code-defined loop cap. | What should happen when the search budget ends while evidence is still insufficient? |
 
-Continue with [Retrieval and stopping](../PRACTICE_PATHS.md#retrieval-and-stopping).
+Continue with [Retrieval and stopping](../STUDY_GUIDE.md#retrieval-and-stopping).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture03.pdf

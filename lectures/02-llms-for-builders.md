@@ -324,6 +324,6 @@ The lecture also presents **recursive language models** as a different way to ha
 | Inspect the input the model actually receives. | [Inherited CLI configuration](../field-notes/cli-calls-inherit-user-config.md): a private development setup added personal configuration outside the app's own prompt logs. | Where would you look for context added by the host, and what would you measure before removing it? |
 | Select useful context rather than loading everything. | [OpenWrt directory selection](../field-notes/openwrt-directory-selection.md): firsthand use of read/skip instructions, without a controlled comparison. | Could one fixed skip list exclude evidence needed for a different kind of problem? |
 
-Continue with [Context and memory](../PRACTICE_PATHS.md#context-and-memory).
+Continue with [Context and memory](../STUDY_GUIDE.md#context-and-memory).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture02.pdf

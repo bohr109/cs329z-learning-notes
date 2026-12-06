@@ -300,6 +300,6 @@ The [safety slide (PDF page 82)](https://web.stanford.edu/class/cs329z/slides/le
 | An orchestrator dispatches work to a separate worker. | [Ambiguous dispatch timeout](../field-notes/ambiguous-agent-dispatch-timeout.md): ChatGPT dispatched a task to a CLI coding agent and timed out waiting for it; private records show overlapping agent sessions, while the original caller arguments and final external result remain unverified. | Before retrying, what evidence would distinguish work not accepted from work still running? |
 | Assign control decisions one step at a time. | [Fixed workflow or model decision](../field-notes/fixed-workflow-or-model-decision.md) traces a development project where intent interpretation moved to the model while code kept the write checks and users retained approval. A later experiment changed the model, checks, and limits together. | Which decision in your workflow needs interpretation, and what control must still run before execution? |
 
-Continue with [Workflow or model decision](../PRACTICE_PATHS.md#workflow-or-model-decision) or [Context and memory](../PRACTICE_PATHS.md#context-and-memory).
+Continue with [Workflow or model decision](../STUDY_GUIDE.md#workflow-or-model-decision) or [Context and memory](../STUDY_GUIDE.md#context-and-memory).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture06.pdf

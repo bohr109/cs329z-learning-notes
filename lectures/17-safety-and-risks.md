@@ -844,7 +844,7 @@ The six parts build a threat-modeling and defense-design process:
 | Distinguish valid parameters, justified recommendations, and authorization. | [Alert investigation](../field-notes/alert-investigation.md): a deployed internal workflow with programmatic parameter validation and human approval; the contributor reports overconfident recommendations and a planned feedback-to-evaluation loop, not a measured safety improvement. | What evidence must the reviewer see before approving a parameter-valid change, and which prerequisites can be enforced before execution? |
 | A report or peer judgment needs independent evidence. | [Coding-agent verification gates](../field-notes/agent-pipeline-verification-gates.md): firsthand experience with a multi-agent pipeline, three-state reports, and orchestrator re-verification; observations and remembered incidents are not a controlled gate comparison. | Which acceptance criteria remain fixed when a worker or reviewer cannot supply the evidence, and who may authorize an exception? |
 
-Continue with [Approval before execution](../PRACTICE_PATHS.md#approval-before-execution) or [Control and authority](../PRACTICE_PATHS.md#control-and-authority) for related comparisons.
+Continue with [Approval before execution](../STUDY_GUIDE.md#approval-before-execution) or [Control and authority](../STUDY_GUIDE.md#control-and-authority) for related comparisons.
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture17.pdf
 [lecture-video]: https://www.youtube.com/watch?v=svGRZtwuUs4

@@ -9,7 +9,7 @@
 - Which lecture or concept does this contribution help explain?
 - Should a lecture's Practice connections or a learning path change? Explain the useful contrast, or state "No curated update needed" and why.
 
-<!-- Keep curated selections short; not every field note belongs in a path. See ../PRACTICE_PATHS.md and ../field-notes/README.md in the repository. -->
+<!-- Keep curated selections short; not every field note belongs in a path. See STUDY_GUIDE.md (Maintaining this guide) and field-notes/README.md in the repository. -->
 
 ## Evidence and validation
 

@@ -679,7 +679,7 @@ The lecture moves from defining the verification problem to selecting graders, b
 | Separate an evaluator's verdict from its availability and the gate's policy. | [Fail-closed memory critic](../field-notes/fail-closed-memory-critic.md): a firsthand incident and a small local 7B experiment with simulated failures separate default approvals from incorrect parsed verdicts. No downstream memory retrieval was run in the experiment. | When a judge times out or returns unusable output, is the result unknown, and what may the system do next? |
 | Match repeated-run aggregation to the deployment question. | [Testing a nondeterministic agent](../field-notes/testing-non-deterministic-agents.md): a builder describes integration graders and an average-pass-rate promotion gate, explicitly distinguishing it from `pass^k`; final-state comparison is planned. | Does your gate measure average success, at least one success, or all-attempt consistency, and what evidence does each passing trial require? |
 
-Continue with [Checks and outcomes](../PRACTICE_PATHS.md#checks-and-outcomes).
+Continue with [Checks and outcomes](../STUDY_GUIDE.md#checks-and-outcomes).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture15.pdf
 [lecture-video]: https://www.youtube.com/watch?v=J61-q-mk9y0
