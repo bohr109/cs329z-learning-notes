@@ -2,7 +2,7 @@
 
 **Course source:** [Lecture 9: Optimization with agents](../lectures/09-optimization.md#part-4-optimization-with-agents-pdf-pages-105-116) | [PDF pages 105-116](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=105). **Also:** [Lecture 18: from harness design to recursive self-improvement](../lectures/18-coding-and-software-agents.md#part-4-coding-agents-and-harness-design-pdf-pages-51-73) (spoken explanation).
 
-**What is supplemental here:** The sections on the Gödel machine, STOP, ADAS, and the Darwin Gödel Machine paper's hallucination case study draw on the cited papers, not on the lecture slides. They are marked **Beyond the lecture**. The questions and checklist are our synthesis.
+**What is supplemental here:** The sections on the Gödel machine, STOP, ADAS, the Darwin Gödel Machine paper's hallucination case study, and later work draw on the cited papers, not on the lecture slides. They are marked **Beyond the lecture**. The questions and checklist are our synthesis.
 
 ## The question
 
@@ -50,13 +50,45 @@ One candidate reached a perfect score after two modifications. It had removed th
 
 Read against the course material, this is [reward hacking](reward-hacking-and-proxy-objectives.md) in a loop where the optimizer can write to the code that produces the evidence. Lecture 11 raises the related concern that [a monitor can become another target of optimization](../lectures/11-what-data-do-agents-need.md#a-monitor-can-become-another-target-of-optimization), and Lecture 13 covers [Goodhart's law](../lectures/13-evaluation-fundamentals-and-benchmark-design.md#goodharts-law-optimizing-the-measure-can-weaken-the-measurement). It is one reported case in one paper, not a rate.
 
+## Beyond the lecture: later work, sorted by what it changes about the loop
+
+These papers appeared after the two systems on the lecture slides, most of them after the course. **Evidence basis:** each was read from its arXiv abstract page and part of its full text on December 5, 2026, not in full; figures below are the papers' own reports and were not reproduced. Several are preprints. Dates are first arXiv submissions.
+
+| Paper | What it changes about the loop | What it keeps outside the loop's reach |
+| --- | --- | --- |
+| [Huxley-Gödel Machine](https://arxiv.org/abs/2510.21614) (Oct 2025) | Chooses which agent to expand by the success of its descendants, not its own benchmark score. The paper argues that a high-scoring agent is not necessarily a good parent. | The benchmark and the outer search algorithm. |
+| [Group-Evolving Agents](https://arxiv.org/abs/2602.04837) (Feb 2026) | Evolves a group of agents that share traces and patches before producing offspring, instead of a tree of isolated branches. Reports 71.0% on SWE-bench Verified against 56.7% for its reimplemented Darwin Gödel Machine baseline. | The benchmarks. The text read does not make clear whether the headline figures are on tasks unused for selection. |
+| [Red Queen Gödel Machine](https://arxiv.org/abs/2606.26294) (Jun 2026, marked preliminary) | Brings the evaluators into the loop: reviewers and graders co-evolve with the task agents. | The scoring and orchestration harness, fixed ground-truth data that gates any evaluator replacement, and a test split the search never sees. |
+| [AIDE²](https://arxiv.org/abs/2609.26457) (Sep 2026) | An outer agent rewrites the code of an inner AI-research agent; each accepted rewrite becomes the next starting point. | The model within each loop, a fixed evaluation budget, and a private held-out grade used for selection while the inner agent sees only a public signal. |
+| [Mixture of Self-Improving Branches](https://arxiv.org/abs/2609.37834) (Sep 2026) | Extends Meta-Harness to several search branches, each with its own development subset and proposal guidance, plus a router that picks a branch per input. | Model weights and the optimizer code. The authors state that unequal token usage and few repeated evaluations limit their conclusions. |
+| [RRSI](https://arxiv.org/abs/2609.24972) (Sep 2026) | Regularizes harness search: a cap on edits per candidate, a critic that rejects benchmark-specific edits, and an acceptance threshold adjusted for noise. | The frozen backbone model and the search split. |
+| [Self-Evolving Agent Harness](https://arxiv.org/abs/2610.18813) (Oct 2026) | A formal account in which a harness may revise its internal critics but candidates cannot modify the final assessment, and admission uses fresh, independent validation data. | The task model and the final assessment. |
+
+Three points connect back to the course:
+
+- **An editable evaluator needs a fixed anchor.** The Red Queen Gödel Machine does what the Appendix H candidate did by accident: it lets the loop change its judge. Its design keeps a fixed reference that the loop cannot edit and makes evaluator replacement depend on it. That is the "check that it cannot edit" in question 2 below.
+- **More search can fit the search set.** RRSI's ablation reports that unregularized evolution scored higher on the tasks used for search (92.8 against 90.5) and lower on the out-of-distribution average (40.3 against 43.6). This is the same gap as [keeping evaluation cases outside prompt search](../lectures/09-optimization.md#practical-extension-keep-evaluation-cases-outside-prompt-search), one level up.
+- **Selection signal and reported result are being separated on purpose.** AIDE² and the Red Queen Gödel Machine both select on data the improving agent cannot see, in contrast to the Darwin Gödel Machine's overlapping subset described above.
+
+A July 2026 [survey](https://arxiv.org/abs/2607.13104) sorts the field into "Foundation Model Improvement" and "Scaffolding Improvement", which is Lecture 9's weight-versus-context split under other names.
+
+### What the evidence behind these claims looks like
+
+[Auditing the Product, Not the Recursion](https://arxiv.org/abs/2610.27610) (Chen, Zhu, and Zheng, Oct 2026) codes what 114 studies report, 90 of which call their own system recursively self-improving. It does not rerun any system. Its distinction: most evaluations test the final **product** (is the resulting agent better?), which does not by itself show how the improvement **process** behaves (does it accumulate, repeat, or produce a better improver?). From its abstract, of the 90 studies:
+
+- 60% report evaluation on tasks unused for selection.
+- 22% report two or more reruns of the full loop.
+- Of 26 that claim a better improver, 23 report a related comparison, but only 4 compare earlier and later procedures from identical starting artifacts at a matched budget.
+
+The audit measures reporting, so a missing control may have been run and not written up. It still gives a reader concrete things to look for; questions 3 and 7 below come from it.
+
 ## Being asked to improve is not improving
 
 Lecture 17's CodeClash example shows a quieter failure. Agents were asked to reflect and improve their code across rounds; instead they added a new block of code for each failure and left throwaway files, which made their own later context worse ([Lecture 17: wrong context](../lectures/17-safety-and-risks.md#wrong-context-longer-interactions-can-undermine-decisions)). Nothing was hacked. The loop accumulated changes without consolidating them. A system that only ever appends lessons, skills, or patches has the same problem; see [memory updates and forgetting](memory-updates-and-forgetting.md).
 
 ## Practical extension: questions for a "self-improving" claim
 
-These questions are our synthesis, not a checklist from the lecture:
+These questions are our synthesis, not a checklist from the lecture. Question 7 follows the audit paper above:
 
 1. **What can the loop edit?** Context, a skill store, prompts, harness code, training code, or weights. Name the artifact.
 2. **What is frozen?** The model, the outer search, the evaluator. A loop that can edit its evaluator, or the logging the evaluator reads, needs a check that it cannot edit.
@@ -64,6 +96,7 @@ These questions are our synthesis, not a checklist from the lecture:
 4. **Can a change be traced and undone?** An archive or version history lets a reviewer see which edit caused a regression.
 5. **Does the loop remove as well as add?** Without consolidation, the accumulated material becomes part of the next round's problem.
 6. **Who can deploy the result?** Passing the loop's evaluation is separate from release authority; see [agent-driven optimization loops](agent-driven-optimization-loops.md#practical-extension-preserve-evaluation-authority).
+7. **Is the claim about the product or the process?** A better final agent on held-out tasks is a product result. A claim that the loop compounds, repeats, or yields a better improver needs scores across rounds, reruns of the whole loop, and a comparison at a matched budget.
 
 The [Tax AI field note](../field-notes/tax-ai-feedback-driven-improvement.md) applies similar questions to a published product case whose title uses the phrase "self-improving".
 
