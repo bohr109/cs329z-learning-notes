@@ -61,31 +61,7 @@ The lecture adopts a [workflow taxonomy (PDF pages 14-15)](https://web.stanford.
 
 This simplified redraw shows the *shape* of each workflow. The arrows represent builder-defined paths; the orchestrator's subtasks and the evaluator's feedback are chosen within those paths.
 
-```mermaid
-flowchart LR
-  subgraph C["Prompt chaining"]
-    C1["Input"] --> C2["Step 1"] --> C3["Step 2"] --> C4["Output"]
-  end
-  subgraph R["Routing"]
-    R1["Input"] --> R2{"Classify"}
-    R2 --> R3["Path A"]
-    R2 --> R4["Path B"]
-  end
-  subgraph P["Parallelization"]
-    P1["Input"] --> P2["Worker A"]
-    P1 --> P3["Worker B"]
-    P2 --> P4["Combine"]
-    P3 --> P4
-  end
-  subgraph O["Orchestrator-workers"]
-    O1["Input"] --> O2["Define subtasks"] --> O3["Workers"] --> O4["Combine"]
-  end
-  subgraph E["Evaluator-optimizer"]
-    E1["Generate"] --> E2["Evaluate"] --> E3{"Good enough?"}
-    E3 -->|No: feedback| E1
-    E3 -->|Yes| E4["Output"]
-  end
-```
+![Five workflow shapes: prompt chaining (input, step 1, step 2, output); routing (a classifier sends input to path A or B); parallelization (workers A and B, then combine); orchestrator-workers (an orchestrator defines subtasks for workers, then combine); evaluator-optimizer (generate, evaluate, and loop back with feedback until good enough). Classification, subtasks, and feedback are decided for each request; the paths are fixed.](../resources/workflow-shapes.svg)
 
 *Simplified redraw based on [Anthropic's workflow diagrams](https://www.anthropic.com/engineering/building-effective-agents) used on [PDF pages 16-20](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=16); this is not a reproduction of Anthropic's artwork.*
 

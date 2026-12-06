@@ -37,39 +37,17 @@ The first three rows expand the chunking options on [PDF pages 24-25](https://we
 
 The system divides a document every N tokens. The boundaries do not depend on the content. Thus, a boundary can separate a heading from a fact.
 
-```mermaid
-flowchart LR
-  D["Document:<br/>Orion Cloud - Q2 2025 ...<br/>Revenue grew by 3%"] --> S{"Split every N tokens"}
-  S --> C1["Chunk 1:<br/>Orion Cloud - Q2 2025 ..."]
-  S --> C2["Chunk 2:<br/>Revenue grew by 3%"]
-  C2 -.-> X["Problem: Chunk 2 does not identify<br/>the company or quarter"]
-```
-
 ### Overlapping chunks
 
 Adjacent chunks share some text. Sentences at the boundary appear in both chunks. Thus, facts that cross the boundary remain together.
-
-```mermaid
-flowchart LR
-  subgraph C1["Chunk 1"]
-    A1["Sentence 1"] --> A2["Sentence 2"] --> A3["Sentence 3"]
-  end
-  subgraph C2["Chunk 2"]
-    B3["Sentence 3: repeated"] --> B4["Sentence 4"] --> B5["Sentence 5"]
-  end
-  A3 -. Same text .- B3
-```
 
 ### Structure-, meaning-, or model-guided chunking
 
 The system divides text at headings, paragraphs, or topic changes. Content from the same section stays in one chunk.
 
-```mermaid
-flowchart LR
-  D["Document"] --> S{"Split at headings and paragraphs"}
-  S --> C1["Chunk A:<br/>## Orion Cloud - Q2 2025<br/>Revenue grew by 3%. ..."]
-  S --> C2["Chunk B:<br/>## Nova Edge - Q2 2025<br/>..."]
-```
+The diagram compares the three ways to choose boundaries.
+
+![Three ways to choose chunk boundaries. Fixed size: chunk 2 holds 'Revenue grew by 3%' without the company or quarter. Overlapping: sentence 3 appears in both chunks. By structure: each section stays in one chunk with its heading.](../resources/chunking-boundaries.svg)
 
 ### Contextual Retrieval
 
@@ -77,16 +55,7 @@ This method changes the *indexed text*.
 
 The system generates a prefix for each chunk once, before it builds the index.
 
-```mermaid
-flowchart LR
-  D["Whole document"] --> L["LLM generates context<br/>once per chunk, before indexing"]
-  C["Chunk:<br/>Revenue grew by 3%"] --> L
-  L --> P["Prefix:<br/>From Orion Cloud's<br/>Q2 2025 report"]
-  P --> M["Prefix + chunk"]
-  C --> M
-  M --> E["Embedding index"]
-  M --> B["BM25 index"]
-```
+![Contextual Retrieval: before indexing, an LLM reads the whole document and a chunk and writes a prefix, 'From Orion Cloud's Q2 2025 report.' The prefix plus the chunk go into an embedding index and a BM25 index.](../resources/contextual-retrieval.svg)
 
 Sources: [PDF pages 26-29](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=26) and [Introducing Contextual Retrieval (Anthropic)](https://www.anthropic.com/engineering/contextual-retrieval).
 
@@ -98,17 +67,7 @@ Encode the text directly to calculate a vector for each token. These token vecto
 
 Combine the token vectors within each chunk to form its chunk vector. For example, take their mean.
 
-```mermaid
-flowchart TB
-  subgraph A["Standard approach: split, then encode"]
-    direction LR
-    a1["1. Split into chunks"] --> a2["2. Encode each chunk separately<br/>Tokens see only their own chunk"] --> a3["3. Take the mean<br/>to form a chunk vector"]
-  end
-  subgraph B["Late Chunking: encode, then split"]
-    direction LR
-    b1["1. Encode the whole document together<br/>Tokens see the full text"] --> b2["2. Divide token vectors<br/>by chunk boundaries"] --> b3["3. Take the mean<br/>to form a chunk vector"]
-  end
-```
+![Late Chunking compared with the standard approach. Standard: each chunk is encoded on its own, then its token vectors are averaged. Late Chunking: the whole document is encoded together, then token vectors are split at the chunk boundary and averaged, so chunk 2's vector was computed with 'Orion Cloud' in view.](../resources/late-chunking.svg)
 
 Sources: [PDF pages 30-31](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=30) and [Late Chunking paper](https://arxiv.org/abs/2409.04701).
 
@@ -131,23 +90,9 @@ Higher nodes are more abstract. Lower nodes contain more detail.
 
 Grouping depends on **meaning**, rather than document order. Thus, distant passages can belong to the same group. Growth descriptions from different reports are an example.
 
-```mermaid
-flowchart BT
-  L1["Chunk: Orion Q2<br/>Revenue growth"] --> S1["Summary: revenue growth across companies"]
-  L2["Chunk: Nova Q2<br/>Revenue growth"] --> S1
-  L3["Chunk: Orion Q2<br/>Rising costs"] --> S2["Summary: cost changes across companies"]
-  L4["Chunk: Nova Q2<br/>Rising costs"] --> S2
-  S1 --> R["Root summary: overall Q2 performance across companies"]
-  S2 --> R
-```
-
 One retrieval option searches nodes from all levels together.
 
-```mermaid
-flowchart LR
-  Q1["Question: What was Orion Cloud's<br/>growth in Q2?"] --> LEAF["Match a leaf node<br/>Details"]
-  Q2["Question: What are the growth patterns<br/>across all reports?"] --> SUM["Match a summary node<br/>Themes"]
-```
+![A RAPTOR tree: four original chunks are summarized into 'revenue growth across companies' and 'cost changes across companies', which feed a root summary. A detail question matches a leaf; a theme question matches a summary.](../resources/raptor-tree.svg)
 
 Detail questions match leaf nodes. Theme questions match summary nodes. The same index can support both types of questions.
 
@@ -167,46 +112,14 @@ GraphRAG builds its index in five steps:
 4. Use a community detection algorithm to group related entities based on the graph's connection patterns. Each group is a **community**.
 5. Use an LLM to summarize each community.
 
-```mermaid
-flowchart LR
-  A["1. Text chunks"] --> B["2. LLM extracts<br/>entities and relationships"]
-  B --> C["3. Combine into a graph"]
-  C --> D["4. Detect communities<br/>Group by connections"]
-  D --> E["5. LLM summarizes<br/>each community"]
-```
-
-The following diagram uses Orion Cloud to expand steps 3 to 5.
-
-```mermaid
-flowchart LR
-  subgraph CA["Community A"]
-    O["Orion Cloud"] -- Revenue growth --> G1["3%"]
-    O -- Reporting period --> Q["Q2 2025"]
-    O -- Development team --> T1["Orion Team"]
-  end
-  subgraph CB["Community B"]
-    N["Nova Edge"] -- Revenue growth --> G2["..."]
-    N -- Reporting period --> Q2["Q2 2025"]
-    N -- Development team --> T2["Nova Team"]
-  end
-  CA --> SA["Community A summary:<br/>Orion Cloud's growth"]
-  CB --> SB["Community B summary:<br/>Nova Edge's growth"]
-```
-
 At query time, the system uses community summaries to answer broad questions:
 
 1. Generate a partial answer from each community summary.
 2. Combine the partial answers into a final answer.
 
-```mermaid
-flowchart LR
-  Q["Question: What are the main trends<br/>across product lines?"] --> SA["Community A summary"]
-  Q --> SB["Community B summary"]
-  SA --> PA["Partial answer A"]
-  SB --> PB["Partial answer B"]
-  PA --> F["Combine into the final answer"]
-  PB --> F
-```
+The diagram follows two communities from the graph to a final answer. The upper part is built once, during indexing (steps 3 to 5); the lower part runs for each broad question.
+
+![GraphRAG from communities to an answer. During indexing, Community A centers on Orion Cloud and Community B on Nova Edge, each with relationships such as revenue growth, reporting period, and development team, and each gets a summary. For a broad question, each summary yields a partial answer, and the partial answers are combined.](../resources/graphrag-communities.svg)
 
 Entity and relationship extraction requires many LLM calls. Extraction can also fail. For example, it can miss a relationship or treat two different entities as one.
 
@@ -220,21 +133,7 @@ This simplified diagram shows alternative indexing paths. It does not specify a 
 
 The system can combine choices. For example, it can split at headings and then add contextual explanations.
 
-```mermaid
-flowchart TD
-  D["Source documents"] --> B["Select chunk boundaries"]
-  B --> F["Index original chunks"]
-  B --> C["Contextual Retrieval: add context text to each chunk"]
-  C --> CI["Build lexical and vector indexes"]
-  D --> E["Late Chunking: encode the long document"]
-  B --> P["Pool token vectors within chunk boundaries"]
-  E --> P
-  P --> V["Index chunk vectors with context"]
-  B --> R["RAPTOR: repeat clustering and summarization"]
-  R --> T["Index leaves and summary nodes"]
-  B --> G["GraphRAG: extract entities and relationships"]
-  G --> H["Index graph communities and summaries"]
-```
+![Where each indexing method acts. After source documents are split at chosen chunk boundaries: original chunks are indexed as written; Contextual Retrieval indexes LLM-written context plus each chunk; Late Chunking indexes chunk vectors pooled from a whole-document encoding; RAPTOR indexes leaves and summary nodes; GraphRAG indexes communities and their summaries. Paths can be combined.](../resources/indexing-methods-in-pipeline.svg)
 
 ## How these methods help RAG
 

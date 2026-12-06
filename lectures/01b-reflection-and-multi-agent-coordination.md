@@ -50,25 +50,11 @@ The paper is [Shinn et al., 2023](https://arxiv.org/abs/2303.11366). It explains
 
 ### Practical extension: within versus across attempts
 
-Reflexion is the first method in this part of the lecture that improves **across attempts**. ReAct revises within one attempt using new observations; Reflexion carries a written lesson into the next one. Nothing is retrained: the lesson is text placed in the next prompt. The diagrams below are an interpretation, not reproductions of slides.
+Reflexion is the first method in this part of the lecture that improves **across attempts**. ReAct revises within one attempt using new observations; Reflexion carries a written lesson into the next one. Nothing is retrained: the lesson is text placed in the next prompt. The diagram below is an interpretation, not a reproduction of slides.
 
-**ReAct** revises within one attempt:
+**ReAct** revises within one attempt; **Reflexion** carries a lesson across attempts.
 
-```mermaid
-flowchart LR
-  T["Thought"] --> A["Act"] --> O["Observe"] --> T
-```
-
-**Reflexion** carries a lesson across attempts:
-
-```mermaid
-flowchart LR
-  A1["Attempt"] --> E{"Evaluator: success?"}
-  E -->|yes| D["Done"]
-  E -->|no| S["Self-reflection writes a lesson"]
-  S --> M[("Stored reflections, bounded")]
-  M -->|"read before the next attempt"| A1
-```
+![ReAct loops through thought, act, and observe within one attempt. Reflexion runs an attempt, and on failure self-reflection writes a lesson into a bounded list that the next attempt reads.](../resources/react-vs-reflexion.svg)
 
 ## Multi-agent debate: check each other's reasoning
 
@@ -122,29 +108,11 @@ The orchestrator "creates a dynamic/task-specific plan" and delegates six steps:
 
 No single agent has every capability the task needs. The order of steps is not fixed in code; the orchestrator chooses it after reading the task. In the terms of [workflows versus agents](../concepts/workflows-vs-agents.md) and [slide 56](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=56), where an agent means the LLM decides the steps, the coordination itself is agent-like.
 
-Debate and an orchestrator arrange agents differently. The diagrams below are an interpretation of slides 41-43; "tracks progress" comes from the Magentic-One paper rather than the slide.
+Debate and an orchestrator arrange agents differently. The diagram below is an interpretation of slides 41-43; "tracks progress" comes from the Magentic-One paper rather than the slide.
 
-**Debate:** peers answer the same question and revise after reading each other.
+**Debate:** peers answer the same question and revise after reading each other. **Orchestrator:** specialists each do part of one task and report back.
 
-```mermaid
-flowchart LR
-  Q["Question"] --> P1["Agent 1"]
-  Q --> P2["Agent 2"]
-  P1 <-->|"read each other, revise"| P2
-  P1 --> C["Shared answer"]
-  P2 --> C
-```
-
-**Orchestrator:** specialists each do part of one task and report back.
-
-```mermaid
-flowchart LR
-  K["Task"] --> L["Orchestrator: plans, assigns, tracks progress"]
-  L <-->|"step and result"| F["FileSurfer"]
-  L <--> W["WebSurfer"]
-  L <--> CO["Coder"]
-  L <--> CT["ComputerTerminal"]
-```
+![Two arrangements. Debate: two agents get the same question, read each other's answers, revise, and converge on a shared answer. Orchestrator: an orchestrator plans, assigns steps, and tracks progress, exchanging steps and results with FileSurfer, WebSurfer, Coder, and ComputerTerminal.](../resources/debate-vs-orchestrator.svg)
 
 ### Practical extension: details from the Magentic-One paper
 

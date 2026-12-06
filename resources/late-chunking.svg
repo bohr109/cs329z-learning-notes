@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="690" viewBox="0 0 640 690" role="img" aria-labelledby="title description">
+  <title id="title">Late Chunking: encode first, then split</title>
+  <desc id="description">Standard approach: the document is split into chunks first, and each chunk is encoded separately, so the encoder sees only that chunk's tokens; the token vectors in each chunk are averaged into a chunk vector. Late Chunking: the whole document is encoded together, so every token vector is computed with the full text in view; the token vectors are then divided at the chunk boundary and averaged into chunk vectors. Chunk 2's vector can then carry information from 'Orion Cloud', which chunk 2 itself does not contain.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="690" rx="8"/>
+  <text class="heading" x="24" y="46">Late Chunking: encode first, then split</text>
+  <text class="sub muted" x="24" y="80">Both average token vectors into one vector per chunk.</text>
+  <text class="label" x="24" y="134">Standard: split, then encode</text>
+  <rect class="f-blue" x="32" y="152" width="280" height="40" rx="8"/>
+  <text class="body" x="172" y="178.3" text-anchor="middle">Encoder sees chunk 1 only</text>
+  <path class="connector" d="M172 194 L172 210"/>
+  <path class="connector" d="M166.5 201.0 L172 210 L177.5 201.0"/>
+  <rect class="f-blue" x="334" y="152" width="280" height="40" rx="8"/>
+  <text class="body" x="474" y="178.3" text-anchor="middle">Encoder sees chunk 2 only</text>
+  <path class="connector" d="M474 194 L474 210"/>
+  <path class="connector" d="M468.5 201.0 L474 210 L479.5 201.0"/>
+  <rect class="f-neutral" x="38" y="212" width="64" height="40" rx="8"/>
+  <text class="small" x="70" y="237.6" text-anchor="middle">Orion</text>
+  <rect class="f-neutral" x="106" y="212" width="64" height="40" rx="8"/>
+  <text class="small" x="138" y="237.6" text-anchor="middle">Cloud</text>
+  <rect class="f-neutral" x="174" y="212" width="64" height="40" rx="8"/>
+  <text class="small" x="206" y="237.6" text-anchor="middle">Q2</text>
+  <rect class="f-neutral" x="242" y="212" width="64" height="40" rx="8"/>
+  <text class="small" x="274" y="237.6" text-anchor="middle">2025</text>
+  <rect class="f-neutral" x="340" y="212" width="64" height="40" rx="8"/>
+  <text class="small" x="372" y="237.6" text-anchor="middle">Revenue</text>
+  <rect class="f-neutral" x="408" y="212" width="64" height="40" rx="8"/>
+  <text class="small" x="440" y="237.6" text-anchor="middle">grew</text>
+  <rect class="f-neutral" x="476" y="212" width="64" height="40" rx="8"/>
+  <text class="small" x="508" y="237.6" text-anchor="middle">by</text>
+  <rect class="f-neutral" x="544" y="212" width="64" height="40" rx="8"/>
+  <text class="small" x="576" y="237.6" text-anchor="middle">3%</text>
+  <path class="connector" d="M172 254 L172 298"/>
+  <path class="connector" d="M166.5 289.0 L172 298 L177.5 289.0"/>
+  <text class="small muted" x="182" y="278">mean</text>
+  <rect class="f-pink" x="82" y="300" width="180" height="40" rx="8"/>
+  <text class="bodyb" x="172" y="326.3" text-anchor="middle">Chunk 1 vector</text>
+  <path class="connector" d="M474 254 L474 298"/>
+  <path class="connector" d="M468.5 289.0 L474 298 L479.5 289.0"/>
+  <text class="small muted" x="484" y="278">mean</text>
+  <rect class="f-pink" x="384" y="300" width="180" height="40" rx="8"/>
+  <text class="bodyb" x="474" y="326.3" text-anchor="middle">Chunk 2 vector</text>
+  <path class="rule" d="M24 372 L616 372"/>
+  <text class="label c-teal" x="24" y="414">Late Chunking: encode, then split</text>
+  <rect class="f-blue" x="32" y="432" width="580" height="40" rx="8"/>
+  <text class="body" x="322" y="458.3" text-anchor="middle">Encoder sees the whole document</text>
+  <path class="connector" d="M172 474 L172 490"/>
+  <path class="connector" d="M166.5 481.0 L172 490 L177.5 481.0"/>
+  <path class="connector" d="M474 474 L474 490"/>
+  <path class="connector" d="M468.5 481.0 L474 490 L479.5 481.0"/>
+  <rect class="f-neutral" x="38" y="492" width="64" height="40" rx="8"/>
+  <text class="small" x="70" y="517.6" text-anchor="middle">Orion</text>
+  <rect class="f-neutral" x="106" y="492" width="64" height="40" rx="8"/>
+  <text class="small" x="138" y="517.6" text-anchor="middle">Cloud</text>
+  <rect class="f-neutral" x="174" y="492" width="64" height="40" rx="8"/>
+  <text class="small" x="206" y="517.6" text-anchor="middle">Q2</text>
+  <rect class="f-neutral" x="242" y="492" width="64" height="40" rx="8"/>
+  <text class="small" x="274" y="517.6" text-anchor="middle">2025</text>
+  <rect class="f-neutral" x="340" y="492" width="64" height="40" rx="8"/>
+  <text class="small" x="372" y="517.6" text-anchor="middle">Revenue</text>
+  <rect class="f-neutral" x="408" y="492" width="64" height="40" rx="8"/>
+  <text class="small" x="440" y="517.6" text-anchor="middle">grew</text>
+  <rect class="f-neutral" x="476" y="492" width="64" height="40" rx="8"/>
+  <text class="small" x="508" y="517.6" text-anchor="middle">by</text>
+  <rect class="f-neutral" x="544" y="492" width="64" height="40" rx="8"/>
+  <text class="small" x="576" y="517.6" text-anchor="middle">3%</text>
+  <path class="connector dashed" d="M323 484 L323 540"/>
+  <text class="small muted" x="323" y="558" text-anchor="middle">chunk boundary</text>
+  <path class="connector" d="M172 534 L172 578"/>
+  <path class="connector" d="M166.5 569.0 L172 578 L177.5 569.0"/>
+  <text class="small muted" x="182" y="558">mean</text>
+  <rect class="f-pink" x="82" y="580" width="180" height="40" rx="8"/>
+  <text class="bodyb" x="172" y="606.3" text-anchor="middle">Chunk 1 vector</text>
+  <path class="connector" d="M474 534 L474 578"/>
+  <path class="connector" d="M468.5 569.0 L474 578 L479.5 569.0"/>
+  <text class="small muted" x="484" y="558">mean</text>
+  <rect class="f-pink" x="384" y="580" width="180" height="40" rx="8"/>
+  <text class="bodyb" x="474" y="606.3" text-anchor="middle">Chunk 2 vector</text>
+  <text class="body muted" x="24" y="660">Chunk 2's tokens were encoded with “Orion Cloud” in view.</text>
+</svg>

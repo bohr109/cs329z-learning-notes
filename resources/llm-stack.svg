@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="678" viewBox="0 0 640 678" role="img" aria-labelledby="title description">
+  <title id="title">The LLM stack</title>
+  <desc id="description">Three layers, top to bottom. LLM applications: agents, chatbots, and RAG; CS 329Z focuses on agents. LLM adaptation: finetuning, distillation, in-context learning, LoRA, and learning from feedback (RLHF, DPO). LLM engineering: tokenizer, architectures, pretraining, post-training, RL, scaling laws, GPU kernels, and distributed compute. Each layer builds on the one below it.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="678" rx="8"/>
+  <text class="heading" x="24" y="46">The LLM stack</text>
+  <text class="sub muted" x="24" y="80">Each layer builds on the one below it.</text>
+  <rect class="f-neutral" x="24" y="112" width="592" height="108" rx="8"/>
+  <text class="label c-blue" x="48" y="148">LLM applications</text>
+  <rect class="f-blue" x="48" y="166" width="86.4" height="36" rx="18"/>
+  <text class="bodyb" x="91.2" y="190" text-anchor="middle">Agents</text>
+  <rect class="f-blue" x="144.4" y="166" width="105.2" height="36" rx="18"/>
+  <text class="body" x="197" y="190" text-anchor="middle">Chatbots</text>
+  <rect class="f-blue" x="259.6" y="166" width="58.2" height="36" rx="18"/>
+  <text class="body" x="288.7" y="190" text-anchor="middle">RAG</text>
+  <text class="small muted" x="335.8" y="190">← this course focuses on agents</text>
+  <rect class="f-neutral" x="24" y="260" width="592" height="154" rx="8"/>
+  <text class="label c-teal" x="48" y="296">LLM adaptation</text>
+  <rect class="f-teal" x="48" y="314" width="124" height="36" rx="18"/>
+  <text class="body" x="110" y="338" text-anchor="middle">Finetuning</text>
+  <rect class="f-teal" x="182" y="314" width="142.8" height="36" rx="18"/>
+  <text class="body" x="253.4" y="338" text-anchor="middle">Distillation</text>
+  <rect class="f-teal" x="334.8" y="314" width="208.6" height="36" rx="18"/>
+  <text class="body" x="439.1" y="338" text-anchor="middle">In-context learning</text>
+  <rect class="f-teal" x="48" y="360" width="67.6" height="36" rx="18"/>
+  <text class="body" x="81.8" y="384" text-anchor="middle">LoRA</text>
+  <rect class="f-teal" x="125.6" y="360" width="349.6" height="36" rx="18"/>
+  <text class="body" x="300.4" y="384" text-anchor="middle">Learning from feedback (RLHF, DPO)</text>
+  <rect class="f-neutral" x="24" y="454" width="592" height="200" rx="8"/>
+  <text class="label c-pink" x="48" y="490">LLM engineering</text>
+  <rect class="f-pink" x="48" y="508" width="114.6" height="36" rx="18"/>
+  <text class="body" x="105.3" y="532" text-anchor="middle">Tokenizer</text>
+  <rect class="f-pink" x="172.6" y="508" width="152.2" height="36" rx="18"/>
+  <text class="body" x="248.7" y="532" text-anchor="middle">Architectures</text>
+  <rect class="f-pink" x="334.8" y="508" width="133.4" height="36" rx="18"/>
+  <text class="body" x="401.5" y="532" text-anchor="middle">Pretraining</text>
+  <rect class="f-pink" x="48" y="554" width="152.2" height="36" rx="18"/>
+  <text class="body" x="124.1" y="578" text-anchor="middle">Post-training</text>
+  <rect class="f-pink" x="210.2" y="554" width="48.8" height="36" rx="18"/>
+  <text class="body" x="234.6" y="578" text-anchor="middle">RL</text>
+  <rect class="f-pink" x="269" y="554" width="142.8" height="36" rx="18"/>
+  <text class="body" x="340.4" y="578" text-anchor="middle">Scaling laws</text>
+  <rect class="f-pink" x="421.8" y="554" width="133.4" height="36" rx="18"/>
+  <text class="body" x="488.5" y="578" text-anchor="middle">GPU kernels</text>
+  <rect class="f-pink" x="48" y="600" width="208.6" height="36" rx="18"/>
+  <text class="body" x="152.3" y="624" text-anchor="middle">Distributed compute</text>
+  <path class="connector" d="M320 256 L320 224"/>
+  <path class="connector" d="M325.5 233.0 L320 224 L314.5 233.0"/>
+  <path class="connector" d="M320 450 L320 418"/>
+  <path class="connector" d="M325.5 427.0 L320 418 L314.5 427.0"/>
+</svg>

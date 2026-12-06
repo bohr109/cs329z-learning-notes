@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="596" viewBox="0 0 640 596" role="img" aria-labelledby="title description">
+  <title id="title">Retrieve, then read</title>
+  <desc id="description">The basic RAG pipeline. Stage 1: a retriever takes the question and searches the document collection, returning relevant passages. Stage 2: a reader or generator, often a language model, uses the question and those passages to produce an answer grounded in the passages.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="596" rx="8"/>
+  <text class="heading" x="24" y="46">Retrieve, then read</text>
+  <text class="sub muted" x="24" y="80">The basic RAG pipeline has two stages.</text>
+  <rect class="f-neutral" x="260" y="116" width="356" height="56" rx="8"/>
+  <text class="label" x="438" y="151" text-anchor="middle">Document collection</text>
+  <rect class="f-teal" x="260" y="204" width="356" height="70" rx="8"/>
+  <text class="label" x="438" y="234.3" text-anchor="middle">Retriever</text>
+  <text class="body muted" x="438" y="258.3" text-anchor="middle">Stage 1: finds likely passages</text>
+  <path class="connector" d="M438 174 L438 202"/>
+  <path class="connector" d="M432.5 193.0 L438 202 L443.5 193.0"/>
+  <rect class="f-neutral" x="260" y="306" width="356" height="56" rx="8"/>
+  <text class="label" x="438" y="341" text-anchor="middle">Relevant passages</text>
+  <path class="connector" d="M438 276 L438 304"/>
+  <path class="connector" d="M432.5 295.0 L438 304 L443.5 295.0"/>
+  <rect class="f-blue" x="260" y="394" width="356" height="70" rx="8"/>
+  <text class="label" x="438" y="424.3" text-anchor="middle">Reader / generator</text>
+  <text class="body muted" x="438" y="448.3" text-anchor="middle">Stage 2: often a language model</text>
+  <path class="connector" d="M438 364 L438 392"/>
+  <path class="connector" d="M432.5 383.0 L438 392 L443.5 383.0"/>
+  <rect class="f-neutral" x="260" y="496" width="356" height="56" rx="8"/>
+  <text class="label" x="438" y="531" text-anchor="middle">Answer grounded in the passages</text>
+  <path class="connector" d="M438 466 L438 494"/>
+  <path class="connector" d="M432.5 485.0 L438 494 L443.5 485.0"/>
+  <rect class="f-neutral" x="24" y="116" width="196" height="56" rx="8"/>
+  <text class="label" x="122" y="151" text-anchor="middle">Question</text>
+  <path class="connector" d="M122 172 L122 239 L258 239"/>
+  <path class="connector" d="M249.0 244.5 L258 239 L249.0 233.5"/>
+  <path class="connector" d="M122 239 L122 429 L258 429"/>
+  <path class="connector" d="M249.0 434.5 L258 429 L249.0 423.5"/>
+</svg>
