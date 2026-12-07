@@ -118,6 +118,7 @@ Cases support different kinds of conclusions: a firsthand account, a source-code
 
 1. [Bounded alert investigation](field-notes/alert-investigation.md#limits-and-open-questions): a firsthand account shows overconfident recommendations despite value validation and skill instructions. The proposed tests for evidence-supported action or qualified handoff have not yet been implemented.
 2. [Coding-agent verification gates](field-notes/agent-pipeline-verification-gates.md): a firsthand staged workflow preserves unresolved questions, owners, and verified/unverified/blocked claims instead of silently treating missing decisions as settled. It is not a controlled evaluation of handoff effectiveness.
+3. [Review-fix loop stop condition](field-notes/review-fix-loop-stop-condition.md#each-stop-ended-with-my-decision): a firsthand account of agent review loops. Under the later progress rule, one round in which the blocking count did not fall called for a premise test and a new plan before the next fix; two such rounds in a row, or a blocking finding at round 5, stopped the item and left the next step to the contributor. A cap ended a loop without showing that the work was done. The rules changed after events, not in a controlled comparison.
 
 **Apply it:** Define observable reasons to return control, such as an explicit human request, an uncovered policy case, missing required evidence, or repeated lack of progress. State what findings, attempted actions, and unresolved decisions accompany the handoff. These are candidate policies to test, not an established trigger set from the cases; model confidence alone does not resolve their evidence gaps.
 
@@ -127,6 +128,7 @@ Cases support different kinds of conclusions: a firsthand account, a source-code
 
 1. [Bounded alert investigation](field-notes/alert-investigation.md#approach-and-evidence): known alert-to-skill mapping, prescribed checks, parameter handling, and approval remain programmatic; the model interprets evidence.
 2. [Gemini LangGraph research loop](field-notes/gemini-langgraph-research-agent.md#what-the-code-does): model-generated queries and sufficiency judgments influence a code-defined search loop. This is source inspection, not a deployment comparison with the alert system.
+3. [Fixed workflow or model decision](field-notes/fixed-workflow-or-model-decision.md#lessons-and-trade-offs): a firsthand account of steps moving between code and the model. Steps that depend on what the user means moved to the model, writes and the checks around them stayed in code, and a reminder from code did not move the decision. A later experiment removed most of the ten groups of checks around the model, raised the limits, and changed the model at the same time, so it cannot show which change mattered.
 
 **Apply it:** Pick one branching decision. Which inputs and rules are known beforehand, which require judgment, and which model outputs need validation? Using the same framework does not establish the same decision owner. Continue with [control and authority](#control-and-authority).
 
