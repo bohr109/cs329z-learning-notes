@@ -127,6 +127,7 @@ Short, reusable explanations. Choose a topic, then scan the questions to find a 
 - [Task difficulty and adaptive curricula](concepts/task-difficulty-and-adaptive-curricula.md) - Which tasks give the current policy informative rewards, and when should difficulty screening or new task generation refresh practice?
 - [Learning and reusing procedures](concepts/learning-and-reusing-procedures.md) - How can a successful run become a reusable skill, and when does that skill apply?
 - [Agent-driven optimization loops](concepts/agent-driven-optimization-loops.md) - How can agents propose and test code changes while keeping evaluation authority separate?
+- [Self-improving systems](concepts/self-improving-systems.md) - When a system is called self-improving or recursively self-improving (RSI), what did it change, what stayed frozen, and who judged the improvement?
 
 <a id="multi-agent-systems-and-coordination"></a>
 

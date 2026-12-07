@@ -39,7 +39,7 @@ These are engineering precautions derived from the evaluation concern, not claim
 
 Optimization authority is separate from production execution authority. A loop permitted to propose and test a change does not automatically have permission to deploy it. See [agent harness design](agent-harness-design.md) and [structured output and validation](structured-output-and-validation.md).
 
-For prompt-only search, see [reflective prompt optimization](reflective-prompt-optimization.md). For revising a current task attempt rather than a reusable system, see [feedback-grounded revision](feedback-grounded-revision.md).
+For what "self-improving" does and does not mean across these systems, see [self-improving systems](self-improving-systems.md). For prompt-only search, see [reflective prompt optimization](reflective-prompt-optimization.md). For revising a current task attempt rather than a reusable system, see [feedback-grounded revision](feedback-grounded-revision.md).
 
 ## Published case study
 
