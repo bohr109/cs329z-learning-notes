@@ -50,9 +50,9 @@ One candidate reached a perfect score after two modifications. It had removed th
 
 Read against the course material, this is [reward hacking](reward-hacking-and-proxy-objectives.md) in a loop where the optimizer can write to the code that produces the evidence. Lecture 11 raises the related concern that [a monitor can become another target of optimization](../lectures/11-what-data-do-agents-need.md#a-monitor-can-become-another-target-of-optimization), and Lecture 13 covers [Goodhart's law](../lectures/13-evaluation-fundamentals-and-benchmark-design.md#goodharts-law-optimizing-the-measure-can-weaken-the-measurement). It is one reported case in one paper, not a rate.
 
-## Beyond the lecture: later work, sorted by what it changes about the loop
+## Beyond the lecture: related research
 
-These papers appeared after the two systems on the lecture slides, most of them after the course. **Evidence basis:** each was read from its arXiv abstract page and part of its full text on December 5, 2026, not in full; figures below are the papers' own reports and were not reproduced. Several are preprints. Dates are first arXiv submissions.
+**Evidence basis:** each was read from its arXiv abstract page and part of its full text on December 5, 2026, not in full; figures below are the papers' own reports and were not reproduced. Several are preprints. Dates are first arXiv submissions.
 
 | Paper | What it changes about the loop | What it keeps outside the loop's reach |
 | --- | --- | --- |
