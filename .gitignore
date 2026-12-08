@@ -7,3 +7,9 @@ __pycache__/
 .fseventsd
 .AppleDouble
 .LSOverride
+
+# Local-only folders: personal notes, editor settings, agent worktrees
+local-notes/
+.local/
+.obsidian/
+.claude/worktrees/
