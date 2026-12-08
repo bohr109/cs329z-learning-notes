@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="432" viewBox="0 0 720 432" role="img" aria-labelledby="approval-wait-12-07-title approval-wait-12-07-desc">
+  <title id="approval-wait-12-07-title">12-07: a sub-agent was stuck, not the director</title>
+  <desc id="approval-wait-12-07-desc">Timeline of 12-07. At 01:42 one sub-agent in a workflow sat on a permission prompt until the director stopped the workflow at 01:52, about 10 minutes later, with no one pressing Allow. The director&#x27;s main conversation was not blocked: it dispatched another workflow at 01:43 and then sat idle until I asked. The other seven sub-agents finished normally. From 01:53 the unfinished part was rerun with no further permission prompt. The watchdog notified me at 01:48, and I asked the director at 01:51.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .rule { stroke: #e4e4e7; stroke-width: 1; }
+    .tick { stroke: #d4d4d8; stroke-width: 1; stroke-dasharray: 2 4; }
+    .heading { font-size: 20px; font-weight: 650; }
+    .lane { font-size: 16px; font-weight: 400; }
+    .laneb { font-size: 16px; font-weight: 700; }
+    .bar { font-size: 14px; font-weight: 600; }
+    .small { font-size: 12px; font-weight: 400; }
+    .dot { fill: #52525b; }
+    .f-stuck { fill: #fffbeb; stroke: #b45309; stroke-width: 2; }
+    .c-stuck { fill: #92400e; }
+    .f-run { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.5; }
+    .c-run { fill: #115e59; }
+    .f-queue { fill: #fafafa; stroke: #71717a; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .c-queue { fill: #3f3f46; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .rule { stroke: #3f3f46; }
+      .tick { stroke: #52525b; }
+      .dot { fill: #d4d4d8; }
+      .f-stuck { fill: #30291a; stroke: #f59e0b; }
+      .c-stuck { fill: #fcd34d; }
+      .f-run { fill: #142e2b; stroke: #2dd4bf; }
+      .c-run { fill: #5eead4; }
+      .f-queue { fill: #27272a; stroke: #a1a1aa; }
+      .c-queue { fill: #e4e4e7; }
+    }
+  </style>
+  <rect class="background" width="720" height="432" rx="8"/>
+  <text class="heading" x="16" y="40">12-07: a sub-agent was stuck, not the director</text>
+  <line class="tick" x1="184" y1="88" x2="184" y2="376"/>
+  <text class="small muted" x="184" y="80" text-anchor="middle">01:40</text>
+  <line class="tick" x1="312" y1="88" x2="312" y2="376"/>
+  <text class="small muted" x="312" y="80" text-anchor="middle">01:44</text>
+  <line class="tick" x1="440" y1="88" x2="440" y2="376"/>
+  <text class="small muted" x="440" y="80" text-anchor="middle">01:48</text>
+  <line class="tick" x1="568" y1="88" x2="568" y2="376"/>
+  <text class="small muted" x="568" y="80" text-anchor="middle">01:52</text>
+  <line class="tick" x1="696" y1="88" x2="696" y2="376"/>
+  <text class="small muted" x="696" y="80" text-anchor="middle">01:56</text>
+  <line class="rule" x1="16" y1="88" x2="696" y2="88"/>
+  <text class="lane" x="16" y="129">Me</text>
+  <circle class="dot" cx="444" cy="124" r="3.5"/>
+  <text class="small" x="454" y="128">Notice</text>
+  <circle class="dot" cx="544" cy="124" r="3.5"/>
+  <text class="small" x="554" y="128">I ask</text>
+  <line class="rule" x1="16" y1="152" x2="696" y2="152"/>
+  <text class="laneb" x="16" y="185">Director (main)</text>
+  <rect class="f-run" x="184" y="164" width="512" height="32" rx="6"/>
+  <text class="bar c-run" x="194" y="185">Not stuck: new workflow at 01:43, then idle until I ask</text>
+  <line class="rule" x1="16" y1="208" x2="696" y2="208"/>
+  <text class="lane" x="16" y="241">Stuck sub-agent</text>
+  <rect class="f-stuck" x="264" y="220" width="332" height="32" rx="6"/>
+  <text class="bar c-stuck" x="274" y="241">Waiting ~10 min, no one pressed Allow</text>
+  <line class="rule" x1="16" y1="264" x2="696" y2="264"/>
+  <text class="lane" x="16" y="297">Other 7 sub-agents</text>
+  <rect class="f-run" x="264" y="276" width="304" height="32" rx="6"/>
+  <text class="bar c-run" x="274" y="297">Finish normally</text>
+  <line class="rule" x1="16" y1="320" x2="696" y2="320"/>
+  <text class="lane" x="16" y="353">Rerun</text>
+  <rect class="f-run" x="612" y="332" width="84" height="32" rx="6"/>
+  <text class="small" x="604" y="352" text-anchor="end">01:53 rerun, no further permission prompt</text>
+  <line class="rule" x1="16" y1="376" x2="696" y2="376"/>
+  <rect class="f-stuck" x="16" y="392" width="28" height="16" rx="4"/>
+  <text class="small muted" x="52" y="405">On a permission prompt</text>
+  <rect class="f-run" x="224" y="392" width="28" height="16" rx="4"/>
+  <text class="small muted" x="260" y="405">Not stuck</text>
+</svg>

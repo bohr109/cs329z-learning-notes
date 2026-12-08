@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="376" viewBox="0 0 720 376" role="img" aria-labelledby="approval-wait-11-21-title approval-wait-11-21-desc">
+  <title id="approval-wait-11-21-title">11-21: the director was stuck</title>
+  <desc id="approval-wait-11-21-desc">Timeline of 11-21. At 08:05 a permission prompt appeared in the director&#x27;s pane, and the director&#x27;s run was held open until the command finished at 13:32, about five and a half hours later. Meanwhile six messages from the other roles and a 09:09 audit notice for the director waited until 13:32. The watchdog notified me at 08:11. I pressed Allow at about 13:32, and the command finished within seconds. The other roles&#x27; own work carried on.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .rule { stroke: #e4e4e7; stroke-width: 1; }
+    .tick { stroke: #d4d4d8; stroke-width: 1; stroke-dasharray: 2 4; }
+    .heading { font-size: 20px; font-weight: 650; }
+    .lane { font-size: 16px; font-weight: 400; }
+    .laneb { font-size: 16px; font-weight: 700; }
+    .bar { font-size: 14px; font-weight: 600; }
+    .small { font-size: 12px; font-weight: 400; }
+    .dot { fill: #52525b; }
+    .f-stuck { fill: #fffbeb; stroke: #b45309; stroke-width: 2; }
+    .c-stuck { fill: #92400e; }
+    .f-run { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.5; }
+    .c-run { fill: #115e59; }
+    .f-queue { fill: #fafafa; stroke: #71717a; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .c-queue { fill: #3f3f46; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .rule { stroke: #3f3f46; }
+      .tick { stroke: #52525b; }
+      .dot { fill: #d4d4d8; }
+      .f-stuck { fill: #30291a; stroke: #f59e0b; }
+      .c-stuck { fill: #fcd34d; }
+      .f-run { fill: #142e2b; stroke: #2dd4bf; }
+      .c-run { fill: #5eead4; }
+      .f-queue { fill: #27272a; stroke: #a1a1aa; }
+      .c-queue { fill: #e4e4e7; }
+    }
+  </style>
+  <rect class="background" width="720" height="376" rx="8"/>
+  <text class="heading" x="16" y="40">11-21: the director was stuck</text>
+  <line class="tick" x1="184" y1="88" x2="184" y2="320"/>
+  <text class="small muted" x="184" y="80" text-anchor="middle">08:00</text>
+  <line class="tick" x1="268" y1="88" x2="268" y2="320"/>
+  <text class="small muted" x="268" y="80" text-anchor="middle">09:00</text>
+  <line class="tick" x1="356" y1="88" x2="356" y2="320"/>
+  <text class="small muted" x="356" y="80" text-anchor="middle">10:00</text>
+  <line class="tick" x1="440" y1="88" x2="440" y2="320"/>
+  <text class="small muted" x="440" y="80" text-anchor="middle">11:00</text>
+  <line class="tick" x1="524" y1="88" x2="524" y2="320"/>
+  <text class="small muted" x="524" y="80" text-anchor="middle">12:00</text>
+  <line class="tick" x1="612" y1="88" x2="612" y2="320"/>
+  <text class="small muted" x="612" y="80" text-anchor="middle">13:00</text>
+  <line class="tick" x1="696" y1="88" x2="696" y2="320"/>
+  <text class="small muted" x="696" y="80" text-anchor="middle">14:00</text>
+  <line class="rule" x1="16" y1="88" x2="696" y2="88"/>
+  <text class="lane" x="16" y="129">Me</text>
+  <circle class="dot" cx="200" cy="124" r="3.5"/>
+  <text class="small" x="210" y="128">08:11 watchdog notice</text>
+  <text class="small muted" x="656" y="128" text-anchor="end">Allowed at about 13:32</text>
+  <line class="rule" x1="16" y1="152" x2="696" y2="152"/>
+  <text class="laneb" x="16" y="185">Director</text>
+  <rect class="f-stuck" x="192" y="164" width="464" height="32" rx="6"/>
+  <text class="bar c-stuck" x="202" y="185">Prompt at 08:05, command done at 13:32: run held open</text>
+  <line class="rule" x1="16" y1="208" x2="696" y2="208"/>
+  <text class="lane" x="16" y="241">Sent to director</text>
+  <rect class="f-queue" x="192" y="220" width="464" height="32" rx="6"/>
+  <text class="bar c-queue" x="202" y="241">Others&#x27; 6 messages + 09:09 audit notice, until 13:32</text>
+  <line class="rule" x1="16" y1="264" x2="696" y2="264"/>
+  <text class="lane" x="16" y="297">Others&#x27; own work</text>
+  <rect class="f-run" x="184" y="276" width="512" height="32" rx="6"/>
+  <text class="bar c-run" x="194" y="297">Carries on</text>
+  <line class="rule" x1="16" y1="320" x2="696" y2="320"/>
+  <rect class="f-stuck" x="16" y="336" width="28" height="16" rx="4"/>
+  <text class="small muted" x="52" y="349">Run held open</text>
+  <rect class="f-queue" x="164" y="336" width="28" height="16" rx="4"/>
+  <text class="small muted" x="200" y="349">Queued</text>
+  <rect class="f-run" x="268" y="336" width="28" height="16" rx="4"/>
+  <text class="small muted" x="304" y="349">Running normally</text>
+</svg>
