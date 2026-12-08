@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="660" viewBox="0 0 640 660" role="img" aria-labelledby="title description">
+  <title id="title">DyLAN: choose a team, then solve with it</title>
+  <desc id="description">DyLAN, from Liu et al. Team optimization: candidate agents answer preliminary queries over successive communication steps t equals 1, 2, and 3, arranged as a temporal feed-forward network (T-FFN). Agent selection uses importance scores to keep the agents that contributed most, giving a smaller team. Task solving: the selected team answers a new query over the same kind of steps. Agents that are no longer useful are dropped along the way, shown as faded nodes, and the team produces an answer.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="660" rx="8"/>
+  <text class="heading" x="24" y="46">DyLAN: choose a team, then solve with it</text>
+  <text class="sub muted" x="24" y="80">Nodes are agents at each communication step.</text>
+  <text class="label c-blue" x="24" y="128">1  Team optimization</text>
+  <rect class="f-amber" x="24" y="146" width="120" height="40" rx="8"/>
+  <text class="bodyb" x="84" y="172.3" text-anchor="middle">Query</text>
+  <rect class="f-neutral" x="24" y="196" width="120" height="140" rx="8"/>
+  <text class="small muted" x="84" y="220" text-anchor="middle">candidates</text>
+  <circle class="c-pink" cx="52" cy="248" r="11"/>
+  <circle class="c-amber" cx="84" cy="248" r="11"/>
+  <circle class="c-teal" cx="116" cy="248" r="11"/>
+  <circle class="c-blue" cx="52" cy="280" r="11"/>
+  <circle class="c-neutral" cx="84" cy="280" r="11"/>
+  <circle class="c-pink" cx="116" cy="280" r="11"/>
+  <circle class="c-teal" cx="52" cy="312" r="11"/>
+  <path class="connector" d="M146 266 L176 266"/>
+  <path class="connector" d="M167.0 271.5 L176 266 L167.0 260.5"/>
+  <rect class="f-neutral" x="178" y="196" width="168" height="140" rx="8" stroke-dasharray="6 5"/>
+  <path class="connector" style="stroke-width:1.2" d="M206 238 L262 238"/>
+  <path class="connector" style="stroke-width:1.2" d="M206 238 L262 272"/>
+  <path class="connector" style="stroke-width:1.2" d="M206 238 L262 306"/>
+  <path class="connector" style="stroke-width:1.2" d="M206 272 L262 238"/>
+  <path class="connector" style="stroke-width:1.2" d="M206 272 L262 272"/>
+  <path class="connector" style="stroke-width:1.2" d="M206 272 L262 306"/>
+  <path class="connector" style="stroke-width:1.2" d="M206 306 L262 238"/>
+  <path class="connector" style="stroke-width:1.2" d="M206 306 L262 272"/>
+  <path class="connector" style="stroke-width:1.2" d="M206 306 L262 306"/>
+  <path class="connector" style="stroke-width:1.2" d="M262 238 L318 238"/>
+  <path class="connector" style="stroke-width:1.2" d="M262 238 L318 306"/>
+  <path class="connector" style="stroke-width:1.2" d="M262 272 L318 238"/>
+  <path class="connector" style="stroke-width:1.2" d="M262 272 L318 306"/>
+  <path class="connector" style="stroke-width:1.2" d="M262 306 L318 238"/>
+  <path class="connector" style="stroke-width:1.2" d="M262 306 L318 306"/>
+  <text class="small muted" x="206" y="218" text-anchor="middle">t = 1</text>
+  <circle class="c-pink" cx="206" cy="238" r="9"/>
+  <circle class="c-amber" cx="206" cy="272" r="9"/>
+  <circle class="c-teal" cx="206" cy="306" r="9"/>
+  <text class="small muted" x="262" y="218" text-anchor="middle">t = 2</text>
+  <circle class="c-pink" cx="262" cy="238" r="9"/>
+  <circle class="c-amber" cx="262" cy="272" r="9"/>
+  <circle class="c-teal" cx="262" cy="306" r="9"/>
+  <text class="small muted" x="318" y="218" text-anchor="middle">t = 3</text>
+  <circle class="c-pink" cx="318" cy="238" r="9"/>
+  <circle class="c-amber" cx="318" cy="272" r="9" opacity="0.3"/>
+  <circle class="c-teal" cx="318" cy="306" r="9"/>
+  <text class="small muted" x="262" y="356" text-anchor="middle">T-FFN</text>
+  <path class="connector" d="M348 266 L376 266"/>
+  <path class="connector" d="M367.0 271.5 L376 266 L367.0 260.5"/>
+  <rect class="f-blue" x="378" y="230" width="152" height="72" rx="8"/>
+  <text class="bodyb" x="454" y="250.2" text-anchor="middle">Agent</text>
+  <text class="bodyb" x="454" y="273.6" text-anchor="middle">selection</text>
+  <text class="small muted" x="454" y="295" text-anchor="middle">importance scores</text>
+  <path class="connector" d="M532 266 L552 266"/>
+  <path class="connector" d="M543.0 271.5 L552 266 L543.0 260.5"/>
+  <rect class="f-teal" x="554" y="196" width="62" height="140" rx="8"/>
+  <circle class="c-pink" cx="585" cy="221" r="11"/>
+  <circle class="c-amber" cx="585" cy="251" r="11"/>
+  <circle class="c-teal" cx="585" cy="281" r="11"/>
+  <circle class="c-blue" cx="585" cy="311" r="11"/>
+  <path class="connector" d="M84 188 L84 194"/>
+  <path class="rule" d="M24 372 L616 372"/>
+  <text class="label c-blue" x="24" y="414">2  Task solving</text>
+  <rect class="f-amber" x="24" y="432" width="120" height="40" rx="8"/>
+  <text class="bodyb" x="84" y="458.3" text-anchor="middle">New query</text>
+  <rect class="f-teal" x="24" y="482" width="120" height="136" rx="8"/>
+  <circle class="c-pink" cx="84" cy="502" r="11"/>
+  <circle class="c-amber" cx="84" cy="532" r="11"/>
+  <circle class="c-teal" cx="84" cy="562" r="11"/>
+  <circle class="c-blue" cx="84" cy="592" r="11"/>
+  <path class="connector" d="M146 550 L196 550"/>
+  <path class="connector" d="M187.0 555.5 L196 550 L187.0 544.5"/>
+  <rect class="f-neutral" x="198" y="482" width="196" height="136" rx="8" stroke-dasharray="6 5"/>
+  <path class="connector" style="stroke-width:1.2" d="M238 518 L294 518"/>
+  <path class="connector" style="stroke-width:1.2" d="M238 518 L294 552"/>
+  <path class="connector" style="stroke-width:1.2" d="M238 518 L294 586"/>
+  <path class="connector" style="stroke-width:1.2" d="M238 552 L294 518"/>
+  <path class="connector" style="stroke-width:1.2" d="M238 552 L294 552"/>
+  <path class="connector" style="stroke-width:1.2" d="M238 552 L294 586"/>
+  <path class="connector" style="stroke-width:1.2" d="M238 586 L294 518"/>
+  <path class="connector" style="stroke-width:1.2" d="M238 586 L294 552"/>
+  <path class="connector" style="stroke-width:1.2" d="M238 586 L294 586"/>
+  <path class="connector" style="stroke-width:1.2" d="M294 518 L350 518"/>
+  <path class="connector" style="stroke-width:1.2" d="M294 552 L350 518"/>
+  <path class="connector" style="stroke-width:1.2" d="M294 586 L350 518"/>
+  <text class="small muted" x="238" y="498" text-anchor="middle">t = 1</text>
+  <circle class="c-pink" cx="238" cy="518" r="9"/>
+  <circle class="c-amber" cx="238" cy="552" r="9"/>
+  <circle class="c-teal" cx="238" cy="586" r="9"/>
+  <text class="small muted" x="294" y="498" text-anchor="middle">t = 2</text>
+  <circle class="c-pink" cx="294" cy="518" r="9"/>
+  <circle class="c-amber" cx="294" cy="552" r="9"/>
+  <circle class="c-teal" cx="294" cy="586" r="9"/>
+  <text class="small muted" x="350" y="498" text-anchor="middle">t = 3</text>
+  <circle class="c-pink" cx="350" cy="518" r="9"/>
+  <circle class="c-amber" cx="350" cy="552" r="9" opacity="0.3"/>
+  <circle class="c-teal" cx="350" cy="586" r="9" opacity="0.3"/>
+  <text class="small muted" x="296" y="640" text-anchor="middle">faded = dropped</text>
+  <path class="connector" d="M396 550 L452 550"/>
+  <path class="connector" d="M443.0 555.5 L452 550 L443.0 544.5"/>
+  <rect class="f-teal" x="454" y="522" width="162" height="56" rx="8"/>
+  <text class="bodyb" x="535" y="556.3" text-anchor="middle">Answer</text>
+</svg>

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="760" viewBox="0 0 640 760" role="img" aria-labelledby="title description">
+  <title id="title">G-Memory's three graphs</title>
+  <desc id="description">G-Memory, from Zhang et al., keeps a multi-agent team's experience in three linked graphs. The insight graph holds lessons abstracted from experience, for example: verify the state of objects before and after an action; check all possible locations before reaching a conclusion. The query graph holds past task queries and how they relate, each with a status, for example: check whether there is an apple in the garden, execution success; check whether there are more than two oranges on the kitchen table, execution fail. The interaction graph holds the detailed messages between agents for one query, for example: OK, my task is to check the garden; I found 2 apples, 1 orange; the answer now is yes. Queries link up to the insights drawn from them and down to the interactions behind them.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="760" rx="8"/>
+  <text class="heading" x="24" y="46">G-Memory's three graphs</text>
+  <text class="sub muted" x="24" y="80">Lessons, an index of past tasks, and the episodes.</text>
+  <rect class="f-amber" x="24" y="104" width="592" height="196" rx="8"/>
+  <text class="bodyb" x="40" y="134">Insight graph</text>
+  <text class="small muted" x="40" y="156">lessons drawn from experience</text>
+  <path class="connector" d="M90 200 L170 176"/>
+  <path class="connector" d="M90 200 L60 260"/>
+  <path class="connector" d="M90 200 L140 268"/>
+  <path class="connector" d="M170 176 L200 236"/>
+  <path class="connector" d="M140 268 L200 236"/>
+  <path class="connector" d="M60 260 L140 268"/>
+  <circle class="f-amber" cx="90" cy="200" r="14"/>
+  <text class="tag" x="90" y="205" text-anchor="middle">ι1</text>
+  <circle class="f-amber" cx="170" cy="176" r="14"/>
+  <text class="tag" x="170" y="181" text-anchor="middle">ι2</text>
+  <circle class="f-amber" cx="60" cy="260" r="14"/>
+  <text class="tag" x="60" y="265" text-anchor="middle">ι3</text>
+  <circle class="f-amber" cx="140" cy="268" r="14"/>
+  <text class="tag" x="140" y="273" text-anchor="middle">ι4</text>
+  <circle class="f-amber" cx="200" cy="236" r="14"/>
+  <text class="tag" x="200" y="241" text-anchor="middle">ι5</text>
+  <text class="small" x="252" y="182">“Verify the state of objects before</text>
+  <text class="small" x="252" y="204">and after an action…”</text>
+  <text class="small" x="252" y="226"></text>
+  <text class="small" x="252" y="248">“Check all possible locations before</text>
+  <text class="small" x="252" y="270">reaching a conclusion…”</text>
+  <rect class="f-blue" x="24" y="324" width="592" height="196" rx="8"/>
+  <text class="bodyb" x="40" y="354">Query graph</text>
+  <text class="small muted" x="40" y="376">past tasks and how they relate</text>
+  <path class="connector" d="M80 420 L70 480"/>
+  <path class="connector" d="M80 420 L140 430"/>
+  <path class="connector" d="M140 430 L150 486"/>
+  <path class="connector" d="M140 430 L210 400"/>
+  <path class="connector" d="M150 486 L200 466"/>
+  <path class="connector" d="M210 400 L200 466"/>
+  <circle class="f-blue" cx="80" cy="420" r="14"/>
+  <text class="tag" x="80" y="425" text-anchor="middle">q1</text>
+  <circle class="f-blue" cx="70" cy="480" r="14"/>
+  <text class="tag" x="70" y="485" text-anchor="middle">q2</text>
+  <circle class="f-blue" cx="150" cy="486" r="14"/>
+  <text class="tag" x="150" y="491" text-anchor="middle">q3</text>
+  <circle class="f-blue" cx="140" cy="430" r="14"/>
+  <text class="tag" x="140" y="435" text-anchor="middle">q4</text>
+  <circle class="f-blue" cx="210" cy="400" r="14"/>
+  <text class="tag" x="210" y="405" text-anchor="middle">q5</text>
+  <circle class="f-blue" cx="200" cy="466" r="14"/>
+  <text class="tag" x="200" y="471" text-anchor="middle">q6</text>
+  <text class="small" x="252" y="410">“Check whether there is an apple in</text>
+  <text class="small" x="252" y="432">the garden.”  ✓ success</text>
+  <text class="small" x="252" y="468">“Check whether there are more than two</text>
+  <text class="small" x="252" y="490">oranges on the kitchen table?”  ✕ fail</text>
+  <rect class="f-pink" x="24" y="544" width="592" height="196" rx="8"/>
+  <text class="bodyb" x="40" y="574">Interaction graph</text>
+  <text class="small muted" x="40" y="596">messages between agents, for one query</text>
+  <path class="connector" d="M70 640 L130 610"/>
+  <path class="connector" d="M130 610 L190 640"/>
+  <path class="connector" d="M70 640 L100 700"/>
+  <path class="connector" d="M190 640 L170 700"/>
+  <path class="connector" d="M100 700 L170 700"/>
+  <path class="connector" d="M130 610 L170 700"/>
+  <circle class="f-pink" cx="70" cy="640" r="12"/>
+  <circle class="f-pink" cx="130" cy="610" r="12"/>
+  <circle class="f-pink" cx="190" cy="640" r="12"/>
+  <circle class="f-pink" cx="100" cy="700" r="12"/>
+  <circle class="f-pink" cx="170" cy="700" r="12"/>
+  <text class="small" x="252" y="632">“OK, my task is to check the garden…”</text>
+  <text class="small" x="252" y="658">“I found 2 apples, 1 orange.”</text>
+  <text class="small" x="252" y="684">“The answer now is YES!”</text>
+</svg>

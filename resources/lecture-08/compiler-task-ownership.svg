@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="484" viewBox="0 0 640 484" role="img" aria-labelledby="title description">
+  <title id="title">Claim, implement, integrate, release</title>
+  <desc id="description">The compiler team's task-ownership cycle. Claims synchronize through Git. An agent claims a task in current_tasks/; if the claim conflicts, it chooses another task. It implements and tests locally, then pulls, merges, and pushes, then releases the claim. A new session starts by reading the README and progress files for prior progress, then claims the next task.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="484" rx="8"/>
+  <text class="heading" x="24" y="46">Claim, implement, integrate, release</text>
+  <text class="sub muted" x="24" y="80">Task ownership is visible through Git.</text>
+  <rect class="f-blue" x="24" y="132" width="136" height="64" rx="8"/>
+  <text class="bodyb" x="92" y="159.9" text-anchor="middle">Claim task</text>
+  <text class="small muted" x="92" y="181.3" text-anchor="middle">current_tasks/</text>
+  <rect class="f-teal" x="176" y="132" width="136" height="64" rx="8"/>
+  <text class="bodyb" x="244" y="159.9" text-anchor="middle">Implement</text>
+  <text class="small muted" x="244" y="181.3" text-anchor="middle">edit, test locally</text>
+  <path class="connector" d="M162 164 L174 164"/>
+  <path class="connector" d="M165.0 169.5 L174 164 L165.0 158.5"/>
+  <rect class="f-teal" x="328" y="132" width="136" height="64" rx="8"/>
+  <text class="bodyb" x="396" y="158.6" text-anchor="middle">Pull, merge,</text>
+  <text class="bodyb" x="396" y="182" text-anchor="middle">push</text>
+  <path class="connector" d="M314 164 L326 164"/>
+  <path class="connector" d="M317.0 169.5 L326 164 L317.0 158.5"/>
+  <rect class="f-teal" x="480" y="132" width="136" height="64" rx="8"/>
+  <text class="bodyb" x="548" y="159.9" text-anchor="middle">Release</text>
+  <text class="small muted" x="548" y="181.3" text-anchor="middle">the claim</text>
+  <path class="connector" d="M466 164 L478 164"/>
+  <path class="connector" d="M469.0 169.5 L478 164 L469.0 158.5"/>
+  <text class="small muted" x="92" y="118" text-anchor="middle">synced through Git</text>
+  <rect class="f-neutral" x="40" y="248" width="156" height="44" rx="8"/>
+  <text class="small" x="118" y="275.6" text-anchor="middle">Choose another</text>
+  <path class="connector" d="M70 198 L70 246"/>
+  <path class="connector" d="M64.5 237.0 L70 246 L75.5 237.0"/>
+  <text class="small muted" x="80" y="226">conflict</text>
+  <path class="connector" d="M166 246 L166 200"/>
+  <path class="connector" d="M171.5 209.0 L166 200 L160.5 209.0"/>
+  <path class="connector" d="M548 198 L548 340 L34 340 L34 200"/>
+  <path class="connector" d="M39.5 209.0 L34 200 L28.5 209.0"/>
+  <rect class="background" x="146.6" y="329" width="106.8" height="22" rx="4"/>
+  <text class="small muted" x="200" y="345.6" text-anchor="middle">new session</text>
+  <rect class="f-amber" x="240" y="388" width="160" height="64" rx="8"/>
+  <text class="bodyb" x="320" y="414.6" text-anchor="middle">README and</text>
+  <text class="bodyb" x="320" y="438" text-anchor="middle">progress files</text>
+  <path class="connector" d="M320 386 L320 342"/>
+  <path class="connector" d="M325.5 351.0 L320 342 L314.5 351.0"/>
+  <text class="small muted" x="332" y="370">read prior progress</text>
+</svg>

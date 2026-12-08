@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="500" viewBox="0 0 640 500" role="img" aria-labelledby="title description">
+  <title id="title">Separate workspaces, one shared repository</title>
+  <desc id="description">The compiler team's architecture. A shared bare Git repository, /upstream, holds the code, the task claims in current_tasks/, and progress notes in README files. Three agent containers, A, B, and C, each hold an agent and its local clone in /workspace, and each pulls from and pushes to the shared repository. Agents choose their own work. The experiment used 16 agents; 3 are shown.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="500" rx="8"/>
+  <text class="heading" x="24" y="46">Separate workspaces, one shared repository</text>
+  <text class="sub muted" x="24" y="80">16 agents in the experiment; 3 shown.</text>
+  <rect class="f-blue" x="24" y="104" width="592" height="128" rx="8"/>
+  <text class="bodyb" x="320" y="134" text-anchor="middle">Shared bare Git repository · /upstream</text>
+  <rect class="f-neutral" x="44" y="152" width="176" height="60" rx="8"/>
+  <text class="bodyb" x="132" y="188.3" text-anchor="middle">Code</text>
+  <rect class="f-neutral" x="232" y="152" width="176" height="60" rx="8"/>
+  <text class="bodyb" x="320" y="177.9" text-anchor="middle">Task claims</text>
+  <text class="small muted" x="320" y="199.3" text-anchor="middle">current_tasks/</text>
+  <rect class="f-neutral" x="420" y="152" width="176" height="60" rx="8"/>
+  <text class="bodyb" x="508" y="177.9" text-anchor="middle">Progress notes</text>
+  <text class="small muted" x="508" y="199.3" text-anchor="middle">README files</text>
+  <path class="connector" d="M118 234 L118 286"/>
+  <path class="connector" d="M112.5 277.0 L118 286 L123.5 277.0"/>
+  <path class="connector" d="M123.5 243.0 L118 234 L112.5 243.0"/>
+  <text class="small muted" x="128" y="266">pull / push</text>
+  <rect class="f-neutral" x="24" y="288" width="184" height="172" rx="8"/>
+  <text class="bodyb" x="116" y="316" text-anchor="middle">Container A</text>
+  <rect class="f-teal" x="40" y="332" width="152" height="44" rx="8"/>
+  <text class="bodyb" x="116" y="360.3" text-anchor="middle">Agent</text>
+  <path class="connector" d="M116 378 L116 394"/>
+  <path class="connector" d="M110.5 385.0 L116 394 L121.5 385.0"/>
+  <path class="connector" d="M121.5 387.0 L116 378 L110.5 387.0"/>
+  <rect class="f-neutral" x="40" y="396" width="152" height="52" rx="8"/>
+  <text class="small" x="116" y="417.2" text-anchor="middle">Local clone</text>
+  <text class="small" x="116" y="438" text-anchor="middle">/workspace</text>
+  <path class="connector" d="M322 234 L322 286"/>
+  <path class="connector" d="M316.5 277.0 L322 286 L327.5 277.0"/>
+  <path class="connector" d="M327.5 243.0 L322 234 L316.5 243.0"/>
+  <text class="small muted" x="332" y="266">pull / push</text>
+  <rect class="f-neutral" x="228" y="288" width="184" height="172" rx="8"/>
+  <text class="bodyb" x="320" y="316" text-anchor="middle">Container B</text>
+  <rect class="f-teal" x="244" y="332" width="152" height="44" rx="8"/>
+  <text class="bodyb" x="320" y="360.3" text-anchor="middle">Agent</text>
+  <path class="connector" d="M320 378 L320 394"/>
+  <path class="connector" d="M314.5 385.0 L320 394 L325.5 385.0"/>
+  <path class="connector" d="M325.5 387.0 L320 378 L314.5 387.0"/>
+  <rect class="f-neutral" x="244" y="396" width="152" height="52" rx="8"/>
+  <text class="small" x="320" y="417.2" text-anchor="middle">Local clone</text>
+  <text class="small" x="320" y="438" text-anchor="middle">/workspace</text>
+  <path class="connector" d="M526 234 L526 286"/>
+  <path class="connector" d="M520.5 277.0 L526 286 L531.5 277.0"/>
+  <path class="connector" d="M531.5 243.0 L526 234 L520.5 243.0"/>
+  <text class="small muted" x="536" y="266">pull / push</text>
+  <rect class="f-neutral" x="432" y="288" width="184" height="172" rx="8"/>
+  <text class="bodyb" x="524" y="316" text-anchor="middle">Container C</text>
+  <rect class="f-teal" x="448" y="332" width="152" height="44" rx="8"/>
+  <text class="bodyb" x="524" y="360.3" text-anchor="middle">Agent</text>
+  <path class="connector" d="M524 378 L524 394"/>
+  <path class="connector" d="M518.5 385.0 L524 394 L529.5 385.0"/>
+  <path class="connector" d="M529.5 387.0 L524 378 L518.5 387.0"/>
+  <rect class="f-neutral" x="448" y="396" width="152" height="52" rx="8"/>
+  <text class="small" x="524" y="417.2" text-anchor="middle">Local clone</text>
+  <text class="small" x="524" y="438" text-anchor="middle">/workspace</text>
+  <text class="small muted" x="320" y="488" text-anchor="middle">Agents choose their own work.</text>
+</svg>
