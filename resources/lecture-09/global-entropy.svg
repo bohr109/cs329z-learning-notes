@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="468" viewBox="0 0 640 468" role="img" aria-labelledby="title description">
+  <title id="title">Global entropy of a prompt ordering</title>
+  <desc id="description">From Lu et al., Fantastically Ordered Prompts and Where to Find Them, as discussed in the lecture. Four probe inputs: the ending is universally panned; features multiple endings; quite hard to sit through; nice movie. With one ordering of the prompt examples, the model predicts labels 0, 1, 0, 1: mixed predictions, high global entropy. With another ordering it predicts 0 for every input: low global entropy. Global entropy for ordering m is the sum over labels v of minus p log p, where p is the share of probe inputs predicted as label v.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="468" rx="8"/>
+  <text class="heading" x="24" y="46">Global entropy of a prompt ordering</text>
+  <text class="sub muted" x="24" y="80">Across the probe inputs, how varied are the labels?</text>
+  <text class="bodyb c-teal" x="24" y="126">High global entropy</text>
+  <rect class="f-neutral" x="24" y="142" width="256" height="40" rx="8"/>
+  <text class="small" x="36" y="167.6">the ending is universally panned</text>
+  <path class="connector" d="M282 162 L296 162"/>
+  <path class="connector" d="M287.0 167.5 L296 162 L287.0 156.5"/>
+  <text class="bodyb" x="308" y="168" text-anchor="middle">0</text>
+  <rect class="f-neutral" x="24" y="192" width="256" height="40" rx="8"/>
+  <text class="small" x="36" y="217.6">features multiple endings</text>
+  <path class="connector" d="M282 212 L296 212"/>
+  <path class="connector" d="M287.0 217.5 L296 212 L287.0 206.5"/>
+  <text class="bodyb" x="308" y="218" text-anchor="middle">1</text>
+  <rect class="f-neutral" x="24" y="242" width="256" height="40" rx="8"/>
+  <text class="small" x="36" y="267.6">quite hard to sit through</text>
+  <path class="connector" d="M282 262 L296 262"/>
+  <path class="connector" d="M287.0 267.5 L296 262 L287.0 256.5"/>
+  <text class="bodyb" x="308" y="268" text-anchor="middle">0</text>
+  <rect class="f-neutral" x="24" y="292" width="256" height="40" rx="8"/>
+  <text class="small" x="36" y="317.6">nice movie</text>
+  <path class="connector" d="M282 312 L296 312"/>
+  <path class="connector" d="M287.0 317.5 L296 312 L287.0 306.5"/>
+  <text class="bodyb" x="308" y="318" text-anchor="middle">1</text>
+  <text class="bodyb c-pink" x="324" y="126">Low global entropy</text>
+  <rect class="f-neutral" x="324" y="142" width="256" height="40" rx="8"/>
+  <text class="small" x="336" y="167.6">the ending is universally panned</text>
+  <path class="connector" d="M582 162 L596 162"/>
+  <path class="connector" d="M587.0 167.5 L596 162 L587.0 156.5"/>
+  <text class="bodyb" x="608" y="168" text-anchor="middle">0</text>
+  <rect class="f-neutral" x="324" y="192" width="256" height="40" rx="8"/>
+  <text class="small" x="336" y="217.6">features multiple endings</text>
+  <path class="connector" d="M582 212 L596 212"/>
+  <path class="connector" d="M587.0 217.5 L596 212 L587.0 206.5"/>
+  <text class="bodyb" x="608" y="218" text-anchor="middle">0</text>
+  <rect class="f-neutral" x="324" y="242" width="256" height="40" rx="8"/>
+  <text class="small" x="336" y="267.6">quite hard to sit through</text>
+  <path class="connector" d="M582 262 L596 262"/>
+  <path class="connector" d="M587.0 267.5 L596 262 L587.0 256.5"/>
+  <text class="bodyb" x="608" y="268" text-anchor="middle">0</text>
+  <rect class="f-neutral" x="324" y="292" width="256" height="40" rx="8"/>
+  <text class="small" x="336" y="317.6">nice movie</text>
+  <path class="connector" d="M582 312 L596 312"/>
+  <path class="connector" d="M587.0 317.5 L596 312 L587.0 306.5"/>
+  <text class="bodyb" x="608" y="318" text-anchor="middle">0</text>
+  <text class="label" x="24" y="380" xml:space="preserve"><tspan dy="0">GlobalE</tspan><tspan dy="6" style="font-size: 13px">m</tspan><tspan dy="-6"> = Σ</tspan><tspan dy="6" style="font-size: 13px">v∈V</tspan><tspan dy="-6"> −p</tspan><tspan dy="-8" style="font-size: 13px">v</tspan><tspan dy="14" style="font-size: 13px">m</tspan><tspan dy="-6"> log p</tspan><tspan dy="-8" style="font-size: 13px">v</tspan><tspan dy="14" style="font-size: 13px">m</tspan></text>
+  <text class="small muted" x="24" y="418">p</text>
+  <text class="small muted" x="36" y="418">is the share of probe inputs that ordering m labels v.</text>
+  <text class="small muted" x="24" y="444">Labels 0 and 1 are sentiment classes.</text>
+</svg>
