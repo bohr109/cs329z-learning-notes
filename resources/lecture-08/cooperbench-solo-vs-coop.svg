@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="452" viewBox="0 0 640 452" role="img" aria-labelledby="title description">
+  <title id="title">Solo agents beat cooperating pairs</title>
+  <desc id="description">CooperBench results from Khatua et al. Success rate when one agent solves both tasks (solo) compared with two agents coordinating their separate work (coop). gpt-5: solo 0.48, coop 0.28. claude: solo 0.47, coop 0.26. minimax: solo 0.36, coop 0.14. qwen coder: solo 0.22, coop 0.13. qwen: solo 0.06, coop 0.05. The slide also shows that the gap persists across task difficulty.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="452" rx="8"/>
+  <text class="heading" x="24" y="46">Solo agents beat cooperating pairs</text>
+  <text class="sub muted" x="24" y="80">Success rate on CooperBench tasks.</text>
+  <path class="rule" d="M150 112 L150 376"/>
+  <text class="small muted" x="150" y="398" text-anchor="middle">0.0</text>
+  <path class="rule" d="M300 112 L300 376"/>
+  <text class="small muted" x="300" y="398" text-anchor="middle">0.2</text>
+  <path class="rule" d="M450 112 L450 376"/>
+  <text class="small muted" x="450" y="398" text-anchor="middle">0.4</text>
+  <path class="rule" d="M600 112 L600 376"/>
+  <text class="small muted" x="600" y="398" text-anchor="middle">0.6</text>
+  <text class="bodyb" x="24" y="144">gpt-5</text>
+  <path class="connector" d="M360 138 L510 138"/>
+  <circle class="c-neutral" cx="360" cy="138" r="8"/>
+  <circle class="c-blue" cx="510" cy="138" r="8"/>
+  <text class="small c-blue" x="524" y="144">0.48</text>
+  <text class="small muted" x="346" y="144" text-anchor="end">0.28</text>
+  <text class="bodyb" x="24" y="196">claude</text>
+  <path class="connector" d="M345 190 L502.5 190"/>
+  <circle class="c-neutral" cx="345" cy="190" r="8"/>
+  <circle class="c-blue" cx="502.5" cy="190" r="8"/>
+  <text class="small c-blue" x="516.5" y="196">0.47</text>
+  <text class="small muted" x="331" y="196" text-anchor="end">0.26</text>
+  <text class="bodyb" x="24" y="248">minimax</text>
+  <path class="connector" d="M255 242 L420 242"/>
+  <circle class="c-neutral" cx="255" cy="242" r="8"/>
+  <circle class="c-blue" cx="420" cy="242" r="8"/>
+  <text class="small c-blue" x="434" y="248">0.36</text>
+  <text class="small muted" x="241" y="248" text-anchor="end">0.14</text>
+  <text class="bodyb" x="24" y="300">qwen coder</text>
+  <path class="connector" d="M247.5 294 L315 294"/>
+  <circle class="c-neutral" cx="247.5" cy="294" r="8"/>
+  <circle class="c-blue" cx="315" cy="294" r="8"/>
+  <text class="small c-blue" x="329" y="300">0.22</text>
+  <text class="small muted" x="233.5" y="300" text-anchor="end">0.13</text>
+  <text class="bodyb" x="24" y="352">qwen</text>
+  <path class="connector" d="M187.5 346 L195 346"/>
+  <circle class="c-neutral" cx="187.5" cy="346" r="8"/>
+  <circle class="c-blue" cx="195" cy="346" r="8"/>
+  <text class="small c-blue" x="209" y="352">0.06</text>
+  <text class="small muted" x="173.5" y="352" text-anchor="end">0.05</text>
+  <circle class="c-blue" cx="160" cy="420" r="7"/>
+  <text class="small muted" x="174" y="425">solo: one agent does both tasks</text>
+  <circle class="c-neutral" cx="436" cy="420" r="7"/>
+  <text class="small muted" x="450" y="425">coop: two agents</text>
+</svg>

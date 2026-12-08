@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="460" viewBox="0 0 640 460" role="img" aria-labelledby="title description">
+  <title id="title">Local entropy of a prompt ordering</title>
+  <desc id="description">From Lu et al., as discussed in the lecture. For one probe input, 'the ending is universally panned', the model's probabilities for labels 0 and 1 are compared. High local entropy: the two labels get similar support. Low local entropy: label 0 gets almost all the support. Local entropy for ordering m averages, over the probe set D, the sum over labels v of minus p log p for each input i.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="460" rx="8"/>
+  <text class="heading" x="24" y="46">Local entropy of a prompt ordering</text>
+  <text class="sub muted" x="24" y="80">For one input, how unsure is the model?</text>
+  <text class="bodyb c-pink" x="24" y="126">High local entropy</text>
+  <rect class="f-neutral" x="24" y="142" width="280" height="40" rx="8"/>
+  <text class="small" x="36" y="167.6">the ending is universally panned</text>
+  <path class="connector" d="M164 184 L164 206"/>
+  <path class="connector" d="M158.5 197.0 L164 206 L169.5 197.0"/>
+  <path class="connector" d="M114 306 L214 306"/>
+  <rect class="f-blue" x="128" y="261" width="30" height="45" rx="2"/>
+  <text class="small muted" x="143" y="328" text-anchor="middle">0</text>
+  <rect class="f-blue" x="174" y="262.8" width="30" height="43.2" rx="2"/>
+  <text class="small muted" x="189" y="328" text-anchor="middle">1</text>
+  <text class="small muted" x="164" y="352" text-anchor="middle">label probabilities</text>
+  <text class="bodyb c-teal" x="328" y="126">Low local entropy</text>
+  <rect class="f-neutral" x="328" y="142" width="280" height="40" rx="8"/>
+  <text class="small" x="340" y="167.6">the ending is universally panned</text>
+  <path class="connector" d="M468 184 L468 206"/>
+  <path class="connector" d="M462.5 197.0 L468 206 L473.5 197.0"/>
+  <path class="connector" d="M418 306 L518 306"/>
+  <rect class="f-blue" x="432" y="223.2" width="30" height="82.8" rx="2"/>
+  <text class="small muted" x="447" y="328" text-anchor="middle">0</text>
+  <rect class="f-blue" x="478" y="298.8" width="30" height="7.2" rx="2"/>
+  <text class="small muted" x="493" y="328" text-anchor="middle">1</text>
+  <text class="small muted" x="468" y="352" text-anchor="middle">label probabilities</text>
+  <text class="label" x="24" y="410" xml:space="preserve"><tspan dy="0">LocalE</tspan><tspan dy="6" style="font-size: 13px">m</tspan><tspan dy="-6"> = (1/|D|) Σ</tspan><tspan dy="6" style="font-size: 13px">i</tspan><tspan dy="-6"> Σ</tspan><tspan dy="6" style="font-size: 13px">v∈V</tspan><tspan dy="-6"> −p</tspan><tspan dy="-8" style="font-size: 13px">v</tspan><tspan dy="14" style="font-size: 13px">i,m</tspan><tspan dy="-6"> log p</tspan><tspan dy="-8" style="font-size: 13px">v</tspan><tspan dy="14" style="font-size: 13px">i,m</tspan></text>
+  <text class="small muted" x="24" y="442">Averaged over the probe set D.</text>
+</svg>

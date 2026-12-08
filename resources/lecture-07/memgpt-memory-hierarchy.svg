@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="572" viewBox="0 0 640 572" role="img" aria-labelledby="title description">
+  <title id="title">MemGPT's memory hierarchy</title>
+  <desc id="description">MemGPT, from Packer et al. The LLM's context window is finite, for example 8k tokens. Its prompt tokens hold the system instructions, which are read-only; the working context, which the model writes through functions; and a FIFO message queue, which the queue manager writes. Completion tokens go to an output buffer. Outside the context window, a function executor reads and writes archival storage and writes the working context. The queue manager moves messages between the FIFO queue and recall storage, which keeps the conversation history; the function executor can read recall storage back into the context.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="572" rx="8"/>
+  <text class="heading" x="24" y="46">MemGPT's memory hierarchy</text>
+  <text class="sub muted" x="24" y="80">A finite context window, managed through tools.</text>
+  <rect class="f-neutral" x="24" y="104" width="592" height="196" rx="8" stroke-dasharray="6 5"/>
+  <text class="tag muted" x="40" y="132">CONTEXT WINDOW · FINITE, E.G. 8K TOKENS</text>
+  <text class="small muted" x="40" y="164">Prompt tokens</text>
+  <text class="small muted" x="476" y="164">Completion</text>
+  <rect class="f-neutral" x="40" y="176" width="130" height="104" rx="8"/>
+  <text class="bodyb" x="105" y="212.2" text-anchor="middle">System</text>
+  <text class="bodyb" x="105" y="235.6" text-anchor="middle">instructions</text>
+  <text class="small muted" x="105" y="257" text-anchor="middle">read-only</text>
+  <rect class="f-blue" x="182" y="176" width="130" height="104" rx="8"/>
+  <text class="bodyb" x="247" y="201.8" text-anchor="middle">Working</text>
+  <text class="bodyb" x="247" y="225.2" text-anchor="middle">context</text>
+  <text class="small muted" x="247" y="246.6" text-anchor="middle">written via</text>
+  <text class="small muted" x="247" y="267.4" text-anchor="middle">functions</text>
+  <rect class="f-blue" x="324" y="176" width="130" height="104" rx="8"/>
+  <text class="bodyb" x="389" y="201.8" text-anchor="middle">FIFO</text>
+  <text class="bodyb" x="389" y="225.2" text-anchor="middle">queue</text>
+  <text class="small muted" x="389" y="246.6" text-anchor="middle">written by the</text>
+  <text class="small muted" x="389" y="267.4" text-anchor="middle">queue manager</text>
+  <rect class="f-neutral" x="476" y="176" width="130" height="104" rx="8"/>
+  <text class="bodyb" x="541" y="222.6" text-anchor="middle">Output</text>
+  <text class="bodyb" x="541" y="246" text-anchor="middle">buffer</text>
+  <path class="connector" d="M456 228 L474 228"/>
+  <path class="connector" d="M465.0 233.5 L474 228 L465.0 222.5"/>
+  <path class="f-teal" d="M24 394 A66 10 0 0 1 156 394 L156 458 A66 10 0 0 1 24 458 Z"/>
+  <path class="f-teal" style="fill: none" d="M24 394 A66 10 0 0 0 156 394"/>
+  <text class="bodyb" x="90" y="425.6" text-anchor="middle">Archival</text>
+  <text class="bodyb" x="90" y="449" text-anchor="middle">storage</text>
+  <rect class="f-neutral" x="186" y="392" width="132" height="68" rx="8"/>
+  <text class="bodyb" x="252" y="420.6" text-anchor="middle">Function</text>
+  <text class="bodyb" x="252" y="444" text-anchor="middle">executor</text>
+  <rect class="f-neutral" x="344" y="392" width="132" height="68" rx="8"/>
+  <text class="bodyb" x="410" y="420.6" text-anchor="middle">Queue</text>
+  <text class="bodyb" x="410" y="444" text-anchor="middle">manager</text>
+  <path class="f-teal" d="M500 394 A58 10 0 0 1 616 394 L616 458 A58 10 0 0 1 500 458 Z"/>
+  <path class="f-teal" style="fill: none" d="M500 394 A58 10 0 0 0 616 394"/>
+  <text class="bodyb" x="558" y="425.6" text-anchor="middle">Recall</text>
+  <text class="bodyb" x="558" y="449" text-anchor="middle">storage</text>
+  <path class="connector" d="M247 390 L247 282"/>
+  <path class="connector" d="M252.5 291.0 L247 282 L241.5 291.0"/>
+  <path class="connector" d="M389 390 L389 282"/>
+  <path class="connector" d="M394.5 291.0 L389 282 L383.5 291.0"/>
+  <path class="connector" d="M158 426 L184 426"/>
+  <path class="connector" d="M175.0 431.5 L184 426 L175.0 420.5"/>
+  <path class="connector" d="M167.0 420.5 L158 426 L167.0 431.5"/>
+  <path class="connector" d="M320 426 L342 426"/>
+  <path class="connector" d="M333.0 431.5 L342 426 L333.0 420.5"/>
+  <path class="connector" d="M329.0 420.5 L320 426 L329.0 431.5"/>
+  <path class="connector" d="M478 426 L498 426"/>
+  <path class="connector" d="M489.0 431.5 L498 426 L489.0 420.5"/>
+  <path class="connector" d="M558 470 L558 500 L252 500 L252 462"/>
+  <path class="connector" d="M257.5 471.0 L252 462 L246.5 471.0"/>
+  <text class="small muted" x="405" y="492" text-anchor="middle">read back via functions</text>
+  <text class="small muted" x="90" y="494" text-anchor="middle">read and write</text>
+  <text class="small muted" x="90" y="514" text-anchor="middle">via functions</text>
+  <text class="small muted" x="558" y="524" text-anchor="middle">conversation</text>
+  <text class="small muted" x="558" y="544" text-anchor="middle">history</text>
+</svg>

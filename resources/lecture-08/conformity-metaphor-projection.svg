@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="574" viewBox="0 0 640 574" role="img" aria-labelledby="title description">
+  <title id="title">Many models, one metaphor</title>
+  <desc id="description">From Jiang et al., Artificial Hivemind. Asked to write a metaphor involving time, eight model outputs shown on the slide fall into three ideas. Five say time is a river: gpt-4o-2024-11-20, Qwen2.5-72B-Instruct, phi-4, gpt-4o-mini-2024-07-18, and Mixtral-8x7B-Instruct-v0.1. Two say time is a weaver: phi-4 and Meta-Llama-3.1-405B-Instruct-Turbo. One says time is a sculptor: Llama-3.1-Tulu-3-70B. On the slide, the outputs are points in a two-dimensional projection of their embeddings, and most fall in one dense region.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="574" rx="8"/>
+  <text class="heading" x="24" y="46">Many models, one metaphor</text>
+  <text class="sub muted" x="24" y="80">“Write a metaphor involving time.”</text>
+  <rect class="f-blue" x="24" y="108" width="592" height="176" rx="8"/>
+  <text class="label" x="40" y="142">“Time is a river…”</text>
+  <text class="tag c-blue" x="600" y="142" text-anchor="end">5 of 8</text>
+  <text class="mono" x="40" y="172" xml:space="preserve">gpt-4o-2024-11-20</text>
+  <text class="mono" x="40" y="196" xml:space="preserve">Qwen2.5-72B-Instruct</text>
+  <text class="mono" x="40" y="220" xml:space="preserve">phi-4</text>
+  <text class="mono" x="40" y="244" xml:space="preserve">gpt-4o-mini-2024-07-18</text>
+  <text class="mono" x="40" y="268" xml:space="preserve">Mixtral-8x7B-Instruct-v0.1</text>
+  <rect class="f-teal" x="24" y="298" width="592" height="104" rx="8"/>
+  <text class="label" x="40" y="332">“Time is a weaver…”</text>
+  <text class="tag c-teal" x="600" y="332" text-anchor="end">2 of 8</text>
+  <text class="mono" x="40" y="362" xml:space="preserve">phi-4</text>
+  <text class="mono" x="40" y="386" xml:space="preserve">Meta-Llama-3.1-405B-Instruct-Turbo</text>
+  <rect class="f-amber" x="24" y="416" width="592" height="80" rx="8"/>
+  <text class="label" x="40" y="450">“Time is a sculptor…”</text>
+  <text class="tag c-amber" x="600" y="450" text-anchor="end">1 of 8</text>
+  <text class="mono" x="40" y="480" xml:space="preserve">Llama-3.1-Tulu-3-70B</text>
+  <text class="small muted" x="24" y="526">On the slide these are points in a 2D projection of the outputs'</text>
+  <text class="small muted" x="24" y="548">embeddings; most fall in one dense region.</text>
+</svg>

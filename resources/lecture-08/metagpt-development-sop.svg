@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="712" viewBox="0 0 640 712" role="img" aria-labelledby="title description">
+  <title id="title">MetaGPT: a software team following an SOP</title>
+  <desc id="description">MetaGPT, from Hong et al. A human gives a one-line requirement: write a classic and simple Flappy Bird game. Following a standard operating procedure, each role produces an artifact for the next: the product manager writes the requirement document (step 1 of 5, define); the architect writes the system design (step 2, design); the project manager writes the tasks and the engineer writes the code (step 3, plan and code); the QA engineer runs the tests (step 4, test). In step 5 the human does the acceptance check: pretty good, I can directly use the interface and keyboard to play Flappy Bird.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="712" rx="8"/>
+  <text class="heading" x="24" y="46">MetaGPT: a software team following an SOP</text>
+  <text class="sub muted" x="24" y="80">Each role hands a document to the next.</text>
+  <rect class="f-amber" x="24" y="104" width="592" height="56" rx="8"/>
+  <text class="body" x="320" y="138.3" text-anchor="middle">Human: “Write a classic and simple Flappy Bird game.”</text>
+  <rect class="f-blue" x="24" y="196" width="190" height="52" rx="8"/>
+  <text class="bodyb" x="119" y="228.3" text-anchor="middle">Product manager</text>
+  <rect class="f-neutral" x="254" y="196" width="210" height="52" rx="8"/>
+  <text class="body" x="359" y="228.3" text-anchor="middle">Requirement document</text>
+  <path class="connector" d="M216 222 L252 222"/>
+  <path class="connector" d="M243.0 227.5 L252 222 L243.0 216.5"/>
+  <text class="tag muted" x="616" y="228" text-anchor="end">1/5 DEFINE</text>
+  <path class="connector" d="M119 162 L119 194"/>
+  <path class="connector" d="M113.5 185.0 L119 194 L124.5 185.0"/>
+  <rect class="f-blue" x="24" y="278" width="190" height="52" rx="8"/>
+  <text class="bodyb" x="119" y="310.3" text-anchor="middle">Architect</text>
+  <rect class="f-neutral" x="254" y="278" width="210" height="52" rx="8"/>
+  <text class="body" x="359" y="310.3" text-anchor="middle">System design</text>
+  <path class="connector" d="M216 304 L252 304"/>
+  <path class="connector" d="M243.0 309.5 L252 304 L243.0 298.5"/>
+  <text class="tag muted" x="616" y="310" text-anchor="end">2/5 DESIGN</text>
+  <path class="connector" d="M359 248 L359 262 L119 262 L119 276"/>
+  <path class="connector" d="M113.5 267.0 L119 276 L124.5 267.0"/>
+  <rect class="f-blue" x="24" y="360" width="190" height="52" rx="8"/>
+  <text class="bodyb" x="119" y="392.3" text-anchor="middle">Project manager</text>
+  <rect class="f-neutral" x="254" y="360" width="210" height="52" rx="8"/>
+  <text class="body" x="359" y="392.3" text-anchor="middle">Tasks</text>
+  <path class="connector" d="M216 386 L252 386"/>
+  <path class="connector" d="M243.0 391.5 L252 386 L243.0 380.5"/>
+  <text class="tag muted" x="616" y="392" text-anchor="end">3/5 PLAN &amp; CODE</text>
+  <path class="connector" d="M359 330 L359 344 L119 344 L119 358"/>
+  <path class="connector" d="M113.5 349.0 L119 358 L124.5 349.0"/>
+  <rect class="f-blue" x="24" y="442" width="190" height="52" rx="8"/>
+  <text class="bodyb" x="119" y="474.3" text-anchor="middle">Engineer</text>
+  <rect class="f-neutral" x="254" y="442" width="210" height="52" rx="8"/>
+  <text class="body" x="359" y="474.3" text-anchor="middle">Code</text>
+  <path class="connector" d="M216 468 L252 468"/>
+  <path class="connector" d="M243.0 473.5 L252 468 L243.0 462.5"/>
+  <path class="connector" d="M359 412 L359 426 L119 426 L119 440"/>
+  <path class="connector" d="M113.5 431.0 L119 440 L124.5 431.0"/>
+  <rect class="f-blue" x="24" y="524" width="190" height="52" rx="8"/>
+  <text class="bodyb" x="119" y="556.3" text-anchor="middle">QA engineer</text>
+  <rect class="f-neutral" x="254" y="524" width="210" height="52" rx="8"/>
+  <text class="body" x="359" y="556.3" text-anchor="middle">Tests</text>
+  <path class="connector" d="M216 550 L252 550"/>
+  <path class="connector" d="M243.0 555.5 L252 550 L243.0 544.5"/>
+  <text class="tag muted" x="616" y="556" text-anchor="end">4/5 TEST</text>
+  <path class="connector" d="M359 494 L359 508 L119 508 L119 522"/>
+  <path class="connector" d="M113.5 513.0 L119 522 L124.5 513.0"/>
+  <path class="connector" d="M359 576 L359 604"/>
+  <path class="connector" d="M353.5 595.0 L359 604 L364.5 595.0"/>
+  <rect class="f-amber" x="24" y="606" width="592" height="80" rx="8"/>
+  <text class="body" x="320" y="640.6" text-anchor="middle">Human acceptance check: “Pretty good! I can directly use the</text>
+  <text class="body" x="320" y="664" text-anchor="middle">interface and keyboard to play Flappy Bird.”</text>
+  <text class="tag muted" x="616" y="594" text-anchor="end">5/5 ACCEPT</text>
+</svg>

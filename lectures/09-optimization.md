@@ -152,15 +152,15 @@ The slides introduce two forms of **entropy**, a measure of how spread out a dis
 
 **Global entropy asks: across many inputs, does the model keep choosing the same label?** On [PDF page 16](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=16), `0` and `1` are sentiment labels. One ordering produces both labels across the four probe inputs; another produces only `0`. The mixed predictions have higher global entropy. The all-`0` predictions have lower global entropy. This is about the distribution across the set, not uncertainty about a single sentence.
 
-[![The lecture contrasts mixed sentiment predictions across four inputs with predicting the same label for every input](../resources/lecture-09/global-entropy.png)](../resources/lecture-09/global-entropy.png)
+![The lecture contrasts mixed sentiment predictions across four inputs with predicting the same label for every input](../resources/lecture-09/global-entropy.svg)
 
-*Lecture illustration reproduced from [PDF page 16](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=16), in the discussion of [Lu et al., Fantastically Ordered Prompts and Where to Find Them](https://aclanthology.org/2022.acl-long.556/). The labels illustrate prediction distributions, not verified accuracy.*
+*Redrawn from the illustration on [PDF page 16](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=16), in the discussion of [Lu et al., Fantastically Ordered Prompts and Where to Find Them](https://aclanthology.org/2022.acl-long.556/). The labels illustrate prediction distributions, not verified accuracy.*
 
 **Local entropy asks: for one input, how uncertain is the model between labels?** On [PDF page 17](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=17), the two bars represent the relative support for labels `0` and `1`. Similar support means higher uncertainty; strong preference for one label means lower uncertainty. Local entropy averages that quantity over the probe inputs.
 
-[![The lecture contrasts similar support for two labels with strong preference for one label and shows local entropy averaged over the probe set](../resources/lecture-09/local-entropy.png)](../resources/lecture-09/local-entropy.png)
+![The lecture contrasts similar support for two labels with strong preference for one label and shows local entropy averaged over the probe set](../resources/lecture-09/local-entropy.svg)
 
-*Lecture illustration reproduced from [PDF page 17](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=17), discussing [Lu et al.](https://aclanthology.org/2022.acl-long.556/). The original labels and equation are preserved.*
+*Redrawn from the illustration on [PDF page 17](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=17), discussing [Lu et al.](https://aclanthology.org/2022.acl-long.556/). The labels and equation follow the slide.*
 
 **Practical extension: made-up probabilities for one message.** For `"The application keeps crashing"`, a prediction of 51% negative and 49% positive has higher local entropy than 98% negative and 2% positive. Those percentages illustrate the concept; they are not measurements from the lecture. A model that predicts 98% positive would also have low entropy, despite choosing the wrong sentiment.
 
@@ -279,9 +279,9 @@ The proposal inputs are:
 | **Successful program traces** | Examples of the program's execution and outputs. |
 | **Prompting tips** | Different directions for generating candidate instructions. |
 
-[![Program summary, data summary, successful traces, and prompting tips feed an LLM that proposes instructions](../resources/lecture-09/mipro-grounded-instruction-proposal.png)](../resources/lecture-09/mipro-grounded-instruction-proposal.png)
+![Program summary, data summary, successful traces, and prompting tips feed an LLM that proposes instructions](../resources/lecture-09/mipro-grounded-instruction-proposal.svg)
 
-*Lecture diagram cropped from [PDF page 45](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=45). The MIPROv2 walkthrough is introduced on page 26 with a citation to [Opsahl-Ong et al.](https://aclanthology.org/2024.emnlp-main.525/); this image reproduces the lecture's illustration.*
+*Redrawn from the diagram on [PDF page 45](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=45). The MIPROv2 walkthrough is introduced on page 26 with a citation to [Opsahl-Ong et al.](https://aclanthology.org/2024.emnlp-main.525/).*
 
 For Iris classification, these inputs can produce instructions about using the measurements and explaining the prediction. The slides also show candidates with high-stakes framing. Such wording still has to earn its place through evaluation; the framing itself supplies no evidence of a better classifier.
 
@@ -334,9 +334,9 @@ The final example on page 63 contains both the chosen instruction and demonstrat
 
 **Classroom Q&A: does MIPRO return a distribution or one configuration?** The lecturer says the search explores alternatives but ultimately returns one selected instruction-and-demonstration configuration. The search beliefs guide exploration; they are not a requirement to sample a new prompt configuration for every user request. He mentions returning a distribution as a possible idea, not the behavior of the presented method ([lecture video, 37:10](https://youtu.be/e_m99aR7_3Q?t=2230)).
 
-[![An initial Iris-classification instruction becomes a configured module containing a revised instruction and a worked demonstration](../resources/lecture-09/mipro-optimized-module.png)](../resources/lecture-09/mipro-optimized-module.png)
+![An initial Iris-classification instruction becomes a configured module containing a revised instruction and a worked demonstration](../resources/lecture-09/mipro-optimized-module.svg)
 
-*Lecture example cropped from [PDF page 63](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=63), in the MIPROv2 walkthrough of [Opsahl-Ong et al.](https://aclanthology.org/2024.emnlp-main.525/). The generated prompt and rationale are reproduced as shown; their presence is not independent verification of the rationale's factual claims.*
+*Redrawn from the example on [PDF page 63](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=63), in the MIPROv2 walkthrough of [Opsahl-Ong et al.](https://aclanthology.org/2024.emnlp-main.525/). The generated prompt and rationale are quoted as shown, with INSTRUCTION and DEMONSTRATION labels added; their presence is not independent verification of the rationale's factual claims.*
 
 ### TextGrad: send textual feedback back through the system
 
@@ -431,9 +431,9 @@ The difference from SFT is the learning signal: instead of supplying a demonstra
 
 ### Reading the PPO diagram
 
-[![PPO uses policy, reference, reward, and value models; GRPO replaces the value model with group-based advantage computation; the legend distinguishes trained and frozen models](../resources/lecture-09/ppo-vs-grpo.png)](../resources/lecture-09/ppo-vs-grpo.png)
+![PPO uses policy, reference, reward, and value models; GRPO replaces the value model with group-based advantage computation; the legend distinguishes trained and frozen models](../resources/lecture-09/ppo-vs-grpo.svg)
 
-*Figure cropped from [PDF page 83](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=83). The slide credits [DeepSeekMath](https://arxiv.org/abs/2402.03300). Both architectures, the trained/frozen legend, and the original figure caption are preserved.*
+*Redrawn from the figure on [PDF page 83](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=83). The slide credits [DeepSeekMath](https://arxiv.org/abs/2402.03300). Both architectures and the trained/frozen legend follow the slide; the subtitle paraphrases the original figure caption.*
 
 The PPO configuration on [PDF pages 83-87](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=83) includes four model roles:
 
@@ -484,9 +484,9 @@ The analogy on [PDF page 97](https://web.stanford.edu/class/cs329z/slides/lectur
 
 The arithmetic diagram on [PDF page 98](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=98) asks for `5 + (2 x 3)`. It contrasts three learning setups:
 
-[![SFT scores a teacher-generated solution, RL assigns a final reward to a student attempt, and on-policy distillation obtains teacher token probabilities along that student attempt](../resources/lecture-09/sft-rl-on-policy-distillation.png)](../resources/lecture-09/sft-rl-on-policy-distillation.png)
+![SFT scores a teacher-generated solution, RL assigns a final reward to a student attempt, and on-policy distillation obtains teacher token probabilities along that student attempt](../resources/lecture-09/sft-rl-on-policy-distillation.svg)
 
-*Diagram cropped from [PDF page 98](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=98). The slide credits Thinking Machines Lab's [On-Policy Distillation](https://thinkingmachines.ai/blog/on-policy-distillation/). The probabilities and reward are the source's teaching example, not measurements of this wiki's systems.*
+*Redrawn from the diagram on [PDF page 98](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=98). The slide credits Thinking Machines Lab's [On-Policy Distillation](https://thinkingmachines.ai/blog/on-policy-distillation/). The probabilities and reward are the source's teaching example, not measurements of this wiki's systems.*
 
 | Setup | Whose path is used? | Feedback illustrated |
 | --- | --- | --- |
@@ -566,9 +566,9 @@ There are two levels to keep separate: **the task-solving system being evaluated
 
 The Darwin Godel Machine diagram on [PDF page 107](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=107) shows an archive of coding-agent versions and a repeated self-modification process:
 
-[![A parent coding agent self-modifies, the child is evaluated on benchmark tasks, and the new agent is added to an archive of versions](../resources/lecture-09/darwin-godel-machine-loop.png)](../resources/lecture-09/darwin-godel-machine-loop.png)
+![A parent coding agent self-modifies, the child is evaluated on benchmark tasks, and the new agent is added to an archive of versions](../resources/lecture-09/darwin-godel-machine-loop.svg)
 
-*Diagram cropped from [PDF page 107](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=107). The slide credits [Darwin Godel Machine](https://arxiv.org/abs/2505.22954). The two repositories distinguish editing the agent itself from solving a benchmark task.*
+*Redrawn from the diagram on [PDF page 107](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=107). The slide credits [Darwin Godel Machine](https://arxiv.org/abs/2505.22954). The two repositories distinguish editing the agent itself from solving a benchmark task.*
 
 1. Select a parent agent from the archive.
 2. Give that agent its own repository and a self-improvement task, so it proposes a code change to its implementation.
@@ -587,9 +587,9 @@ The ablation plots on [PDF page 109](https://web.stanford.edu/class/cs329z/slide
 
 In the Meta-Harness diagram on [PDF page 110](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=110), a **meta-agent** proposes changes to the harness around an LLM. A harness is the surrounding execution system; see [agent harness design](../concepts/agent-harness-design.md).
 
-[![A meta-agent proposes harness code, evaluates the harness plus LLM on tasks, and stores code, traces, and scores in a filesystem for future proposals](../resources/lecture-09/meta-harness-loop.png)](../resources/lecture-09/meta-harness-loop.png)
+![A meta-agent proposes harness code, evaluates the harness plus LLM on tasks, and stores code, traces, and scores in a filesystem for future proposals](../resources/lecture-09/meta-harness-loop.svg)
 
-*Diagram cropped from [PDF page 110](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=110). The slide credits the [Meta-Harness paper](https://arxiv.org/abs/2603.28052). The stored artifacts and feedback path are preserved.*
+*Redrawn from the diagram on [PDF page 110](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=110). The slide credits the [Meta-Harness paper](https://arxiv.org/abs/2603.28052). The stored artifacts and feedback path follow the slide.*
 
 The diagram has three steps:
 
@@ -607,9 +607,9 @@ Unlike the self-modifying parent in the Darwin Godel Machine example, the meta-a
 
 The Auto-Research loop on [PDF pages 112-113](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=112) broadens the idea to experiments over repository code:
 
-[![Auto-Research reads context, proposes and tests a change, keeps or reverts it based on metrics, records the result, and repeats](../resources/lecture-09/auto-research-loop.png)](../resources/lecture-09/auto-research-loop.png)
+![Auto-Research reads context, proposes and tests a change, keeps or reverts it based on metrics, records the result, and repeats](../resources/lecture-09/auto-research-loop.svg)
 
-*Diagram cropped from [PDF page 113](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=113). The slide credits Cerebras's [How to Stop Your Autoresearch Loop from Cheating](https://www.cerebras.ai/blog/how-to-stop-your-autoresearch-loop-from-cheating). The pictured Git-reset step belongs to that experiment illustration; it is not an instruction to reset the reader's working tree.*
+*Redrawn from the diagram on [PDF page 113](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=113). The slide credits Cerebras's [How to Stop Your Autoresearch Loop from Cheating](https://www.cerebras.ai/blog/how-to-stop-your-autoresearch-loop-from-cheating). The pictured Git-reset step belongs to that experiment illustration; it is not an instruction to reset the reader's working tree.*
 
 | Step | What the agent does | Why it matters |
 | --- | --- | --- |
