@@ -69,11 +69,11 @@ The files are the visible part. Around them, the tool does the bookkeeping peopl
 
 Short version: the tool checks that documents exist and what their status fields say. Everything else is on people.
 
-- **Checked in code.** A handoff check command fails if a required document is missing or isn't in the required state ([source](https://github.com/max9159/agent-context-store/blob/v0.3.1/src/packages/core/src/index.ts#L1815)).
-- **An instruction, not enforcement.** The receiving role's skill tells the agent to run that check before starting, when an upstream handoff exists. If the agent skips it, or it fails, nothing stops the next command.
-- **Left to people.** Whether the content is right, and who approved it. At the BA, SA, and QA handoffs, the skill tells the agent to ask a person and then set the approval field itself ([BA skill](https://github.com/max9159/agent-context-store/blob/v0.3.1/src/packages/cli/agent-config/skills/acs-ba/SKILL.md)). The tool reads the field. It doesn't record who said yes.
+- **Checked in code.** `acs handoff check --from <role> --to <role> --task <id>` fails if a required document type is missing or isn't in the required state ([CLI](https://github.com/max9159/agent-context-store/blob/v0.3.1/src/packages/cli/src/index.ts#L589-L601), [`checkHandoffPolicy`](https://github.com/max9159/agent-context-store/blob/v0.3.1/src/packages/core/src/index.ts#L1815-L1853)). That's the form the receiving skills use ([SA skill](https://github.com/max9159/agent-context-store/blob/v0.3.1/src/packages/cli/agent-config/skills/acs-sa/SKILL.md#L35-L40)). The other form, `acs handoff check <id or path>`, only checks the handoff record's structure and that the files it lists exist ([CLI](https://github.com/max9159/agent-context-store/blob/v0.3.1/src/packages/cli/src/index.ts#L603-L611), [`checkHandoff`](https://github.com/max9159/agent-context-store/blob/v0.3.1/src/packages/core/src/index.ts#L1189-L1225)).
+- **An instruction, not enforcement.** The receiving role's skill tells the agent to run the `--from --to --task` check before starting, when an upstream handoff exists. If the agent skips it, or it fails, nothing stops the next command.
+- **Left to people.** Whether the content is right, and who approved it. At the BA, SA, and QA handoffs, the skill tells the agent to ask a person and then set the approval field itself ([BA skill](https://github.com/max9159/agent-context-store/blob/v0.3.1/src/packages/cli/agent-config/skills/acs-ba/SKILL.md)). The tool reads the field. For these document approvals it doesn't record who said yes. Separately, `acs handoff approve` marks a handoff record approved and stamps it with a time and, if the caller supplies one, a reviewer name ([CLI](https://github.com/max9159/agent-context-store/blob/v0.3.1/src/packages/cli/src/index.ts#L628-L644), [`approveHandoff`](https://github.com/max9159/agent-context-store/blob/v0.3.1/src/packages/core/src/index.ts#L1310-L1317)). No role skill calls it. That name isn't authenticated, so it shows what the caller supplied, not who approved.
 
-One more gap: the handoff record has a summary field and an open-questions field. Both start as placeholder text, and the placeholders pass validation.
+One more gap: the handoff record has a summary field and an open-questions field. Both start as placeholder text. The ID/path form accepts the placeholders, and the `--from --to --task` form doesn't read the record at all.
 
 ### What I saw
 
@@ -86,8 +86,8 @@ That's all I can claim. I didn't record which files the receiving agent actually
 ## Lessons and trade-offs
 
 - **Decide what crosses, on purpose.** Each person's agent session holds context the next person's agent won't have. If you don't choose what gets handed over, the default is whatever someone remembers to paste. We chose documents over conversation: the receiver gets decisions, not the path to them. The intended payoff is a smaller, cleaner starting context, which I didn't measure. The cost is plain: whatever the sender didn't write down is gone.
-- **Ask what "approved" actually proves.** In our setup it proves a field says approved. A person was supposed to be asked first, but an agent that sets the field without asking passes the same check. If a sign-off matters to your team, find out whether your process records who gave it.
-- **Separate what code enforces from what an agent is told to do.** Take our handoff check. The check itself is code: if a required document is missing or not marked ready, it fails every time. But nothing forces it to run. A skill file tells the receiving agent to run it first, and if the agent skips it, or ignores a failure, the next command still works. So what we have is a reliable check behind a reminder, not a gate. Any rule you give an agent through a prompt or a skill file has the same gap.
+- **Ask what "approved" actually proves.** In our setup a document's approval proves a field says approved. A person was supposed to be asked first, but an agent that sets the field without asking passes the same check. We also used the tool's handoff approval command. It can record a reviewer name, but the name is whatever the caller supplied. If a sign-off matters to your team, find out whether your process records who gave it.
+- **Separate what code enforces from what an agent is told to do.** Take our handoff check. The check itself is code: if a required document type is missing or isn't in the required state, it fails every time. But nothing forces it to run. A skill file tells the receiving agent to run it first, and if the agent skips it, or ignores a failure, the next command still works. So what we have is a reliable check behind a reminder, not a gate. Any rule you give an agent through a prompt or a skill file has the same gap.
 - **A handoff isn't free, so pick your boundaries.** Each one means documents, a record, and a package. I didn't measure the cost, and this evidence can't say which boundaries earn it. It's worth asking before you formalize every one.
 
 ## Course connections
@@ -119,5 +119,5 @@ Two nearby field notes:
 
 - What's the smallest handoff record that lets the receiver start?
 - Should the sending side run the same check, in code, before a handoff can be created? That still wouldn't show a person approved.
-- Can an approval be tied to a person instead of a field any agent can edit?
+- Can an approval be tied to an authenticated person, instead of a field any agent can edit or a name any caller can supply?
 - Which boundaries are too small to be worth a record?
