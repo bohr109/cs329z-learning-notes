@@ -5,17 +5,17 @@ This guide suggests what to read next. There are two ways in:
 - **[Learn a topic in order](#learn-a-topic-in-order).** Three short reading routes build one idea at a time, starting from the basics.
 - **[Answer a specific question](#answer-a-specific-question).** Ten paths start from a problem you might hit while building an agent, then compare real cases.
 
-Read one step at a time, skip what you already know, and come back when you find a gap. There is no timetable.
+Read one step at a time, skip what you already know, and come back when you find a gap. The times in the tables are rough estimates of reading plus the questions, for planning only. There is no timetable.
 
 The wiki's editors chose these sequences; they are not the course's official order. Field notes are contributors' own experience, and each says what it shows and what it does not. For every lecture guide in course order, use the [index](INDEX.md#lectures). To study with an AI assistant, use the [AI study guide](LEARN_WITH_AGENT.md).
 
 ## Learn a topic in order
 
-| Goal | Route |
-| --- | --- |
-| See how models, loops, tools, and control flow fit together | [Understand how agents work](#understand-how-agents-work) |
-| Check outcomes, recover from failures, and limit what an agent can do | [Make an agent more reliable](#make-an-agent-more-reliable) |
-| See how retrieval, context, and memory decide what an agent knows | [Manage what an agent knows](#manage-what-an-agent-knows) |
+| Goal | Route | Time |
+| --- | --- | --- |
+| See how models, loops, tools, and control flow fit together | [Understand how agents work](#understand-how-agents-work) | about 1.5 hours |
+| Check outcomes, recover from failures, and limit what an agent can do | [Make an agent more reliable](#make-an-agent-more-reliable) | about 1 hour |
+| See how retrieval, context, and memory decide what an agent knows | [Manage what an agent knows](#manage-what-an-agent-knows) | about 2 hours |
 
 ### Understand how agents work
 
@@ -70,18 +70,18 @@ Pick the question closest to yours. Each path names the distinction to look for,
 
 Cases support different kinds of conclusions: a firsthand account, a source-code study, and a small experiment each show different things. Every case keeps its contributor's credit and states its limits. The selection is not a ranking of contributors. To browse every field note, use the [full catalog](INDEX.md#field-notes).
 
-| Your question | Path |
-| --- | --- |
-| How does an agent know when to stop? | [Stopping and completion](#stopping-and-completion) |
-| How do I require human approval for consequential actions? | [Approval before execution](#approval-before-execution) |
-| A tool keeps failing: retry, stop, or report? | [Tool failure and recovery](#tool-failure-and-recovery) |
-| When should an agent stop acting autonomously and return the decision to a person? | [Returning control to a person](#returning-control-to-a-person) |
-| When should code fix the workflow, and when should the model choose? | [Workflow or model decision](#workflow-or-model-decision) |
-| The rule is in a skill; why did the agent not follow it? | [Skill loading and enforcement](#skill-loading-and-enforcement) |
-| The tool call succeeded; why is the result still wrong? | [Successful calls and wrong outcomes](#successful-calls-and-wrong-outcomes) |
-| The agent found no data: which layer failed? | [Diagnosing missing evidence](#diagnosing-missing-evidence) |
-| How do I provide enough context without loading the whole repository? | [Selective context](#selective-context) |
-| Did my prompt or skill change actually improve behavior? | [Checking an improvement](#checking-an-improvement) |
+| Your question | Path | Time |
+| --- | --- | --- |
+| How does an agent know when to stop? | [Stopping and completion](#stopping-and-completion) | about 45 min |
+| How do I require human approval for consequential actions? | [Approval before execution](#approval-before-execution) | about 45 min |
+| A tool keeps failing: retry, stop, or report? | [Tool failure and recovery](#tool-failure-and-recovery) | about 45 min |
+| When should an agent stop acting autonomously and return the decision to a person? | [Returning control to a person](#returning-control-to-a-person) | about 1.5 hours |
+| When should code fix the workflow, and when should the model choose? | [Workflow or model decision](#workflow-or-model-decision) | about 1 hour |
+| The rule is in a skill; why did the agent not follow it? | [Skill loading and enforcement](#skill-loading-and-enforcement) | about 1.5 hours |
+| The tool call succeeded; why is the result still wrong? | [Successful calls and wrong outcomes](#successful-calls-and-wrong-outcomes) | about 1 hour |
+| The agent found no data: which layer failed? | [Diagnosing missing evidence](#diagnosing-missing-evidence) | about 1.5 hours |
+| How do I provide enough context without loading the whole repository? | [Selective context](#selective-context) | about 45 min |
+| Did my prompt or skill change actually improve behavior? | [Checking an improvement](#checking-an-improvement) | about 45 min |
 
 ### Stopping and completion
 
@@ -186,13 +186,13 @@ Cases support different kinds of conclusions: a firsthand account, a source-code
 
 These longer sequences are optional. Use them for a broader comparison after you have worked through a focused question.
 
-| Learning focus | Sequence |
-| --- | --- |
-| Calls, checks, and actual task success | [Checks and outcomes](#checks-and-outcomes) |
-| What reached context and what was trusted | [Context and memory](#context-and-memory) |
-| Evidence discovery and search-loop limits | [Retrieval and stopping](#retrieval-and-stopping) |
-| Decision owners and execution boundaries | [Control and authority](#control-and-authority) |
-| Feedback, evaluation, and release decisions | [Feedback and improvement](#feedback-and-improvement) |
+| Learning focus | Sequence | Time |
+| --- | --- | --- |
+| Calls, checks, and actual task success | [Checks and outcomes](#checks-and-outcomes) | about 1 hour |
+| What reached context and what was trusted | [Context and memory](#context-and-memory) | about 1.5 hours |
+| Evidence discovery and search-loop limits | [Retrieval and stopping](#retrieval-and-stopping) | about 1 hour |
+| Decision owners and execution boundaries | [Control and authority](#control-and-authority) | about 5 hours |
+| Feedback, evaluation, and release decisions | [Feedback and improvement](#feedback-and-improvement) | about 3.5 hours |
 
 ### Checks and outcomes
 
