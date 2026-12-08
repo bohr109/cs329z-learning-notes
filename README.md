@@ -85,3 +85,13 @@ Share one decision, failure, investigation, or open question from a system you b
 Open an issue to discuss an idea, or follow the [field-note guide](field-notes/README.md) to open a pull request. Each note credits its contributors. Corrections, clearer examples, and better reading routes are welcome too.
 
 See the guides for [lectures](lectures/README.md), [concepts](concepts/README.md), and [field notes](field-notes/README.md). Link new pages from [INDEX.md](INDEX.md).
+
+## License
+
+The writing and the diagrams drawn for this wiki are licensed under [CC BY 4.0](LICENSE): you can share and adapt them if you credit the source. The code in [`scripts/`](scripts) and [`examples/`](examples) is under the [MIT License](LICENSE-CODE). By contributing, you agree to license your contribution the same way.
+
+Some files come from elsewhere and keep their own licenses:
+
+- **Figures reproduced from papers and other sources** keep the license named in their caption, such as CC BY 4.0, CC BY-SA 4.0, CC0, MIT, or Apache 2.0. Where a folder has its own license file, as in [`resources/privacylens/`](resources/privacylens/LICENSE), [`resources/toolbench/`](resources/toolbench/LICENSE), and [`resources/lecture-19/`](resources/lecture-19/proactivebench-LICENSE), that file applies.
+- **The DejaVu fonts** in [`examples/react-trace/fonts/`](examples/react-trace/fonts/COPYRIGHT) keep their own license.
+- **The CS 329Z course materials** that the notes link to, such as slides and recordings, belong to their owners and are not covered by these licenses.
