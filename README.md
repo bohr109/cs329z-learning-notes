@@ -1,5 +1,9 @@
 # CS 329Z Learning Wiki
 
+**English** · [繁體中文](README.zh-TW.md)
+
+[![Content license: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE) [![Code license: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE-CODE)
+
 An unofficial community wiki for Stanford's CS 329Z, a course on AI agents. It has **17 lecture guides** and **50+ field notes** on how to build, test, and debug agents.
 
 **New to AI agents?** You don't need to be enrolled in the course or to have built an agent. Knowing what an API is helps. Pick the row that fits you:
@@ -82,6 +86,6 @@ These are unofficial community notes, not affiliated with Stanford. Lecture guid
 
 Share one decision, failure, investigation, or open question from a system you built or studied. Partial results and failed approaches are welcome. Say what happened, what you observed, how it connects to the course, and what is still uncertain. Remove sensitive details.
 
-Open an issue to discuss an idea, or follow the [field-note guide](field-notes/README.md) to open a pull request. Each note credits its contributors. Corrections, clearer examples, and better reading routes are welcome too.
+Open an issue to discuss an idea, or read [how to contribute](CONTRIBUTING.md) and the [field-note guide](field-notes/README.md) to open a pull request. Each note credits its contributors. Corrections, clearer examples, and better reading routes are welcome too.
 
 See the guides for [lectures](lectures/README.md), [concepts](concepts/README.md), and [field notes](field-notes/README.md). Link new pages from [INDEX.md](INDEX.md).
