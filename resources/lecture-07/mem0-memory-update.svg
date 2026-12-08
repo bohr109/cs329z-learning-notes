@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="700" viewBox="0 0 640 700" role="img" aria-labelledby="title description">
+  <title id="title">Mem0: extract, then update</title>
+  <desc id="description">Mem0's two phases, from Chhikara et al. Extraction: an LLM reads the conversation summary, the last m messages, and the new message pair, and proposes new candidate memories. A summary generator keeps the summary up to date from the database. Update: for each candidate, the top s similar memories are fetched from the database. An LLM tool call compares them and chooses one operation: ADD, UPDATE, DELETE, or NOOP. The result is written to the database.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="700" rx="8"/>
+  <text class="heading" x="24" y="46">Mem0: extract, then update</text>
+  <text class="sub muted" x="24" y="80">Propose candidates first, then decide what changes.</text>
+  <text class="label c-blue" x="24" y="128">Extraction: what might be worth remembering?</text>
+  <rect class="f-neutral" x="24" y="146" width="236" height="168" rx="8"/>
+  <text class="tag muted" x="40" y="172">LLM INPUT</text>
+  <rect class="f-blue" x="40" y="186" width="204" height="32" rx="8"/>
+  <text class="small" x="142" y="207.6" text-anchor="middle">Conversation summary</text>
+  <rect class="f-blue" x="40" y="226" width="204" height="32" rx="8"/>
+  <text class="small" x="142" y="247.6" text-anchor="middle">Last m messages</text>
+  <rect class="f-neutral" x="40" y="266" width="204" height="32" rx="8"/>
+  <text class="small" x="142" y="287.6" text-anchor="middle">New message pair</text>
+  <rect class="f-blue" x="300" y="198" width="112" height="64" rx="8"/>
+  <text class="bodyb" x="356" y="236.3" text-anchor="middle">LLM</text>
+  <path class="connector" d="M262 230 L298 230"/>
+  <path class="connector" d="M289.0 235.5 L298 230 L289.0 224.5"/>
+  <rect class="f-amber" x="452" y="190" width="164" height="80" rx="8"/>
+  <text class="bodyb" x="534" y="214.2" text-anchor="middle">Candidate</text>
+  <text class="bodyb" x="534" y="237.6" text-anchor="middle">memories</text>
+  <text class="small muted" x="534" y="259" text-anchor="middle">not yet stored</text>
+  <path class="connector" d="M414 230 L450 230"/>
+  <path class="connector" d="M441.0 235.5 L450 230 L441.0 224.5"/>
+  <text class="small muted" x="534" y="296" text-anchor="middle">each one goes to</text>
+  <text class="small muted" x="534" y="316" text-anchor="middle">the update phase</text>
+  <path class="rule" d="M24 346 L616 346"/>
+  <text class="label c-blue" x="24" y="388">Update: what should change in the store?</text>
+  <rect class="f-amber" x="24" y="420" width="150" height="48" rx="8"/>
+  <text class="small" x="99" y="449.6" text-anchor="middle">Candidate memory</text>
+  <rect class="f-neutral" x="24" y="486" width="150" height="48" rx="8"/>
+  <text class="small" x="99" y="505.2" text-anchor="middle">Top s similar</text>
+  <text class="small" x="99" y="526" text-anchor="middle">memories</text>
+  <rect class="f-blue" x="204" y="440" width="110" height="64" rx="8"/>
+  <text class="bodyb" x="259" y="467.9" text-anchor="middle">LLM</text>
+  <text class="small muted" x="259" y="489.3" text-anchor="middle">tool call</text>
+  <path class="connector" d="M176 444 L190 444 L190 472 L202 472"/>
+  <path class="connector" d="M193.0 477.5 L202 472 L193.0 466.5"/>
+  <path class="connector" d="M176 510 L190 510 L190 472"/>
+  <rect class="f-teal" x="346" y="412" width="104" height="32" rx="8"/>
+  <text class="tag" x="398" y="433.6" text-anchor="middle">ADD</text>
+  <path class="connector" d="M316 472 L330 472 L330 428 L344 428"/>
+  <path class="connector" d="M335.0 433.5 L344 428 L335.0 422.5"/>
+  <path class="connector" d="M452 428 L474 428 L474 470 L494 470"/>
+  <rect class="f-blue" x="346" y="452" width="104" height="32" rx="8"/>
+  <text class="tag" x="398" y="473.6" text-anchor="middle">UPDATE</text>
+  <path class="connector" d="M316 472 L330 472 L330 468 L344 468"/>
+  <path class="connector" d="M335.0 473.5 L344 468 L335.0 462.5"/>
+  <path class="connector" d="M452 468 L474 468 L474 470 L494 470"/>
+  <path class="connector" d="M485.0 475.5 L494 470 L485.0 464.5"/>
+  <rect class="f-pink" x="346" y="492" width="104" height="32" rx="8"/>
+  <text class="tag" x="398" y="513.6" text-anchor="middle">DELETE</text>
+  <path class="connector" d="M316 472 L330 472 L330 508 L344 508"/>
+  <path class="connector" d="M335.0 513.5 L344 508 L335.0 502.5"/>
+  <path class="connector" d="M452 508 L474 508 L474 470 L494 470"/>
+  <rect class="f-neutral" x="346" y="532" width="104" height="32" rx="8"/>
+  <text class="tag" x="398" y="553.6" text-anchor="middle">NOOP</text>
+  <path class="connector" d="M316 472 L330 472 L330 548 L344 548"/>
+  <path class="connector" d="M335.0 553.5 L344 548 L335.0 542.5"/>
+  <text class="small muted" x="462" y="554">no change</text>
+  <path class="f-teal" d="M496 430 A60 10 0 0 1 616 430 L616 510 A60 10 0 0 1 496 510 Z"/>
+  <path class="f-teal" style="fill: none" d="M496 430 A60 10 0 0 0 616 430"/>
+  <text class="bodyb" x="556" y="470.9" text-anchor="middle">Database</text>
+  <text class="small muted" x="556" y="492.3" text-anchor="middle">memories</text>
+  <path class="connector dashed" d="M556 522 L556 600 L99 600 L99 536"/>
+  <path class="connector" d="M104.5 545.0 L99 536 L93.5 545.0"/>
+  <rect class="background" x="228.2" y="589" width="203.6" height="22" rx="4"/>
+  <text class="small muted" x="330" y="605.6" text-anchor="middle">fetch similar memories</text>
+  <text class="small muted" x="24" y="652">A summary generator keeps the conversation summary up to date</text>
+  <text class="small muted" x="24" y="674">from the database.</text>
+</svg>
