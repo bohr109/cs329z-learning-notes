@@ -7,7 +7,12 @@ if (!/^[0-9a-f]{40}$/.test(base ?? '')) {
   process.exit(2);
 }
 
-const exemptFiles = new Set(['INDEX.md', 'README.md', 'LEARN_WITH_AGENT.md']);
+// Repository guidance files at the top level are not notes and need no index entry.
+const exemptFiles = new Set([
+  'INDEX.md', 'README.md', 'LEARN_WITH_AGENT.md',
+  'CONTRIBUTING.md', 'CODE_OF_CONDUCT.md', 'SECURITY.md',
+]);
+const isReadmeTranslation = (path) => /^README\.[A-Za-z-]+\.md$/.test(path);
 const exemptDirs = ['.github/', '.obsidian/', 'scripts/'];
 const added = execFileSync('git', [
   'diff', '--name-only', '--diff-filter=A', '-z', base, 'HEAD', '--',
@@ -15,6 +20,7 @@ const added = execFileSync('git', [
   .split('\0')
   .filter((path) => path.endsWith('.md')
     && !exemptFiles.has(path)
+    && !isReadmeTranslation(path)
     && !exemptDirs.some((dir) => path.startsWith(dir)));
 
 const index = readFileSync('INDEX.md', 'utf8');
