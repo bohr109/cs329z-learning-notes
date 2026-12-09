@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="500" viewBox="0 0 640 500" role="img" aria-labelledby="title description">
+  <title id="title">When should a proactive agent interrupt?</title>
+  <desc id="description">Drawn for this guide from the decision rule on Lecture 19, PDF page 27, with example values. The expected utility of interrupting is P times B minus (1 minus P) times the false-positive cost. The expected utility of staying quiet is minus P times the false-negative cost. Interrupt when the first is higher, which happens when P exceeds C_FP divided by (B + C_FP + C_FN). With B = 1, C_FP = 1, and C_FN = 0.5 the threshold is 0.4. If the interruption is more distracting, C_FP = 3, the threshold rises to about 0.67.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="500" rx="8"/>
+  <text class="heading" x="24" y="46">When to interrupt</text>
+  <text class="sub muted" x="24" y="80">Compare expected utilities as confidence P(τ) grows</text>
+  <path class="connector" d="M84 116 L84 356 L600 356"/>
+  <text class="small muted" x="74" y="361" text-anchor="end">-3</text>
+  <text class="small muted" x="74" y="301" text-anchor="end">-2</text>
+  <text class="small muted" x="74" y="241" text-anchor="end">-1</text>
+  <text class="small muted" x="74" y="181" text-anchor="end">0</text>
+  <text class="small muted" x="74" y="121" text-anchor="end">1</text>
+  <path class="rule" d="M84 176 L600 176"/>
+  <text class="small muted" x="84" y="378" text-anchor="middle">0</text>
+  <text class="small muted" x="213" y="378" text-anchor="middle">0.25</text>
+  <text class="small muted" x="342" y="378" text-anchor="middle">0.5</text>
+  <text class="small muted" x="471" y="378" text-anchor="middle">0.75</text>
+  <text class="small muted" x="600" y="378" text-anchor="middle">1</text>
+  <text class="small muted" x="342" y="402" text-anchor="middle">P(τ): confidence that the suggestion is useful</text>
+  <path class="connector s-neutral" style="stroke-width: 3" d="M84.0 176.0 L600.0 206.0"/>
+  <path class="connector s-teal" style="stroke-width: 3" d="M84.0 236.0 L600.0 116.0"/>
+  <path class="connector s-pink dashed" style="stroke-width: 3" d="M84.0 356.0 L600.0 116.0"/>
+  <path class="connector s-teal dashed" d="M290.4 188.0 L290.4 356"/>
+  <circle class="c-teal" cx="290.4" cy="188.0" r="5"/>
+  <path class="connector s-pink dashed" d="M428.0 196.0 L428.0 356"/>
+  <circle class="c-pink" cx="428.0" cy="196.0" r="5"/>
+  <text class="bodyb c-teal" x="284.4" y="346" text-anchor="end">0.4</text>
+  <text class="bodyb c-pink" x="434" y="346">0.67</text>
+  <text class="small c-teal" x="135.6" y="248">interrupt, C_FP = 1</text>
+  <text class="small c-pink" x="99.48" y="346.8">interrupt, C_FP = 3</text>
+  <text class="small muted" x="594" y="196" text-anchor="end">stay quiet</text>
+  <text class="monob" x="24" y="436" xml:space="preserve">Interrupt when P(τ) &gt; C_FP / (B + C_FP + C_FN)</text>
+  <text class="small muted" x="24" y="464">Example values: B = 1, C_FN = 0.5. A more distracting interruption (C_FP = 3)</text>
+  <text class="small muted" x="24" y="486">needs more confidence before the agent speaks up.</text>
+</svg>

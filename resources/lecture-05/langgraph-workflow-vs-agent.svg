@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="560" viewBox="0 0 640 560" role="img" aria-labelledby="title description">
+  <title id="title">LangGraph: a workflow and an agent loop</title>
+  <desc id="description">Redrawn from Lecture 5, PDF pages 58 and 70. Left, the calendar workflow: start, extract, then a Python route function sends the run either straight to end when fields are missing or to pick_emoji, then add_to_calendar, then end. Right, the agent outline: start, then an LLM node that either calls the tools node, which returns to the LLM, or goes to end. Both graphs read and update shared state; for the agent, the state can be the message history.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="560" rx="8"/>
+  <text class="heading" x="24" y="46">LangGraph: workflow vs. agent loop</text>
+  <text class="sub muted" x="24" y="80">Same parts (state, nodes, edges); different edge decisions</text>
+  <text class="label c-teal" x="166" y="120" text-anchor="middle">Calendar workflow</text>
+  <rect class="f-amber" x="24" y="136" width="284" height="36" rx="8"/>
+  <text class="small" x="166" y="159.6" text-anchor="middle">State (shared workspace)</text>
+  <rect class="f-neutral" x="24" y="186" width="284" height="312" rx="8" stroke-dasharray="6 5"/>
+  <text class="small muted" x="166" y="526" text-anchor="middle">Python’s route() picks the branch</text>
+  <text class="label c-blue" x="474" y="120" text-anchor="middle">Agent loop</text>
+  <rect class="f-amber" x="332" y="136" width="284" height="36" rx="8"/>
+  <text class="small" x="474" y="159.6" text-anchor="middle">State (shared workspace)</text>
+  <rect class="f-neutral" x="332" y="186" width="284" height="312" rx="8" stroke-dasharray="6 5"/>
+  <text class="small muted" x="474" y="526" text-anchor="middle">the model’s output picks the route</text>
+  <rect class="f-neutral" x="98" y="200" width="92" height="30" rx="15"/>
+  <text class="small" x="144" y="220" text-anchor="middle">START</text>
+  <path class="connector" d="M144 232 L144 248"/>
+  <path class="connector" d="M138.5 239.0 L144 248 L149.5 239.0"/>
+  <rect class="f-teal" x="74" y="250" width="140" height="38" rx="8"/>
+  <text class="monob" x="144" y="273.9" text-anchor="middle" xml:space="preserve">extract</text>
+  <path class="connector" d="M144 290 L194 316"/>
+  <path class="connector" d="M183.5 316.7 L194 316 L188.6 307.0"/>
+  <text class="small muted" x="202" y="306">fields present</text>
+  <rect class="f-teal" x="134" y="318" width="140" height="38" rx="8"/>
+  <text class="monob" x="204" y="341.9" text-anchor="middle" xml:space="preserve">pick_emoji</text>
+  <path class="connector" d="M204 358 L204 374"/>
+  <path class="connector" d="M198.5 365.0 L204 374 L209.5 365.0"/>
+  <rect class="f-teal" x="134" y="376" width="140" height="38" rx="8"/>
+  <text class="monob" x="204" y="399.9" text-anchor="middle" xml:space="preserve">add_to_calendar</text>
+  <path class="connector" d="M204 416 L156 446"/>
+  <path class="connector" d="M160.7 436.6 L156 446 L166.5 445.9"/>
+  <rect class="f-neutral" x="98" y="448" width="92" height="30" rx="15"/>
+  <text class="small" x="144" y="468" text-anchor="middle">END</text>
+  <path class="connector dashed" d="M94 290 L58 320 L58 420 L96 450"/>
+  <path class="connector" d="M85.5 448.7 L96 450 L92.3 440.1"/>
+  <text class="small muted" x="66" y="372">missing</text>
+  <text class="small muted" x="66" y="390">fields</text>
+  <rect class="f-neutral" x="428" y="200" width="92" height="30" rx="15"/>
+  <text class="small" x="474" y="220" text-anchor="middle">START</text>
+  <path class="connector" d="M474 232 L474 270"/>
+  <path class="connector" d="M468.5 261.0 L474 270 L479.5 261.0"/>
+  <rect class="f-blue" x="414" y="272" width="120" height="42" rx="8"/>
+  <text class="bodyb" x="474" y="299.3" text-anchor="middle">LLM</text>
+  <rect class="f-blue" x="414" y="380" width="120" height="42" rx="8"/>
+  <text class="bodyb" x="474" y="407.3" text-anchor="middle">tools</text>
+  <path class="connector dashed" d="M444 316 C424 340 424 356 444 378"/>
+  <path class="connector" d="M434.7 373.1 L444 378 L444.1 367.5"/>
+  <path class="connector dashed" d="M504 378 C524 356 524 340 504 316"/>
+  <path class="connector" d="M513.3 320.9 L504 316 L503.9 326.5"/>
+  <text class="small muted" x="424" y="352" text-anchor="end">tool call</text>
+  <text class="small muted" x="524" y="352">observation</text>
+  <path class="connector dashed" d="M536 293 L586 293 L586 463 L522 463"/>
+  <path class="connector" d="M531.0 457.5 L522 463 L531.0 468.5"/>
+  <rect class="f-neutral" x="428" y="448" width="92" height="30" rx="15"/>
+  <text class="small" x="474" y="468" text-anchor="middle">END</text>
+  <text class="small muted" x="578" y="284" text-anchor="end">done</text>
+  <text class="small muted" x="24" y="552">Dashed edges are conditional: only one of them is taken on each step.</text>
+</svg>

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="444" viewBox="0 0 640 444" role="img" aria-labelledby="title description">
+  <title id="title">Add context at the end to keep the KV cache</title>
+  <desc id="description">Redrawn from Lecture 2, PDF pages 168 and 169. Top: the context The class was about is cached. Appending a new token at the end leaves the earlier positions unchanged, so their cached keys and values can be reused and only the new token is computed. Bottom: inserting Actually at the start shifts every later token to a new position, so all of their position embeddings change and the cache is invalidated.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="444" rx="8"/>
+  <text class="heading" x="24" y="46">Add context at the end</text>
+  <text class="sub muted" x="24" y="80">Why inserting earlier text invalidates the KV cache</text>
+  <text class="bodyb c-teal" x="24" y="122">Append: earlier positions stay put</text>
+  <text class="small muted" x="76" y="150" text-anchor="middle">position 1</text>
+  <rect class="f-teal" x="24" y="160" width="104" height="40" rx="8"/>
+  <text class="bodyb" x="76" y="186.3" text-anchor="middle">The</text>
+  <text class="small c-teal" x="76" y="222" text-anchor="middle">reuse cache</text>
+  <text class="small muted" x="194" y="150" text-anchor="middle">position 2</text>
+  <rect class="f-teal" x="142" y="160" width="104" height="40" rx="8"/>
+  <text class="bodyb" x="194" y="186.3" text-anchor="middle">class</text>
+  <text class="small c-teal" x="194" y="222" text-anchor="middle">reuse cache</text>
+  <text class="small muted" x="312" y="150" text-anchor="middle">position 3</text>
+  <rect class="f-teal" x="260" y="160" width="104" height="40" rx="8"/>
+  <text class="bodyb" x="312" y="186.3" text-anchor="middle">was</text>
+  <text class="small c-teal" x="312" y="222" text-anchor="middle">reuse cache</text>
+  <text class="small muted" x="430" y="150" text-anchor="middle">position 4</text>
+  <rect class="f-teal" x="378" y="160" width="104" height="40" rx="8"/>
+  <text class="bodyb" x="430" y="186.3" text-anchor="middle">about</text>
+  <text class="small c-teal" x="430" y="222" text-anchor="middle">reuse cache</text>
+  <text class="small muted" x="548" y="150" text-anchor="middle">position 5</text>
+  <rect class="f-amber" x="496" y="160" width="104" height="40" rx="8" stroke-dasharray="6 5"/>
+  <text class="bodyb" x="548" y="186.3" text-anchor="middle">+ new</text>
+  <text class="small c-amber" x="548" y="222" text-anchor="middle">compute</text>
+  <text class="bodyb c-pink" x="24" y="262">Insert at the start: every position shifts</text>
+  <text class="small muted" x="76" y="290" text-anchor="middle">position 1</text>
+  <rect class="f-amber" x="24" y="300" width="104" height="40" rx="8" stroke-dasharray="6 5"/>
+  <text class="bodyb" x="76" y="326.3" text-anchor="middle">Actually</text>
+  <text class="small c-amber" x="76" y="362" text-anchor="middle">compute</text>
+  <text class="small muted" x="194" y="290" text-anchor="middle">position 2</text>
+  <rect class="f-pink" x="142" y="300" width="104" height="40" rx="8"/>
+  <text class="bodyb" x="194" y="326.3" text-anchor="middle">The</text>
+  <text class="small c-pink" x="194" y="362" text-anchor="middle">recompute</text>
+  <text class="small muted" x="312" y="290" text-anchor="middle">position 3</text>
+  <rect class="f-pink" x="260" y="300" width="104" height="40" rx="8"/>
+  <text class="bodyb" x="312" y="326.3" text-anchor="middle">class</text>
+  <text class="small c-pink" x="312" y="362" text-anchor="middle">recompute</text>
+  <text class="small muted" x="430" y="290" text-anchor="middle">position 4</text>
+  <rect class="f-pink" x="378" y="300" width="104" height="40" rx="8"/>
+  <text class="bodyb" x="430" y="326.3" text-anchor="middle">was</text>
+  <text class="small c-pink" x="430" y="362" text-anchor="middle">recompute</text>
+  <text class="small muted" x="548" y="290" text-anchor="middle">position 5</text>
+  <rect class="f-pink" x="496" y="300" width="104" height="40" rx="8"/>
+  <text class="bodyb" x="548" y="326.3" text-anchor="middle">about</text>
+  <text class="small c-pink" x="548" y="362" text-anchor="middle">recompute</text>
+  <text class="small muted" x="24" y="404">Each token's position is part of its representation, so a shift</text>
+  <text class="small muted" x="24" y="426">changes the keys and values of every token after the insertion.</text>
+</svg>

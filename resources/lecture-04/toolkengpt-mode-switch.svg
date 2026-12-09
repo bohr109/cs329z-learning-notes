@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="470" viewBox="0 0 640 470" role="img" aria-labelledby="title description">
+  <title id="title">ToolkenGPT: predicting a toolken switches modes</title>
+  <desc id="description">Redrawn from Lecture 4, PDF page 32, which shows a figure from the ToolkenGPT paper, using the guide's square example. In reasoning mode the model has written 'the area is' and its next token is the toolken [square] rather than a word. Step 1, mode switch: a tool-mode prompt with demonstrations asks for arguments, and the model completes square(16). Step 2, call the tool: square(16) runs outside the model and returns 256. Step 3, fill in text: 256 goes back into the context and the answer continues, 'the area is 256 square feet'.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="470" rx="8"/>
+  <text class="heading" x="24" y="46">ToolkenGPT: a toolken switches modes</text>
+  <text class="sub muted" x="24" y="80">Each tool is a token the model can predict</text>
+  <rect class="f-blue" x="24" y="112" width="232" height="128" rx="8"/>
+  <text class="label c-blue" x="140" y="151.8" text-anchor="middle">Reasoning mode</text>
+  <text class="body muted" x="140" y="175.8" text-anchor="middle">… the area is</text>
+  <text class="monob" x="140" y="195.2" text-anchor="middle" xml:space="preserve">next token: [square]</text>
+  <text class="small muted" x="140" y="215.4" text-anchor="middle">a toolken, not a word</text>
+  <rect class="f-amber" x="384" y="112" width="232" height="128" rx="8"/>
+  <text class="label c-amber" x="500" y="153.1" text-anchor="middle">Tool mode</text>
+  <text class="small muted" x="500" y="175.1" text-anchor="middle">prompt with demonstrations</text>
+  <text class="small muted" x="500" y="195.9" text-anchor="middle">the model completes</text>
+  <text class="monob" x="500" y="214.7" text-anchor="middle" xml:space="preserve">square(16)</text>
+  <rect class="f-teal" x="384" y="300" width="232" height="128" rx="8"/>
+  <text class="label c-teal" x="500" y="351.5" text-anchor="middle">Execution</text>
+  <text class="small muted" x="500" y="373.5" text-anchor="middle">outside the model</text>
+  <text class="monob" x="500" y="392.3" text-anchor="middle" xml:space="preserve">square(16) → 256</text>
+  <rect class="f-blue" x="24" y="300" width="232" height="128" rx="8"/>
+  <text class="label c-blue" x="140" y="337.2" text-anchor="middle">Reasoning mode</text>
+  <text class="small muted" x="140" y="359.2" text-anchor="middle">256 joins the context</text>
+  <text class="body" x="140" y="382" text-anchor="middle">… the area is</text>
+  <text class="body" x="140" y="405.4" text-anchor="middle">256 square feet</text>
+  <path class="connector" d="M260 176 L380 176"/>
+  <path class="connector" d="M371.0 181.5 L380 176 L371.0 170.5"/>
+  <rect class="background" x="264" y="149" width="112" height="22" rx="4"/>
+  <text class="small muted" x="320" y="165.6" text-anchor="middle">① mode switch</text>
+  <path class="connector" d="M500 242 L500 298"/>
+  <path class="connector" d="M494.5 289.0 L500 298 L505.5 289.0"/>
+  <rect class="background" x="441" y="259" width="118" height="22" rx="4"/>
+  <text class="small muted" x="500" y="275.6" text-anchor="middle">② call the tool</text>
+  <path class="connector" d="M380 364 L260 364"/>
+  <path class="connector" d="M269.0 358.5 L260 364 L269.0 369.5"/>
+  <rect class="background" x="268" y="337" width="104" height="22" rx="4"/>
+  <text class="small muted" x="320" y="353.6" text-anchor="middle">③ fill in text</text>
+  <text class="small muted" x="24" y="456">Training only learns the toolken embeddings; the model's own weights stay frozen.</text>
+</svg>

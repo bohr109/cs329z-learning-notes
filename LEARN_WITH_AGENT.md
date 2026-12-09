@@ -1,6 +1,6 @@
 # Learn with an AI assistant
 
-You can use these notes with an assistant that can read files in a local checkout, or upload the relevant Markdown files to a chat assistant. A link to the repository works only if that assistant can fetch web pages; verify that it actually read the files before relying on its answer.
+You can use these notes with an assistant that can read files in a local checkout, or upload the relevant Markdown files to a chat assistant. A link to the repository works only if that assistant can fetch web pages; verify that it actually read the files before relying on its answer. If your assistant suggests your next prompt, consider turning that off while studying, so the reply you write in step 3 is your own; in Claude Code, turn off **Prompt suggestions** in `/config`, or set `"promptSuggestionEnabled": false` in your user settings.
 
 ## A study session
 
