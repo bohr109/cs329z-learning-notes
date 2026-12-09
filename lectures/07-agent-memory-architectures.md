@@ -1,8 +1,19 @@
 # Lecture 7: Agent Memory Architectures
 
-**Course material:** [Lecture 7 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
+**Course material:** [Lecture 7 slides][lecture-slides] | [Lecture video](https://youtu.be/qh5tP6PBZ6U) | [Course schedule](https://cs329z.stanford.edu/)
 
-Slide links below use PDF page numbers. The five parts follow the lecture's sequence: why agents need memory, types of memory, memory architectures, evaluation, and challenges ([PDF page 7](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=7)).
+**Reading time:** about 65 minutes. **Helpful first:** [Lecture 1: The agent loop](01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components) and [Lecture 6, Part 4: Context management](06-agent-design-patterns-and-scaffolds.md#part-4-context-management-patterns-pdf-pages-55-75).
+
+The five parts follow the lecture's sequence: why agents need memory, types of memory, memory architectures, evaluation, and challenges ([PDF page 7](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=7)).
+
+<details>
+<summary>How this page cites sources</summary>
+
+Slide links below use PDF page numbers.
+
+Spoken explanations and classroom Q&A are cited with timestamp links such as "lecture video, 11:49". These additions paraphrase the video's automatic captions, which can contain recognition errors. Each link starts near the relevant explanation; follow the discussion from that point for context. Practical extensions remain labeled separately. Opinions, recollections, and proposed extensions are attributed to the lecturer rather than treated as verified implementation details or universal results.
+
+</details>
 
 ## Part 1: Why agents need memory (PDF pages 8-13)
 
@@ -24,9 +35,9 @@ These are different needs. Keeping a user's preferences does not necessarily pre
 
 **Personalization** means adapting assistance to what is known about a particular user. The [example on PDF page 11](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=11), credited to Jiang et al. (2025), shows why remembering a fact is only part of the problem. In an earlier session, the user likes Italian food, especially pizza. Later, they report a gluten allergy and an interest in Mediterranean seafood. When they eventually ask for a recipe, the useful response accounts for the newer information instead of simply recalling the old preference.
 
-[![Three sessions show an initial Italian-food preference, a later gluten allergy and Mediterranean-food preference, and recommendations that either account for or overlook the update](../resources/lecture-07/personalization-example.png)](../resources/lecture-07/personalization-example.png)
+![Three sessions show an initial Italian-food preference, a later gluten allergy and Mediterranean-food preference, and recommendations that either account for or overlook the update](../resources/lecture-07/personalization-example.svg)
 
-*The illustration used on [PDF page 11](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=11), extracted from the supplied lecture PDF. The slide credits [Jiang et al. (2025), paper page 2](https://arxiv.org/pdf/2504.14225v2#page=2).*
+*Redrawn from the illustration on [PDF page 11](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=11). The slide credits [Jiang et al. (2025), paper page 2](https://arxiv.org/pdf/2504.14225v2#page=2).*
 
 The important distinction is between **remembering something the user once said** and **using the information relevant to their present request**. In this example, the agent must account for a change over time. A stale memory can make a response less useful even though the recalled statement is historically accurate.
 
@@ -64,9 +75,9 @@ Reusable reference: [agent memory types and representations](../concepts/agent-m
 
 Part 1 asked what an agent needs to preserve. The lecture now introduces **Cognitive Architectures for Language Agents (CoALA)**, credited to Sumers et al. (2024), as a framework for locating different memory roles in an agent ([PDF pages 15-16](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=15)). Here, an *architecture* is an arrangement of components and their interactions.
 
-[![CoALA diagram connects procedural, semantic, and episodic memory to working memory and a decision procedure, which exchanges actions and observations with the environment](../resources/lecture-07/coala-memory-types.png)](../resources/lecture-07/coala-memory-types.png)
+![CoALA diagram connects procedural, semantic, and episodic memory to working memory and a decision procedure, which exchanges actions and observations with the environment](../resources/lecture-07/coala-memory-types.svg)
 
-*The CoALA diagram used on [PDF page 16](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=16), extracted from the supplied lecture PDF. The slide credits [Sumers et al., Cognitive Architectures for Language Agents](https://arxiv.org/pdf/2309.02427).*
+*Redrawn from the CoALA diagram on [PDF page 16](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=16). The slide credits [Sumers et al., Cognitive Architectures for Language Agents](https://arxiv.org/pdf/2309.02427).*
 
 Read the diagram from the current decision outward. **Working memory** holds information available for reasoning now. **Episodic, semantic, and procedural memory** supply past experience, knowledge, and ways to act. The decision procedure uses available information to choose actions; observations from the environment return to the agent. The arrows distinguish retrieving existing memories from learning or updating them. The diagram is a conceptual map, not a requirement to implement four separate databases.
 
@@ -81,6 +92,8 @@ Working memory is therefore the agent's current workspace. Storing something els
 **Episodic memory** records past experiences. The slides describe sequences of agent behavior, or trajectories, and the prior conversations of a chatbot; these are typically raw logs of what occurred ([PDF page 18](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=18)). Such a record can preserve which actions were taken and which observations followed, rather than only an extracted conclusion.
 
 The useful beginner's question is **what happened in that earlier interaction?** A conversation record and a general fact drawn from it serve different purposes. The former preserves the episode; the latter belongs to the next category.
+
+**Classroom Q&A: Why keep raw episodes after extracting facts and procedures?** The lecturer points out that extraction is lossy: the system may choose not to retain a detail that later matters. Keeping the original record provides another opportunity to search for that detail. An exact example can also communicate a procedure more effectively than an abstract description in some cases ([lecture video, 11:49](https://youtu.be/qh5tP6PBZ6U?t=709)). He explicitly treats the category boundaries as fuzzy. This motivates retaining evidence alongside abstractions, without establishing that every system should keep every record forever.
 
 ### Semantic memory: what is known
 
@@ -117,6 +130,12 @@ The [comparison on PDF page 21](https://web.stanford.edu/class/cs329z/slides/lec
 | **Context memory** | Information supplied in the model's current context | Retrieved facts, skills, and conversations, selected by a context manager |
 
 This distinction asks **how the model gets access to information**, while episodic, semantic, and procedural categories ask **what kind of information it is**. Semantic knowledge and procedural abilities can be represented in model weights or supplied through context. The slide marks episodic memory as not applicable on its parametric side and places retrieved conversations on the context side; it does not treat model weights as a searchable session log.
+
+**Classroom Q&A: What happens when retrieved context conflicts with model knowledge?** The lecturer says the outcome is not guaranteed. Context can often override parametric knowledge, but strongly learned behavior or knowledge may resist it ([lecture video, 18:39](https://youtu.be/qh5tP6PBZ6U?t=1119)). This is a description of possible model behavior, not an authority rule saying that retrieved text should always win. Supplying an updated fact does not itself establish that the model will use it correctly.
+
+**Classroom Q&A: When would we change weights instead of supplying memory in context?** The lecturer distinguishes supplying a small collection of facts from teaching a model to perform a task. He favors context for limited semantic information, while suggesting that suitable task data and a training environment can make weight updates useful for procedural ability ([lecture video, 19:24](https://youtu.be/qh5tP6PBZ6U?t=1164)). These are task-dependent guidelines, not a universal data threshold or a claim that fine-tuning reliably stores an exact, editable fact database.
+
+**Classroom Q&A: Do RAG and large context windows make memory unnecessary?** The lecturer says RAG is often an underlying mechanism for memory, rather than a competing category. A larger context window also leaves the questions of which history to include and whether the model can use it reliably ([lecture video, 13:14](https://youtu.be/qh5tP6PBZ6U?t=794)). His view is that memory management remains useful for long-running work; the discussion does not prove that one external-memory architecture is necessary for every task.
 
 **Does learning from experience require retraining the model?** No. Part 1's reusable procedure can be stored and supplied in context on a later task. That changes the information available to the model without changing its weights. Fine-tuning is a separate mechanism for changing weights.
 
@@ -170,11 +189,13 @@ Memory retrieval therefore reuses ideas from RAG: store information, find a rele
 
 A **knowledge graph** represents entities and their relationships. An entity is a thing we want to describe, such as a person, company, or topic; a relationship connects two entities. The [illustration on PDF page 28](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=28) includes relationships such as a person working at a company or caring about a topic. A time annotation on the employment relationship illustrates that a relationship can also have a period of validity.
 
-[![Knowledge graph connects a person to a company, topic, product, and other people, with an employment relationship annotated by time](../resources/lecture-07/knowledge-graph-example.png)](../resources/lecture-07/knowledge-graph-example.png)
+![Knowledge graph connects a person to a company, topic, product, and other people, with an employment relationship annotated by time](../resources/lecture-07/knowledge-graph-example.svg)
 
-*The graph illustration used on [PDF page 28](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=28), extracted from the supplied lecture PDF. The slide credits [Zep](https://www.getzep.com/).*
+*Redrawn from the graph illustration on [PDF page 28](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=28). The slide credits [Zep](https://www.getzep.com/).*
 
 The useful distinction is that relationships are explicit, rather than only expressed within a paragraph of text. This slide introduces the representation; it does not establish that a graph always retrieves better than files or a database. A graph can itself be stored in a database, and an application can combine these approaches.
+
+**Classroom Q&A: Which storage approach is fastest or most effective?** The lecturer says it depends on the application. His preference is to start with a simple filesystem when it fits, while noting that an agent's successive search commands and model decisions can add lookup latency. Tighter latency requirements may motivate another retrieval design ([lecture video, 27:25](https://youtu.be/qh5tP6PBZ6U?t=1645)). This is practical advice, not a controlled comparison establishing a universal filesystem advantage. Storage simplicity and end-to-end retrieval speed are separate properties.
 
 ### From storage systems to architecture patterns
 
@@ -211,11 +232,13 @@ Voyager is a Minecraft agent credited to Wang et al. (2023). The [overview on PD
 
 The [library diagram on PDF page 32](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=32) shows how code becomes retrievable memory. A model produces a description of the program. An **embedding**, a numerical representation of that description, is used as a search key; the program itself is the stored value. For a new task, a task description and environmental feedback help form a query that retrieves relevant skills. The diagram shows five retrieved skills for crafting an iron pickaxe, including smelting iron and crafting sticks.
 
-[![Voyager stores program code with an embedding of its description, then uses a new task and environmental feedback to retrieve relevant skills](../resources/lecture-07/voyager-skill-library.png)](../resources/lecture-07/voyager-skill-library.png)
+![Voyager stores program code with an embedding of its description, then uses a new task and environmental feedback to retrieve relevant skills](../resources/lecture-07/voyager-skill-library.svg)
 
-*The skill-library diagram used on [PDF page 32](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=32), extracted from the supplied lecture PDF. The slide credits [Wang et al., Voyager](https://arxiv.org/pdf/2305.16291).*
+*Redrawn from the skill-library diagram on [PDF page 32](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=32). The slide credits [Wang et al., Voyager](https://arxiv.org/pdf/2305.16291).*
 
 This separates **finding a skill** from **executing it**. Search uses a description of what the code does; the retained procedure is executable code. Earlier skills can support later, more involved tasks instead of requiring every action to be rediscovered.
+
+**Classroom Q&A: Does similarity search prevent duplicate skills?** The lecturer confirms that the query need not exactly match a stored description: embeddings supply the similarity lookup. He then describes a narrower duplicate-name safeguard, while acknowledging that differently named skills can still do essentially the same thing ([lecture video, 34:47](https://youtu.be/qh5tP6PBZ6U?t=2087)). Treat that safeguard as his description of the system, not proof of semantic deduplication. Similar descriptions, unique names, and equivalent behavior are different checks.
 
 The [result on PDF page 33](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=33) reports diamond-tool acquisition at 102 prompting iterations with the skill library; the displayed ablation without it does not achieve that goal. An **ablation** removes a component to investigate its contribution. Read the trial counts too: the full system succeeds in one of three trials for diamond tools, while the version without the library succeeds in zero of three. This supports the library's usefulness in that experiment, not guaranteed success or a universal 102-iteration requirement. [PDF page 34](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=34) provides further task-progress comparisons.
 
@@ -229,6 +252,8 @@ The [examples on PDF page 37](https://web.stanford.edu/class/cs329z/slides/lectu
 
 **Does "workflow" here mean code fixes every next action?** Not by itself. AWM's stored workflows guide the agent through context. That differs from the code-controlled workflow category in Lecture 6, where application logic determines the route. A remembered action sequence can inform an agent without turning its entire execution into a fixed program.
 
+**Classroom Q&A: Who loads the workflows, and is this reinforcement learning?** The lecturer describes the demonstrated AWM setup as updating the system prompt between sessions, rather than requiring the model to request each workflow through a retrieval tool. He notes that putting the accumulated workflows directly in context has scaling limits ([lecture video, 40:35](https://youtu.be/qh5tP6PBZ6U?t=2435)). Asked about reinforcement learning, he draws an analogy to improving from experience and points ahead to text-based optimization ([lecture video, 39:54](https://youtu.be/qh5tP6PBZ6U?t=2394)). The mechanism here changes the supplied procedural context, not the model weights; the comparison does not establish a general sample-efficiency advantage over all RL methods.
+
 The [results on PDF page 38](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=38) compare WebArena task success and show a learning curve on its maps split. AWM's displayed total success rate is 32.5%, versus 23.2% for AutoEval and 20.5% for BrowserGym in the autonomous-agent group. The website-specific scores vary, so the aggregate does not mean AWM wins on every website. The curve illustrates improvement from accumulated examples in the shown setting, rather than a general guarantee that a particular number of examples is sufficient.
 
 ### Skill files: package instructions for selective loading
@@ -237,9 +262,9 @@ The lecture next shows a skill directory containing a `SKILL.md` file and suppor
 
 The [loading sequence on PDF page 40](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=40) keeps short skill descriptions in the initial context. After a user supplies a PDF task, the agent chooses to read the PDF skill, then follows a reference to more specific form instructions. This is selective loading: make a capability discoverable, then load the relevant detail when needed. It connects to Lecture 6's [context management patterns](06-agent-design-patterns-and-scaffolds.md#part-4-context-management-patterns-pdf-pages-55-75).
 
-[![Claude starts with short skill descriptions, reads the PDF SKILL.md for a form-filling request, then loads the referenced forms.md instructions into context](../resources/lecture-07/claude-skill-loading.png)](../resources/lecture-07/claude-skill-loading.png)
+![Claude starts with short skill descriptions, reads the PDF SKILL.md for a form-filling request, then loads the referenced forms.md instructions into context](../resources/lecture-07/claude-skill-loading.svg)
 
-*Anthropic's skill-loading diagram used on [PDF page 40](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=40), extracted unchanged from the supplied lecture PDF. The slide credits the [Claude Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview). Select the image to view it at full size.*
+*Redrawn from Anthropic's skill-loading diagram on [PDF page 40](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=40). The slide credits the [Claude Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview).*
 
 **Does a skill file prove the agent learned it from experience?** No. It is a way to package procedural information; the file may be authored or revised separately. Voyager and AWM illustrate how procedures can be obtained from experience, while the skill-file slides illustrate how instructions can be organized and supplied to an agent.
 
@@ -267,9 +292,9 @@ The previous pattern asked how to preserve reusable procedures. A **tiered memor
 
 The key idea in [MemGPT, credited to Packer et al. (2024), on PDF pages 43-44](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=43) is to give the language model tools to manage its own memory. The model still has a finite context window. The system maintains additional storage outside that window and exposes functions to move useful information into the active context.
 
-[![MemGPT divides its finite context into system instructions, working context, a message queue, and output space, with tools connecting it to archival and recall storage](../resources/lecture-07/memgpt-memory-hierarchy.png)](../resources/lecture-07/memgpt-memory-hierarchy.png)
+![MemGPT divides its finite context into system instructions, working context, a message queue, and output space, with tools connecting it to archival and recall storage](../resources/lecture-07/memgpt-memory-hierarchy.svg)
 
-*The MemGPT architecture diagram used on [PDF page 43](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=43), extracted from the supplied lecture PDF. The slide credits [Packer et al., MemGPT](https://arxiv.org/pdf/2310.08560).*
+*Redrawn from the MemGPT architecture diagram on [PDF page 43](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=43). The slide credits [Packer et al., MemGPT](https://arxiv.org/pdf/2310.08560).*
 
 | Component | Role in the slide's architecture | How it is managed |
 | --- | --- | --- |
@@ -286,6 +311,10 @@ The hierarchy makes a useful distinction: information can leave the message queu
 **Why separate working context, the message queue, and external storage?** They have different jobs. The queue carries the recent exchange; working context keeps selected facts visible even after their original messages leave the queue. Recall storage preserves the conversation record, while archival storage holds information accessed on demand. Putting everything in the prompt would consume the finite context budget; keeping everything outside it would require retrieval even for frequently needed facts.
 
 **Are both external stores vector databases?** The lecture annotates archival storage as a vector database and recall storage as string/date lookup ([PDF page 44](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=44)). Recall searches answer "what did we say?" over message history. Archival searches locate retained text or documents by relevance. The editable working context is prompt text, not a third external vector database. These are logical roles and access methods; the diagram does not require a particular database vendor or deployment layout.
+
+**Classroom Q&A: Is a hidden named-entity recognizer choosing the recall query?** In the Six Flags example, the lecturer says that, to his knowledge, the LLM chooses the entity to search for, and the recall lookup can then use exact text matching. A separate named-entity recognition pipeline is not required by that explanation ([lecture video, 48:23](https://youtu.be/qh5tP6PBZ6U?t=2903)). Separate the model's choice of search terms from the store's matching mechanism; recognizing what to look up does not require every lookup to be vector search.
+
+**Classroom Q&A: What happens to the KV cache when memory is rewritten?** The lecturer acknowledges that editing earlier context is not especially cache-friendly ([lecture video, 48:47](https://youtu.be/qh5tP6PBZ6U?t=2927)). More precisely, an unchanged prefix may remain reusable, while the changed portion and its dependent suffix need fresh computation. Improving the information in active memory and preserving cached computation are distinct objectives; more useful memory can still add inference cost.
 
 **What do the function executor and queue manager do?** The model requests a memory operation through a function call. The **function executor** runs the requested operation; the **queue manager** maintains the message queue and recall record and assembles material for the next model call. A generated tool request is not itself a completed read or write.
 
@@ -323,9 +352,9 @@ The [results on PDF page 47](https://web.stanford.edu/class/cs329z/slides/lectur
 
 The [MemoryOS diagram on PDF pages 48-49](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=48), credited to Kang et al. (2025), organizes memory into three named tiers:
 
-[![MemoryOS retrieves from short-term, medium-term, and long-term persona memory for response generation, with update paths between the tiers](../resources/lecture-07/memoryos-memory-hierarchy.png)](../resources/lecture-07/memoryos-memory-hierarchy.png)
+![MemoryOS retrieves from short-term, medium-term, and long-term persona memory for response generation, with update paths between the tiers](../resources/lecture-07/memoryos-memory-hierarchy.svg)
 
-*The MemoryOS architecture diagram used on [PDF page 48](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=48), extracted from the supplied lecture PDF. The slide credits [Kang et al., MemoryOS](https://arxiv.org/pdf/2506.06326).*
+*Redrawn from the MemoryOS architecture diagram on [PDF page 48](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=48). The slide credits [Kang et al., MemoryOS](https://arxiv.org/pdf/2506.06326).*
 
 | Tier | What the diagram emphasizes |
 | --- | --- |
@@ -340,6 +369,8 @@ The response is fed back into short-term memory, while update paths carry inform
 ### What the two systems have in common
 
 MemGPT emphasizes model-accessible tools for managing in-context and external memory. MemoryOS emphasizes three stores and the retrieval and update paths between them. Both separate what is stored from what is supplied for the next response. Their tier names are architecture choices, not replacements for episodic, semantic, and procedural memory types.
+
+**Classroom Q&A: Is the main difference simply two tiers versus three?** The lecturer says that who manages memory is an important additional distinction. In his comparison, MemGPT's model requests operations such as archival writes, while MemoryOS uses a surrounding management workflow to make decisions based on how information is used ([lecture video, 53:30](https://youtu.be/qh5tP6PBZ6U?t=3210)). Recall queue management in MemGPT is already handled by the runtime, so this is a difference in emphasis, not a claim that one system is entirely model-controlled and the other contains no model decisions.
 
 **Practical extension:** In a travel assistant, the latest flight-search result could remain in recent context, older booking discussions could stay searchable, and an enduring seat preference could be represented in a compact user profile. If the preference changes, both updating the profile and preserving the historical conversation can be useful. This example applies the hierarchy idea; it is not a reported deployment of either system.
 
@@ -375,9 +406,9 @@ The lecture next introduces [Generative Agents, credited to Park et al. (2023), 
 
 The [architecture on PDF page 54](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=54) connects perception, memory, retrieval, planning, reflection, and action:
 
-[![Generative Agents stores perceptions in a memory stream, retrieves memories for action, and adds plans and higher-level reflections back into the stream](../resources/lecture-07/generative-agents-memory-loop.png)](../resources/lecture-07/generative-agents-memory-loop.png)
+![Generative Agents stores perceptions in a memory stream, retrieves memories for action, and adds plans and higher-level reflections back into the stream](../resources/lecture-07/generative-agents-memory-loop.svg)
 
-*The Generative Agents architecture diagram used on [PDF page 54](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=54), extracted from the supplied lecture PDF. The slide credits [Park et al., Generative Agents](https://arxiv.org/pdf/2304.03442).*
+*Redrawn from the Generative Agents architecture diagram on [PDF page 54](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=54). The slide credits [Park et al., Generative Agents](https://arxiv.org/pdf/2304.03442).*
 
 Read the diagram as a loop:
 
@@ -424,19 +455,21 @@ The [Stateful-AIME plots on PDF page 60](https://web.stanford.edu/class/cs329z/s
 
 **Does this require knowing the exact future question?** The preparation phase uses the available context before the later questions. Its value depends on preparing information those questions can use; useful future relevance is not guaranteed merely because preparation occurred.
 
+**Classroom Q&A: Could a sleep-time agent use tools, not just reason?** The lecturer recalls, with uncertainty, that the discussed experiment used reasoning rather than tools, then suggests a broader background agent as a possible extension. He immediately raises the safety question of what that agent would do while the user is not watching ([lecture video, 1:03:22](https://youtu.be/qh5tP6PBZ6U?t=3802)). That hypothetical extension should not be presented as a demonstrated capability of the paper. Background preparation and permission to execute consequential actions are separate design decisions.
+
 ### A-Mem: make the memory store itself adaptive
 
 The lecture's [A-Mem overview on PDF page 61](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=61), credited to Xu et al. (2025), places an agentic memory component between the task agent and its store. The slide summarizes the idea as an agent for memory management. This assigns memory organization its own reasoning work rather than treating the store as passive storage.
 
-[![A-Mem contrasts a task agent reading and writing a traditional store with an agentic memory component that manages memory operations](../resources/lecture-07/a-mem-agentic-memory.png)](../resources/lecture-07/a-mem-agentic-memory.png)
+![A-Mem contrasts a task agent reading and writing a traditional store with an agentic memory component that manages memory operations](../resources/lecture-07/a-mem-agentic-memory.svg)
 
-*The A-Mem comparison diagram used on [PDF page 61](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=61), extracted unchanged from the supplied lecture PDF. The slide credits [Xu et al., A-Mem: Agentic Memory for LLM Agents](https://arxiv.org/pdf/2502.12110). Select the image to view it at full size.*
+*Redrawn from the A-Mem comparison diagram on [PDF page 61](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=61). The slide credits [Xu et al., A-Mem: Agentic Memory for LLM Agents](https://arxiv.org/pdf/2502.12110).*
 
 The [architecture on PDF page 62](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=62) shows four connected operations:
 
-[![A-Mem constructs notes from conversations, links related memories, evolves existing notes, and retrieves relevant memories using query embeddings](../resources/lecture-07/a-mem-memory-operations.png)](../resources/lecture-07/a-mem-memory-operations.png)
+![A-Mem constructs notes from conversations, links related memories, evolves existing notes, and retrieves relevant memories using query embeddings](../resources/lecture-07/a-mem-memory-operations.svg)
 
-*The A-Mem architecture diagram used on [PDF page 62](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=62), extracted unchanged from the supplied lecture PDF. The slide credits [Xu et al., A-Mem: Agentic Memory for LLM Agents](https://arxiv.org/pdf/2502.12110). Select the image to view it at full size.*
+*Redrawn from the A-Mem architecture diagram on [PDF page 62](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=62). The slide credits [Xu et al., A-Mem: Agentic Memory for LLM Agents](https://arxiv.org/pdf/2502.12110).*
 
 | Operation | Role in the diagram |
 | --- | --- |
@@ -473,9 +506,9 @@ The query path uses the memory state available then; it is not a mandatory last 
 
 The [Mem0 architecture on PDF page 63](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=63), credited to Chhikara et al. (2025), separates **extraction** from **updating**. The extraction phase uses messages, a conversation summary, and recent message context to propose memories. The update phase retrieves similar existing memories and decides how the candidates should affect the store.
 
-[![Mem0 extracts candidate memories from conversation context, retrieves similar stored memories, and selects ADD, UPDATE, DELETE, or NOOP operations](../resources/lecture-07/mem0-memory-update.png)](../resources/lecture-07/mem0-memory-update.png)
+![Mem0 extracts candidate memories from conversation context, retrieves similar stored memories, and selects ADD, UPDATE, DELETE, or NOOP operations](../resources/lecture-07/mem0-memory-update.svg)
 
-*The Mem0 extraction-and-update diagram used on [PDF page 63](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=63), extracted from the supplied lecture PDF. The slide credits [Chhikara et al., Mem0](https://arxiv.org/pdf/2504.19413).*
+*Redrawn from the Mem0 extraction-and-update diagram on [PDF page 63](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=63). The slide credits [Chhikara et al., Mem0](https://arxiv.org/pdf/2504.19413).*
 
 **Why separate extraction from update?** They answer different questions. Extraction asks, **"What potentially useful information did this exchange contain?"** Updating asks, **"Given what is already stored, what should change?"** The "New extracted memories" box therefore contains candidates, not facts already committed to the database. A new sentence might add information, repeat an existing fact, or contradict it. Writing every extraction directly to storage would bypass that comparison.
 
@@ -553,6 +586,8 @@ The slide calls the source collection a **haystack**: a large body of material c
 
 The [overview on PDF page 69](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=69) introduces four benchmarks. Read them as different views of memory use, not interchangeable leaderboards.
 
+**Classroom Q&A: Is there one standard metric for memory quality, latency, and cost?** The lecturer says that common benchmarks exist, but he does not see an established single reporting standard covering all these trade-offs. Papers often report their benchmark's task accuracy, sometimes with latency or other measures ([lecture video, 52:20](https://youtu.be/qh5tP6PBZ6U?t=3140)). This is his assessment of the literature at lecture time, not a claim that no useful comparison is possible. Name the task, model, memory setup, and measured costs before comparing scores.
+
 ### LoCoMo: recall and reason over long conversations
 
 [LoCoMo, credited to Maharana et al. (2024), on PDF pages 70-74](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=70) uses long simulated conversations. Its task overview includes question answering, event summarization, and multimodal dialogue generation. **Multimodal** means involving more than text alone, such as shared images. The question-answering categories include single-hop, multi-hop, temporal, and adversarial questions: retrieve one relevant fact, combine facts, reason about time, or recognize a question that cannot be answered from the evidence.
@@ -587,9 +622,9 @@ The [results on PDF page 85](https://web.stanford.edu/class/cs329z/slides/lectur
 
 [MemoryArena, credited to He et al. (2026), on PDF pages 87-92](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=87) evaluates agents completing successive subtasks, with memory carried between sessions. The [loop on PDF page 88](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=88) connects memory updates, agent actions, and environmental feedback.
 
-[![MemoryArena combines agent actions, environmental feedback, and memory updates across sessions, with relevant memory retrieved for each subtask](../resources/lecture-07/memoryarena-evaluation-loop.png)](../resources/lecture-07/memoryarena-evaluation-loop.png)
+![MemoryArena combines agent actions, environmental feedback, and memory updates across sessions, with relevant memory retrieved for each subtask](../resources/lecture-07/memoryarena-evaluation-loop.svg)
 
-*The evaluation-loop diagram used on [PDF page 88](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=88), extracted from the supplied lecture PDF. The slide credits [He et al., MemoryArena](https://arxiv.org/pdf/2602.16313).*
+*Redrawn from the evaluation-loop diagram on [PDF page 88](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=88). The slide credits [He et al., MemoryArena](https://arxiv.org/pdf/2602.16313).*
 
 The [environments on PDF page 89](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=89) include bundled shopping, group travel planning, progressive web search, and formal reasoning. In the [travel example on PDF page 90](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=90), one session plans a trip for Tracy; a later traveler joins with both shared trip requirements and individual preferences. The agent must produce a plan that respects accumulated constraints, rather than only answer what Tracy previously said.
 
@@ -605,6 +640,8 @@ The lecture [rates the benchmark favorably against its four criteria on PDF page
 | **MemoryArena** | Experience from successive task sessions | Can it use accumulated information to complete tasks under constraints? | Final failure can reflect problems beyond memory |
 
 The [lecture recap on PDF page 94](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=94) presents these as useful examples with different domains and context profiles. A score from one should not be read as a universal ranking across the others.
+
+**Classroom Q&A: Must memory be a separate system outside the agent harness?** The lecturer says memory access is part of the harness: it provides the read/write tools and controls how information reaches the model. Whether explicit external lookup is needed depends on the task and history length; some tasks can fit their information in context ([lecture video, 1:14:00](https://youtu.be/qh5tP6PBZ6U?t=4440)). An architectural memory box describes a responsibility, not a requirement for a separate service or process.
 
 ### Practical extension: diagnose where a memory failure occurred
 
@@ -649,7 +686,7 @@ This is not necessarily a false-memory problem. The information can be accurate,
 
 **Practical extension:** For a work-summary assistant, distinguish what it can retain, what it may use to reason, and what it may disclose to the recipient. Useful controls could let the user inspect and correct memories, specify sensitive information, and review an outgoing summary. Stored material should not grant itself authority to send data or change the user's instructions. These are design considerations motivated by the lecture's risks, not defenses demonstrated as sufficient by these slides.
 
-The paper behind the example on PDF page 99 is covered in the [Lecture 1 companion on PrivacyLens](01-privacylens.md).
+The paper behind the example on PDF page 99 is covered in the [Lecture 1 companion on PrivacyLens](01e-privacylens.md).
 
 ### Appropriate use: a true memory can still be irrelevant
 
@@ -684,6 +721,6 @@ The [lecture summary on PDF pages 101-102](https://web.stanford.edu/class/cs329z
 | Storage is separate from retrieval and use. | [A personal agent OS's memory](../field-notes/personal-agent-os-memory.md): a firsthand audit found a mistaken auto-loading assumption and explains what recorded reads can and cannot show. | What observation would establish that a stored fact reached the current model call? |
 | Maintenance does not automatically retire prose whose sources changed. | [Shared compiled wiki](../field-notes/shared-compiled-wiki-citation-recheck.md): a pinned-code study shows stale pages remaining readable after a replacement fails a lexical citation gate. | How should a reader handle an old claim whose source changed, even if its prose still looks authoritative? |
 
-Continue with [Context and memory](../PRACTICE_PATHS.md#context-and-memory).
+Continue with [Context and memory](../STUDY_GUIDE.md#context-and-memory).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture07.pdf

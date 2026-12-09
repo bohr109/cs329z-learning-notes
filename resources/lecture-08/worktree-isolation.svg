@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="452" viewBox="0 0 640 452" role="img" aria-labelledby="title description">
+  <title id="title">One repository, several worktrees</title>
+  <desc id="description">Git worktrees. One Git repository has three worktree folders, each with its own branch checked out: a bugfix branch, the main branch, and a feature branch. Below, the commit graph shows the bugfix branch splitting off early with one commit, the main branch continuing, and the feature branch splitting off later with three commits. Each agent can edit its own worktree without disturbing the others.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="452" rx="8"/>
+  <text class="heading" x="24" y="46">One repository, several worktrees</text>
+  <text class="sub muted" x="24" y="80">Each folder has its own branch checked out.</text>
+  <rect class="f-neutral" x="24" y="140" width="150" height="64" rx="8"/>
+  <text class="bodyb" x="99" y="167.9" text-anchor="middle">Git repo</text>
+  <text class="small muted" x="99" y="189.3" text-anchor="middle">shared history</text>
+  <path class="connector" d="M174 172 L210 172 M210 132 L210 260"/>
+  <path class="connector" d="M210 132 L238 132"/>
+  <rect class="f-pink" x="240" y="108" width="176" height="48" rx="8"/>
+  <text class="bodyb" x="328" y="138.3" text-anchor="middle">Worktree 1</text>
+  <text class="small c-pink" x="432" y="138">← bugfix branch</text>
+  <path class="connector" d="M210 196 L238 196"/>
+  <rect class="f-blue" x="240" y="172" width="176" height="48" rx="8"/>
+  <text class="bodyb" x="328" y="202.3" text-anchor="middle">Worktree 2</text>
+  <text class="small c-blue" x="432" y="202">← main branch</text>
+  <path class="connector" d="M210 260 L238 260"/>
+  <rect class="f-teal" x="240" y="236" width="176" height="48" rx="8"/>
+  <text class="bodyb" x="328" y="266.3" text-anchor="middle">Worktree 3</text>
+  <text class="small c-teal" x="432" y="266">← feature branch</text>
+  <path class="connector s-blue" d="M60 360 L420 360"/>
+  <path class="connector s-pink" d="M60 360 Q110 360 110 330 Q110 310 150 310"/>
+  <path class="connector s-teal" d="M260 360 Q300 360 300 390 Q300 410 340 410 L560 410"/>
+  <circle class="f-blue" cx="60" cy="360" r="11"/>
+  <circle class="f-blue" cx="160" cy="360" r="11"/>
+  <circle class="f-blue" cx="260" cy="360" r="11"/>
+  <circle class="f-blue" cx="420" cy="360" r="11"/>
+  <circle class="f-pink" cx="160" cy="310" r="11"/>
+  <circle class="f-teal" cx="360" cy="410" r="11"/>
+  <circle class="f-teal" cx="460" cy="410" r="11"/>
+  <circle class="f-teal" cx="560" cy="410" r="11"/>
+  <text class="small c-pink" x="180" y="316">bugfix</text>
+  <text class="small c-blue" x="440" y="366">main</text>
+  <text class="small c-teal" x="560" y="442" text-anchor="middle">feature</text>
+</svg>

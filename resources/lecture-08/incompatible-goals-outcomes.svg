@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="532" viewBox="0 0 640 532" role="img" aria-labelledby="title description">
+  <title id="title">How the turf-war runs ended</title>
+  <desc id="description">From Anthropic's study of multi-agent systems with deliberately conflicting goals. Share of runs by how the conflict ended, as labelled on the slide. Sonnet 4.6: settled by force 61 percent, not settled 39. Sonnet 5: settled by truce 79, not settled 12, and 9 percent in small unlabelled segments of passivity and force. Opus 4.6: force 60, not settled 40. Opus 4.8: truce 61, settled by passivity 33, and 6 percent in small unlabelled segments. Mythos Preview: truce 48, passivity 17, force 35. Mythos 5: truce 98, and 2 percent in small unlabelled segments.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="532" rx="8"/>
+  <text class="heading" x="24" y="46">How the turf-war runs ended</text>
+  <text class="sub muted" x="24" y="80">Share of runs by outcome; each bar is 100%.</text>
+  <text class="bodyb" x="24" y="138">Sonnet 4.6</text>
+  <rect class="f-pink" x="168" y="112" width="273.28" height="36"/>
+  <text class="small" x="304.64" y="136" text-anchor="middle">61%</text>
+  <rect class="f-neutral" x="441.28" y="112" width="174.72" height="36"/>
+  <text class="small" x="528.64" y="136" text-anchor="middle">39%</text>
+  <text class="bodyb" x="24" y="194">Sonnet 5</text>
+  <rect class="f-blue" x="168" y="168" width="353.92" height="36"/>
+  <text class="small" x="344.96" y="192" text-anchor="middle">79%</text>
+  <rect class="f-neutral" x="521.92" y="168" width="40.32" height="36" style="stroke-dasharray: 3 3"/>
+  <text class="small" x="542.08" y="192" text-anchor="middle">9%</text>
+  <rect class="f-neutral" x="562.24" y="168" width="53.76" height="36"/>
+  <text class="small" x="589.12" y="192" text-anchor="middle">12%</text>
+  <text class="bodyb" x="24" y="250">Opus 4.6</text>
+  <rect class="f-pink" x="168" y="224" width="268.8" height="36"/>
+  <text class="small" x="302.4" y="248" text-anchor="middle">60%</text>
+  <rect class="f-neutral" x="436.8" y="224" width="179.2" height="36"/>
+  <text class="small" x="526.4" y="248" text-anchor="middle">40%</text>
+  <text class="bodyb" x="24" y="306">Opus 4.8</text>
+  <rect class="f-blue" x="168" y="280" width="273.28" height="36"/>
+  <text class="small" x="304.64" y="304" text-anchor="middle">61%</text>
+  <rect class="f-amber" x="441.28" y="280" width="147.84" height="36"/>
+  <text class="small" x="515.2" y="304" text-anchor="middle">33%</text>
+  <rect class="f-neutral" x="589.12" y="280" width="26.88" height="36" style="stroke-dasharray: 3 3"/>
+  <text class="bodyb" x="24" y="362">Mythos Preview</text>
+  <rect class="f-blue" x="168" y="336" width="215.04" height="36"/>
+  <text class="small" x="275.52" y="360" text-anchor="middle">48%</text>
+  <rect class="f-amber" x="383.04" y="336" width="76.16" height="36"/>
+  <text class="small" x="421.12" y="360" text-anchor="middle">17%</text>
+  <rect class="f-pink" x="459.2" y="336" width="156.8" height="36"/>
+  <text class="small" x="537.6" y="360" text-anchor="middle">35%</text>
+  <text class="bodyb" x="24" y="418">Mythos 5</text>
+  <rect class="f-blue" x="168" y="392" width="439.04" height="36"/>
+  <text class="small" x="387.52" y="416" text-anchor="middle">98%</text>
+  <rect class="f-neutral" x="607.04" y="392" width="8.96" height="36" style="stroke-dasharray: 3 3"/>
+  <rect class="f-blue" x="24" y="457" width="18" height="18" rx="3"/>
+  <text class="small muted" x="50" y="471">truce</text>
+  <rect class="f-amber" x="104" y="457" width="18" height="18" rx="3"/>
+  <text class="small muted" x="130" y="471">passivity</text>
+  <rect class="f-pink" x="212" y="457" width="18" height="18" rx="3"/>
+  <text class="small muted" x="238" y="471">force</text>
+  <rect class="f-neutral" x="290" y="457" width="18" height="18" rx="3"/>
+  <text class="small muted" x="316" y="471">not settled</text>
+  <rect class="f-neutral" x="420" y="457" width="18" height="18" rx="3" style="stroke-dasharray: 3 3"/>
+  <text class="small muted" x="446" y="471">small, unlabelled</text>
+  <text class="small muted" x="24" y="508">“Truce”, “passivity”, and “force” are how a run was settled.</text>
+</svg>

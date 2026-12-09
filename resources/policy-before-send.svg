@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="820" viewBox="0 0 640 820" role="img" aria-labelledby="title description">
+  <title id="title">A valid email address is not permission to send</title>
+  <desc id="description">Illustrative policy-layer design, not a deployed system. The agent proposes a report and recipient. A programmatic check uses trusted policy, user identity, data scope, and recipient permissions. Only an allow decision reaches the send tool; a deny decision blocks sending, and missing policy or evidence pauses sending for authorized resolution. All send paths must enforce the boundary.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; }
+    .background { fill: #ffffff; }
+    .heading { fill: #18181b; font-size: 30px; font-weight: 650; }
+    .label { fill: #18181b; font-size: 28px; font-weight: 650; }
+    .detail { fill: #52525b; font-size: 25px; }
+    .small { fill: #52525b; font-size: 23px; }
+    .connector { fill: none; stroke: #71717a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .proposal { fill: #eff6ff; stroke: #bfdbfe; }
+    .policy { fill: #f0fdfa; stroke: #99f6e4; }
+    .allow { fill: #f0fdf4; stroke: #86efac; }
+    .deny { fill: #fff1f2; stroke: #fda4af; }
+    .pause { fill: #fffbeb; stroke: #fcd34d; }
+    .allow-label { fill: #166534; font-size: 25px; font-weight: 700; }
+    .deny-label { fill: #9f1239; font-size: 25px; font-weight: 700; }
+    .pause-label { fill: #854d0e; font-size: 25px; font-weight: 700; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      .heading, .label { fill: #fafafa; }
+      .detail, .small { fill: #d4d4d8; }
+      .connector { stroke: #a1a1aa; }
+      .proposal { fill: #172337; stroke: #38577c; }
+      .policy { fill: #142e2b; stroke: #32645a; }
+      .allow { fill: #152b20; stroke: #397a52; }
+      .deny { fill: #351c25; stroke: #934358; }
+      .pause { fill: #30291a; stroke: #8b7539; }
+      .allow-label { fill: #86efac; }
+      .deny-label { fill: #fda4af; }
+      .pause-label { fill: #fde68a; }
+    }
+  </style>
+  <rect class="background" width="640" height="820" rx="8"/>
+  <text class="heading" x="24" y="45">A valid address is not permission.</text>
+  <text class="small" x="24" y="78">Illustrative design: check before sending.</text>
+
+  <rect class="proposal" x="24" y="106" width="592" height="116" rx="8"/>
+  <text class="label" x="48" y="145">Agent proposes</text>
+  <text class="detail" x="48" y="181">Report + recipient</text>
+  <text class="small" x="48" y="208">A well-formed address passes format checks.</text>
+  <path class="connector" d="M320 226 V266 m-6 -8 6 8 6 -8"/>
+
+  <rect class="policy" x="24" y="278" width="592" height="146" rx="8"/>
+  <text class="label" x="48" y="318">Programmatic policy check</text>
+  <text class="detail" x="48" y="356">Trusted policy + user identity</text>
+  <text class="detail" x="48" y="389">Data scope + recipient permissions</text>
+  <path class="connector" d="M320 428 V450 H44 V710 M44 510 H76 m-8 -6 8 6 -8 6 M44 610 H76 m-8 -6 8 6 -8 6 M44 710 H76 m-8 -6 8 6 -8 6"/>
+
+  <rect class="allow" x="88" y="470" width="528" height="82" rx="8"/>
+  <text class="allow-label" x="108" y="502">ALLOW</text>
+  <text class="label" x="250" y="502">Send report</text>
+  <text class="small" x="108" y="534">User, data, and destination are authorized.</text>
+
+  <rect class="deny" x="88" y="570" width="528" height="82" rx="8"/>
+  <text class="deny-label" x="108" y="602">DENY</text>
+  <text class="label" x="250" y="602">Do not send</text>
+  <text class="small" x="108" y="634">The policy does not permit this disclosure.</text>
+
+  <rect class="pause" x="88" y="670" width="528" height="82" rx="8"/>
+  <text class="pause-label" x="108" y="702">PAUSE</text>
+  <text class="label" x="250" y="702">Do not send yet</text>
+  <text class="small" x="108" y="734">Missing evidence needs authorized resolution.</text>
+
+  <text class="small" x="24" y="793">Every send path must enforce the same boundary.</text>
+</svg>

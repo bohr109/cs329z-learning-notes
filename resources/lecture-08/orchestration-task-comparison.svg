@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="452" viewBox="0 0 640 452" role="img" aria-labelledby="title description">
+  <title id="title">Multi-agent results depend on the task</title>
+  <desc id="description">From Kim et al., as labelled on the course slide: the change in mean score of each multi-agent architecture relative to the single-agent system, on four benchmarks. BrowseComp-Plus: independent minus 35 percent, decentralized plus 9, centralized plus 0, hybrid plus 6. Finance Agent: plus 57, plus 75, plus 81, plus 73. PlanCraft: minus 70, minus 41, minus 50, minus 39. Workbench: minus 11, plus 6, minus 1, minus 1.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="452" rx="8"/>
+  <text class="heading" x="24" y="46">Multi-agent results depend on the task</text>
+  <text class="sub muted" x="24" y="80">Change in mean score vs. the single agent.</text>
+  <text class="small muted" x="237" y="132" text-anchor="middle">Independent</text>
+  <text class="small muted" x="343" y="132" text-anchor="middle">Decentralized</text>
+  <text class="small muted" x="449" y="132" text-anchor="middle">Centralized</text>
+  <text class="small muted" x="555" y="132" text-anchor="middle">Hybrid</text>
+  <text class="bodyb" x="24" y="182">BrowseComp-Plus</text>
+  <rect class="f-pink" x="186" y="148" width="100" height="56" rx="6"/>
+  <text class="bodyb c-pink" x="236" y="183" text-anchor="middle">−35%</text>
+  <rect class="f-teal" x="292" y="148" width="100" height="56" rx="6"/>
+  <text class="bodyb c-teal" x="342" y="183" text-anchor="middle">+9%</text>
+  <rect class="f-neutral" x="398" y="148" width="100" height="56" rx="6"/>
+  <text class="bodyb" x="448" y="183" text-anchor="middle">±0%</text>
+  <rect class="f-teal" x="504" y="148" width="100" height="56" rx="6"/>
+  <text class="bodyb c-teal" x="554" y="183" text-anchor="middle">+6%</text>
+  <text class="bodyb" x="24" y="244">Finance Agent</text>
+  <rect class="f-teal" x="186" y="210" width="100" height="56" rx="6"/>
+  <text class="bodyb c-teal" x="236" y="245" text-anchor="middle">+57%</text>
+  <rect class="f-teal" x="292" y="210" width="100" height="56" rx="6"/>
+  <text class="bodyb c-teal" x="342" y="245" text-anchor="middle">+75%</text>
+  <rect class="f-teal" x="398" y="210" width="100" height="56" rx="6"/>
+  <text class="bodyb c-teal" x="448" y="245" text-anchor="middle">+81%</text>
+  <rect class="f-teal" x="504" y="210" width="100" height="56" rx="6"/>
+  <text class="bodyb c-teal" x="554" y="245" text-anchor="middle">+73%</text>
+  <text class="bodyb" x="24" y="306">PlanCraft</text>
+  <rect class="f-pink" x="186" y="272" width="100" height="56" rx="6"/>
+  <text class="bodyb c-pink" x="236" y="307" text-anchor="middle">−70%</text>
+  <rect class="f-pink" x="292" y="272" width="100" height="56" rx="6"/>
+  <text class="bodyb c-pink" x="342" y="307" text-anchor="middle">−41%</text>
+  <rect class="f-pink" x="398" y="272" width="100" height="56" rx="6"/>
+  <text class="bodyb c-pink" x="448" y="307" text-anchor="middle">−50%</text>
+  <rect class="f-pink" x="504" y="272" width="100" height="56" rx="6"/>
+  <text class="bodyb c-pink" x="554" y="307" text-anchor="middle">−39%</text>
+  <text class="bodyb" x="24" y="368">Workbench</text>
+  <rect class="f-pink" x="186" y="334" width="100" height="56" rx="6"/>
+  <text class="bodyb c-pink" x="236" y="369" text-anchor="middle">−11%</text>
+  <rect class="f-teal" x="292" y="334" width="100" height="56" rx="6"/>
+  <text class="bodyb c-teal" x="342" y="369" text-anchor="middle">+6%</text>
+  <rect class="f-pink" x="398" y="334" width="100" height="56" rx="6"/>
+  <text class="bodyb c-pink" x="448" y="369" text-anchor="middle">−1%</text>
+  <rect class="f-pink" x="504" y="334" width="100" height="56" rx="6"/>
+  <text class="bodyb c-pink" x="554" y="369" text-anchor="middle">−1%</text>
+  <text class="small muted" x="24" y="418">Finance Agent gains under every architecture; PlanCraft loses under every one.</text>
+</svg>

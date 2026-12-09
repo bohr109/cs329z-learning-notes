@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="756" viewBox="0 0 640 756" role="img" aria-labelledby="title description">
+  <title id="title">Three ways to choose chunk boundaries</title>
+  <desc id="description">Fixed size: a document is split every N tokens. Chunk 1 holds 'Orion Cloud – Q2 2025'; chunk 2 holds 'Revenue grew by 3%', so it has the fact but not the company or quarter. Overlapping: chunk 1 holds sentences 1 to 3 and chunk 2 holds sentences 3 to 5; sentence 3 is in both, so a fact across the boundary stays whole. By structure: the split follows headings, so chunk A holds the Orion Cloud section and chunk B the Nova Edge section; each section stays in one chunk with its heading.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="756" rx="8"/>
+  <text class="heading" x="24" y="46">Three ways to choose chunk boundaries</text>
+  <text class="sub muted" x="24" y="80">The same kind of report, divided three ways.</text>
+  <text class="label" x="24" y="134">Fixed size: split every N tokens</text>
+  <rect class="f-neutral" x="24" y="150" width="286" height="108" rx="8"/>
+  <text class="tag muted" x="40" y="178">Chunk 1</text>
+  <text class="body" x="40" y="210">Orion Cloud – Q2 2025</text>
+  <text class="body" x="40" y="238">…</text>
+  <rect class="f-neutral" x="330" y="150" width="286" height="108" rx="8"/>
+  <text class="tag muted" x="346" y="178">Chunk 2</text>
+  <text class="body" x="346" y="210">Revenue grew by 3%</text>
+  <text class="body" x="346" y="238">…</text>
+  <text class="body c-amber" x="24" y="288">Chunk 2 has the fact, but not the company or quarter.</text>
+  <text class="label" x="24" y="342">Overlapping: repeat text at the boundary</text>
+  <rect class="f-neutral" x="24" y="358" width="286" height="136" rx="8"/>
+  <text class="tag muted" x="40" y="386">Chunk 1</text>
+  <text class="body" x="40" y="418">Sentence 1</text>
+  <text class="body" x="40" y="446">Sentence 2</text>
+  <rect class="f-pink" x="34" y="454" width="266" height="28" rx="6"/>
+  <text class="body" x="40" y="474">Sentence 3</text>
+  <rect class="f-neutral" x="330" y="358" width="286" height="136" rx="8"/>
+  <text class="tag muted" x="346" y="386">Chunk 2</text>
+  <rect class="f-pink" x="340" y="398" width="266" height="28" rx="6"/>
+  <text class="body" x="346" y="418">Sentence 3</text>
+  <text class="body" x="346" y="446">Sentence 4</text>
+  <text class="body" x="346" y="474">Sentence 5</text>
+  <text class="body c-pink" x="24" y="524">Sentence 3 is in both, so a fact across the boundary stays whole.</text>
+  <text class="label" x="24" y="578">By structure: split at headings and paragraphs</text>
+  <rect class="f-neutral" x="24" y="594" width="286" height="108" rx="8"/>
+  <text class="tag muted" x="40" y="622">Chunk A</text>
+  <text class="body" x="40" y="654">## Orion Cloud – Q2 2025</text>
+  <text class="body" x="40" y="682">Revenue grew by 3%. …</text>
+  <rect class="f-neutral" x="330" y="594" width="286" height="108" rx="8"/>
+  <text class="tag muted" x="346" y="622">Chunk B</text>
+  <text class="body" x="346" y="654">## Nova Edge – Q2 2025</text>
+  <text class="body" x="346" y="682">…</text>
+  <text class="body c-teal" x="24" y="732">Each section stays in one chunk, with its heading.</text>
+</svg>

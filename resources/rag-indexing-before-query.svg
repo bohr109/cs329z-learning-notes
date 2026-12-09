@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="612" viewBox="0 0 640 612" role="img" aria-labelledby="title description">
+  <title id="title">Indexing happens before the question</title>
+  <desc id="description">Before any question arrives, indexing turns source documents into chunks and metadata, optionally adds context, and builds embeddings and search indexes. When a question arrives, the retriever searches those indexes and returns relevant passages. A source can exist while the index misses it, holds a stale copy, or splits it in a way that hides the answer.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="612" rx="8"/>
+  <text class="heading" x="24" y="46">Indexing happens before the question</text>
+  <text class="sub muted" x="24" y="80">The retriever can only find what the index holds.</text>
+  <text class="label c-teal" x="24" y="134">Before any question</text>
+  <text class="label c-blue" x="340" y="134">When a question arrives</text>
+  <rect class="f-neutral" x="24" y="154" width="276" height="64" rx="8"/>
+  <text class="bodyb" x="162" y="192.3" text-anchor="middle">Source documents</text>
+  <rect class="f-neutral" x="24" y="244" width="276" height="64" rx="8"/>
+  <text class="bodyb" x="162" y="282.3" text-anchor="middle">Chunks and metadata</text>
+  <path class="connector" d="M162 220 L162 242"/>
+  <path class="connector" d="M156.5 233.0 L162 242 L167.5 233.0"/>
+  <rect class="f-neutral" x="24" y="334" width="276" height="64" rx="8" stroke-dasharray="6 5"/>
+  <text class="bodyb" x="162" y="361.9" text-anchor="middle">Context enrichment</text>
+  <text class="small muted" x="162" y="383.3" text-anchor="middle">optional</text>
+  <path class="connector" d="M162 310 L162 332"/>
+  <path class="connector" d="M156.5 323.0 L162 332 L167.5 323.0"/>
+  <rect class="f-teal" x="24" y="424" width="276" height="64" rx="8"/>
+  <text class="bodyb" x="162" y="450.6" text-anchor="middle">Embeddings and</text>
+  <text class="bodyb" x="162" y="474" text-anchor="middle">search indexes</text>
+  <path class="connector" d="M162 400 L162 422"/>
+  <path class="connector" d="M156.5 413.0 L162 422 L167.5 413.0"/>
+  <rect class="f-amber" x="340" y="154" width="276" height="154" rx="8"/>
+  <text class="body" x="356" y="202.2">A source can exist while</text>
+  <text class="body" x="356" y="225.6">the index misses it, holds a</text>
+  <text class="body" x="356" y="249">stale copy, or splits it so</text>
+  <text class="body" x="356" y="272.4">the answer is hidden.</text>
+  <rect class="f-neutral" x="340" y="334" width="276" height="64" rx="8"/>
+  <text class="bodyb" x="478" y="372.3" text-anchor="middle">Question</text>
+  <rect class="f-blue" x="340" y="424" width="276" height="64" rx="8"/>
+  <text class="bodyb" x="478" y="451.9" text-anchor="middle">Retriever</text>
+  <text class="small muted" x="478" y="473.3" text-anchor="middle">searches the indexes</text>
+  <path class="connector" d="M478 400 L478 422"/>
+  <path class="connector" d="M472.5 413.0 L478 422 L483.5 413.0"/>
+  <path class="connector" d="M302 456 L338 456"/>
+  <path class="connector" d="M329.0 461.5 L338 456 L329.0 450.5"/>
+  <rect class="f-neutral" x="340" y="514" width="276" height="64" rx="8"/>
+  <text class="bodyb" x="478" y="552.3" text-anchor="middle">Relevant passages</text>
+  <path class="connector" d="M478 490 L478 512"/>
+  <path class="connector" d="M472.5 503.0 L478 512 L483.5 503.0"/>
+</svg>

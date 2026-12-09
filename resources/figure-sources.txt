@@ -183,6 +183,50 @@ lecture-13/trustworthy-score.svg
   license was not established; these files use independently designed layouts
   and explanatory wording. Captions identify them as practical extensions.
 
+Lecture 15 sources checked on 2026-11-12. Licenses below were verified on the
+exact arXiv versions listed, not inferred from code or dataset licenses. Images
+are figures used in the lecture, extracted from the original papers rather than
+Stanford slide layouts. Crops remove surrounding text and captions without
+changing figure content. PNGs have opaque white backgrounds. No separate
+figure-specific exclusion was identified on the selected pages; embedded marks
+do not imply endorsement or grant separate trademark rights.
+
+lecture-15/prometheus-feedback-collection.png
+  Prometheus: Inducing Fine-grained Evaluation Capability in Language Models, Figure 2, PDF page 4
+  Seungone Kim et al. https://arxiv.org/abs/2310.08491v2
+  Source PDF: https://arxiv.org/pdf/2310.08491v2#page=4
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Cropped and rasterized; surrounding text omitted. Shown on Lecture 15 PDF page 50.
+
+lecture-15/webarena-evaluator-prompt.png
+  Autonomous Evaluation and Refinement of Digital Agents, Figure 12, PDF page 22
+  Jiayi Pan et al. https://arxiv.org/abs/2404.06474v3
+  Source PDF: https://arxiv.org/pdf/2404.06474v3#page=22
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Cropped and rasterized; surrounding text and separate Android Figure 13 omitted.
+  Complete Figure 12 retained. Shown on Lecture 15 PDF page 62.
+
+lecture-15/agent-as-a-judge-overview.png
+  Agent-as-a-Judge: Evaluate Agents with Agents, Figure 1, PDF page 2
+  Mingchen Zhuge et al. https://arxiv.org/abs/2410.10934v2
+  Source PDF: https://arxiv.org/pdf/2410.10934v2#page=2
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Cropped and rasterized; surrounding text omitted. Shown on Lecture 15 PDF page 64.
+
+lecture-15/alpacaeval-length-control.png
+  Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators, Figure 3, PDF page 6
+  Yann Dubois et al. https://arxiv.org/abs/2404.04475v2
+  Source PDF: https://arxiv.org/pdf/2404.04475v2#page=6
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Cropped and rasterized; surrounding text omitted. Shown on Lecture 15 PDF page 77.
+
+lecture-15/autometrics-pipeline.png
+  AutoMetrics: Approximate Human Judgements with Automatically Generated Evaluators, Figure 2, PDF page 3
+  Michael J. Ryan et al. https://arxiv.org/abs/2512.17267v1
+  Source PDF: https://arxiv.org/pdf/2512.17267v1#page=3
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Cropped and rasterized; surrounding text omitted. Shown on Lecture 15 PDF page 80.
+
 field-notes/model-routing/token-mix.svg
 field-notes/model-routing/cost-per-token.svg
   Original wiki illustrations of the contributor's own Codex usage data

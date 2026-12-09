@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="850" viewBox="0 0 640 850" role="img" aria-labelledby="title description">
+  <title id="title">Where each indexing method acts</title>
+  <desc id="description">Source documents are divided at chosen chunk boundaries. From there, each method changes what the retriever can search. Original chunks are indexed as they are. Contextual Retrieval has an LLM write context for each chunk and indexes context plus chunk in BM25 and vector indexes. Late Chunking encodes the whole document, then pools token vectors per chunk, giving chunk vectors with document context. RAPTOR clusters and summarizes level after level, indexing leaves and summary nodes. GraphRAG extracts entities and relations and groups them into communities, indexing communities and their summaries. Paths can be combined.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="850" rx="8"/>
+  <text class="heading" x="24" y="46">Where each indexing method acts</text>
+  <text class="sub muted" x="24" y="80">Each path changes what the retriever can search.</text>
+  <rect class="f-neutral" x="24" y="108" width="592" height="56" rx="8"/>
+  <text class="bodyb" x="320" y="142.3" text-anchor="middle">Source documents</text>
+  <rect class="f-neutral" x="24" y="196" width="592" height="70" rx="8"/>
+  <text class="bodyb" x="320" y="226.9" text-anchor="middle">Choose chunk boundaries</text>
+  <text class="small muted" x="320" y="248.3" text-anchor="middle">fixed size, overlapping, or by structure</text>
+  <path class="connector" d="M320 166 L320 194"/>
+  <path class="connector" d="M314.5 185.0 L320 194 L325.5 185.0"/>
+  <text class="tag muted" x="72" y="292">What the method does</text>
+  <text class="tag muted" x="420" y="292">What gets indexed</text>
+  <rect class="f-neutral" x="72" y="304" width="316" height="84" rx="8"/>
+  <text class="label c-neutral" x="88" y="342.6">Original chunks</text>
+  <text class="small muted" x="88" y="364.6">indexed as they are</text>
+  <rect class="f-neutral" x="420" y="304" width="196" height="84" rx="8"/>
+  <text class="body" x="518" y="340.6" text-anchor="middle">The chunks</text>
+  <text class="body muted" x="518" y="364" text-anchor="middle">as written</text>
+  <path class="connector" d="M388 346 L418 346"/>
+  <path class="connector" d="M409.0 351.5 L418 346 L409.0 340.5"/>
+  <path class="connector" d="M44 346 L70 346"/>
+  <path class="connector" d="M61.0 351.5 L70 346 L61.0 340.5"/>
+  <rect class="f-neutral" x="72" y="404" width="316" height="84" rx="8"/>
+  <text class="label c-blue" x="88" y="432.2">Contextual Retrieval</text>
+  <text class="small muted" x="88" y="454.2">an LLM writes context</text>
+  <text class="small muted" x="88" y="475">for each chunk</text>
+  <rect class="f-blue" x="420" y="404" width="196" height="84" rx="8"/>
+  <text class="body" x="518" y="440.6" text-anchor="middle">Context + chunk,</text>
+  <text class="body muted" x="518" y="464" text-anchor="middle">BM25 and vectors</text>
+  <path class="connector" d="M388 446 L418 446"/>
+  <path class="connector" d="M409.0 451.5 L418 446 L409.0 440.5"/>
+  <path class="connector" d="M44 446 L70 446"/>
+  <path class="connector" d="M61.0 451.5 L70 446 L61.0 440.5"/>
+  <rect class="f-neutral" x="72" y="504" width="316" height="84" rx="8"/>
+  <text class="label c-teal" x="88" y="532.2">Late Chunking</text>
+  <text class="small muted" x="88" y="554.2">encodes the whole document,</text>
+  <text class="small muted" x="88" y="575">then pools vectors per chunk</text>
+  <rect class="f-teal" x="420" y="504" width="196" height="84" rx="8"/>
+  <text class="body" x="518" y="540.6" text-anchor="middle">Chunk vectors with</text>
+  <text class="body muted" x="518" y="564" text-anchor="middle">document context</text>
+  <path class="connector" d="M388 546 L418 546"/>
+  <path class="connector" d="M409.0 551.5 L418 546 L409.0 540.5"/>
+  <path class="connector" d="M44 546 L70 546"/>
+  <path class="connector" d="M61.0 551.5 L70 546 L61.0 540.5"/>
+  <rect class="f-neutral" x="72" y="604" width="316" height="84" rx="8"/>
+  <text class="label c-pink" x="88" y="632.2">RAPTOR</text>
+  <text class="small muted" x="88" y="654.2">clusters and summarizes,</text>
+  <text class="small muted" x="88" y="675">level after level</text>
+  <rect class="f-pink" x="420" y="604" width="196" height="84" rx="8"/>
+  <text class="body" x="518" y="640.6" text-anchor="middle">Leaves and</text>
+  <text class="body muted" x="518" y="664" text-anchor="middle">summary nodes</text>
+  <path class="connector" d="M388 646 L418 646"/>
+  <path class="connector" d="M409.0 651.5 L418 646 L409.0 640.5"/>
+  <path class="connector" d="M44 646 L70 646"/>
+  <path class="connector" d="M61.0 651.5 L70 646 L61.0 640.5"/>
+  <rect class="f-neutral" x="72" y="704" width="316" height="84" rx="8"/>
+  <text class="label c-amber" x="88" y="732.2">GraphRAG</text>
+  <text class="small muted" x="88" y="754.2">extracts entities and relations,</text>
+  <text class="small muted" x="88" y="775">then groups them into communities</text>
+  <rect class="f-amber" x="420" y="704" width="196" height="84" rx="8"/>
+  <text class="body" x="518" y="740.6" text-anchor="middle">Communities and</text>
+  <text class="body muted" x="518" y="764" text-anchor="middle">their summaries</text>
+  <path class="connector" d="M388 746 L418 746"/>
+  <path class="connector" d="M409.0 751.5 L418 746 L409.0 740.5"/>
+  <path class="connector" d="M44 746 L70 746"/>
+  <path class="connector" d="M61.0 751.5 L70 746 L61.0 740.5"/>
+  <path class="connector" d="M44 266 L44 746"/>
+  <text class="small muted" x="24" y="828">Paths can be combined, such as chunks split at headings plus added context.</text>
+</svg>

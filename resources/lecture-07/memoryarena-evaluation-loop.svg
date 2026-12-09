@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="668" viewBox="0 0 640 668" role="img" aria-labelledby="title description">
+  <title id="title">MemoryArena's evaluation loop</title>
+  <desc id="description">MemoryArena, from He et al. Top: the memory-agent-environment loop. Memory is updated, the agent acts, the environment gives feedback, and memory is updated again. Bottom: the working flow across sessions. In session i, retrieved memory and the instructions for subtask i go to the LLM agent. 1: memory informs the agent. 2: the agent acts in the environment. 3: the environment's feedback goes into memory. 4: the memory system organizes and updates itself. The next session starts from the updated memory.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="668" rx="8"/>
+  <text class="heading" x="24" y="46">MemoryArena's evaluation loop</text>
+  <text class="sub muted" x="24" y="80">Tasks are split into subtasks across sessions.</text>
+  <text class="label c-blue" x="24" y="128">The loop</text>
+  <rect class="f-teal" x="240" y="146" width="160" height="48" rx="8"/>
+  <text class="bodyb" x="320" y="176.3" text-anchor="middle">Memory update</text>
+  <rect class="f-amber" x="424" y="246" width="160" height="48" rx="8"/>
+  <text class="bodyb" x="504" y="276.3" text-anchor="middle">Agent action</text>
+  <rect class="f-blue" x="56" y="246" width="184" height="48" rx="8"/>
+  <text class="bodyb" x="148" y="265.9" text-anchor="middle">Environment</text>
+  <text class="small muted" x="148" y="287.3" text-anchor="middle">feedback</text>
+  <path class="connector" d="M402 170 Q504 170 504 244"/>
+  <path class="connector" d="M498.5 235.0 L504 244 L509.5 235.0"/>
+  <path class="connector" d="M422 284 Q320 336 242 284"/>
+  <path class="connector" d="M252.5 284.1 L242 284 L246.7 293.4"/>
+  <path class="connector" d="M148 244 Q148 170 238 170"/>
+  <path class="connector" d="M229.0 175.5 L238 170 L229.0 164.5"/>
+  <path class="rule" d="M24 352 L616 352"/>
+  <text class="label c-blue" x="24" y="394">One session, inside a sequence of sessions</text>
+  <rect class="f-neutral" x="24" y="412" width="592" height="236" rx="8" stroke-dasharray="6 5"/>
+  <text class="tag muted" x="600" y="636" text-anchor="end">SESSION i</text>
+  <rect class="f-neutral" x="40" y="432" width="160" height="64" rx="8"/>
+  <text class="small" x="120" y="459.2" text-anchor="middle">Retrieved memory</text>
+  <text class="small" x="120" y="480" text-anchor="middle">+ subtask i</text>
+  <rect class="f-amber" x="240" y="432" width="140" height="64" rx="8"/>
+  <text class="bodyb" x="310" y="470.3" text-anchor="middle">LLM agent</text>
+  <rect class="f-blue" x="440" y="432" width="160" height="64" rx="8"/>
+  <text class="bodyb" x="520" y="470.3" text-anchor="middle">Environment</text>
+  <rect class="f-teal" x="276" y="548" width="140" height="56" rx="8"/>
+  <text class="bodyb" x="346" y="582.3" text-anchor="middle">Memory</text>
+  <path class="connector" d="M202 464 L238 464"/>
+  <path class="connector" d="M229.0 469.5 L238 464 L229.0 458.5"/>
+  <path class="connector" d="M382 464 L438 464"/>
+  <path class="connector" d="M429.0 469.5 L438 464 L429.0 458.5"/>
+  <circle class="c-blue" cx="410" cy="446" r="12"/>
+  <text class="tag on-accent" x="410" y="451.5" text-anchor="middle">2</text>
+  <path class="connector" d="M330 546 L310 498"/>
+  <path class="connector" d="M318.5 504.2 L310 498 L308.4 508.4"/>
+  <circle class="c-blue" cx="302" cy="524" r="12"/>
+  <text class="tag on-accent" x="302" y="529.5" text-anchor="middle">1</text>
+  <path class="connector" d="M500 498 L418 556"/>
+  <path class="connector" d="M422.2 546.3 L418 556 L428.5 555.3"/>
+  <circle class="c-blue" cx="474" cy="534" r="12"/>
+  <text class="tag on-accent" x="474" y="539.5" text-anchor="middle">3</text>
+  <path class="connector" d="M276 590 A26 22 0 1 1 276 562"/>
+  <path class="connector" d="M265.9 565.2 L276 562 L268.6 554.5"/>
+  <circle class="c-blue" cx="222" cy="576" r="12"/>
+  <text class="tag on-accent" x="222" y="581.5" text-anchor="middle">4</text>
+  <text class="small muted" x="40" y="584">organize,</text>
+  <text class="small muted" x="40" y="604">update</text>
+</svg>

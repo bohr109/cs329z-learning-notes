@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="402" viewBox="0 0 640 402" role="img" aria-labelledby="title description">
+  <title id="title">Keeping the tests out of the agent's environment</title>
+  <desc id="description">Redrawn from Lecture 10, PDF page 51. The slide lists three defenses against reward hacking: a locked down agent environment, verifier environment isolation, and agent code execution isolation. Its diagram shows two separate boxes. In the agent environment the agent produces an artifact. Only the artifact is copied into the verifier environment, which holds the tests.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="402" rx="8"/>
+  <text class="heading" x="24" y="46">Keeping the tests out of reach</text>
+  <text class="sub muted" x="24" y="80">Defenses against reward hacking listed on the slide:</text>
+  <text class="body" x="40" y="116">•  Locked-down agent environment</text>
+  <text class="body" x="40" y="144">•  Verifier environment isolation</text>
+  <text class="body" x="40" y="172">•  Agent code execution isolation</text>
+  <rect class="f-teal" x="24" y="200" width="272" height="150" rx="8"/>
+  <text class="label" x="160" y="234" text-anchor="middle">Agent environment</text>
+  <rect class="f-neutral" x="48" y="260" width="104" height="64" rx="8"/>
+  <text class="bodyb" x="100" y="287.9" text-anchor="middle">Agent</text>
+  <text class="small muted" x="100" y="309.3" text-anchor="middle">works here</text>
+  <rect class="f-amber" x="172" y="260" width="104" height="64" rx="8"/>
+  <text class="bodyb" x="224" y="287.9" text-anchor="middle">Artifact</text>
+  <text class="small muted" x="224" y="309.3" text-anchor="middle">e.g. out.step</text>
+  <rect class="f-pink" x="344" y="200" width="272" height="150" rx="8"/>
+  <text class="label" x="480" y="234" text-anchor="middle">Verifier environment</text>
+  <rect class="f-amber" x="368" y="260" width="104" height="64" rx="8"/>
+  <text class="bodyb" x="420" y="287.9" text-anchor="middle">Artifact</text>
+  <text class="small muted" x="420" y="309.3" text-anchor="middle">copied in</text>
+  <rect class="f-neutral" x="488" y="260" width="104" height="64" rx="8"/>
+  <text class="bodyb" x="540" y="287.9" text-anchor="middle">Tests</text>
+  <text class="small muted" x="540" y="309.3" text-anchor="middle">stay here</text>
+  <path class="connector" d="M278 292 L366 292"/>
+  <path class="connector" d="M357.0 297.5 L366 292 L357.0 286.5"/>
+  <text class="small muted" x="24" y="386">As drawn, the tests never enter the agent’s environment.</text>
+</svg>

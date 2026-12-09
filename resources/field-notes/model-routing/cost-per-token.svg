@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
-  <title id="title">Cheaper tokens, not fewer</title>
-  <desc id="desc">Two bar charts comparing before routing, October and November 1–11. API-equivalent cost per million tokens is $1.05, $0.52 and $0.39. Median tokens per session are 1.37 million, 1.50 million and 1.03 million. Routing rules started 1 October, between the first and second period. Both vertical scales start at zero.</desc>
+  <title id="title">Estimated cost and tokens per session</title>
+  <desc id="desc">Two bar charts comparing before routing, October and November 1–11. Reported estimated cost per million tokens is $1.05, $0.52 and $0.39. Median tokens per session are 1.37 million, 1.50 million and 1.03 million. Routing rules started 1 October, between the first and second period. Both vertical scales start at zero.</desc>
   <rect width="960" height="420" rx="16" fill="#fff"/>
   <g font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
-    <text x="32" y="39" font-size="20" font-weight="600" fill="#292d32">Cheaper tokens, not fewer</text>
-    <text x="32" y="63" font-size="13" fill="#666b73">Cost per token roughly halved; tokens per session did not clearly fall</text>
+    <text x="32" y="39" font-size="20" font-weight="600" fill="#292d32">Estimated cost and tokens per session</text>
+    <text x="32" y="63" font-size="13" fill="#666b73">Three observed periods; estimated prices, not billed amounts</text>
     <g font-size="13" font-weight="600" fill="#41464e">
       <text x="32" y="99">API-equivalent cost per 1M tokens</text>
       <text x="512" y="99">Median tokens per session (millions)</text>

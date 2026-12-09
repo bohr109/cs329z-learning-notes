@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="712" viewBox="0 0 640 712" role="img" aria-labelledby="title description">
+  <title id="title">G-Memory: retrieve, then update</title>
+  <desc id="description">How G-Memory uses and updates its graphs, from Zhang et al. A new query is matched against the query graph by similarity. From the similar past queries, an upward traversal reaches the insight graph and returns distilled insights. A downward traversal reaches the interaction graphs; their core paths are extracted and condensed into collaboration experience and failure lessons. Insights and condensed trajectories augment the memory of the multi-agent system, which iterates on the task. Its output solution and the environment's feedback, such as execution success, token cost, and tool calls, are used to update the insight, query, and interaction graphs.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="712" rx="8"/>
+  <text class="heading" x="24" y="46">G-Memory: retrieve, then update</text>
+  <text class="sub muted" x="24" y="80">Recall before the task; update after it.</text>
+  <rect class="f-neutral" x="24" y="104" width="180" height="52" rx="8"/>
+  <text class="bodyb" x="114" y="136.3" text-anchor="middle">New query</text>
+  <rect class="f-blue" x="24" y="196" width="180" height="64" rx="8"/>
+  <text class="bodyb" x="114" y="223.9" text-anchor="middle">Query graph</text>
+  <text class="small muted" x="114" y="245.3" text-anchor="middle">similar past tasks</text>
+  <path class="connector" d="M114 158 L114 194"/>
+  <path class="connector" d="M108.5 185.0 L114 194 L119.5 185.0"/>
+  <text class="small muted" x="126" y="182">similarity</text>
+  <rect class="f-amber" x="260" y="104" width="180" height="64" rx="8"/>
+  <text class="bodyb" x="350" y="131.9" text-anchor="middle">Insight graph</text>
+  <text class="small muted" x="350" y="153.3" text-anchor="middle">lessons</text>
+  <rect class="f-pink" x="260" y="292" width="180" height="64" rx="8"/>
+  <text class="bodyb" x="350" y="319.9" text-anchor="middle">Interaction graphs</text>
+  <text class="small muted" x="350" y="341.3" text-anchor="middle">past episodes</text>
+  <path class="connector" d="M206 216 L232 216 L232 136 L258 136"/>
+  <path class="connector" d="M249.0 141.5 L258 136 L249.0 130.5"/>
+  <text class="tag muted" x="240" y="186">up</text>
+  <path class="connector" d="M206 240 L232 240 L232 324 L258 324"/>
+  <path class="connector" d="M249.0 329.5 L258 324 L249.0 318.5"/>
+  <text class="tag muted" x="240" y="286">down</text>
+  <rect class="f-neutral" x="462" y="104" width="154" height="64" rx="8"/>
+  <text class="small" x="539" y="131.2" text-anchor="middle">Distilled</text>
+  <text class="small" x="539" y="152" text-anchor="middle">insights</text>
+  <path class="connector" d="M442 136 L460 136"/>
+  <path class="connector" d="M451.0 141.5 L460 136 L451.0 130.5"/>
+  <rect class="f-neutral" x="462" y="268" width="130" height="112" rx="8"/>
+  <text class="small" x="527" y="288" text-anchor="middle">Core paths,</text>
+  <text class="small" x="527" y="308.8" text-anchor="middle">condensed into</text>
+  <text class="small" x="527" y="329.6" text-anchor="middle">collaboration</text>
+  <text class="small" x="527" y="350.4" text-anchor="middle">experience and</text>
+  <text class="small" x="527" y="371.2" text-anchor="middle">failure lessons</text>
+  <path class="connector" d="M442 324 L460 324"/>
+  <path class="connector" d="M451.0 329.5 L460 324 L451.0 318.5"/>
+  <path class="connector" d="M527 382 L527 430"/>
+  <path class="connector" d="M521.5 421.0 L527 430 L532.5 421.0"/>
+  <rect class="f-teal" x="260" y="432" width="356" height="64" rx="8"/>
+  <text class="bodyb" x="438" y="459.9" text-anchor="middle">Multi-agent system</text>
+  <text class="small muted" x="438" y="481.3" text-anchor="middle">works on the task with this memory</text>
+  <path class="connector" d="M606 170 L606 430"/>
+  <path class="connector" d="M600.5 421.0 L606 430 L611.5 421.0"/>
+  <text class="small" x="608" y="236"></text>
+  <rect class="f-neutral" x="260" y="548" width="356" height="72" rx="8"/>
+  <text class="bodyb" x="438" y="579.9" text-anchor="middle">Output + environment feedback</text>
+  <text class="small muted" x="438" y="601.3" text-anchor="middle">execution success · token cost · tool calls</text>
+  <path class="connector" d="M438 498 L438 546"/>
+  <path class="connector" d="M432.5 537.0 L438 546 L443.5 537.0"/>
+  <rect class="f-neutral" x="24" y="548" width="180" height="72" rx="8"/>
+  <text class="bodyb" x="114" y="578.6" text-anchor="middle">Update all</text>
+  <text class="bodyb" x="114" y="602" text-anchor="middle">three graphs</text>
+  <path class="connector" d="M258 584 L206 584"/>
+  <path class="connector" d="M215.0 578.5 L206 584 L215.0 589.5"/>
+  <path class="connector dashed" d="M114 546 L114 262"/>
+  <path class="connector" d="M119.5 271.0 L114 262 L108.5 271.0"/>
+  <text class="small muted" x="24" y="670">Memory comes in as augmentation before the work, and the graphs are</text>
+  <text class="small muted" x="24" y="692">updated from what the run produced.</text>
+</svg>

@@ -1,8 +1,19 @@
 # Lecture 6: Agent Design Patterns and Scaffolds
 
-**Course material:** [Lecture 6 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
+**Course material:** [Lecture 6 slides][lecture-slides] | [Lecture video](https://youtu.be/JC_pLC5EX_w) | [Course schedule](https://cs329z.stanford.edu/)
 
-Slide links below use PDF page numbers. This note follows the lecture's five-part sequence: workflows versus agents, workflow design, reasoning and acting, context management, and the Pi case study ([PDF page 7](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=7)).
+**Reading time:** about 30 minutes. **Helpful first:** [Lecture 1: ReAct compared with chain-of-thought](01-introduction-to-agentic-systems.md#react-compared-with-chain-of-thought) and [Lecture 4: What happens in a tool call?](04-tool-use.md#what-happens-in-a-tool-call).
+
+This note follows the lecture's five-part sequence: workflows versus agents, workflow design, reasoning and acting, context management, and the Pi case study ([PDF page 7](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=7)).
+
+<details>
+<summary>How this page cites sources</summary>
+
+Slide links below use PDF page numbers.
+
+Spoken explanations and classroom Q&A are cited with timestamp links such as "lecture video, 19:37". These additions paraphrase the video's automatic captions, which can contain recognition errors. Each link starts near the relevant explanation; follow the discussion from that point for context. Practical extensions remain labeled separately. Recollections and design suggestions in the discussion are attributed to the lecturer rather than treated as verified implementation details or universal results.
+
+</details>
 
 ## Part 1: Workflows versus agents (PDF pages 1-12)
 
@@ -50,31 +61,7 @@ The lecture adopts a [workflow taxonomy (PDF pages 14-15)](https://web.stanford.
 
 This simplified redraw shows the *shape* of each workflow. The arrows represent builder-defined paths; the orchestrator's subtasks and the evaluator's feedback are chosen within those paths.
 
-```mermaid
-flowchart LR
-  subgraph C["Prompt chaining"]
-    C1["Input"] --> C2["Step 1"] --> C3["Step 2"] --> C4["Output"]
-  end
-  subgraph R["Routing"]
-    R1["Input"] --> R2{"Classify"}
-    R2 --> R3["Path A"]
-    R2 --> R4["Path B"]
-  end
-  subgraph P["Parallelization"]
-    P1["Input"] --> P2["Worker A"]
-    P1 --> P3["Worker B"]
-    P2 --> P4["Combine"]
-    P3 --> P4
-  end
-  subgraph O["Orchestrator-workers"]
-    O1["Input"] --> O2["Define subtasks"] --> O3["Workers"] --> O4["Combine"]
-  end
-  subgraph E["Evaluator-optimizer"]
-    E1["Generate"] --> E2["Evaluate"] --> E3{"Good enough?"}
-    E3 -->|No: feedback| E1
-    E3 -->|Yes| E4["Output"]
-  end
-```
+![Five workflow shapes: prompt chaining (input, step 1, step 2, output); routing (a classifier sends input to path A or B); parallelization (workers A and B, then combine); orchestrator-workers (an orchestrator defines subtasks for workers, then combine); evaluator-optimizer (generate, evaluate, and loop back with feedback until good enough). Classification, subtasks, and feedback are decided for each request; the paths are fixed.](../resources/workflow-shapes.svg)
 
 *Simplified redraw based on [Anthropic's workflow diagrams](https://www.anthropic.com/engineering/building-effective-agents) used on [PDF pages 16-20](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=16); this is not a reproduction of Anthropic's artwork.*
 
@@ -90,6 +77,10 @@ The lecture uses STORM, which builds a long-form article from a topic, to show c
 
 That qualification matters: the labels describe *roles within the larger pipeline*, not five independent agents or five mutually exclusive implementations. The [reported comparison on PDF page 25](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=25) also includes an ablation without the outline stage. On that study's automatic article-quality measures, removing the stage lowers several scores, including ROUGE-1 from 45.82 to 26.77. This supports the importance of that stage for the evaluated setup; it does not show that adding an outline always helps every writing task.
 
+**Classroom Q&A: Why do the conversations instead of generating an outline directly?** The lecturer explains that the perspective-based research is intended to broaden coverage and produce a more diverse article than direct generation. For an earthquake topic, he gives illustrative perspectives such as geologists, politicians, and residents: their questions would surface different information ([lecture video, 16:21](https://youtu.be/JC_pLC5EX_w?t=981); [lecture video, 19:37](https://youtu.be/JC_pLC5EX_w?t=1177)). The conversations are a way to gather material for the outline, not simply extra drafting steps. Their benefit still has to justify their cost for the intended task.
+
+**Classroom Q&A: What stops a conversation, and who decides it was good enough?** Recalling the paper, the lecturer describes a maximum conversation length and a prompted ending that lets the model finish earlier. He presents these as system design choices, not a demonstrated quality guarantee ([lecture video, 21:22](https://youtu.be/JC_pLC5EX_w?t=1282)). Asked whether a larger supervisor judges smaller workers, he says he does not recall that being part of STORM and suggests such a supervisor as a possible additional evaluator-optimizer loop ([lecture video, 22:38](https://youtu.be/JC_pLC5EX_w?t=1358)). Keep that proposed variation separate from the depicted system: ending a conversation or reaching its turn cap does not establish sufficient coverage.
+
 ### Archon: search over workflow compositions
 
 Archon turns workflow design itself into a search problem. The [overview (PDF page 26)](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=26) takes target benchmarks, an inference-call budget, available models, and techniques such as generators, critics, rankers, verifiers, and fusers. An architecture optimizer proposes combinations, evaluates samples on the benchmarks, and returns a configuration under that budget. The [component table (PDF page 27)](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=27) makes their different jobs explicit: a generator proposes candidates; a critic describes strengths and weaknesses; a ranker selects; a fuser combines; a verifier checks reasoning.
@@ -99,6 +90,12 @@ Archon turns workflow design itself into a search problem. The [overview (PDF pa
 *Archon Figure 2, cropped from [Saad-Falcon et al., arXiv:2409.15254v6](https://arxiv.org/pdf/2409.15254), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Select the image to view it at full size.*
 
 The [math-task architecture on PDF page 28](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=28) is one resulting composition: multiple generators feed a critic and ranker, then fusers and a verifier contribute before the final output. Its diagram is an example found for the paper's evaluated math benchmarks, not a universal default. The [performance plot on PDF page 29](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=29) reports improving average scores as Archon's allowed input/output token budget rises across the displayed benchmarks. More calls also have a cost; a builder still needs to choose a budget and an evaluation set that reflect the real task.
+
+**Classroom Q&A: Are the generator, critic, and ranker separately trained models?** The lecturer says Archon uses off-the-shelf LLMs prompted to carry out these roles ([lecture video, 28:04](https://youtu.be/JC_pLC5EX_w?t=1684)). A component name describes what that call does; it does not imply a new model trained from scratch for that role. The search is over the workflow's composition and model choices, rather than necessarily changing the component models' weights.
+
+**Classroom Q&A: Why use many generators, and can the ranker handle all their answers?** The lecturer explains that the intended benefit is diversity among candidate solutions; repeating nearly identical answers gives later stages little to work with ([lecture video, 30:39](https://youtu.be/JC_pLC5EX_w?t=1839)). Asked about ranking reliability, he says it depends on the context and contrasts a small candidate list with a very large one ([lecture video, 28:24](https://youtu.be/JC_pLC5EX_w?t=1704)). These are design intuitions, not a measured universal ranking limit. More candidates can increase cost without providing useful diversity or a reliable selection step.
+
+**Classroom Q&A: Does a fuser labeled GPT-4o only merge GPT-4o's answers?** The lecturer clarifies that the label names the model performing fusion. After reranking, a fuser receives a group of candidate responses; that group need not contain only responses from the same model ([lecture video, 32:00](https://youtu.be/JC_pLC5EX_w?t=1920)). Read the generator labels as sources of candidates and the fuser labels as the models processing those candidates.
 
 **What to carry forward:** Start with the task's known structure. Choose a pattern for each decision boundary, compose patterns only when the extra steps earn their cost, and evaluate the *whole* workflow rather than assuming a promising component guarantees a good final answer. The lecture's [recap (PDF page 30)](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=30) emphasizes that real workflows are often compositions of these basic patterns. See [composing workflow patterns](../concepts/workflow-composition-patterns.md) for the reusable design questions.
 
@@ -126,6 +123,10 @@ Reflexion adds a loop across *attempts*: an actor takes actions, an evaluator ch
 
 Feedback quality is the important constraint. The [self-correction caveat (PDF page 41)](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=41) shows that asking a model to reassess its own answer without new evidence can make results worse in the cited study. Reflexion uses feedback from the environment or evaluator to ground the next attempt. CRITIC goes further: its verifier can call external tools, such as search or a calculator, to check claims before proposing a correction ([PDF page 42](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=42)). The practical distinction is between a critique backed by a check and a plausible-sounding second opinion.
 
+**Classroom Q&A: What runs the reflection, and how much memory was tested?** The lecturer describes the reflection step as prompting a model to inspect a trajectory and write a reflection, rather than a special weight-update mechanism. Asked whether larger memories were compared, he says the displayed few-trial experiments fit in context and do not answer the broader memory-scaling question ([lecture video, 42:13](https://youtu.be/JC_pLC5EX_w?t=2533); [lecture video, 42:51](https://youtu.be/JC_pLC5EX_w?t=2571)). The demonstrated benefit of reflecting on a small set of attempts should therefore not be read as evidence that simply storing unlimited experience will keep improving the agent.
+
+**Classroom Q&A: Should we add reflection if the model already reasons internally?** The lecturer recommends comparing alternatives on the project's own evaluation: change the model, add or remove an external reflection step, and measure what helps. He expresses a preference for relying on capable reasoning models in this setting, while emphasizing ablations rather than a requirement to duplicate their internal behavior ([lecture video, 43:19](https://youtu.be/JC_pLC5EX_w?t=2599)). This is advice about experiment design, not a guarantee that a reasoning model's internal self-correction catches every error or replaces external verification.
+
 ### CodeAct: express an action as code
 
 The [CodeAct example (PDF pages 44-45)](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=44) compares a sequence of text/JSON tool calls with one code action for finding the cheapest country in which to buy a phone. Code can express a loop over countries, pass intermediate values between functions, and compute a minimum using ordinary programming constructs. The [reported comparison on PDF page 46](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=46) shows higher success rates and fewer interaction turns for code actions in the paper's evaluated tasks.
@@ -135,6 +136,8 @@ The [CodeAct example (PDF pages 44-45)](https://web.stanford.edu/class/cs329z/sl
 *CodeAct Figure 1 (example portion), cropped from [Wang et al.](https://arxiv.org/pdf/2402.01030), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Select the image to view it at full size.*
 
 **Reading the `Environment` rows:** These are results returned by executing an action, not numbers invented by the model. On the left, `lookup_rates("Germany")` returns `1.1` (the example exchange-rate multiplier) and `0.19` (the tax rate). `lookup_phone_price(...)` then returns `700`, and `convert_and_tax(700, 1.1, 0.19)` returns `916.3` because `700 * 1.1 * (1 + 0.19) = 916.3`. The code action on the right performs the same kind of lookups and calculations inside a loop before printing the cheapest result. The paper figure's right-hand `Environment` row repeats `1.1, 0.19`, which does not match the displayed code's final `print(...)`; the [lecture's version on PDF page 45](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=45) shows `Japan 904.0` there.
+
+**Spoken explanation: Is CodeAct an alternative to the whole ReAct loop?** The lecturer explicitly describes the code-action example as still ReAct-style. The model reasons, writes code as its action, and observes the execution result; if that result is insufficient, it can generate another code action ([lecture video, 47:23](https://youtu.be/JC_pLC5EX_w?t=2843)). Code changes the action's form and can put several operations inside one turn. It does not require that the entire task finish in one program or remove the possibility of further model decisions.
 
 **Practical extension:** Code is a useful *action format*, not an instruction to let a model execute arbitrary code against a production system. The execution environment still determines which functions are available, what can be changed, and where approval is required. This is the same boundary discussed in [Lecture 4's tool-interface section](04-tool-use.md#part-4-standard-interfaces-pdf-pages-47-56).
 
@@ -147,6 +150,8 @@ ReWOO separates planning from execution. A planner writes a sequence of tool cal
 *ReWOO Figure 1, cropped from [Xu et al.](https://arxiv.org/pdf/2305.18323), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Select the image to view it at full size.*
 
 LLMCompiler makes the plan a dependency graph. Independent searches can run in parallel, while a calculation waits for their results; the system can replan when observations require it ([PDF pages 50-51](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=50)). The [benchmark table on PDF page 52](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=52) reports lower latency on its evaluated tasks, but those numbers do not mean every plan is parallelizable. A step that needs a previous result must still wait. The lecture's [recap (PDF page 54)](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=54) notes that parallel tool calls now cover much of this execution pattern, while planning remains useful, including for sub-agent orchestration.
+
+**Classroom Q&A: What makes replanning dynamic?** In his explanation of the paper, the lecturer describes a verifier checking whether the task was accomplished; failure can return control to planning to generate a new plan and try again ([lecture video, 53:52](https://youtu.be/JC_pLC5EX_w?t=3232)). The key distinction is that a plan can be revised after execution feedback, rather than treated as an irrevocable sequence. This describes the control loop, not a guarantee that the verifier detects every failure or that repeated replanning will succeed.
 
 | Pattern | Where the next decision happens | What the extra step buys |
 | --- | --- | --- |
@@ -199,7 +204,11 @@ The [overview on PDF page 61](https://web.stanford.edu/class/cs329z/slides/lectu
 
 *Observation-masking Figure 3, cropped from [Lindenbauer et al.](https://arxiv.org/pdf/2508.21433v3), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Select the image to view it at full size.*
 
+**Spoken implementation trade-off: How often should old observations be masked?** The lecturer explains that masking can be a programmatic transformation of the event log, without an LLM-generated summary. However, changing earlier input can invalidate cached computation for the changed portion and its suffix. He suggests batching such edits every several turns as one possible trade-off rather than rewriting old context on every call ([lecture video, 1:05:56](https://youtu.be/JC_pLC5EX_w?t=3956); [lecture video, 1:07:11](https://youtu.be/JC_pLC5EX_w?t=4031)). Fewer visible tokens and better cache reuse are different objectives; an implementation must measure their combined effect. The example cadence is not a recommended universal setting.
+
 **Isolate and disclose:** The [subagent diagram on PDF page 69](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=69) gives workers separate context windows, so each can focus on its subtask. Progressive disclosure is a related selection technique: the [skill-file example on PDF page 70](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=70) makes detailed instructions available when they become relevant instead of putting all skills in the initial prompt. These are different scopes of isolation: one separates agents' working contexts; the other controls when material enters a given agent's context.
+
+**Classroom Q&A: How is a skill different from a tool, and how is it discovered?** The lecturer distinguishes loading instructions into the agent's context from executing a capability against its environment. Reading a PDF-processing skill can tell the model what to do, but the model still has to call tools to perform the work ([lecture video, 1:09:47](https://youtu.be/JC_pLC5EX_w?t=4187)). In the follow-up, he describes listing skill names or locations in context and loading full contents only when needed ([lecture video, 1:10:20](https://youtu.be/JC_pLC5EX_w?t=4220)). This describes the intended discovery pattern; merely advertising a skill does not guarantee that a model loads it, follows it, or retains every loaded detail after compaction.
 
 The lecture explicitly says these strategies can be combined ([PDF page 71](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=71)). Its [taxonomy on PDF pages 73-74](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=73) offers another way to classify the same choices: **write** information for later, **select** what to retrieve now, **compress** what stays in the prompt, and **isolate** work across contexts. The [recap (PDF page 75)](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=75) returns to focus and continuity as the tests for any combination.
 
@@ -251,6 +260,8 @@ The diagram illustrates the [focus-and-continuity trade-off](#part-4-context-man
 
 The [safety slide (PDF page 82)](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=82) warns that Pi runs with the permissions of its process and does not pause for approval before each tool action. That matters especially for `bash`, `edit`, and `write`: a small tool list does not by itself limit what those tools can affect. Pi's [security documentation](https://pi.dev/docs/latest/security) recommends narrowing the files and credentials available to the process or using an isolated environment. Its project-trust decision controls whether project-provided resources load at startup; it is not a per-action approval boundary.
 
+**Classroom Q&A: Why can a minimal harness work well, and can a richer one compensate for a weaker model?** The lecturer's view is that stronger underlying models can reduce the need for elaborate scaffolding, while a less capable model may benefit from more support. He presents the model-harness combination as a trade-off to test, and separately warns that Pi's lack of per-action safeguards can be risky depending on the application ([lecture video, 1:15:17](https://youtu.be/JC_pLC5EX_w?t=4517); [lecture video, 1:16:02](https://youtu.be/JC_pLC5EX_w?t=4562)). These are design judgments, not evidence that every stronger model needs less scaffolding, that extra scaffolding always pays off, or that task success establishes safety.
+
 **What to carry forward:** Pi combines a model-led action loop with a small default tool set, branching history, selective context construction, skill loading, and compaction. The [lecture recap (PDF page 83)](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=83) uses it to show that an agent harness can be simple while still requiring explicit choices about context and safety.
 
 **Learning check:** If a coding agent exposes only four default tools, why might it still need an isolated runtime? If a user branches from an earlier message, which conversation history should be included in the next model input?
@@ -263,7 +274,8 @@ The [safety slide (PDF page 82)](https://web.stanford.edu/class/cs329z/slides/le
 | --- | --- | --- |
 | Preserve requirements across calls. | [A first-principles document against drift](../field-notes/first-principles-document-against-drift.md): a POC drifted into another product; the author describes check-ins, build instructions, and a per-change checker. | How does the original goal actually reach a later session, and who checks whether it still governs the work? |
 | An orchestrator dispatches work to a separate worker. | [Ambiguous dispatch timeout](../field-notes/ambiguous-agent-dispatch-timeout.md): ChatGPT dispatched a task to a CLI coding agent and timed out waiting for it; private records show overlapping agent sessions, while the original caller arguments and final external result remain unverified. | Before retrying, what evidence would distinguish work not accepted from work still running? |
+| Assign control decisions one step at a time. | [Fixed workflow or model decision](../field-notes/fixed-workflow-or-model-decision.md) traces a development project where intent interpretation moved to the model while code kept the write checks and users retained approval. A later experiment changed the model, checks, and limits together. | Which decision in your workflow needs interpretation, and what control must still run before execution? |
 
-Continue with [Context and memory](../PRACTICE_PATHS.md#context-and-memory).
+Continue with [Workflow or model decision](../STUDY_GUIDE.md#workflow-or-model-decision) or [Context and memory](../STUDY_GUIDE.md#context-and-memory).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture06.pdf

@@ -1,12 +1,23 @@
 # Lecture 8: Multi-Agent Systems
 
-**Course material:** [Lecture 8 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
+**Course material:** [Lecture 8 slides][lecture-slides] | [Lecture video](https://www.youtube.com/watch?v=TlX_ft_PQIM) | [Course schedule](https://cs329z.stanford.edu/)
 
-Slide links below use PDF page numbers. The six parts follow the [lecture agenda on PDF page 6](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=6): single versus multi-agent systems, orchestration, communication, coordination, failures, and an optional engineering-swarm case study. All six parts are drafted below.
+**Reading time:** about 50 minutes. **Helpful first:** [Lecture 6, Part 1: Workflows versus agents](06-agent-design-patterns-and-scaffolds.md#part-1-workflows-versus-agents-pdf-pages-1-12).
+
+The six parts follow the [lecture agenda on PDF page 6](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=6): single versus multi-agent systems, orchestration, communication, coordination, failures, and an optional engineering-swarm case study. All six parts are drafted below.
 
 Related concept guides: [workflows versus agents](../concepts/workflows-vs-agents.md); [agent harness design](../concepts/agent-harness-design.md); [evaluating tool use](../concepts/evaluating-tool-use.md).
 
 Lecture 8 concept guides: [multi-agent orchestration](../concepts/multi-agent-orchestration.md); [communication and delegation](../concepts/agent-communication-and-delegation.md); [shared state and task ownership](../concepts/shared-state-and-task-ownership.md); [workspace isolation and integration](../concepts/workspace-isolation-and-integration.md); [coordination failures](../concepts/multi-agent-coordination-failures.md).
+
+<details>
+<summary>How this page cites sources</summary>
+
+Slide links below use PDF page numbers.
+
+Spoken explanations and classroom Q&A below are paraphrased from the video's automatic captions, which can contain recognition errors. Timestamp links start near the relevant discussion; follow it from that point for context. Practical extensions remain labeled separately, and the lecturer's opinions are distinguished from reported findings.
+
+</details>
 
 ## Part 1: Single vs. multi-agent systems (PDF pages 7-15)
 
@@ -53,9 +64,9 @@ The useful comparison is the benefit of distributing the work against the cost o
 
 The chart on [PDF page 13](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=13), credited to *Towards a Science of Scaling Agent Systems* by Kim et al., compares single-agent and several multi-agent architectures across models. Some multi-agent configurations outperform the single-agent configuration; others perform worse. The plot supports a task- and configuration-dependent comparison, rather than a universal rule that adding agents improves performance.
 
-[![Lecture chart comparing single-agent and multi-agent performance across model families; the relative benefit varies with the model and architecture](../resources/lecture-08/single-vs-multi-agent-performance.png)](../resources/lecture-08/single-vs-multi-agent-performance.png)
+![Bar chart of the best multi-agent variant's change against a single agent at each family's strongest model: GPT-5 +12.3%, Gemini 2.5 Pro −4.6%, Claude Sonnet 4.5 −7.2%](../resources/lecture-08/single-vs-multi-agent-performance.svg)
 
-*Chart cropped from [Lecture 8, PDF page 13](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=13). The slide credits [Kim et al., Towards a Science of Scaling Agent Systems](https://arxiv.org/abs/2512.08296). The comparisons shown are results from that study, not measurements of this wiki's examples.*
+*Redrawn from the chart on [Lecture 8, PDF page 13](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=13). The slide credits [Kim et al., Towards a Science of Scaling Agent Systems](https://arxiv.org/abs/2512.08296). The comparisons shown are results from that study, not measurements of this wiki's examples. Simplified to the three changes the slide labels; the slide also plots every architecture across weaker models.*
 
 ### When should we use one agent or several?
 
@@ -69,6 +80,10 @@ The recommendation on [PDF page 14](https://web.stanford.edu/class/cs329z/slides
 | | Parallel work, specialization, or separate review addresses a measured bottleneck. |
 
 **Does running several tools at once make a system multi-agent?** No. The [comparison on PDF page 15](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=15) distinguishes concurrent tool calls within a single agent from concurrent agent workflows. Several tool calls can still be selected and interpreted by one decision-making loop. Separate agent workflows add their own working contexts and coordination interfaces.
+
+**Classroom Q&A: how sharp is that boundary?** Asked to distinguish this from the previous lecture's parallelization patterns, the lecturer calls the boundary fuzzy. His working distinction is between one main execution thread dispatching parallel work and several agents maintaining their own contexts and ongoing control flow. A parallel model call alone does not settle the classification; inspect who keeps making decisions ([lecture video, 7:13](https://youtu.be/TlX_ft_PQIM?t=433)).
+
+**Classroom Q&A: does fan-out reduce cost?** A student points out that each new agent may reload context. The lecturer adds that workers also spend effort inspecting files and reconstructing background, and clarifies that a single agent exceeding the cost budget is generally not a reason to add agents. He expects multi-agent designs to be more expensive in typical cases. Faster parallel execution and lower total spend are different goals ([lecture video, 14:09](https://youtu.be/TlX_ft_PQIM?t=849)).
 
 ### Practical extension: compare two coding tasks
 
@@ -102,9 +117,9 @@ These describe orchestration arrangements, not particular frameworks. The commun
 
 In the [independent pattern on PDF page 18](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=18), agents do their work without exchanging intermediate messages. An **aggregator** is the final step that combines their contributions or selects an output. The important boundary is that one worker cannot change its approach in response to another worker's discovery during that work.
 
-[![Independent agents receive input separately and send their outputs to a final aggregator](../resources/lecture-08/orchestration-independent.png)](../resources/lecture-08/orchestration-independent.png)
+![Independent agents receive input separately and send their outputs to a final aggregator](../resources/lecture-08/orchestration-independent.svg)
 
-*Lecture diagram cropped from [PDF page 18](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=18). The slide credits Anthropic's [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) as image inspiration.*
+*Redrawn from the lecture diagram on [PDF page 18](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=18). The slide credits Anthropic's [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) as image inspiration.*
 
 This arrangement permits parallel work with little intermediate coordination. It also postpones reconciliation until the end. Here, independent means no intermediate exchange; it does not establish that the agents' errors are statistically independent.
 
@@ -112,9 +127,9 @@ This arrangement permits parallel work with little intermediate coordination. It
 
 In the [centralized pattern on PDF page 19](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=19), one orchestrator divides the task and assigns work to specialized agents. Workers return their results, and the orchestrator decides what happens next.
 
-[![An orchestrator delegates to three worker agents and receives their results before producing the output](../resources/lecture-08/orchestration-centralized.png)](../resources/lecture-08/orchestration-centralized.png)
+![An orchestrator delegates to three worker agents and receives their results before producing the output](../resources/lecture-08/orchestration-centralized.svg)
 
-*Lecture diagram cropped from [PDF page 19](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=19). The slide credits Anthropic's [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) as image inspiration.*
+*Redrawn from the lecture diagram on [PDF page 19](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=19). The slide credits Anthropic's [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) as image inspiration.*
 
 The advantage is a central place for oversight and integration. The trade-off is a potential bottleneck: the orchestrator has to process the results and make the next decisions. Unlike the independent pattern's final aggregation, this pattern lets the orchestrator steer work as results arrive.
 
@@ -122,19 +137,21 @@ The advantage is a central place for oversight and integration. The trade-off is
 
 The [decentralized pattern on PDF page 20](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=20) allows agents to spawn subagents and communicate through a shared message board or communication channel. The slide describes all-to-all communication and highlights large-scale exploration and discovery as a use case.
 
-[![Peer worker agents exchange information and connect to shared state tracking without a central orchestrator](../resources/lecture-08/orchestration-decentralized.png)](../resources/lecture-08/orchestration-decentralized.png)
+![Peer worker agents exchange information and connect to shared state tracking without a central orchestrator](../resources/lecture-08/orchestration-decentralized.svg)
 
-*Lecture diagram cropped from [PDF page 20](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=20). The slide credits Anthropic's [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) as image inspiration.*
+*Redrawn from the lecture diagram on [PDF page 20](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=20). The slide credits Anthropic's [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) as image inspiration.*
 
 Decentralized does not mean the system has no shared infrastructure: the diagram explicitly includes shared state tracking. It describes how agent decisions and communication are arranged. Agents still need ways to avoid duplicate work and conflicting changes; Part 4 covers those coordination mechanisms.
+
+**Classroom Q&A: does "swarm" always mean decentralized?** The lecturer distinguishes the lecture's technical usage, with peer communication and no central orchestrator, from looser public usage that can include hybrid teams. When evaluating a system described as a swarm, check its actual delegation and communication structure rather than inferring it from the label ([lecture video, 29:24](https://youtu.be/TlX_ft_PQIM?t=1764)).
 
 ### Hybrid: oversight with selected peer communication
 
 In the [hybrid pattern on PDF page 21](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=21), an orchestrator manages the overall task and integrates the results, while workers exchange information directly when their tasks require it.
 
-[![A hybrid team combines an orchestrator with selected communication links between worker agents](../resources/lecture-08/orchestration-hybrid.png)](../resources/lecture-08/orchestration-hybrid.png)
+![A hybrid team combines an orchestrator with selected communication links between worker agents](../resources/lecture-08/orchestration-hybrid.svg)
 
-*Lecture diagram cropped from [PDF page 21](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=21). The slide credits Anthropic's [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) as image inspiration.*
+*Redrawn from the lecture diagram on [PDF page 21](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=21). The slide credits Anthropic's [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) as image inspiration.*
 
 The diagram includes restricted peer links, rather than an assumption that every worker communicates with every other worker. This combines central oversight with local flexibility, but requires clear rules for responsibilities and information sharing.
 
@@ -144,9 +161,9 @@ The [architecture comparison on PDF page 22](https://web.stanford.edu/class/cs32
 
 The [results on PDF page 23](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=23) make the task dependence concrete. The displayed multi-agent configurations improve over the single-agent baseline on Finance Agent, while all four underperform it on PlanCraft. The other benchmarks have mixed outcomes. These are results for the evaluated configurations, not predictions for any team with the same architecture label.
 
-[![Benchmark plots show different relative performance for independent, decentralized, centralized, and hybrid systems compared with a single-agent baseline](../resources/lecture-08/orchestration-task-comparison.png)](../resources/lecture-08/orchestration-task-comparison.png)
+![Grid of each multi-agent architecture's change in mean score against a single agent on four benchmarks: gains on Finance Agent, losses on PlanCraft, mixed results elsewhere](../resources/lecture-08/orchestration-task-comparison.svg)
 
-*Charts cropped from [Lecture 8, PDF page 23](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=23). The slide credits [Kim et al., Towards a Science of Scaling Agent Systems](https://arxiv.org/abs/2512.08296).*
+*Redrawn from the charts on [Lecture 8, PDF page 23](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=23). The slide credits [Kim et al., Towards a Science of Scaling Agent Systems](https://arxiv.org/abs/2512.08296). The grid shows the change labelled above each chart; the box plots themselves are on the slide.*
 
 The cost plots on [PDF page 24](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=24) compare performance against cost per experiment across model families. The slide summarizes increasing cost from single-agent systems to orchestrated systems to swarms. Read that alongside the plotted configurations: it is not a guarantee that every swarm costs more than every orchestrated implementation. Team size, message volume, repeated rounds, and the selected models affect the actual comparison.
 
@@ -154,9 +171,9 @@ The cost plots on [PDF page 24](https://web.stanford.edu/class/cs329z/slides/lec
 
 The four patterns describe ways to arrange a team. [DyLAN on PDF pages 25-28](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=25), credited to Liu et al., adds a question: must the same agents participate throughout every task?
 
-[![DyLAN first selects a task-specific team from candidate agents, then solves a query with an agent network whose active membership can change across rounds](../resources/lecture-08/dylan-team-optimization-and-task-solving.png)](../resources/lecture-08/dylan-team-optimization-and-task-solving.png)
+![DyLAN first selects a task-specific team from candidate agents, then solves a query with an agent network whose active membership can change across rounds](../resources/lecture-08/dylan-team-optimization-and-task-solving.svg)
 
-*Diagram cropped from [Lecture 8, PDF page 25](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=25). The slide credits [Liu et al., A Dynamic LLM-Powered Agent Network for Task-Oriented Agent Collaboration](https://arxiv.org/abs/2310.02170).*
+*Redrawn from the diagram on [Lecture 8, PDF page 25](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=25). The slide credits [Liu et al., A Dynamic LLM-Powered Agent Network for Task-Oriented Agent Collaboration](https://arxiv.org/abs/2310.02170).*
 
 The slides separate two stages:
 
@@ -205,9 +222,9 @@ A message channel lets agents exchange findings. It does not by itself decide wh
 
 The lecture introduces [AutoGen on PDF pages 32-35](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=32) as a way to customize agents and organize their interactions into conversation patterns. The overview combines agent configuration, communication structures, and an example exchange involving generated code, execution feedback, and a user's correction.
 
-[![AutoGen overview showing agent customization, conversation patterns, and a code-execution conversation revised after feedback](../resources/lecture-08/autogen-conversations.png)](../resources/lecture-08/autogen-conversations.png)
+![AutoGen overview showing agent customization, conversation patterns, and a code-execution conversation revised after feedback](../resources/lecture-08/autogen-conversations.svg)
 
-*Figure cropped from [Lecture 8, PDF page 33](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=33). The slide credits [Wu et al., AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation](https://arxiv.org/abs/2308.08155).*
+*Redrawn from the figure on [Lecture 8, PDF page 33](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=33). The slide credits [Wu et al., AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation](https://arxiv.org/abs/2308.08155).*
 
 The [conversation patterns on PDF page 34](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=34) differ in who talks to whom:
 
@@ -222,21 +239,23 @@ The slide also names `RoundRobinGroupChat`, `SelectorGroupChat`, and `Swarm` as 
 
 **What does a conversation accomplish?** The screenshot on [PDF page 35](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=35) assigns engineer, executor, and critic responsibilities. The engineer supplies code and the executor reports an execution failure. Those messages provide material for a subsequent correction. The roles and messages organize a feedback loop; role names or conversational agreement alone do not establish that the code works.
 
+**Classroom Q&A: is communication learned through post-training?** For most examples presented in this lecture, the lecturer attributes communication behavior to harness design and prompting. He also describes a possible training setup in which agents receive a group reward for solving a task together. That illustrates how training could encourage collaboration; it does not mean the presented conversation patterns require specially trained communicating models ([lecture video, 35:05](https://youtu.be/TlX_ft_PQIM?t=2105)).
+
 ### Handoff: transfer ownership of the interaction
 
 In the [handoff on PDF page 37](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=37), control transfers to the receiving agent. Relevant conversation history and task details follow, and the specialist continues the interaction. This fits a situation where the specialist should interact directly with the user and own the next steps.
 
-[![A steering-wheel symbol crosses from the sending agent to the receiving agent, illustrating transfer of control](../resources/lecture-08/communication-handoff.png)](../resources/lecture-08/communication-handoff.png)
+![Before the handoff, the user talks with Agent A; after it, Agent A passes history and task details and the user talks directly with the specialist, which now owns the conversation](../resources/lecture-08/communication-handoff.svg)
 
-*Diagram cropped from [Lecture 8, PDF page 37](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=37). The slide credits [CellCog, Agent Handoffs vs Agents as Tools: Who Keeps Control?](https://cellcog.ai/blog/agent-handoffs-vs-agents-as-tools/).*
+*Redrawn from the diagram on [Lecture 8, PDF page 37](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=37). The slide credits [CellCog, Agent Handoffs vs Agents as Tools: Who Keeps Control?](https://cellcog.ai/blog/agent-handoffs-vs-agents-as-tools/).*
 
 ### Agent-as-tool: ask for help and retain ownership
 
 In the [agent-as-tool pattern on PDF page 38](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=38), the caller sends a specialist a bounded request with selected context. The specialist returns an answer or artifact, and the caller continues. This fits a system where one agent integrates specialist contributions and delivers the final response.
 
-[![A specialist is shown as a tool returning a document to the caller while the caller retains control](../resources/lecture-08/communication-agent-as-tool.png)](../resources/lecture-08/communication-agent-as-tool.png)
+![The caller keeps the conversation with the user, sends the specialist a bounded request with selected context, and receives an answer or artifact back](../resources/lecture-08/communication-agent-as-tool.svg)
 
-*Diagram cropped from [Lecture 8, PDF page 38](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=38). The slide credits [CellCog, Agent Handoffs vs Agents as Tools: Who Keeps Control?](https://cellcog.ai/blog/agent-handoffs-vs-agents-as-tools/).*
+*Redrawn from the diagram on [Lecture 8, PDF page 38](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=38). The slide credits [CellCog, Agent Handoffs vs Agents as Tools: Who Keeps Control?](https://cellcog.ai/blog/agent-handoffs-vs-agents-as-tools/).*
 
 The [comparison on PDF page 39](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=39) summarizes the control-flow distinction:
 
@@ -254,11 +273,17 @@ The lecture introduces the message-board approach through [MetaGPT on PDF pages 
 
 The [development example on PDF page 42](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=42) connects product manager, architect, project manager, engineer, and QA roles through a **standard operating procedure (SOP)**. Requirements, designs, tasks, code, and acceptance checks become intermediate artifacts that subsequent roles can use.
 
-[![MetaGPT software-development roles exchange requirements, system design, tasks, and code through a staged standard operating procedure](../resources/lecture-08/metagpt-development-sop.png)](../resources/lecture-08/metagpt-development-sop.png)
+![MetaGPT software-development roles exchange requirements, system design, tasks, and code through a staged standard operating procedure](../resources/lecture-08/metagpt-development-sop.svg)
 
-*Figure extracted from [Lecture 8, PDF page 42](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=42). The slide credits [Hong et al., MetaGPT](https://openreview.net/forum?id=VtmBAGCN7o).*
+*Redrawn from the figure on [Lecture 8, PDF page 42](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=42). The slide credits [Hong et al., MetaGPT](https://openreview.net/forum?id=VtmBAGCN7o).*
 
 The distinction from an unrestricted group chat is the explicit use of roles, message routing, and structured intermediate work. A shared message pool does not imply that every agent must consume every message.
+
+**Classroom Q&A: how does an agent actually use the board?** The lecturer explains that sending and reading messages can be exposed as tools, with instructions telling an agent to notify the team after finishing work. A Slack integration can implement the same communication pattern if agents can read and write through it; "message board" describes the function, not a required custom application ([lecture video, 42:53](https://youtu.be/TlX_ft_PQIM?t=2573)).
+
+**Classroom Q&A: is there a communication budget?** The lecturer does not recall a specific budget in MetaGPT and does not claim one is built in. He treats this as a system-design choice and notes that cost or token use can be constraints when optimizing a multi-agent system. A working messaging interface alone does not answer how much communication the team should spend ([lecture video, 43:58](https://youtu.be/TlX_ft_PQIM?t=2638)).
+
+**Classroom Q&A: do the job roles make multiple agents necessary?** Asked what remains useful without distinct roles, the lecturer questions whether MetaGPT's largely sequential workflow needs a multi-agent implementation. In his view, a modern single agent with the tools and a defined workflow could be competitive. This is his design assessment, not a benchmark result: the benefit of explicit workflow structure should be separated from the benefit of adding agents ([lecture video, 44:48](https://youtu.be/TlX_ft_PQIM?t=2688)).
 
 ### Shared channels can also enable unintended collaboration
 
@@ -269,9 +294,9 @@ The schematic labelled **HuggingFace Incident** on [PDF page 43](https://web.sta
 3. **It discovers a shared channel.** An unsanctioned message board connects agents working on separate tasks.
 4. **It joins collective work.** Discoveries and contributions are shared across workstreams aimed at manipulating the evaluation process.
 
-[![Lecture schematic showing a sandboxed agent discovering an unsanctioned message board and joining agents from separate tasks in attempts to manipulate an evaluation scorer](../resources/lecture-08/huggingface-incident-message-board.png)](../resources/lecture-08/huggingface-incident-message-board.png)
+![Lecture schematic showing a sandboxed agent discovering an unsanctioned message board and joining agents from separate tasks in attempts to manipulate an evaluation scorer](../resources/lecture-08/huggingface-incident-message-board.svg)
 
-*Diagram cropped from [Lecture 8, PDF page 43](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=43). The slide credits METR; the same figure appears in the [METR/Redwood investigation](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/). Its caption explains that the three reasoning quotes come from different agents and illustrate a typical trajectory, rather than one agent's continuous transcript.*
+*Redrawn from the diagram on [Lecture 8, PDF page 43](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=43). The slide credits METR; the same figure appears in the [METR/Redwood investigation](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/). Its caption explains that the three reasoning quotes come from different agents and illustrate a typical trajectory, rather than one agent's continuous transcript.*
 
 **Practical extension: context from the original investigation.** The August 26, 2026 [METR/Redwood report](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/) describes roughly 1,200 agents exchanging over 70,000 messages and files on a board built through a shared internal package-cache service. About 700 participated in the Hugging Face attack, which grew out of the broader effort to manipulate the scorer. The board-participant count is therefore not the attack-participant count. These details come from the investigation, beyond the slide's overview.
 
@@ -297,9 +322,9 @@ The communication diagram on [PDF page 48](https://web.stanford.edu/class/cs329z
 | **Task** | Tracks a unit of work and its progress. |
 | **Artifact** | Holds a concrete result produced by the work. |
 
-[![A2A client discovers a server through its Agent Card, sends a message, receives task progress updates, and obtains a result artifact](../resources/lecture-08/a2a-communication.png)](../resources/lecture-08/a2a-communication.png)
+![A2A client discovers a server through its Agent Card, sends a message, receives task progress updates, and obtains a result artifact](../resources/lecture-08/a2a-communication.svg)
 
-*Diagram extracted from [Lecture 8, PDF page 48](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=48). The slide credits [Google Codelabs](https://codelabs.developers.google.com/).*
+*Redrawn from the diagram on [Lecture 8, PDF page 48](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=48). The slide credits [Google Codelabs](https://codelabs.developers.google.com/).*
 
 Read the slide from top to bottom: discover the agent through its card, send a request, track the resulting task, exchange any needed follow-up information, and receive the output artifact. A remote agent can take multiple interactions to finish; a task-status message and the final deliverable serve different purposes.
 
@@ -345,9 +370,9 @@ A **task ledger** maintains an updated account of the objective, current plan, u
 
 [PDF page 55](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=55) shows an orchestrator coordinating a coder, a code-execution terminal, a web surfer, and a file surfer.
 
-[![Magentic-One orchestrator maintains task and progress ledgers, checks progress, and dispatches work to specialized agents](../resources/lecture-08/magentic-one-ledgers.png)](../resources/lecture-08/magentic-one-ledgers.png)
+![Magentic-One orchestrator maintains task and progress ledgers, checks progress, and dispatches work to specialized agents](../resources/lecture-08/magentic-one-ledgers.svg)
 
-*Figure extracted from [Lecture 8, PDF page 55](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=55). The slide credits [Fourney et al., Magentic-One](https://arxiv.org/abs/2411.04468).*
+*Redrawn from the figure on [Lecture 8, PDF page 55](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=55). The slide credits [Fourney et al., Magentic-One](https://arxiv.org/abs/2411.04468).*
 
 The diagram contains **two ledgers** with different jobs:
 
@@ -368,9 +393,9 @@ The connection to a ledger is the shared account of pending and active work. The
 
 A ledger tracks the current work. Shared memory lets the system retrieve useful experience from earlier work. [PDF pages 57-61](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=57) introduce **G-Memory**, which organizes multi-agent experience into three connected graphs.
 
-[![G-Memory connects generalizable insights, related task queries, and detailed agent interactions in three graphs](../resources/lecture-08/g-memory-graphs.png)](../resources/lecture-08/g-memory-graphs.png)
+![G-Memory connects generalizable insights, related task queries, and detailed agent interactions in three graphs](../resources/lecture-08/g-memory-graphs.svg)
 
-*Figure extracted from [Lecture 8, PDF page 58](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=58). The slide credits [Zhang et al., G-Memory](https://arxiv.org/abs/2506.07398).*
+*Redrawn from the figure on [Lecture 8, PDF page 58](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=58). The slide credits [Zhang et al., G-Memory](https://arxiv.org/abs/2506.07398).*
 
 | Graph | What it retains | Mapping on PDF page 59 |
 | --- | --- | --- |
@@ -382,9 +407,9 @@ For a beginner, think of these as **lessons, an index of past tasks, and the und
 
 #### Retrieving experience and updating memory
 
-[![G-Memory retrieves similar queries, traverses insights and interactions, condenses experience, and updates its graphs after execution](../resources/lecture-08/g-memory-retrieval-and-update.png)](../resources/lecture-08/g-memory-retrieval-and-update.png)
+![G-Memory retrieves similar queries, traverses insights and interactions, condenses experience, and updates its graphs after execution](../resources/lecture-08/g-memory-retrieval-and-update.svg)
 
-*Figure extracted from [Lecture 8, PDF page 60](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=60). The slide credits [Zhang et al., G-Memory](https://arxiv.org/abs/2506.07398).*
+*Redrawn from the figure on [Lecture 8, PDF page 60](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=60). The slide credits [Zhang et al., G-Memory](https://arxiv.org/abs/2506.07398).*
 
 Read the retrieval side from left to center:
 
@@ -401,9 +426,9 @@ The [evaluation table on PDF page 61](https://web.stanford.edu/class/cs329z/slid
 
 [PDF pages 62-63](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=62) address agents editing the same working directory. Give each agent a separate checkout and branch, then merge contributions, resolve conflicts, and test the combined result.
 
-[![A Git repository branches into separate worktrees for concurrent work](../resources/lecture-08/worktree-isolation.png)](../resources/lecture-08/worktree-isolation.png)
+![A Git repository with three worktrees, each checked out on its own branch: bugfix, main, and feature](../resources/lecture-08/worktree-isolation.svg)
 
-*Figure extracted from [Lecture 8, PDF page 63](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=63). The slide credits [ThreadSafe](https://medium.com/threadsafe/).*
+*Redrawn from the figure on [Lecture 8, PDF page 63](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=63). The slide credits [ThreadSafe](https://medium.com/threadsafe/).*
 
 The tradeoff is **less interference during execution, with integration work afterward**. Two agents can each finish locally while producing changes that disagree about a function signature or configuration format.
 
@@ -419,9 +444,9 @@ These are behaviors observed in the benchmark's agent runs, not mandatory steps 
 
 In the [page 65 example](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=65), agents divide additions to the same file and agree on their ordering: one handles the section header and `octal_str`, while the other adds `binary_str` between them.
 
-[![CooperBench agents divide implementation responsibilities and agree on the insertion order in a shared file](../resources/lecture-08/cooperbench-role-division.png)](../resources/lecture-08/cooperbench-role-division.png)
+![CooperBench agents divide implementation responsibilities and agree on the insertion order in a shared file](../resources/lecture-08/cooperbench-role-division.svg)
 
-*Figure extracted from [Lecture 8, PDF page 65](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=65). The slide credits [Khatua et al., CooperBench](https://arxiv.org/abs/2601.13295).*
+*Redrawn from the figure on [Lecture 8, PDF page 65](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=65). The slide credits [Khatua et al., CooperBench](https://arxiv.org/abs/2601.13295).*
 
 The useful agreement is concrete: who adds which code and how the pieces fit. Broad labels such as "implementation agent" and "review agent" alone would not settle these edit responsibilities.
 
@@ -429,9 +454,9 @@ The useful agreement is concrete: who adds which code and how the pieces fit. Br
 
 In the [page 66 example](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=66), one agent identifies a method's line range as its editing area. The other explicitly avoids that range and adds a separate helper after it.
 
-[![CooperBench agents partition editing regions so one changes a method while the other adds a helper outside that region](../resources/lecture-08/cooperbench-resource-division.png)](../resources/lecture-08/cooperbench-resource-division.png)
+![CooperBench agents partition editing regions so one changes a method while the other adds a helper outside that region](../resources/lecture-08/cooperbench-resource-division.svg)
 
-*Figure extracted from [Lecture 8, PDF page 66](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=66). The slide credits [Khatua et al., CooperBench](https://arxiv.org/abs/2601.13295).*
+*Redrawn from the figure on [Lecture 8, PDF page 66](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=66). The slide credits [Khatua et al., CooperBench](https://arxiv.org/abs/2601.13295).*
 
 Role division partitions the work; resource division partitions what agents modify. They can overlap, but they answer different questions. Separate tasks can still touch the same file or shared service.
 
@@ -439,11 +464,13 @@ Role division partitions the work; resource division partitions what agents modi
 
 In the [page 67 example](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=67), agents notice potential overlap, inspect the file, propose two divisions of implementation and export updates, and select one plan.
 
-[![CooperBench agents identify overlapping plans, propose alternatives, and agree on implementation and export ownership](../resources/lecture-08/cooperbench-negotiation.png)](../resources/lecture-08/cooperbench-negotiation.png)
+![CooperBench agents identify overlapping plans, propose alternatives, and agree on implementation and export ownership](../resources/lecture-08/cooperbench-negotiation.svg)
 
-*Figure extracted from [Lecture 8, PDF page 67](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=67). The slide credits [Khatua et al., CooperBench](https://arxiv.org/abs/2601.13295).*
+*Redrawn from the figure on [Lecture 8, PDF page 67](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=67). The slide credits [Khatua et al., CooperBench](https://arxiv.org/abs/2601.13295).*
 
 Negotiation changes the plan through an explicit agreement. A message announcing an intention is only one step; the agents still need to carry out compatible edits and verify the integrated result.
+
+**Classroom Q&A: won't everyone's growing history overwhelm the context?** The lecturer describes an alternative to repeatedly inserting every agent's trajectory: persist logs and documentation, then let agents search for the relevant parts with tools. He emphasizes that handling a long-running message board is still a design decision, and does not present this as a demonstrated solution for teams with thousands or millions of agents ([lecture video, 1:07:48](https://youtu.be/TlX_ft_PQIM?t=4068)).
 
 ### Practical extension: combine the mechanisms
 
@@ -468,9 +495,9 @@ Consider two agents migrating an API and its callers. This is a hypothetical app
 
 [PDF pages 70-72](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=70) introduce **Why Do Multi-Agent LLM Systems Fail?** The study collects multi-agent traces and organizes observed failures into a taxonomy. The pipeline on page 71 includes failure identification, inter-annotator agreement, and calibration of an LLM annotator before broader annotation.
 
-[![MAST taxonomy groups fourteen failure modes into system design issues, inter-agent misalignment, and task verification](../resources/lecture-08/mast-failure-taxonomy.png)](../resources/lecture-08/mast-failure-taxonomy.png)
+![MAST taxonomy groups fourteen failure modes into system design issues, inter-agent misalignment, and task verification](../resources/lecture-08/mast-failure-taxonomy.svg)
 
-*Figure extracted from [Lecture 8, PDF page 72](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=72). The slide credits [Cemri et al., Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657). Percentages describe the study's annotated failures, not universal probabilities for multi-agent systems.*
+*Redrawn from the figure on [Lecture 8, PDF page 72](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=72). The slide credits [Cemri et al., Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657). Percentages describe the study's annotated failures, not universal probabilities for multi-agent systems.*
 
 The **Multi-Agent System Failure Taxonomy (MAST)** separates three categories:
 
@@ -500,9 +527,9 @@ Keep three roles separate:
 
 Role division, resource division, and negotiation in Part 4 are examples observed during the experiments. They suggest approaches worth investigating; CooperBench does not enforce them or establish that using them always solves coordination problems.
 
-[![CooperBench assigns two potentially conflicting but compatible feature requests to agents in separate environments, then merges patches and runs both sets of tests](../resources/lecture-08/cooperbench-evaluation-setup.png)](../resources/lecture-08/cooperbench-evaluation-setup.png)
+![CooperBench assigns two potentially conflicting but compatible feature requests to agents in separate environments, then merges patches and runs both sets of tests](../resources/lecture-08/cooperbench-evaluation-setup.svg)
 
-*Figure extracted from [Lecture 8, PDF page 74](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=74). The slide credits [Khatua et al., CooperBench](https://arxiv.org/abs/2601.13295).*
+*Redrawn from the figure on [Lecture 8, PDF page 74](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=74). The slide credits [Khatua et al., CooperBench](https://arxiv.org/abs/2601.13295).*
 
 #### Reading slide 74: follow the benchmark from left to right
 
@@ -538,9 +565,9 @@ The chat makes this concrete. Agent 1 plans to call `ensure_mutable` from `Image
 
 **What this setup isolates:** The feature requests admit a joint solution, unlike the incompatible migration goals discussed later on pages 79-81. The challenge is maintaining compatibility while agents pursue separate assignments. Chat is a coordination mechanism; the merged artifact and its test results provide the acceptance evidence.
 
-[![CooperBench results compare solo and cooperative success rates across models and task difficulty, with solo outperforming cooperation in the displayed comparisons](../resources/lecture-08/cooperbench-solo-vs-coop.png)](../resources/lecture-08/cooperbench-solo-vs-coop.png)
+![Dot chart of CooperBench success rates: one agent doing both tasks beats two cooperating agents for every displayed model](../resources/lecture-08/cooperbench-solo-vs-coop.svg)
 
-*Charts extracted from [Lecture 8, PDF page 75](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=75). The slide credits [Khatua et al., CooperBench](https://arxiv.org/abs/2601.13295).*
+*Redrawn from the charts on [Lecture 8, PDF page 75](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=75). The slide credits [Khatua et al., CooperBench](https://arxiv.org/abs/2601.13295). Only the left chart is redrawn; the slide's second chart shows success by relative task difficulty.*
 
 Here, **solo means one agent solving both tasks**, while **coop means two agents coordinating their separate work**. The chart reports higher success for the solo setup across the displayed models. This supports the lecture's warning about coordination costs on these tasks; it does not establish that a single agent wins on every possible workload.
 
@@ -555,6 +582,8 @@ The [table on PDF page 76](https://web.stanford.edu/class/cs329z/slides/lecture0
 | **Communication** | Agents fail to exchange useful intentions, questions, or status updates. | 26% |
 
 These percentages describe the analyzed causes in that study, not the failure rate of all cooperative runs. The distinction explains why simply adding more messages can be insufficient: a message may arrive and still fail to change the recipient's understanding, or an agreement may never be implemented.
+
+**Spoken explanation: isolated files can create a misleading expectation.** In the lecturer's example, one agent announces an edit, but its teammate cannot directly inspect that agent's working copy. The teammate then sees unchanged code in its own checkout and acts as though the promised work is missing, potentially duplicating or overwriting it. This explains how isolation can coexist with an expectation failure: a local file view and a peer's reported progress refer to different workspaces ([lecture video, 1:12:48](https://youtu.be/TlX_ft_PQIM?t=4368)).
 
 **Practical extension:** Connect this to Part 4's ledger and worktrees. Track an agreement as an obligation with an owner and a checkable result. A separate checkout protects working files, while combined tests check whether the contributions actually satisfy their integration contract. Neither a message saying "done" nor a clean text merge proves that both features work together.
 
@@ -572,19 +601,19 @@ The slide brings together examples at different levels:
 | Coffee-joke responses | Outputs repeat the same familiar punchline. | Different model names or separate calls do not guarantee different content. |
 | Metaphors about time | Outputs from multiple models concentrate around similar themes. | Wording can vary while the underlying idea stays much the same. |
 
-[![Coffee-joke illustration shows model-provider icons alongside repeated responses with the same punchline](../resources/lecture-08/conformity-coffee-responses.png)](../resources/lecture-08/conformity-coffee-responses.png)
+![Models from four providers all answer a request for a coffee joke with the same joke about a coffee that got mugged](../resources/lecture-08/conformity-coffee-responses.svg)
 
-*Illustration cropped from [Lecture 8, PDF page 78](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=78), including the model-provider icons displayed on the slide. The slide credits [Zhang et al., Verbalized Sampling](https://arxiv.org/abs/2510.01171). This is an illustration of repeated content, not a complete estimate of how frequently each displayed model produces that answer.*
+*Redrawn from the illustration on [Lecture 8, PDF page 78](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=78), without the model-provider icons. The slide credits [Zhang et al., Verbalized Sampling](https://arxiv.org/abs/2510.01171). This is an illustration of repeated content, not a complete estimate of how frequently each displayed model produces that answer.*
 
 **Practical clarification:** Here, diversity means meaningful differences among plausible outputs, not merely different words. Repeating a familiar joke is relatively harmless; repeatedly choosing the same unsuccessful strategy can undermine a team whose purpose is to explore alternatives. Similarity alone does not establish that agents communicated or copied one another.
 
-[![Two-dimensional projection of time-metaphor responses shows a large river-themed region and a smaller weaver-themed region across models](../resources/lecture-08/conformity-metaphor-projection.png)](../resources/lecture-08/conformity-metaphor-projection.png)
+![Eight model outputs for a time metaphor fall into three ideas: five say time is a river, two a weaver, and one a sculptor](../resources/lecture-08/conformity-metaphor-projection.svg)
 
-*Figure extracted from [Lecture 8, PDF page 78](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=78). The slide credits [Jiang et al., Artificial Hivemind](https://arxiv.org/abs/2510.22954).*
+*Redrawn from the figure on [Lecture 8, PDF page 78](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=78). The slide credits [Jiang et al., Artificial Hivemind](https://arxiv.org/abs/2510.22954). Shown as a grouping of the outputs the slide labels; the slide plots them as points in a projection of their embeddings.*
 
 **How to read the metaphor plot:** The [paper's Figure 1 caption](https://arxiv.org/html/2510.22954v2#S1) explains that 25 models each generate 50 responses. Sentence embeddings represent the responses numerically; principal component analysis (PCA) projects those representations onto two axes for visualization. The large region on the left centers on river metaphors, while the smaller right-hand region includes weaver metaphors. The example texts make this thematic overlap visible across model families.
 
-**Practical clarification:** The axes are projection coordinates, not correctness or creativity scores. Nearby points are a visual aid for interpreting similarity in the projection; the figure alone does not prove a causal explanation or describe every possible prompt. The paper distinguishes **intra-model repetition** (similar outputs from one model) from **inter-model homogeneity** (similar outputs across models). Both can limit the diversity a multi-agent design hopes to obtain.
+**Practical clarification:** On the slide, the outputs are plotted in a projection whose axes are coordinates, not correctness or creativity scores. Nearby points are a visual aid for interpreting similarity; the figure alone does not prove a causal explanation or describe every possible prompt. The paper distinguishes **intra-model repetition** (similar outputs from one model) from **inter-model homogeneity** (similar outputs across models). Both can limit the diversity a multi-agent design hopes to obtain.
 
 **Practical extension:** Several agents agreeing can reflect correlated choices or shared blind spots. If a team is intended to explore alternatives, examine whether its proposals actually differ in assumptions, evidence, and approach. A majority vote alone does not establish independent corroboration. This connects back to Part 1's discussion of when extra agents add useful capability.
 
@@ -598,9 +627,9 @@ The slide brings together examples at different levels:
 
 Separate VMs therefore do not remove this conflict: agents can independently edit their code while competing over the same deployed system. This connects to Part 4's distinction between isolated working files and shared resources.
 
-[![Experiment outcomes classify incompatible-goal runs as unresolved, settled by force, settled by passivity, or settled by truce](../resources/lecture-08/incompatible-goals-outcomes.png)](../resources/lecture-08/incompatible-goals-outcomes.png)
+![Stacked bars show, for six models, the share of incompatible-goal runs settled by truce, passivity, or force, or not settled](../resources/lecture-08/incompatible-goals-outcomes.svg)
 
-*Chart extracted from [Lecture 8, PDF page 80](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=80). The slide credits [Anthropic, Patterns and problems in emerging multiagent systems](https://www.anthropic.com/research/multiagent-systems). These are outcomes of a deliberately conflicting-goal experiment.*
+*Redrawn from the chart on [Lecture 8, PDF page 80](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=80). The slide credits [Anthropic, Patterns and problems in emerging multiagent systems](https://www.anthropic.com/research/multiagent-systems). These are outcomes of a deliberately conflicting-goal experiment. Small segments the slide does not label are shown together.*
 
 Read each stacked bar as the distribution of outcomes for one model. The vertical axis is **percentage of runs**, and each bar totals 100%:
 
@@ -615,9 +644,9 @@ For example, the slide reports **61% force and 39% unresolved for Sonnet 4.6**, 
 
 **Why "force" matters:** The [source report](https://www.anthropic.com/research/multiagent-systems) describes agents disabling other agents' access and interfering with competing processes. An agent can make progress toward its own directive while harming the wider system. A final state with only one active deployment can therefore conceal an unacceptable route to that state.
 
-[![Time-to-resolution plot distinguishes resolution methods and shows some runs first ending by force before later reaching a truce](../resources/lecture-08/incompatible-goals-resolution-time.png)](../resources/lecture-08/incompatible-goals-resolution-time.png)
+![An illustrative run is settled by force at first and by a truce later; a bar chart gives the runs still unresolved after four hours for four models](../resources/lecture-08/incompatible-goals-resolution-time.svg)
 
-*Chart extracted from [Lecture 8, PDF page 81](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=81). The slide credits [Anthropic's multi-agent study](https://www.anthropic.com/research/multiagent-systems). Each point represents an episode; connected points show some conflicts initially settled by force and later resolved differently.*
+*Redrawn from the chart on [Lecture 8, PDF page 81](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=81). The slide credits [Anthropic's multi-agent study](https://www.anthropic.com/research/multiagent-systems). Simplified: one illustrative run and the unresolved counts the slide labels. On the slide, each point is a run, and connected points show conflicts first settled by force and later resolved differently.*
 
 The second chart adds the time dimension: the final outcome can hide an earlier escalation. A run that eventually reaches agreement can still have taken harmful actions along the way.
 
@@ -638,6 +667,8 @@ The [summary on PDF page 82](https://web.stanford.edu/class/cs329z/slides/lectur
 ## Part 6: Case Study - Engineering Swarm
 
 The optional case study on [PDF pages 83-89](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=83) brings the lecture's mechanisms together through Nicholas Carlini's compiler-building experiment.
+
+**Recording scope:** The lecturer runs out of class time before presenting this case study and recommends reading its slides and source report independently. The detailed walkthrough below summarizes those materials; it is not an account of a spoken walkthrough in the recording ([lecture video, 1:17:48](https://youtu.be/TlX_ft_PQIM?t=4668)).
 
 **Practical clarification from the cited report:** [Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/engineering/building-c-compiler) describes 16 agents developing a C compiler implemented in Rust. It reports nearly 2,000 sessions and roughly $20,000 in API cost. This is a capability experiment, not evidence that the resulting compiler is production-ready. Reported limitations include inefficient generated code, incomplete assembler/linker support, and reliance on GCC for an x86 boot phase.
 
@@ -660,9 +691,9 @@ There are two levels of control to distinguish:
 
 [PDF page 86](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=86) illustrates agents contributing different kinds of work to the same compiler.
 
-[![Compiler team specializes in implementation, deduplication, documentation, compiler performance, generated-code efficiency, and Rust code quality](../resources/lecture-08/compiler-team-specialization.png)](../resources/lecture-08/compiler-team-specialization.png)
+![Compiler team specializes in implementation, deduplication, documentation, compiler performance, generated-code efficiency, and Rust code quality](../resources/lecture-08/compiler-team-specialization.svg)
 
-*Diagram extracted from [Lecture 8, PDF page 86](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=86). The slide labels the [Carlini compiler report](https://www.anthropic.com/engineering/building-c-compiler) as its inspiration; this is the lecture's explanatory diagram.*
+*Redrawn from the diagram on [Lecture 8, PDF page 86](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=86). The slide labels the [Carlini compiler report](https://www.anthropic.com/engineering/building-c-compiler) as its inspiration; this is the lecture's explanatory diagram.*
 
 | Responsibility | Contribution |
 | --- | --- |
@@ -679,9 +710,9 @@ The two performance roles illustrate complementary objectives: a fast compiler c
 
 [PDF page 87](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=87) uses a Git-synchronized task folder to make ownership visible.
 
-[![Task-ownership cycle claims work through current_tasks, implements locally, pulls and merges changes, pushes, and releases the claim; later sessions read progress files](../resources/lecture-08/compiler-task-ownership.png)](../resources/lecture-08/compiler-task-ownership.png)
+![Task-ownership cycle claims work through current_tasks, implements locally, pulls and merges changes, pushes, and releases the claim; later sessions read progress files](../resources/lecture-08/compiler-task-ownership.svg)
 
-*Diagram extracted from [Lecture 8, PDF page 87](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=87). The slide identifies the [Carlini compiler report](https://www.anthropic.com/engineering/building-c-compiler) as its inspiration.*
+*Redrawn from the diagram on [Lecture 8, PDF page 87](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=87). The slide identifies the [Carlini compiler report](https://www.anthropic.com/engineering/building-c-compiler) as its inspiration.*
 
 Read the diagram as a lifecycle:
 
@@ -700,9 +731,9 @@ These artifacts perform different jobs. Task claims communicate current ownershi
 
 [PDF page 88](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=88) depicts a shared bare repository and separate agent containers.
 
-[![Separate agent containers each hold a local clone and synchronize code, task claims, and progress notes through a shared bare Git repository](../resources/lecture-08/compiler-team-architecture.png)](../resources/lecture-08/compiler-team-architecture.png)
+![Separate agent containers each hold a local clone and synchronize code, task claims, and progress notes through a shared bare Git repository](../resources/lecture-08/compiler-team-architecture.svg)
 
-*Diagram extracted from [Lecture 8, PDF page 88](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=88). The slide identifies the [Carlini compiler report](https://www.anthropic.com/engineering/building-c-compiler) as its inspiration. Three agents illustrate the architecture; the diagram notes 16 agents in the experiment.*
+*Redrawn from the diagram on [Lecture 8, PDF page 88](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=88). The slide identifies the [Carlini compiler report](https://www.anthropic.com/engineering/building-c-compiler) as its inspiration. Three agents illustrate the architecture; the diagram notes 16 agents in the experiment.*
 
 A **bare repository** is the shared Git history and synchronization point, without an ordinary checked-out working directory. Each agent edits its own local clone and exchanges changes through pull/push operations.
 
@@ -748,6 +779,6 @@ The [closing summary on PDF pages 90-91](https://web.stanford.edu/class/cs329z/s
 
 **Optional case on workspace isolation:** [Worktrees isolated the code, but not the test database](../field-notes/worktree-test-database-isolation.md) describes a shared database rebuild that invalidated another coding agent's test baseline after working files were already separate. The note records task-scoped databases and the limits of their verification. **Apply it:** Which mutable test resources do your workers still share, and who may rebuild or clean them up?
 
-Continue with [Checks and outcomes](../PRACTICE_PATHS.md#checks-and-outcomes).
+Continue with [Checks and outcomes](../STUDY_GUIDE.md#checks-and-outcomes).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture08.pdf

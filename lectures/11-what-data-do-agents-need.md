@@ -1,12 +1,23 @@
 # Lecture 11: What Data Do Agents Need?
 
-**Course material:** [Lecture 11 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
+**Course material:** [Lecture 11 slides][lecture-slides] | [Lecture recording][lecture-video] | [Course schedule](https://cs329z.stanford.edu/)
 
-Slide links below use PDF page numbers. The eight study parts follow the [lecture roadmap on PDF page 3](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=3): motivation, types of agent data, five approaches to collecting or generating data, and what agent data accidentally teaches. The five data-source parts belong to the lecture's larger "Where does Agent Data come from?" section. All eight parts are drafted below.
+**Reading time:** about 50 minutes. **Helpful first:** [Lecture 2, Part 3: Language model training](02-llms-for-builders.md#part-3-language-model-training-slides-92-118) and [Lecture 9, Part 3: Weight optimization](09-optimization.md#part-3-weight-optimization-pdf-pages-70-104).
+
+The eight study parts follow the [lecture roadmap on PDF page 3](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=3): motivation, types of agent data, five approaches to collecting or generating data, and what agent data accidentally teaches. The five data-source parts belong to the lecture's larger "Where does Agent Data come from?" section. All eight parts are drafted below.
 
 Related reading: [Lecture 2: LLMs for Builders](02-llms-for-builders.md); [Lecture 9: Optimization](09-optimization.md); [training stages](../concepts/training-stages.md).
 
 Lecture 11 concept guides: [trajectories and loss masking](../concepts/agent-trajectories-and-loss-masking.md); [synthetic demonstrations and provenance](../concepts/synthetic-demonstrations-and-data-provenance.md); [verifiable tasks and environment synthesis](../concepts/verifiable-tasks-and-environment-synthesis.md); [user and environment simulation](../concepts/user-and-environment-simulation.md); [reward hacking and proxy objectives](../concepts/reward-hacking-and-proxy-objectives.md); [evaluation contamination and awareness](../concepts/evaluation-contamination-and-awareness.md).
+
+<details>
+<summary>How this page cites sources</summary>
+
+The recording title says “Lecture 10.” This note follows the course slide numbering.
+
+Slide links below use PDF page numbers.
+
+</details>
 
 ## Part 1: Motivation (PDF pages 4-11)
 
@@ -43,6 +54,8 @@ A model may know how to describe debugging while still needing experience choosi
 The [OpenThoughts-Agent figure on PDF page 10](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=10) compares post-training datasets at different sizes, with separate curves for base-model sizes and harness settings. For a fixed base model, the dataset used for post-training can substantially affect benchmark performance, even at comparable numbers of traces.
 
 Read the figure by comparing curves for the same model size at the same horizontal position. Dataset size is on the horizontal axis; measured performance is on the vertical axis. More traces alone do not explain every difference between curves. The example motivates paying attention to which data we use, while also keeping model and harness differences in mind. It does not establish that one dataset is best for every task.
+
+**Spoken explanation.** The purple SERA curve is an example of matching training data to the target task. Its training examples focus on repository issue repair, which closely resembles the SWE-bench tasks used in the comparison. A team training for a wider range of tasks would have different reasons for choosing its data mixture. [Recording, 12:38](https://youtu.be/HbgZFwWj4vY?t=758)
 
 ### What this lecture covers next
 
@@ -206,6 +219,8 @@ The [comparison on PDF page 28](https://web.stanford.edu/class/cs329z/slides/lec
 
 **Does a recording capture why the person acted?** Actions and observations establish what happened, but do not directly reveal the person's internal reasoning. OpenCUA's synthetic reasoning is an added explanation, not a recording of the annotator's thoughts. Keeping that distinction clear helps us understand the provenance of different parts of a training example.
 
+**Classroom Q&A.** How much of the environment should a recorder save? A full virtual machine snapshot can preserve more of the original state, at a cost in storage and portability. For a browser agent, saving HTML at page transitions can be a lighter option. Screenshots preserve what was visible, while HTML and accessibility trees capture different kinds of page structure. The choice depends on what the agent needs to see and what the dataset needs to replay. [Q&A, 31:42](https://youtu.be/HbgZFwWj4vY?t=1902)
+
 ### Practical extension: evaluating the collection tradeoff
 
 Applying the lecture's three comparison dimensions, human demonstrations offer a way to collect realistic behavior on actual interfaces, including tasks that are difficult to describe solely through final answers. Collection still requires people to define and perform tasks, operate recording tools, and review the results. Expanding coverage therefore involves more than accumulating additional clicks.
@@ -233,6 +248,8 @@ The raw artifact is a starting point. A bug report may provide a task but no wor
 The lecture reports that **SWE-rebench** automatically collected 21,336 verifiable tasks from 3,468 GitHub repositories ([PDF pages 31-32](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=31)). These are tasks an agent can attempt, rather than recordings of the original developer's complete debugging process.
 
 Page 31 illustrates the SWE-bench-style formulation: an issue and a starting codebase are supplied to a model; the model proposes a patch; tests judge the result. The diagram distinguishes tests that fail before a fix and pass afterward from tests that should remain passing. This checks both the targeted repair and some existing behavior.
+
+**Classroom Q&A.** Where do the fail-to-pass tests come from? One source is a regression test added by the original developer in the same PR as the fix. A collector can run that test on both versions of the code and keep it as a repair check when it fails before the fix and passes afterward. [Q&A, 47:43](https://youtu.be/HbgZFwWj4vY?t=2863)
 
 The [collection pipeline on PDF page 32](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=32) adds the work needed to make such tasks executable:
 
@@ -282,6 +299,8 @@ Inverse direction: screen state + next screen state -> inferred action
 For example, text appearing in a search box provides evidence of a typing action. The action label is inferred from visual evidence; it was not directly captured by a keyboard recorder. This makes it important to distinguish inferred annotations from observed input events.
 
 The [video-discovery diagram on PDF page 37](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=37) shows another part of the pipeline: search using seed keywords and tags, evaluate videos, expand through related videos and promising channels, and filter for screen content. Collecting many videos and converting them into usable interaction data are separate steps.
+
+**Classroom Q&A.** Where can the rationale for an action come from? A tutorial's narration or captions may explain why a person took a step. A model can also infer a plausible explanation from the inferred actions and task goal. Both can accompany the action labels, with different provenance. [Q&A, 52:51](https://youtu.be/HbgZFwWj4vY?t=3171)
 
 ### What do these methods actually produce?
 
@@ -435,6 +454,8 @@ The [table on PDF page 49](https://web.stanford.edu/class/cs329z/slides/lecture1
 
 The reported total yield is about 50.1%. This measures candidate generation, not an agent's success rate on the resulting tasks. Similarly, per-candidate cost is not automatically the cost per retained task. Strategies with different yields can require different numbers of candidates to obtain the same number of usable instances.
 
+**Classroom Q&A.** Why generate coding tasks when real PRs already exist? The lecturer compared SWE-smith's collection of roughly 50,000 tasks with the few thousand tasks mined for SWE-Gym. One bottleneck is finding historical changes with tests that distinguish the buggy and fixed versions. Generating candidate bugs in repositories with runnable tests gives collectors another way to obtain those checks. [Q&A, 1:09:39](https://youtu.be/HbgZFwWj4vY?t=4179) · [Q&A, 1:11:12](https://youtu.be/HbgZFwWj4vY?t=4272)
+
 ### R2E-Gym: turn ordinary commits into executable tasks
 
 **R2E-Gym** uses ordinary commits to construct tasks, rather than depending on a human-written issue/PR pair for each example. The lecture reports 8.1K executable tasks created through generated tests and **back-translation** of code changes into issue text ([PDF page 50](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=50)).
@@ -506,6 +527,8 @@ The airline example separates three sources of information:
 The simulated customer asks to change a flight. The agent reads the reservation, finds a basic-economy restriction, and explains an available cancellation option under the displayed policy. The customer responds, and the agent calls the cancellation tool. This exercises clarification, policy application, and tool use across multiple turns.
 
 The cancellation rule is part of this benchmark example, not general advice about real airline tickets. Also, tau-bench is a benchmark: its inclusion here illustrates how a simulated user supports repeatable interactions and evaluation, rather than establishing that every tau-bench run is a training example.
+
+**Spoken explanation.** Simulated users can add variety even when the task stays the same. They can vary when they volunteer details, how they respond to the agent's suggestions, or whether they change their request mid-conversation. Those choices exercise how the agent adapts across turns. [Recording, 1:13:48](https://youtu.be/HbgZFwWj4vY?t=4428)
 
 ### APIGen-MT phase 1: construct and review a task blueprint
 
@@ -681,6 +704,7 @@ The [closing slide on PDF page 75](https://web.stanford.edu/class/cs329z/slides/
 | Track the origin and meaning of expected outputs. | [Extraction scores and changing ground truth](../field-notes/extraction-scores-and-changing-ground-truth.md): private reviews separated visible document facts, business defaults, and external records. | Which fields in your examples are observed, derived, or supplied by a rule the model may not have received? |
 | Curate feedback before treating it as a learning signal. | [Tax AI](../field-notes/tax-ai-feedback-driven-improvement.md): a published workflow turns corrections into reviewed findings and evaluated code changes. | What must be adjudicated before a practitioner edit becomes a trusted target or regression case? |
 
-Continue with [Feedback and improvement](../PRACTICE_PATHS.md#feedback-and-improvement).
+Continue with [Feedback and improvement](../STUDY_GUIDE.md#feedback-and-improvement).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture11.pdf
+[lecture-video]: https://www.youtube.com/watch?v=HbgZFwWj4vY

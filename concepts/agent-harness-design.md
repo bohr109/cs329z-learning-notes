@@ -26,6 +26,8 @@ The lecture's Mini SWE-Agent, OpenHands, Pi Agent, and OpenClaw examples make di
 
 Harness design complements [workflows versus agents](workflows-vs-agents.md): the latter asks *who chooses the next step*, while the harness determines what choices and observations are available and how they execute. It also intersects [context engineering](context-engineering.md) and [tool execution boundaries](tool-interfaces-and-execution-boundaries.md).
 
+[Lecture 18's SWE-agent case](agent-computer-interfaces-for-coding.md) takes a closer look at the agent-computer interface within the harness. It shows how the agent's search results, file views, and edit feedback change, and how researchers test their effect.
+
 ## Sustaining a team across sessions
 
 [Lecture 8's engineering swarm](../lectures/08-multi-agent-systems.md#part-6-case-study---engineering-swarm) extends harness design to multiple workers ([PDF pages 85-89](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=85)). A programmatic loop sustains execution while agents select their own work. Git-synchronized task claims communicate ownership; separate clones provide editing spaces; README and progress files carry knowledge into later sessions.

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="860" viewBox="0 0 640 860" role="img" aria-labelledby="title description">
+  <title id="title">AutoGen: agents that talk to each other</title>
+  <desc id="description">AutoGen, from Wu et al. A conversable agent can be backed by an LLM, a human, tools, or a mix. Agents are combined in conversation patterns such as a joint chat, where agents talk directly, and a hierarchical chat, where agents talk through a manager. Example chat: the user asks for a chart of META and TESLA stock price change year to date. The assistant writes code; the executor reports that the yfinance package is not installed; the assistant asks to pip install yfinance first and then run the code; the executor installs it and shows a chart in dollars. The user says no, please plot percent change; the assistant revises the code and the executor shows the new chart.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="860" rx="8"/>
+  <text class="heading" x="24" y="46">AutoGen: agents that talk to each other</text>
+  <text class="sub muted" x="24" y="80">Customize agents, then arrange their conversations.</text>
+  <text class="label c-blue" x="24" y="128">A conversable agent can be backed by</text>
+  <rect class="f-blue" x="24" y="144" width="89.6" height="40" rx="8"/>
+  <text class="body" x="68.8" y="170.3" text-anchor="middle">an LLM</text>
+  <rect class="f-blue" x="125.6" y="144" width="99.2" height="40" rx="8"/>
+  <text class="body" x="175.2" y="170.3" text-anchor="middle">a human</text>
+  <rect class="f-blue" x="236.8" y="144" width="80" height="40" rx="8"/>
+  <text class="body" x="276.8" y="170.3" text-anchor="middle">tools</text>
+  <rect class="f-blue" x="328.8" y="144" width="80" height="40" rx="8"/>
+  <text class="body" x="368.8" y="170.3" text-anchor="middle">a mix</text>
+  <text class="label c-blue" x="24" y="236">Conversation patterns</text>
+  <text class="bodyb" x="160" y="268" text-anchor="middle">Joint chat</text>
+  <path class="connector" d="M160 296 L110 372"/>
+  <path class="connector" d="M160 296 L210 372"/>
+  <path class="connector" d="M110 372 L210 372"/>
+  <text class="bodyb" x="470" y="268" text-anchor="middle">Hierarchical chat</text>
+  <path class="connector" d="M470 314 L400 354"/>
+  <path class="connector" d="M405.1 344.8 L400 354 L410.5 354.3"/>
+  <path class="connector" d="M464.9 323.2 L470 314 L459.5 313.7"/>
+  <path class="connector" d="M470 314 L470 354"/>
+  <path class="connector" d="M464.5 345.0 L470 354 L475.5 345.0"/>
+  <path class="connector" d="M475.5 323.0 L470 314 L464.5 323.0"/>
+  <path class="connector" d="M470 314 L540 354"/>
+  <path class="connector" d="M529.5 354.3 L540 354 L534.9 344.8"/>
+  <path class="connector" d="M480.5 313.7 L470 314 L475.1 323.2"/>
+  <circle class="f-blue" cx="160" cy="296" r="17"/>
+  <circle class="f-teal" cx="110" cy="372" r="17"/>
+  <circle class="f-amber" cx="210" cy="372" r="17"/>
+  <circle class="f-blue" cx="470" cy="296" r="17"/>
+  <circle class="f-teal" cx="400" cy="372" r="17"/>
+  <circle class="f-amber" cx="470" cy="372" r="17"/>
+  <circle class="f-pink" cx="540" cy="372" r="17"/>
+  <text class="tag" x="470" y="302" text-anchor="middle">M</text>
+  <text class="small muted" x="470" y="412" text-anchor="middle">M = manager</text>
+  <path class="rule" d="M24 440 L616 440"/>
+  <text class="label c-blue" x="24" y="482">Example chat</text>
+  <text class="tag muted" x="24" y="522">User</text>
+  <rect class="f-amber" x="120" y="500" width="496" height="34" rx="6"/>
+  <text class="small" x="134" y="523">Plot a chart of META and TESLA stock price change YTD.</text>
+  <text class="tag muted" x="24" y="564">Assistant</text>
+  <rect class="f-blue" x="120" y="542" width="496" height="34" rx="6"/>
+  <text class="small" x="134" y="565">Execute the following code…</text>
+  <text class="tag muted" x="24" y="606">Executor</text>
+  <rect class="f-neutral" x="120" y="584" width="496" height="34" rx="6"/>
+  <text class="small" x="134" y="607">Error: package yfinance is not installed.</text>
+  <text class="tag muted" x="24" y="648">Assistant</text>
+  <rect class="f-blue" x="120" y="626" width="496" height="34" rx="6"/>
+  <text class="small" x="134" y="649">Sorry! Please first pip install yfinance and then execute the code.</text>
+  <text class="tag muted" x="24" y="690">Executor</text>
+  <rect class="f-neutral" x="120" y="668" width="496" height="34" rx="6"/>
+  <text class="small" x="134" y="691">Installing… Output: a chart of price in $.</text>
+  <text class="tag muted" x="24" y="732">User</text>
+  <rect class="f-amber" x="120" y="710" width="496" height="34" rx="6"/>
+  <text class="small" x="134" y="733">No, please plot % change!</text>
+  <text class="tag muted" x="24" y="774">Assistant</text>
+  <rect class="f-blue" x="120" y="752" width="496" height="34" rx="6"/>
+  <text class="small" x="134" y="775">Got it! Here is the revised code…</text>
+  <text class="tag muted" x="24" y="816">Executor</text>
+  <rect class="f-neutral" x="120" y="794" width="496" height="34" rx="6"/>
+  <text class="small" x="134" y="817">Output: a chart of % change.</text>
+</svg>

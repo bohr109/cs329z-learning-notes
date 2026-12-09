@@ -27,6 +27,14 @@ In the alert-investigation system, code selects the skill for a known alert and 
 
 The [hooks-versus-skills field note](../field-notes/hooks-as-guardrails-skills-as-advice.md#where-the-hook-sits-relative-to-a-tool-call) describes a coding-agent plugin that adds checks the host runs: a `PreToolUse` hook inspects a proposed shell command or file write "between the model's proposal and execution." It can allow the call, block it and return the reason to the model, or, on Claude Code only, ask the user. Such hooks add rules to the host's permission layer, and [agent harness design](agent-harness-design.md#what-the-harness-decides) lists permissions among a harness's design choices. Skills, by contrast, are instructions the model decides whether to load and follow; the author calls them "a context mechanism, not an enforcement mechanism". This is a contributor's system, not a claim from the Lecture 4 slides.
 
+## Access, authorization, and disclosure are separate
+
+**Further course source:** [Lecture 17: GitHub MCP exploit](../lectures/17-safety-and-risks.md#github-mcp-exploit-repository-content-crosses-into-authority) | [PDF page 4](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=4) and [architectural defenses, pages 53-57](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=53).
+
+A tool's credentials can make an operation technically possible without making it appropriate for the user's task. In the GitHub example, attacker-controlled issue text redirects private reads and a public write. The tool-result channel carries the attack; it does not confer authorization on the issue author.
+
+Distinguish whether credentials permit access, whether the requested operation is authorized, and whether the resulting information may be disclosed to its destination. A valid parameter or successful read establishes neither of the latter two. See [control-flow and data-flow defenses](control-flow-and-data-flow-defenses.md) for restrictions on execution and information movement, and [prompt injection and trust boundaries](prompt-injection-and-trust-boundaries.md) for how returned content attempts to acquire authority.
+
 ## Check your understanding
 
 An MCP server exposes a `post_grade` tool whose arguments match its schema. Which component can decide whether to call it, which system performs the grade update, and what checks remain before execution?

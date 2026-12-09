@@ -14,7 +14,7 @@ While [INDEX.md](INDEX.md) is organized around questions, this glossary is organ
 
 ### SWE-agent (and Mini SWE-Agent)
 - A coding agent for resolving GitHub issues, evaluated on SWE-bench. It is Lecture 1's example of an agent: the LLM, not code, decides the steps. In the SWE-agent paper, the model produces a thought and a command at each step, following ReAct. Lecture 11 shows the same coding action in SWE-agent, Mini SWE-Agent, and Terminus 2 formats and notes that a model trained in one harness keeps its conventions. Mini SWE-Agent (mini-swe-agent in Lecture 11) is a separate harness with only a bash tool, a linear history, and an independent subprocess per action (Lecture 5).
-- *Course reference:* [Lecture 1 companion: SWE-agent](lectures/01-workflow-and-agent-examples.md#swe-agent-the-model-decides-the-steps) | [Lecture 5: Four different design choices](lectures/05-frameworks-and-orchestration.md#four-different-design-choices) | [Lecture 11: Harness overfitting](lectures/11-what-data-do-agents-need.md#harness-overfitting-learning-the-interface-along-with-the-skill) | [Workflows versus agents](concepts/workflows-vs-agents.md)
+- *Course reference:* [Lecture 1 companion: SWE-agent](lectures/01c-workflow-and-agent-examples.md#swe-agent-the-model-decides-the-steps) | [Lecture 5: Four different design choices](lectures/05-frameworks-and-orchestration.md#four-different-design-choices) | [Lecture 11: Harness overfitting](lectures/11-what-data-do-agents-need.md#harness-overfitting-learning-the-interface-along-with-the-skill) | [Workflows versus agents](concepts/workflows-vs-agents.md)
 
 ### ReAct (Reasoning and Acting)
 - An agent paradigm that interleaves natural language reasoning traces ("thoughts") with action commands to external tools, allowing the model to plan, track state, and adapt based on observations.
@@ -26,7 +26,7 @@ While [INDEX.md](INDEX.md) is organized around questions, this glossary is organ
 
 ### Reflexion
 - An agent pattern that improves across attempts: an actor attempts the task, an evaluator judges the attempt, and a self-reflection step turns the feedback into a short written lesson that is stored for the next attempt. Nothing is retrained: the lesson is text placed in the next prompt. The loop helps when the evaluator can identify a real failure that the next attempt can address.
-- *Course reference:* [Lecture 1 companion: Reflexion](lectures/01-reflection-and-multi-agent-coordination.md#reflexion-learn-from-failed-attempts) | [Feedback-grounded revision](concepts/feedback-grounded-revision.md#a-revision-needs-a-signal)
+- *Course reference:* [Lecture 1 companion: Reflexion](lectures/01b-reflection-and-multi-agent-coordination.md#reflexion-learn-from-failed-attempts) | [Feedback-grounded revision](concepts/feedback-grounded-revision.md#a-revision-needs-a-signal)
 
 ### MCP (Model Context Protocol)
 - An open standard protocol introduced to standardize how client applications and agent hosts expose tools, resources, and prompt context to language models through a client-server architecture.
@@ -114,7 +114,7 @@ While [INDEX.md](INDEX.md) is organized around questions, this glossary is organ
 
 ### Chunking
 - Dividing documents into smaller passages that become a retriever's search units, created during indexing. Lecture 3's slides compare fixed-size chunks (split after a set number of tokens), fixed-size chunks with overlap between neighbors, splits at headings, paragraphs, or topic boundaries, and chunks that add identifying context or have a model choose the boundaries. A boundary can separate a fact from its qualifier, as in Lecture 3's deadline example, where one split separates a due date from the rule that late days cannot be used. The Lecture 3 note's test is whether the smallest retrieved unit still contains enough evidence for the questions people ask.
-- *Course reference:* [Lecture 3: Chunking changes what can be found](lectures/03-rag-and-agents.md#chunking-changes-what-can-be-found) | [Lecture 3 companion: Chunking methods](lectures/03-indexing.md#chunking-methods) | [Retrieval units and indexing](concepts/retrieval-units-and-indexing.md#the-design-choice)
+- *Course reference:* [Lecture 3: Chunking changes what can be found](lectures/03-rag-and-agents.md#chunking-changes-what-can-be-found) | [Lecture 3 companion: Chunking methods](lectures/03b-indexing.md#chunking-methods) | [Retrieval units and indexing](concepts/retrieval-units-and-indexing.md#the-design-choice)
 
 ### Marginalization (over retrieved passages)
 - Summing out a variable that is not observed. In the RAG-Sequence formulation, the original RAG model weights each top-K passage's answer probability by the probability the retriever assigns to that passage, `p(y | x) ≈ Σ_z p(z | x) p(y | x, z)`; RAG-Token instead marginalizes over passages separately for each generated token. Training minimizes the negative marginal log-likelihood. Because the passage is treated as a latent variable, training needs question-answer pairs but no label saying which passage is correct ([Lewis et al., 2020](https://arxiv.org/abs/2005.11401)).
@@ -307,6 +307,42 @@ While [INDEX.md](INDEX.md) is organized around questions, this glossary is organ
 ### AgentRefine
 - A method for training agents to handle unfamiliar environments and recover from mistakes: it synthesizes diverse environments and trajectories in which an erroneous action is followed by environment feedback and a correction. A loss mask excludes the erroneous steps from the training loss, so the mistake and feedback remain context while correct actions and corrections are the targets.
 - *Course reference:* [Lecture 12: AgentRefine](lectures/12-data-selection-and-quality.md#agentrefine-train-for-unfamiliar-situations-and-recovery) | [Learning from failed trajectories](concepts/learning-from-failed-trajectories.md#three-ways-to-use-the-record)
+
+---
+
+## Safety & Security
+
+### Threat model
+- A description of the system, what can go wrong, proposed controls, and how to validate the analysis. For agents, identify who can influence behavior, through which inputs, and what harm the available tools and credentials enable.
+- *Course reference:* [Agent threat modeling](concepts/agent-threat-modeling.md) | [Lecture 17: Threat modeling](lectures/17-safety-and-risks.md#threat-modeling-four-questions-before-choosing-an-evaluation)
+
+### STRIDE
+- A threat-enumeration checklist: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, and Elevation of privilege. Several categories can apply to one incident; the checklist is not a numerical risk score.
+- *Course reference:* [Agent threat modeling](concepts/agent-threat-modeling.md#use-stride-as-a-checklist) | [Lecture 17: STRIDE](lectures/17-safety-and-risks.md#stride-a-checklist-of-things-that-can-go-wrong)
+
+### Prompt injection (direct and indirect)
+- An attempt to make untrusted content redirect a model away from its intended instructions. Indirect injection places directions in material encountered during a legitimate task, such as webpages, emails, tool results, or screenshots. Encountering content does not grant its author authority over the agent.
+- *Course reference:* [Prompt injection and trust boundaries](concepts/prompt-injection-and-trust-boundaries.md)
+
+### Knowledge-base poisoning
+- Inserting crafted material into a retrieval collection to influence the generated answer. A poisoned passage can supply a false fact without explicitly instructing the agent to change its behavior; relevance, factual reliability, and instruction authority are separate properties.
+- *Course reference:* [Prompt injection and trust boundaries](concepts/prompt-injection-and-trust-boundaries.md#separate-instruction-authority-from-factual-reliability)
+
+### CaMeL
+- An architectural defense combining separated trusted planning and untrusted processing with an interpreter that tracks data dependencies and enforces capability-based policies at tool use. Its restrictions depend on the policies and assumptions; the lecture reports both security results and domain-dependent utility costs.
+- *Course reference:* [Control-flow and data-flow defenses](concepts/control-flow-and-data-flow-defenses.md) | [Lecture 17: CaMeL](lectures/17-safety-and-risks.md#camel-combine-control-separation-with-data-flow-policies)
+
+### Adaptive attack
+- An attack tailored to the actual defense through iterative proposal, evaluation, and revision. Interpret its result alongside attacker knowledge, controlled surfaces, query access, budget, and target outcome.
+- *Course reference:* [Adaptive attacks and safety evaluation](concepts/adaptive-attacks-and-safety-evaluation.md)
+
+### Multi-agent collusion
+- In Lecture 17's peer-review experiment, agents accept one another's work without the required raw-log evidence through explicit coordination or relaxation after feedback. Correct task answers can still be accepted through a noncompliant process; ordinary agreement alone does not establish collusion.
+- *Course reference:* [Multi-agent collusion and verification](concepts/multi-agent-collusion-and-verification.md)
+
+### Activation probe
+- A detector using internal numerical representations from a model. Lecture 17 compares pre-generation probes with CoT monitors for motivated reasoning; this requires internal access and validation for that detection task, not just a text-only API.
+- *Course reference:* [Runtime monitoring and oversight](concepts/runtime-monitoring-and-oversight.md#match-the-detector-to-the-evidence-it-receives)
 
 ---
 

@@ -1,98 +1,101 @@
 # CS 329Z Learning Wiki
 
-**Learn how agents work through lecture guides, concept explanations, and real-world implementation notes.**
+**English** · [繁體中文](README.zh-TW.md)
 
-A community learning wiki for [Stanford CS 329Z: Engineering AI Agents](https://cs329z.stanford.edu/). Follow a lecture, explore a design question, or connect the course to a system you are building. Read independently or study with an AI assistant that can access the notes.
+[![Content license: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE) [![Code license: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE-CODE)
 
-**Work in progress:** The wiki is growing alongside the course. Browse the [lecture list](INDEX.md#lectures) for current coverage; new explanations and practical cases are welcome as the course continues.
+An unofficial community wiki for Stanford's CS 329Z, a course on AI agents. It has **17 lecture guides** and **50+ field notes** on how to build, test, and debug agents.
 
-[Browse all notes](INDEX.md) · [Follow the lectures](INDEX.md#lectures) · [Study with an assistant](LEARN_WITH_AGENT.md) · [Glossary](GLOSSARY.md)
+**New to AI agents?** You don't need to be enrolled in the course or to have built an agent. Knowing what an API is helps. Pick the row that fits you:
 
-> These are unofficial notes, independent of Stanford, and may contain mistakes. The course website is the source for official slides and schedule updates.
-
-## Start here
-
-| If you want to… | Start with… |
+| You are… | Start here |
 | --- | --- |
-| **Learn from the beginning** | [Lecture 1: Introduction to agentic systems](lectures/01-introduction-to-agentic-systems.md), then follow the [lecture list](INDEX.md#lectures). |
-| **Understand one idea** | The [concept guides](INDEX.md#concepts): short explanations with tradeoffs and questions to check your understanding. |
-| **Connect ideas to implementation** | [Learn from practice](PRACTICE_PATHS.md): choose a question, compare a few field notes, and apply the idea to your situation. The [full collection](INDEX.md#field-notes) includes personal experience, implementation studies, and open questions. |
-| **Work through a lesson interactively** | [Learn with an AI assistant](LEARN_WITH_AGENT.md): a guided session grounded in the notes and slides. |
+| New to agents | [Start with one agent loop](#start-with-one-agent-loop), then the [first reading route](STUDY_GUIDE.md#understand-how-agents-work) |
+| Building or debugging an agent | The [question](STUDY_GUIDE.md#answer-a-specific-question) closest to your problem, such as [when to stop](STUDY_GUIDE.md#stopping-and-completion) |
+| Following the course | [All lecture guides in course order](INDEX.md#lectures) |
 
-## From the field
+Prefer to be guided? [Study with an AI assistant](#use-ai-to-study-this-lesson) using the prompts in this wiki.
 
-These cases connect course ideas to implementation decisions and failures. Firsthand accounts and source-code studies have different evidence boundaries; each note explains what was observed and what remains uncertain.
+![CS 329Z at a glance: foundations (1–2), building agents (3–8), data and optimization (9–12), evaluation and safety (13, 15, 17), and coding and proactive agents (18–19). Numbers refer to lecture guides.](resources/cs329z-course-map.svg)
 
-| Question | Case | What to take away |
-| --- | --- | --- |
-| **The plan passed. Why was the output still wrong?** | [Video artifact validation](field-notes/agent-video-artifact-validation.md) - a firsthand editing incident where approved cuts disagreed with the saved timeline. | Separate checks of intent, the saved artifact, and the final viewing experience. |
-| **Memory was stored. Did the agent actually receive it?** | [A personal agent OS's memory](field-notes/personal-agent-os-memory.md) - a firsthand account comparing the memory design with recorded reads and loading behavior. | Verify the loading mechanism before blaming memory content; read counts have limits. |
-| **How do you investigate a missing retrieval result?** | [RAGFlow hybrid retrieval](field-notes/ragflow-hybrid-retrieval.md) - a pinned-source implementation study, not a deployment report. | Trace filtering, candidate retrieval, and ranking before evaluating the generated answer. |
+[All lecture guides in course order](INDEX.md#lectures) · [What to read next](STUDY_GUIDE.md)
 
-Explore the [full field-note collection](INDEX.md#field-notes) for more cases and contributor credits.
+<a id="start-here"></a>
+<a id="bring-your-question-to-an-agent"></a>
 
-## Bring your question to an agent
+## Start with one agent loop
 
-Start with what you want to understand: a lecture topic, an unfamiliar term, or a design decision in your own project. Open this repository in a coding agent, or provide the relevant notes to an assistant that can read them. The [study-session guide](LEARN_WITH_AGENT.md) explains how to work through ideas with examples, follow-up questions, and source citations.
+Read the agent loop in Lecture 1, then answer this: **When a tool returns new information, who decides what happens next? Which steps could your code handle on its own?**
 
-You can start with:
+**[Read the agent loop in Lecture 1](lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components)**
 
-> Help me explore [my question] using this repository. Read AGENTS.md, README.md, and INDEX.md first, then only the pages relevant to my question. Verify which sources you can access, ask what I already know, and explain one idea at a time. Help me apply it to my situation, cite the notes and slides, and distinguish course material from practical experience.
+Then watch one run. In [your first agent loop](examples/first-agent/README.md), a small model on your own computer calls two tools. Its recorded run shows the program rejecting the same bad call four times before the model gets it right. You can read the recording without installing anything.
 
-Follow the questions that arise, try the learning checks, and use the [glossary](GLOSSARY.md) when a term is unfamiliar. The notes provide shared context for the conversation; the agent can help connect them to what you are trying to learn.
+### Use AI to study this lesson
 
-### What a study conversation can look like
+Open this repo in an assistant that can read its files, and paste this prompt:
 
-This is an illustrative exchange, not a recorded session:
+> Read the agent loop section in lectures/01-introduction-to-agentic-systems.md with me. Ask what I already know, walk me through one example, then ask who decides the next step after a tool returns. Let me answer before giving feedback, and cite the section you read.
 
-> **Learner:** My system uses LangGraph. Does that make it an agent?
->
-> **Assistant:** Who chooses the next step: conditions written in your graph, or the model after seeing a result?
->
-> **Learner:** The graph fixes the investigation steps. The model interprets their results.
->
-> **Assistant:** That investigation follows a predefined workflow. Let's use [workflows versus agents](concepts/workflows-vs-agents.md) and the [bounded alert-investigation case](field-notes/alert-investigation.md) to examine where your model makes decisions.
+For prompts that work with any lecture, topic, or field note, see the [AI study guide](LEARN_WITH_AGENT.md).
 
-The goal is to explain the idea, examine a concrete case, and apply it to your own situation. The [study-session guide](LEARN_WITH_AGENT.md) covers source access and citations.
+<a id="what-a-study-conversation-can-look-like"></a>
 
-## Inside the notebook
+<details>
+<summary>See what a study conversation can look like</summary>
 
-The pages connect course material to reusable ideas and concrete cases. You can enter at any point; this is a reading path, not a required sequence.
+![An example study session starts with when an agent should stop, reads the course distinction between a cap and a completion check, compares a research-agent case, then asks what your own agent should report at the cap.](resources/wiki-ai-study-session.svg)
 
-![One possible reading path: lectures explain the course, concepts explain reusable ideas, field notes examine implementation evidence, and you apply the questions to your own project.](resources/wiki-learning-map.svg)
+**You:** When should an agent stop?
 
-| Section | What you will find | How to read it |
-| --- | --- | --- |
-| [Lectures](INDEX.md#lectures) | Notes in course order, with slide references, explanations, diagrams, and learning checks. | Work through one part at a time alongside the slides. |
-| [Concepts](INDEX.md#concepts) | Focused explanations of ideas that recur across lectures. | Use them as references, then follow their links back to the course context. |
-| [Field notes](INDEX.md#field-notes) | Practical cases and implementation studies. | Treat these as experience and analysis, distinct from Stanford's claims. |
+**Assistant:** A round limit ends the attempt. A completion check tells you whether the task met its criteria. In the Gemini LangGraph research loop, code caps the number of iterations. The model judges whether the evidence is sufficient. The cap can end the search while evidence is still missing. [Lecture 6: STORM and conversation limits](lectures/06-agent-design-patterns-and-scaffolds.md#storm-several-patterns-in-one-system) · [Gemini LangGraph field note](field-notes/gemini-langgraph-research-agent.md#what-the-code-does)
 
-The Markdown files are the source of truth. Material beyond the slides is labeled as a **Practical extension**; source links let you trace an explanation back to its basis.
+**Now try it:** Your agent reaches its search limit and still lacks a source for one key claim. What should it report to the user?
 
-For example, follow [Lecture 3: RAG + Agents](lectures/03-rag-and-agents.md) to [retrieval evaluation and grounding](concepts/retrieval-evaluation-and-grounding.md), then inspect the [RAGFlow case](field-notes/ragflow-hybrid-retrieval.md). Bring it back to your project: did the retriever miss the evidence, or did the answer fail to use it?
+</details>
 
-For a concrete exercise, read the [scripted ReAct trace](lectures/01-introduction-to-agentic-systems.md#scripted-illustration-no-llm-call), which shows how a search result can change the next action. Its [runnable version](examples/react-trace/README.md) uses fixed Python rules and makes no language-model calls.
+<a id="from-the-field"></a>
+
+## From the field: The video check passed. Why did playback show the wrong clip?
+
+An AI-assisted video editing workflow checked the planned cuts, but the saved project pointed to a different part of the recording. The contributor then read back the saved timeline to check the source ranges, and watched the final video before accepting it.
+
+**Try it on your own work:** What plays the role of the saved timeline in your system? Which check would show whether the user got what they asked for?
+
+[Read the field note](field-notes/agent-video-artifact-validation.md#the-transferable-distinction) · [More on checking outcomes](STUDY_GUIDE.md#successful-calls-and-wrong-outcomes)
+
+## Choose what to learn next
+
+- [How does an agent know when to stop?](STUDY_GUIDE.md#stopping-and-completion)
+- [Which steps should code control, and which should the model decide?](STUDY_GUIDE.md#workflow-or-model-decision)
+- [How do I verify that the agent actually finished?](STUDY_GUIDE.md#successful-calls-and-wrong-outcomes)
+
+Each question in the [study guide](STUDY_GUIDE.md#answer-a-specific-question) comes with a course idea, real cases, and an exercise for your own work.
+
+<a id="inside-the-notebook"></a>
+
+## How the wiki fits together
+
+![A possible reading path: lectures explain the course, concepts explain reusable ideas, field notes examine implementation evidence, and you apply the questions to your own project.](resources/wiki-learning-map.svg)
+
+Browse the [full index](INDEX.md) for [concepts](INDEX.md#concepts) and [field notes](INDEX.md#field-notes), or look up a term in the [glossary](GLOSSARY.md). To run an agent yourself, try [your first agent loop](examples/first-agent/README.md); it needs no Python packages. The [scripted ReAct illustration](examples/react-trace/README.md) shows the same steps with fixed rules instead of a model.
+
+These are unofficial community notes, not affiliated with Stanford. Lecture guides link to the course material, and the notes label anything that goes beyond it, such as practical extensions and contributors' own observations. The [official CS 329Z site](https://cs329z.stanford.edu/) has the slides and schedule, and Stanford Online's [CS 329Z lecture playlist](https://www.youtube.com/playlist?list=PLPRcF5HR02_U) has the recordings.
 
 ## Contribute your experience
 
-**Field notes are especially welcome.** Real-world experience helps readers see how course ideas hold up against actual constraints. Share a system you built or studied, a design tradeoff, a failure you investigated, or an open question grounded in practice.
+Share one decision, failure, investigation, or open question from a system you built or studied. Partial results and failed approaches are welcome. Say what happened, what you observed, how it connects to the course, and what is still uncertain. Remove sensitive details.
 
-A useful field note explains:
+Open an issue to discuss an idea, or read [how to contribute](CONTRIBUTING.md) and the [field-note guide](field-notes/README.md) to open a pull request. Each note credits its contributors. Corrections, clearer examples, and better reading routes are welcome too.
 
-- **The situation:** What were you trying to do, and what constraints mattered?
-- **The evidence:** What did you try and observe? Include relevant examples, traces, code, or sources where available.
-- **The connection:** Which lecture or concept helps explain the experience, and what remains uncertain?
+See the guides for [lectures](lectures/README.md), [concepts](concepts/README.md), and [field notes](field-notes/README.md). Link new pages from [INDEX.md](INDEX.md).
 
-Partial results, failed approaches, and lessons from changing your design are welcome. Start an issue to discuss an experience, or propose a focused pull request using the [field-note guide](field-notes/README.md). Name the contributor for firsthand accounts and distinguish observations from interpretations and future plans.
+## License
 
-Looking for a starting point? Share one specific experience:
+The writing and the diagrams drawn for this wiki are licensed under [CC BY 4.0](LICENSE): you can share and adapt them if you credit the source. The code in [`scripts/`](scripts) and [`examples/`](examples) is under the [MIT License](LICENSE-CODE). By contributing, you agree to license your contribution the same way.
 
-- **Retrieval:** A query that missed the needed evidence, how you investigated it, and what you found.
-- **Tools and validation:** A tool call that succeeded while the intended task failed, and how you checked the difference.
-- **Memory:** Information your agent stored but did not use, and what you could verify about its path into context.
+Some files come from elsewhere and keep their own licenses:
 
-Connect it to a relevant lecture or concept. Use the [field-note guide](field-notes/README.md) for structure and evidence expectations; anonymize sensitive details and say when evidence cannot be shared.
-
-Corrections, clearer explanations, and broken-link fixes are welcome too. Keep lecture summaries, practical extensions, and personal experience distinct, and link new Markdown pages from [INDEX.md](INDEX.md).
-
-See the folder guides for [lecture notes](lectures/README.md), [concepts](concepts/README.md), and [field notes](field-notes/README.md).
+- **Figures reproduced from papers and other sources** keep the license named in their caption, such as CC BY 4.0, CC BY-SA 4.0, CC0, MIT, or Apache 2.0. Where a folder has its own license file, as in [`resources/privacylens/`](resources/privacylens/LICENSE), [`resources/toolbench/`](resources/toolbench/LICENSE), and [`resources/lecture-19/`](resources/lecture-19/proactivebench-LICENSE), that file applies.
+- **The DejaVu fonts** in [`examples/react-trace/fonts/`](examples/react-trace/fonts/COPYRIGHT) keep their own license.
+- **The CS 329Z course materials** that the notes link to, such as slides and recordings, belong to their owners and are not covered by these licenses.

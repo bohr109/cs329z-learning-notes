@@ -6,7 +6,7 @@
 
 **Evidence basis:** My own account of one project: how the POC drifted, the working habit I use to keep it on track, and where that habit fits in my build workflow (standing instructions, build prompts, and a checker). Transcripts are not published. The first-principles document shown below is an illustration of its shape, not the project's actual file.
 
-**Course connections:** [Lecture 1: Challenges previewed by the course](../lectures/01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course) (long-horizon drift, slide 61; asking for missing preferences, slide 65); [Lecture 6: Context management](../lectures/06-agent-design-patterns-and-scaffolds.md#part-4-context-management-patterns-pdf-pages-55-75) (preserving requirements and constraints across calls); [Lecture 8: A failure taxonomy](../lectures/08-multi-agent-systems.md#a-taxonomy-locate-the-failure-before-proposing-a-fix) (task derailment, disobeying task specifications); [Lecture 10: Specification → Evaluation](../lectures/10-evaluating-agents-terminal-bench-and-harbor.md#specification--evaluation); [Lecture 1 companion: The Mom Test and question framing](../lectures/01-sycophancy-and-question-framing.md); [Context engineering](../concepts/context-engineering.md).
+**Course connections:** [Lecture 1: Challenges previewed by the course](../lectures/01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course) (long-horizon drift, slide 61; asking for missing preferences, slide 65); [Lecture 6: Context management](../lectures/06-agent-design-patterns-and-scaffolds.md#part-4-context-management-patterns-pdf-pages-55-75) (preserving requirements and constraints across calls); [Lecture 8: A failure taxonomy](../lectures/08-multi-agent-systems.md#a-taxonomy-locate-the-failure-before-proposing-a-fix) (task derailment, disobeying task specifications); [Lecture 10: Specification → Evaluation](../lectures/10-evaluating-agents-terminal-bench-and-harbor.md#specification--evaluation); [Lecture 1 companion: The Mom Test and question framing](../lectures/01f-sycophancy-and-question-framing.md); [Context engineering](../concepts/context-engineering.md).
 
 ## Case and context
 
@@ -118,7 +118,7 @@ Lecture 6 names two principles for context management: focus the context on what
 
 ### How the question is framed
 
-The [Mom Test companion](../lectures/01-sycophancy-and-question-framing.md) explains how handing a model a confident conclusion invites it to agree. A vague request has a similar effect: the agent fills in the blanks with its own assumptions and carries on. Asking "what are we actually trying to prove?" puts the problem back on the table instead of the current solution.
+The [Mom Test companion](../lectures/01f-sycophancy-and-question-framing.md) explains how handing a model a confident conclusion invites it to agree. A vague request has a similar effect: the agent fills in the blanks with its own assumptions and carries on. Asking "what are we actually trying to prove?" puts the problem back on the table instead of the current solution.
 
 ## Limits and open questions
 

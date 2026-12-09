@@ -1,12 +1,23 @@
 # Lecture 13: Evaluation Fundamentals & Benchmark Design
 
-**Course material:** [Lecture 13 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
+**Course material:** [Lecture 13 slides][lecture-slides] | [Lecture recording][lecture-video] | [Course schedule](https://cs329z.stanford.edu/)
 
-Slide links below use PDF page numbers. The five study parts follow the [lecture roadmap on PDF page 2](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=2): what a benchmark is, why benchmarks matter, agent benchmarks, what makes a benchmark good, and what makes a score trustworthy. All five parts are drafted below.
+**Reading time:** about 35 minutes. **Helpful first:** [Lecture 1: The agent loop](01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components) and [Lecture 4: What happens in a tool call?](04-tool-use.md#what-happens-in-a-tool-call).
+
+The five study parts follow the [lecture roadmap on PDF page 2](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=2): what a benchmark is, why benchmarks matter, agent benchmarks, what makes a benchmark good, and what makes a score trustworthy. All five parts are drafted below.
 
 Related reading: [Lecture 2: LLMs for Builders](02-llms-for-builders.md); [Lecture 12: Data Selection & Quality](12-data-selection-and-quality.md); [evaluating tool use](../concepts/evaluating-tool-use.md); [verifiable tasks and environment synthesis](../concepts/verifiable-tasks-and-environment-synthesis.md).
 
 Concept references: [benchmark tasks and evaluation protocols](../concepts/benchmark-tasks-and-evaluation-protocols.md); [benchmark quality and lifecycle](../concepts/benchmark-quality-and-lifecycle.md); [reproducible and honest evaluation](../concepts/reproducible-and-honest-evaluation.md); [evaluation uncertainty and cost](../concepts/evaluation-uncertainty-and-cost.md).
+
+<details>
+<summary>How this page cites sources</summary>
+
+The recording title says “Lecture 12.” This note follows the course slide numbering.
+
+Slide links below use PDF page numbers.
+
+</details>
 
 ## Part 1: What is a benchmark? (PDF pages 3-24)
 
@@ -106,6 +117,8 @@ These roles are connected. A measurement becomes useful for communication when o
 
 The communication role does not make every pair of leaderboard numbers comparable automatically. The task version, scoring rules, and conditions under which the system runs still matter. Parts 3 and 5 develop those requirements through evaluation protocols and trustworthy reporting.
 
+**Classroom Q&A.** What should you do when a model scores poorly? Start by inspecting individual results. If the benchmark surfaces a real behavior gap, the traces can help you decide whether to change the training data or the system around the model, such as its prompts or tool access. If the failures come from an unrealistic task formulation, revisit the evaluation itself. [Q&A, 26:01](https://youtu.be/_iVIugwpiUI?t=1561)
+
 ### Goodhart's Law: optimizing the measure can weaken the measurement
 
 The [warning on PDF page 28](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=28) is Goodhart's Law: when a measurement becomes an optimization target, it can lose its usefulness as a signal of the underlying goal.
@@ -115,6 +128,8 @@ The slide illustrates this with essay grading. If length is the criterion, write
 For agent evaluation, the corresponding distinction is between **improving the reported score** and **improving the intended capability**. The two can coincide, but a metric can omit requirements or reward shortcuts. This connects to [reward hacking and proxy objectives](../concepts/reward-hacking-and-proxy-objectives.md) and [Lecture 12's audits of successful trajectories](12-data-selection-and-quality.md#the-verification-horizon-a-pass-can-hide-a-shortcut).
 
 This warning does not establish that benchmarks are useless or that any score improvement is suspicious. It asks us to check whether the gain reflects the intended behavior, especially after sustained optimization against the measure. A benchmark both measures behavior and creates incentives around its scoring rule.
+
+**Classroom Q&A.** What can over-optimizing a coding benchmark look like? The lecturer gives the example of generated code wrapping many operations in broad exception handlers. A run may look clean because exceptions are suppressed, even though the underlying errors still occur. He also points out that gains after coding-heavy post-training can coexist with weaker instruction following or browsing. [Q&A, 31:34](https://youtu.be/_iVIugwpiUI?t=1894)
 
 ### Practical extension: choose what to count carefully
 
@@ -210,6 +225,8 @@ A **stopping condition** determines when the attempt ends; a **verifier** determ
 These settings can change the capability of the evaluated system even when the underlying model stays the same. See [agent harness design](../concepts/agent-harness-design.md) and [inference-time scaling](../concepts/inference-time-scaling.md). Part 5 returns to how deviations and resource budgets should be reported.
 
 For a reusable reference separating task formulation, attempt conditions, and stopping rules, see [benchmark tasks and evaluation protocols](../concepts/benchmark-tasks-and-evaluation-protocols.md).
+
+**Classroom Q&A.** Should a benchmark fix the harness? A shared harness controls one source of variation, but its tool and interaction choices may suit some models better than others. Allowing each team to bring a harness measures the complete system its users get. The same model can receive different scores under different harnesses, so readers need to know which setup produced each result. [Q&A, 46:16](https://youtu.be/_iVIugwpiUI?t=2776)
 
 ### Benchmark case studies
 
@@ -312,6 +329,8 @@ The [difficulty illustration on PDF page 54](https://web.stanford.edu/class/cs32
 
 **Naturalness** asks whether those gaps matter for the intended use. The [examples on PDF page 55](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=55) contrast fixing a real GitHub issue, changing a flight under policy, or resuming unfinished coding work with contrived puzzles. An artificial task can still isolate a useful capability; the point is to state what it measures rather than assume that difficulty alone makes it representative of real work.
 
+**Spoken explanation.** The lecturer applies the naturalness question to his own CodeClash work. Programming a stronger BattleSnake bot can reveal how an agent improves code through competition. To use that result as evidence about everyday coding work, a benchmark designer still needs to explain what capability transfers. [Recording, 1:14:16](https://youtu.be/_iVIugwpiUI?t=4456)
+
 **Discriminative power** asks whether the benchmark separates the systems of interest. The [illustration on PDF page 56](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=56) contrasts closely clustered scores with a more spread-out ranking. A task collection on which every system fails can be challenging without helping choose between them. A collection where every system succeeds can have the corresponding ceiling problem. Part 5 adds the uncertainty and reporting needed to interpret apparent score differences.
 
 ### Easy to run is part of making results usable
@@ -323,6 +342,8 @@ The [setup guidance on PDF page 57](https://web.stanford.edu/class/cs329z/slides
 - Configuration exposed through a command-line interface rather than requiring source edits.
 
 This concerns the effort required to reproduce the evaluation, not making its tasks easy for the agent. Clear setup also helps distinguish a system's task failure from a benchmark installation problem.
+
+**Spoken explanation.** The lecturer recalls that early SWE-bench was slow to verify. A run could involve hundreds of instances, each with its own test suite, and limited support for parallel execution. Even with a simple entry command, the runtime of verification affects how often others can use the benchmark. [Recording, 1:16:37](https://youtu.be/_iVIugwpiUI?t=4597)
 
 ### Easy to verify requires a useful measurement
 
@@ -353,6 +374,8 @@ The [durability slide on PDF page 60](https://web.stanford.edu/class/cs329z/slid
 - **Robust graders:** close shortcuts and strengthen checks, with SWE-bench Verified as an example.
 
 These address different risks; none automatically establishes that a benchmark is contamination-free or impossible to game. Keeping tasks private can also create tension with independent inspection and reproduction. The goal is to preserve a meaningful relationship between the measured score and the capability being claimed. See [evaluation contamination and awareness](../concepts/evaluation-contamination-and-awareness.md).
+
+**Spoken explanation.** DeepSWE illustrates another option. The lecturer describes commissioning new issues from experts instead of collecting existing public issues and fixes. This reduces the chance that the exact task was already seen before release. Once the tasks are public, future training and tuning can still bring them into a model's data. [Recording, 1:19:27](https://youtu.be/_iVIugwpiUI?t=4767)
 
 ### Benchmark lifecycle: propose, adapt, saturate, replace
 
@@ -467,6 +490,7 @@ The lecture also emphasizes that no single evaluation covers every capability. A
 | Align the request, environment, and verification rule. | [Extraction scores and changing ground truth](../field-notes/extraction-scores-and-changing-ground-truth.md): expected values depended on different sources and business rules; the proposed review format is untested. | Does your reference answer require information or a convention absent from the agent's task? |
 | State what each score covers. | [Testing a non-deterministic agent](../field-notes/testing-non-deterministic-agents.md): call and trace metrics coexist with a missing final-state check, and partial-credit thresholds can admit an incorrect parameter. | What incorrect outcome could still pass your aggregate score, and which separate check would detect it? |
 
-Continue with [Checks and outcomes](../PRACTICE_PATHS.md#checks-and-outcomes).
+Continue with [Checks and outcomes](../STUDY_GUIDE.md#checks-and-outcomes).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture13.pdf
+[lecture-video]: https://www.youtube.com/watch?v=_iVIugwpiUI

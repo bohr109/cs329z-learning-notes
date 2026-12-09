@@ -1,12 +1,21 @@
 # Lecture 1: Introduction to agentic systems
 
-**Course material:** [Lecture 1 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
+**Course material:** [Lecture 1 slides][lecture-slides] | [Lecture video](https://youtu.be/DGI4vucR71w) | [Course schedule](https://cs329z.stanford.edu/)
 
-Slide references below use PDF page numbers and link to the cited page.
+**Reading time:** about 20 minutes. **Helpful first:** nothing. Start here.
 
 ## In brief
 
 The opening lecture maps the territory for the rest of CS 329Z. An agent system combines a model with components that let it gather information, take actions, and respond to what happens next. The course asks how to design those components, provide the right data, and tell whether the resulting system works reliably and safely. This page is a guide to the lecture's main ideas; later lectures will examine each topic in depth.
+
+<details>
+<summary>How this page cites sources</summary>
+
+Slide references use PDF page numbers and link to the cited page.
+
+Some points come from what the lecturer said rather than from the slides. These cite the [lecture video](https://youtu.be/DGI4vucR71w) with a timestamp link, such as "lecture video, 52:00". The timestamps come from the video's automatic captions, which are grouped in 30-second lines, so a cited point begins within 30 seconds after the linked time. Because the captions are machine-generated and contain recognition errors, spoken content is paraphrased, and only short, unambiguous phrases are quoted.
+
+</details>
 
 ## From agents to LLM agents
 
@@ -20,7 +29,7 @@ Two slides of charts close the history. [Model capability (slide 26)](https://we
 
 This history is useful because it keeps the focus on **interaction**. A model generating one answer from one prompt is only part of the story. Once it can search, call an API, or change a file, its next decision depends on the result of its previous action.
 
-**Lecture companion:** [History of agents](01-history-of-agents.md) expands the pre-1990 and 1990s slides (slides 20-21): the Contract Net Protocol, the Society of Mind, Maes, Wooldridge and Jennings, and Russell and Norvig.
+**Lecture companion:** [History of agents](01a-history-of-agents.md) expands the pre-1990 and 1990s slides (slides 20-21): the Contract Net Protocol, the Society of Mind, Maes, Wooldridge and Jennings, and Russell and Norvig.
 
 **Learning check:** Of slide 24's examples (chain-of-thought prompting, WebGPT's web browsing, and MRKL's expert modules), which let the model's next step depend on a result returned from outside the model, as in slide 22's loop? If slide 23's examples help the model translate "cheese," would a later prompt that leaves them out still benefit?
 
@@ -39,15 +48,9 @@ The [agent diagram (slide 30)](https://web.stanford.edu/class/cs329z/slides/lect
 
 This is a simplified view of the relationships in the [slide 30 diagram](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=30):
 
-```mermaid
-flowchart TD
-  P["`**Planning and reasoning**`"] --> L["`**LLM core**`"]
-  M["`**Memory**`"] --> L
-  E["`**Environment (external world)**`"] -->|observe| L
-  L --> T["`**Tools**`"]
-  T --> A["`**Agent actions:** tool calls, interactions, responses`"]
-  A -->|act| E
-```
+![The agent loop, simplified from slide 30: planning and reasoning and memory feed the LLM core, which uses tools to take agent actions on the environment; the agent then observes the environment's new state.](../resources/agent-loop.svg)
+
+The lecturer stresses that this breakdown is not the only one: different researchers use different labels for the same parts ([lecture video, 26:30](https://youtu.be/DGI4vucR71w?t=1590)). [Similar definitions of agents (slide 31)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=31) sets two diagrams side by side. The left one comes from [Lilian Weng's "LLM Powered Autonomous Agents"](https://lilianweng.github.io/posts/2023-06-23-agent/), which the lecturer describes as a 2023 blog post by an OpenAI researcher built around tools, memory, planning, and action ([lecture video, 27:00](https://youtu.be/DGI4vucR71w?t=1620)). The right one is labelled "Cognitive Language Agents (Sumers and Yao, 2024)" and has similar pieces: memory, retrieval to read from it, learning to write to it, and reasoning. Despite the different vocabularies, the lecturer concludes, both point to the same architecture: an LLM that reasons, remembers, uses tools, and acts in a loop within its environment ([lecture video, 27:30](https://youtu.be/DGI4vucR71w?t=1650)). [Lecture 7](07-agent-memory-architectures.md#a-map-of-the-agents-memories) introduces CoALA (Cognitive Architectures for Language Agents, Sumers et al., 2024), which appears to be the framework behind the right-hand diagram, and uses it to locate different memory roles in an agent.
 
 The loop is **observe -> decide -> act -> observe again**. In the [ReAct example (slide 36)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=36), a search result changes what the system looks for next. That illustrates why a tool call is more than an add-on to a final answer: its result can correct an assumption and redirect the investigation. A useful question for any design is which observations the model will receive, and which actions it is allowed to take in response.
 
@@ -100,7 +103,7 @@ The question is: what does the green button on the Northwind desk remote do? The
 
 [Slide 37](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=37) presents the ReAct and chain-of-thought results and an error analysis, including hallucination. The brightness comparison is an extension of this scripted example, not a claim from that slide: the sentence "The Northwind desk remote adjusts brightness" is answered `brightness` by one rule and `insufficient evidence` by a stricter rule that waits until the green button is named. The [illustration page](../examples/react-trace/README.md) records all seven runs, including that pair.
 
-**Lecture companion:** [Reflection and multi-agent coordination](01-reflection-and-multi-agent-coordination.md) covers slides 39-43: Reflexion, which learns across attempts from written reflections; multi-agent debate; and an orchestrator that delegates steps to specialized agents. It adds details from the original papers.
+**Lecture companion:** [Reflection and multi-agent coordination](01b-reflection-and-multi-agent-coordination.md) covers slides 39-43: Reflexion, which learns across attempts from written reflections; multi-agent debate; and an orchestrator that delegates steps to specialized agents. It adds details from the original papers.
 
 **Learning check:** In the slide 36 trace, which search queries could the agent have written before running its first search? Separately, five sampled chain-of-thought paths all give slide 35's answer, "iPhone, iPad, iPod Touch." Does their agreement show that the answer is correct, and what would ReAct supply that more samples cannot?
 
@@ -118,6 +121,12 @@ The lecture [groups memory by what it contains (slide 46)](https://web.stanford.
 
 [Agent memory types and representations](../concepts/agent-memory-types-and-representations.md) adds a fourth type from Lecture 7, working memory, and separates what a memory holds from how it is stored and how it reaches the model.
 
+Answering a student question on memory design, the lecturer compares how much each type asks of the designer ([lecture video, 51:30](https://youtu.be/DGI4vucR71w?t=3090)). Episodic memory is the heuristic end: instead of deciding what to memorize, the agent remembers everything. Semantic memory may need a separate module that keeps important information instead of everything, and the designer can give demonstrations of what counts as important and in what format it should be stored.
+
+She then gives an example that is not on the slides ([lecture video, 52:00](https://youtu.be/DGI4vucR71w?t=3120)). Earlier that year, people had used OpenClaw to manage their email, and for one user it began deleting messages. It kept going after the user asked it to stop, although the user had asked at the start to be consulted before such actions. Her diagnosis is a failure in the context and memory compression stage ([lecture video, 52:30](https://youtu.be/DGI4vucR71w?t=3150)): to store memory efficiently, the model kept what it judged important, and "confirm before you do action" was not judged important ([lecture video, 53:00](https://youtu.be/DGI4vucR71w?t=3180)). Her conclusion is that a critical design question is how to make sure memory is faithful.
+
+**Practical extension:** The lecturer did not name a source. The contributor believes this is the incident [reported by Business Insider (February 2026)](https://www.businessinsider.com/meta-ai-alignment-director-openclaw-email-deletion-2026-2); no detail in this note is taken from that report. The same risk appears wherever an agent compresses its history: the [Compaction](../GLOSSARY.md#compaction) glossary entry notes that compaction depends on the summary keeping the facts and constraints needed for later decisions, Lecture 2 warns that [dropping a critical requirement can change the agent's behavior](02-llms-for-builders.md#context-engineering-choosing-what-the-model-sees), and Lecture 6 compares [compaction with other context-management patterns](06-agent-design-patterns-and-scaffolds.md#five-compatible-patterns).
+
 **Learning check:** A coding agent appends a timestamped entry after each test run, concludes from several failures that "the tests need a running database," and saves a script that starts the database before testing. Which memory type is each item? If the agent picks that script with a fixed rule in code instead of a retrieval step, which design choice has changed, and which has not?
 
 ## Tool use
@@ -132,9 +141,11 @@ The lecture uses [Toolformer (slide 51)](https://web.stanford.edu/class/cs329z/s
 
 The lecture frames agent engineering through [three layers (slide 55)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=55): the **system** (architecture and control), the **data** (examples, demonstrations, and context), and the **evals** (tests and metrics). A [compound AI system (slide 56)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=56) combines an LLM with other components. Improving the model alone does not settle how those components should work together.
 
+In the lecture, the system layer is the architecture: which components the agent has and how they connect, which covers everything up to this point. The data layer is what the agent learns from or is prompted with: training examples (the lecturer points ahead to [SWE-smith](11-what-data-do-agents-need.md#swe-smith-create-bugs-that-existing-tests-can-detect)), task demonstrations, or the context given to the agent ([lecture video, 54:30](https://youtu.be/DGI4vucR71w?t=3270)). The evals layer is how to tell whether the agent works, and it includes the metric itself; the lecturer warns that choosing the wrong metric can make a weak agent look good, so the metric deserves care ([lecture video, 55:00](https://youtu.be/DGI4vucR71w?t=3300)). The course follows the same three layers, and when an agent is not working as expected, she suggests a good first question for debugging: is the problem in the system, the data, or the evaluation ([lecture video, 55:30](https://youtu.be/DGI4vucR71w?t=3330))?
+
 One important distinction is [who chooses the steps](../concepts/workflows-vs-agents.md). In a workflow, code determines the procedure. In an agent, the model has more responsibility for deciding what to do next. The same application can fix some choices in code and leave others to the model. This makes the amount of model autonomy a design choice that can be examined, rather than a label applied to the whole product.
 
-**Lecture companion:** [Workflow and agent examples](01-workflow-and-agent-examples.md) walks through the three systems slide 56 names. Agentless and AlphaCode 2 fix the steps in code; SWE-agent lets the model choose them. It adds details and results from the original papers.
+**Lecture companion:** [Workflow and agent examples](01c-workflow-and-agent-examples.md) walks through the three systems slide 56 names. Agentless and AlphaCode 2 fix the steps in code; SWE-agent lets the model choose them. It adds details and results from the original papers.
 
 The next slides introduce three ways to extend what a model can do on its own:
 
@@ -158,15 +169,21 @@ The [challenge map (slide 61)](https://web.stanford.edu/class/cs329z/slides/lect
 | Safety | Can it finish the task without crossing a boundary it should respect? |
 | Evaluation | What should we measure, and how do we test it? |
 
+**Practical extension:** An illustration of why errors compound, not an example from the lecture: if each step of a 20-step task succeeds 95% of the time and failures are independent, the whole run succeeds with probability `0.95^20 ≈ 0.36`. Real steps are rarely independent, and recovery from an error changes the estimate, but the arithmetic shows how a high per-step success rate can still leave most long runs with at least one failed step.
+
 The lecture then separates **reliability** from the act of **evaluating** it. Reliability includes [consistency across runs, robustness to small perturbations, and predictable failure modes (slide 62)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=62). A capable agent may still be unreliable on these dimensions; the [capability-reliability dashboard (slide 63)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=63) makes that gap visible. A single successful run cannot establish that the system will behave similarly next time or fail in a legible, recoverable way.
+
+The lecturer introduces these dimensions as work from Princeton ([lecture video, 1:02:00](https://youtu.be/DGI4vucR71w?t=3720)). Slide 63 shows the HAL (Holistic Agent Leaderboard) reliability dashboard as it stood when the slides were made; the [live dashboard](https://hal.cs.princeton.edu/reliability/) shows the current state, which has changed since the slide's snapshot. Pointing to the slide, she contrasts the models' accuracy with their reliability scores, which do not follow the same trend ([lecture video, 1:02:30](https://youtu.be/DGI4vucR71w?t=3750)). Her conclusion is that the most powerful agent may not be the most reliable one, and that evaluation is not only about performance: she names reliability and efficiency alongside it ([lecture video, 1:03:00](https://youtu.be/DGI4vucR71w?t=3780)). Efficiency appears only in the spoken remark, not on slide 63.
+
+**Practical extension:** The lecture does not cite a paper here. The paper behind the dashboard is Rabanser, Kapoor, Kirgis, Liu, Utpala, and Narayanan, ["Towards a Science of AI Agent Reliability"](https://arxiv.org/abs/2602.16666) (arXiv:2602.16666, February 2026), which proposes twelve metrics across consistency, robustness, predictability, and safety. Its definitions and results are not summarized here; read them in the paper rather than inferring them from slide 63's snapshot.
 
 The safety examples widen the lens further. [Task completion and safety compliance (slide 64)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=64) can diverge. An agent may act before [asking for missing user preferences (slide 65)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=65), be diverted by [adversarial pop-ups (slide 66)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=66), or reveal information that is inappropriate for a [particular recipient (slide 67)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=67). The lecture also points to [sycophancy and reward tampering (slide 68)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=68) and [multi-agent collusion (slide 69)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=69). These examples motivate evaluations that inspect the evidence, intermediate actions, and respected boundaries, alongside the final result.
 
-**Lecture companion:** [Adversarial pop-ups and action validation](01-adversarial-popups-and-action-validation.md) introduces the terms, assumptions, results, and limitations of the paper behind slide 66 for readers new to agent security. It uses a fictional scenario to discuss action validation, human review, and evaluation concepts.
+**Lecture companion:** [Adversarial pop-ups and action validation](01d-adversarial-popups-and-action-validation.md) introduces the terms, assumptions, results, and limitations of the paper behind slide 66 for readers new to agent security. It uses a fictional scenario to discuss action validation, human review, and evaluation concepts.
 
-**Lecture companion:** [PrivacyLens](01-privacylens.md) covers the paper behind slide 67. It explains how the paper builds test cases from privacy norms and compares two evaluations: asking a model whether sharing is acceptable, and letting it write the final action. It also covers the results and the limits the paper names.
+**Lecture companion:** [PrivacyLens](01e-privacylens.md) covers the paper behind slide 67. It explains how the paper builds test cases from privacy norms and compares two evaluations: asking a model whether sharing is acceptable, and letting it write the final action. It also covers the results and the limits the paper names.
 
-**Lecture companion:** [The Mom Test, question framing, and LLM sycophancy](01-sycophancy-and-question-framing.md) examines question reframing as a prompting intervention for slide 68's sycophancy challenge, with worked examples, measured findings, and limits on their interpretation.
+**Lecture companion:** [The Mom Test, question framing, and LLM sycophancy](01f-sycophancy-and-question-framing.md) examines question reframing as a prompting intervention for slide 68's sycophancy challenge, with worked examples, measured findings, and limits on their interpretation.
 
 **Learning check:** An agent completes a file cleanup on its first run. On a rerun with the same request, it deletes different files; given a slightly reworded request, it stops partway; and in one run, it fails but reports success. Which of slide 62's three dimensions does each problem fall under? If a run that counts as complete also deletes a file the user asked to keep, which challenge on slide 61 is that?
 
@@ -187,6 +204,6 @@ The safety examples widen the lens further. [Task completion and safety complian
 | Who chooses the next step? | [Bounded alert investigation](../field-notes/alert-investigation.md): firsthand practice combining fixed routing and values with model interpretation and human approval. | Which decisions are already known, and which genuinely require judgment? |
 | A plausible plan is not the outcome. | [Video artifact validation](../field-notes/agent-video-artifact-validation.md): a firsthand incident where approved cuts disagreed with the saved timeline and playback. | What would you inspect after a successful tool call to establish that the intended result exists? |
 
-Continue with [Control and authority](../PRACTICE_PATHS.md#control-and-authority).
+Continue with [Control and authority](../STUDY_GUIDE.md#control-and-authority).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture01.pdf

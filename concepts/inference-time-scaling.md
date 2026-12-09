@@ -43,6 +43,8 @@ Two field notes apply this page's point about verifier quality to coding agents:
 
 These are contributor systems, not course examples.
 
+The [model-grader field note](../field-notes/model-grader-verification.md#1-getting-the-same-result-every-time-doesnt-make-it-right) illustrates the same issue with a rubric. Three fictional grading runs all withhold a mark for a percentage that the answer explicitly gives. Comparing the verdict with the answer reveals the shared error.
+
 ## Check your understanding
 
 Suppose an agent can make five attempts at a tool plan. What must be true of its verifier for those attempts to be more useful than one attempt?
