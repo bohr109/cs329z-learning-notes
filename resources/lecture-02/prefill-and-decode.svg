@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="452" viewBox="0 0 640 452" role="img" aria-labelledby="title description">
+  <title id="title">Prefill and decode</title>
+  <desc id="description">Redrawn from Lecture 2, PDF pages 123 and 135. In prefill, the prompt tokens The, quick, brown, fox are processed together, their key and value vectors are cached, and the first output token, jumps, comes out. In decode, each new token is fed back in one at a time, using the cache: jumps produces over, and so on. On the timeline, prefill is one solid stretch that ends at the first token, measured as time to first token; decode is a series of steps, each measured as time per output token.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="452" rx="8"/>
+  <text class="heading" x="24" y="46">Prefill and decode</text>
+  <text class="sub muted" x="24" y="80">Two phases of answering one request</text>
+  <rect class="f-amber" x="24" y="104" width="336" height="150" rx="8"/>
+  <text class="bodyb c-amber" x="40" y="128">Prefill: the whole prompt at once</text>
+  <rect class="f-neutral" x="40" y="194" width="68" height="40" rx="8"/>
+  <text class="bodyb" x="74" y="220.3" text-anchor="middle">The</text>
+  <rect class="f-neutral" x="54" y="146" width="40" height="32" rx="8"/>
+  <text class="small" x="74" y="167.6" text-anchor="middle">KV</text>
+  <path class="connector" d="M74 192 L74 180"/>
+  <path class="connector" d="M79.5 189.0 L74 180 L68.5 189.0"/>
+  <rect class="f-neutral" x="116" y="194" width="68" height="40" rx="8"/>
+  <text class="bodyb" x="150" y="220.3" text-anchor="middle">quick</text>
+  <rect class="f-neutral" x="130" y="146" width="40" height="32" rx="8"/>
+  <text class="small" x="150" y="167.6" text-anchor="middle">KV</text>
+  <path class="connector" d="M150 192 L150 180"/>
+  <path class="connector" d="M155.5 189.0 L150 180 L144.5 189.0"/>
+  <rect class="f-neutral" x="192" y="194" width="68" height="40" rx="8"/>
+  <text class="bodyb" x="226" y="220.3" text-anchor="middle">brown</text>
+  <rect class="f-neutral" x="206" y="146" width="40" height="32" rx="8"/>
+  <text class="small" x="226" y="167.6" text-anchor="middle">KV</text>
+  <path class="connector" d="M226 192 L226 180"/>
+  <path class="connector" d="M231.5 189.0 L226 180 L220.5 189.0"/>
+  <rect class="f-neutral" x="268" y="194" width="68" height="40" rx="8"/>
+  <text class="bodyb" x="302" y="220.3" text-anchor="middle">fox</text>
+  <rect class="f-neutral" x="282" y="146" width="40" height="32" rx="8"/>
+  <text class="small" x="302" y="167.6" text-anchor="middle">KV</text>
+  <path class="connector" d="M302 192 L302 180"/>
+  <path class="connector" d="M307.5 189.0 L302 180 L296.5 189.0"/>
+  <rect class="f-blue" x="376" y="104" width="240" height="150" rx="8"/>
+  <text class="bodyb c-blue" x="392" y="128">Decode: one per step</text>
+  <rect class="f-neutral" x="400" y="194" width="84" height="40" rx="8"/>
+  <text class="bodyb" x="442" y="220.3" text-anchor="middle">jumps</text>
+  <rect class="f-neutral" x="422" y="146" width="40" height="32" rx="8"/>
+  <text class="small" x="442" y="167.6" text-anchor="middle">KV</text>
+  <path class="connector" d="M442 192 L442 180"/>
+  <path class="connector" d="M447.5 189.0 L442 180 L436.5 189.0"/>
+  <rect class="f-neutral" x="510" y="194" width="84" height="40" rx="8"/>
+  <text class="bodyb" x="552" y="220.3" text-anchor="middle">over</text>
+  <rect class="f-neutral" x="532" y="146" width="40" height="32" rx="8"/>
+  <text class="small" x="552" y="167.6" text-anchor="middle">KV</text>
+  <path class="connector" d="M552 192 L552 180"/>
+  <path class="connector" d="M557.5 189.0 L552 180 L546.5 189.0"/>
+  <text class="bodyb muted" x="592" y="220">…</text>
+  <path class="connector s-amber" d="M330 214 L330 274 L442 274 L442 236"/>
+  <path class="connector s-amber" d="M447.5 245.0 L442 236 L436.5 245.0"/>
+  <text class="small c-amber" x="386" y="292" text-anchor="middle">first token</text>
+  <path class="connector s-blue" d="M484 214 L494 214 L494 274 L552 274 L552 236"/>
+  <path class="connector s-blue" d="M557.5 245.0 L552 236 L546.5 245.0"/>
+  <text class="small c-blue" x="523" y="292" text-anchor="middle">fed back in</text>
+  <text class="small muted" x="24" y="292">Keys and values are cached and reused.</text>
+  <path class="rule" d="M24 316 L616 316"/>
+  <text class="bodyb" x="24" y="348">Elapsed time</text>
+  <path class="connector s-amber" style="stroke-width: 4" d="M24 374 L300 374"/>
+  <circle class="c-blue" cx="330" cy="374" r="4"/>
+  <circle class="c-blue" cx="368" cy="374" r="4"/>
+  <circle class="c-blue" cx="406" cy="374" r="4"/>
+  <circle class="c-blue" cx="444" cy="374" r="4"/>
+  <circle class="c-blue" cx="482" cy="374" r="4"/>
+  <circle class="c-blue" cx="520" cy="374" r="4"/>
+  <circle class="c-blue" cx="558" cy="374" r="4"/>
+  <circle class="c-blue" cx="596" cy="374" r="4"/>
+  <path class="connector s-amber" d="M28 400 L296 400"/>
+  <path class="connector s-amber" d="M287.0 405.5 L296 400 L287.0 394.5"/>
+  <path class="connector s-amber" d="M37.0 394.5 L28 400 L37.0 405.5"/>
+  <rect class="background" x="92" y="389" width="140" height="22" rx="4"/>
+  <text class="small c-amber" x="162" y="405.6" text-anchor="middle">time to first token</text>
+  <path class="connector s-blue" d="M334 400 L364 400"/>
+  <path class="connector s-blue" d="M355.0 405.5 L364 400 L355.0 394.5"/>
+  <path class="connector s-blue" d="M343.0 394.5 L334 400 L343.0 405.5"/>
+  <text class="small c-blue" x="376" y="406">time per output token</text>
+  <text class="small muted" x="24" y="440">A long prompt lengthens prefill; a long answer adds decode steps.</text>
+</svg>

@@ -47,6 +47,10 @@ The [framework landscape (PDF page 14)](https://web.stanford.edu/class/cs329z/sl
 
 This is a spectrum of **control decisions**, not a ranking of sophistication. A system can mix fixed steps with model-selected steps. The slide places model APIs on the left, DSPy and LangGraph near workflows, and coding-agent harnesses on the right as examples of the landscape; those placements are not hard limits on what each framework can build. For the fuller course distinction, see [workflows versus agents](../concepts/workflows-vs-agents.md).
 
+![A spectrum of control flow from Model, a small part of a larger system, through Workflow or compound AI system, where logic lives in the program, to Agent, where control flow is the model's role. Example frameworks sit under each point. A reliability and observability band spans the whole spectrum.](../resources/lecture-05/control-flow-spectrum.svg)
+
+*Redrawn from the framework landscape on [PDF page 14](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=14) and [PDF page 15](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=15), with framework names in place of the slides' logos. Page 15 adds the reliability and observability band.*
+
 ### Reliability and observability are cross-cutting
 
 The [next landscape slide (PDF page 15)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=15) adds reliability and observability *across* the spectrum. Reliability asks whether work can keep running or recover when steps fail. Observability asks whether we can inspect what happened through traces, logs, and other records. These concerns do not disappear when a framework makes it easier to wire model calls together. The lecture returns to them in its orchestration and telemetry section.
@@ -149,6 +153,10 @@ The first path stops without writing a calendar event. The second asks a model t
 
 The [agent diagram (PDF page 58)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=58) uses state that can include message history, plus a loop between an LLM node and a tools node. After each model step, the system either follows a requested tool call and returns its observation to the model, or ends. Here the model's output helps determine which route is taken. This is the control-flow distinction introduced in [Part 1](#where-does-control-flow-live) and [workflows versus agents](../concepts/workflows-vs-agents.md).
 
+![Two LangGraph graphs under shared state. Left, the calendar workflow: START, extract, then either straight to END when fields are missing or pick_emoji, add_to_calendar, END; Python's route function picks the branch. Right, the agent loop: START, then an LLM node that either sends a tool call to the tools node, which returns an observation, or goes to END; the model's output picks the route.](../resources/lecture-05/langgraph-workflow-vs-agent.svg)
+
+*Redrawn from the calendar graph on [PDF page 70](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=70) and the agent outline on [PDF page 58](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=58).*
+
 The backup demo creates a prebuilt tool-using calendar agent with `create_agent` imported from `langchain.agents` ([PDF pages 73-75](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=73)). This is different from manually adding each node to `StateGraph` in the earlier calendar workflow. The example shows what the prebuilt agent *does*, not a requirement that every graph use that helper or that a model may execute every available action without validation or approval. The slide snippets document the lecture's example; library interfaces may evolve.
 
 **Practical extension:** The [Gemini LangGraph research-loop field note](../field-notes/gemini-langgraph-research-agent.md) traces an open-source graph where a model judges whether evidence is sufficient, while code defines the search loop and its maximum number of iterations. It is an implementation study, not an example from the lecture slides.
@@ -230,6 +238,10 @@ email -> extract event -> [no event: finish]
                        -> select emoji -> add to calendar -> finish
 ```
 
+![Temporal's execution model. On the client side, a workflow links activities (extract, emoji, calendar) that can fail, and activity workers and workflow workers run them. On the server side, a task queue holds an activity queue and a workflow queue, and execution history and state are kept in storage.](../resources/lecture-05/temporal-execution-model.svg)
+
+*Redrawn from the execution diagram on [PDF page 98](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=98). The slide's activities are unlabeled; the labels here follow the calendar example.*
+
 The [backup demo (PDF pages 101-104)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=101) reuses the earlier DSPy extraction and emoji modules as activities and puts the same conditional sequence into a Temporal workflow. The workflow sets a one-minute activity timeout and a retry policy of at most five attempts. A worker registers the workflow and activities on a task queue; the client starts two runs, one that adds an event and one that finds no event. This is still the fixed calendar **workflow** from Parts 2-3. Temporal adds durable execution around it; it does not make the model choose the next node.
 
 **Why keep the workflow code deterministic?** Temporal may replay it from the recorded history when a worker resumes. The workflow should make the same scheduling decisions on replay; model calls, external API calls, and other unpredictable I/O belong in activities. Completed activity results come from history during replay, rather than re-running those activities just to reconstruct workflow state. [Temporal's workflow documentation](https://docs.temporal.io/workflow-definition) explains this constraint; the lecture's code comments call it out on [PDF page 102](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=102).
@@ -239,6 +251,10 @@ The [backup demo (PDF pages 101-104)](https://web.stanford.edu/class/cs329z/slid
 The [flaky-activity demo (PDF pages 107-111)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=107) makes emoji selection fail twice, then succeed on its third attempt. The calendar event is added after that success. The example illustrates retrying a failed *activity* without starting the whole workflow from scratch. A retry policy helps with transient failures; it does not make an incorrect model interpretation correct. For external writes such as `add_to_calendar`, a timeout or lost acknowledgment can leave the caller unsure whether the side effect happened. Design those activities to be idempotent or use an external deduplication key, so a retry cannot create an unwanted duplicate. This is an engineering implication of retries, not a guarantee made by the slide's tiny calendar implementation; see [Temporal's idempotency guidance](https://docs.temporal.io/glossary#idempotency).
 
 The [timer demo (PDF pages 113-117)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=113) starts a reminder workflow that runs a child calendar workflow, then waits on `workflow.sleep`. The worker is stopped during the wait; the workflow remains running. When a worker returns, the reminder finishes, and the earlier model steps are not called again merely to recover the workflow. That is the value of a durable wait: the process need not stay alive for the entire delay.
+
+![Two timelines. Top: extract_event succeeds, select_emoji fails twice and succeeds on the third attempt, then add_to_calendar runs. Bottom: the workflow runs the calendar step, then sleeps while still running; the worker stops during the sleep and comes back, and the workflow finishes.](../resources/lecture-05/temporal-retries-and-timers.svg)
+
+*Drawn for this guide from the flaky-activity demo ([PDF pages 107-111](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=107)) and the timer demo ([PDF pages 113-117](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=113)). Bar lengths are not to scale.*
 
 ### What telemetry shows
 

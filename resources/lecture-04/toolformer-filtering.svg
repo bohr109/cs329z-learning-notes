@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="690" viewBox="0 0 640 690" role="img" aria-labelledby="title description">
+  <title id="title">Toolformer: keep calls that help</title>
+  <desc id="description">Redrawn from Lecture 4, PDF pages 24 and 28, which show Figure 2 of the Toolformer paper and its filtering example. Step 1 samples candidate API calls in the text 'Pittsburgh is also known as the Steel City': 'What other name is Pittsburgh known by?' and 'Which country is Pittsburgh in?'. Step 2 executes them, returning 'Steel City' and 'United States'. Step 3 keeps a call only if its result lowers the loss on the real continuation. For 'the Steel City' the loss is 2.5 with no call, 2.1 with the call but no answer, and 0.8 with the call and its answer. Usefulness is min(2.5, 2.1) minus 0.8, which is 1.3, so the first call is kept; the second does not help and is dropped.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="690" rx="8"/>
+  <text class="heading" x="24" y="46">Toolformer: keep calls that help</text>
+  <text class="sub muted" x="24" y="80">Text: “Pittsburgh is also known as the Steel City.”</text>
+  <rect class="f-blue" x="24" y="104" width="180" height="54" rx="8"/>
+  <circle class="c-blue" cx="48" cy="131" r="12"/>
+  <text class="tag on-accent" x="48" y="136.5" text-anchor="middle">1</text>
+  <text class="bodyb" x="68" y="137">Sample calls</text>
+  <rect class="f-neutral" x="24" y="172" width="180" height="76" rx="8"/>
+  <text class="small" x="36" y="194.8">What other name is</text>
+  <text class="small" x="36" y="215.6">Pittsburgh known</text>
+  <text class="small" x="36" y="236.4">by?</text>
+  <rect class="f-neutral" x="24" y="258" width="180" height="76" rx="8"/>
+  <text class="small" x="36" y="291.2">Which country is</text>
+  <text class="small" x="36" y="312">Pittsburgh in?</text>
+  <rect class="f-blue" x="230" y="104" width="180" height="54" rx="8"/>
+  <circle class="c-blue" cx="254" cy="131" r="12"/>
+  <text class="tag on-accent" x="254" y="136.5" text-anchor="middle">2</text>
+  <text class="bodyb" x="274" y="137">Execute</text>
+  <path class="connector" d="M208 131 L226 131"/>
+  <path class="connector" d="M217.0 136.5 L226 131 L217.0 125.5"/>
+  <rect class="f-neutral" x="230" y="172" width="180" height="76" rx="8"/>
+  <text class="small" x="242" y="215.6">→ Steel City</text>
+  <rect class="f-neutral" x="230" y="258" width="180" height="76" rx="8"/>
+  <text class="small" x="242" y="301.6">→ United States</text>
+  <rect class="f-blue" x="436" y="104" width="180" height="54" rx="8"/>
+  <circle class="c-blue" cx="460" cy="131" r="12"/>
+  <text class="tag on-accent" x="460" y="136.5" text-anchor="middle">3</text>
+  <text class="bodyb" x="480" y="137">Filter</text>
+  <path class="connector" d="M414 131 L432 131"/>
+  <path class="connector" d="M423.0 136.5 L432 131 L423.0 125.5"/>
+  <rect class="f-neutral" x="436" y="172" width="180" height="76" rx="8"/>
+  <text class="small c-teal" x="448" y="205.2">keep: the answer</text>
+  <text class="small c-teal" x="448" y="226">helps</text>
+  <rect class="f-neutral" x="436" y="258" width="180" height="76" rx="8"/>
+  <text class="small c-pink" x="448" y="301.6">drop: no help</text>
+  <text class="small muted" x="24" y="364">Call 1 asks the first question; call 2 asks the second.</text>
+  <path class="rule" d="M24 380 L616 380"/>
+  <text class="bodyb" x="24" y="416">Step 3 in numbers: loss on the real continuation “the Steel City”</text>
+  <text class="small muted" x="24" y="442">Lower loss means the model predicted the real text better.</text>
+  <text class="small" x="24" y="486">No call</text>
+  <rect class="f-neutral" x="232" y="468" width="300" height="26" rx="4"/>
+  <text class="bodyb" x="542" y="487">2.5</text>
+  <text class="small" x="24" y="530">Call 1, no answer yet</text>
+  <rect class="f-neutral" x="232" y="512" width="252" height="26" rx="4"/>
+  <text class="bodyb" x="494" y="531">2.1</text>
+  <text class="small" x="24" y="574">Call 1 with “Steel City”</text>
+  <rect class="f-teal" x="232" y="556" width="96" height="26" rx="4"/>
+  <text class="bodyb" x="338" y="575">0.8</text>
+  <text class="body" x="24" y="620" xml:space="preserve"><tspan class="monob">usefulness = min(2.5, 2.1) − 0.8 = 1.3</tspan></text>
+  <text class="small muted" x="24" y="650">Keep the call if usefulness clears a threshold, then fine-tune on the kept examples.</text>
+  <text class="small muted" x="24" y="672">Comparing with the better baseline isolates what the answer itself adds.</text>
+</svg>

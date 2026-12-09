@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="386" viewBox="0 0 640 386" role="img" aria-labelledby="title description">
+  <title id="title">Two permission boundaries around a course MCP server</title>
+  <desc id="description">Redrawn from Lecture 4, PDF page 56. The agent calls the course MCP server across the inbound boundary, using AGENT_TOKEN, which answers whether this caller may use the server. The server calls the LMS REST API across the outbound boundary, using LMS_TOKEN, which answers whether the server may access the LMS.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="386" rx="8"/>
+  <text class="heading" x="24" y="46">Inbound vs. outbound credentials</text>
+  <text class="sub muted" x="24" y="80">A course MCP server sits between the agent and the LMS</text>
+  <rect class="f-neutral" x="24" y="104" width="260" height="52" rx="8"/>
+  <text class="label" x="154" y="137" text-anchor="middle">Agent</text>
+  <rect class="f-blue" x="24" y="204" width="260" height="52" rx="8"/>
+  <text class="label" x="154" y="237" text-anchor="middle">Course MCP server</text>
+  <rect class="f-neutral" x="24" y="304" width="260" height="52" rx="8"/>
+  <text class="label" x="154" y="337" text-anchor="middle">LMS REST API</text>
+  <path class="connector" d="M154 158 L154 202"/>
+  <path class="connector" d="M148.5 193.0 L154 202 L159.5 193.0"/>
+  <rect class="background" x="59" y="170" width="190" height="20" rx="4"/>
+  <text class="mono c-amber" x="154" y="184.9" text-anchor="middle" xml:space="preserve">inbound · AGENT_TOKEN</text>
+  <text class="bodyb c-amber" x="312" y="176">Inbound boundary</text>
+  <text class="small muted" x="312" y="198">May this caller use the server?</text>
+  <path class="connector" d="M154 258 L154 302"/>
+  <path class="connector" d="M148.5 293.0 L154 302 L159.5 293.0"/>
+  <rect class="background" x="59" y="270" width="190" height="20" rx="4"/>
+  <text class="mono c-pink" x="154" y="284.9" text-anchor="middle" xml:space="preserve">outbound · LMS_TOKEN</text>
+  <text class="bodyb c-pink" x="312" y="276">Outbound boundary</text>
+  <text class="small muted" x="312" y="298">May the server access the LMS?</text>
+  <text class="small muted" x="24" y="378">Both tokens valid still doesn’t mean a call like post_grade should run.</text>
+</svg>

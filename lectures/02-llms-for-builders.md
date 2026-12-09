@@ -191,6 +191,10 @@ The lecturer illustrates the first problem with their own studies on personaliza
 
 Asked how pretraining, midtraining, and posttraining differ, the lecturer calls it "a very vibes thing": the learning-rate cooldown may change, but mostly the data distribution changes ([lecture video, 51:54](https://youtu.be/Vr1NzH8bT44?t=3114)). As it was described to the lecturer, the stages differ in how well you know the data. In pretraining you do not really know what is in it. In midtraining you have a sense of it (for example, that it contains some good math) and look at samples, but volume still matters. In posttraining you know exactly what you are training on ([lecture video, 52:13](https://youtu.be/Vr1NzH8bT44?t=3133)).
 
+![Three training stages: pretraining on a broad, filtered, deduplicated text mix; midtraining, where the mix shifts toward target domains such as code or math; and posttraining, which shapes behavior with instruction tuning, human preferences, and verifiable rewards. A bar underneath shows how well you know the data, from not really to exactly.](../resources/lecture-02/training-stages.svg)
+
+*Drawn for this guide from [slides 101-116](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=101) and the lecturer's answer above.*
+
 ### Training for agent tasks
 
 The lecture closes this section with [SWE-Smith (slides 117-118)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=117), an example of producing software-engineering task instances from real repositories and tests. The [pipeline diagram (slide 117)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=117) shows environment creation, task generation, and verified tests. For agent training, the examples and checks need to reflect interaction with an environment, not just a polished final answer. This is the lecture's example of agent-specific training; it does not imply that every agent builder needs to train a model.
@@ -216,6 +220,10 @@ Answering a student question, the lecturer adds two points about training. The f
 
 The [timeline (slide 123)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=123) shows the prompt processed in prefill, followed by successive decode steps. The [KV-cache diagram (slide 133)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=133) shows the stored keys and values. The [metrics slide (slide 135)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=135) names **time to first token** and **time per output token**. These measure different parts of the experience: a model can start slowly yet stream quickly, or start quickly yet generate slowly.
 
+![Prefill processes the prompt tokens The, quick, brown, fox together and caches their keys and values, producing the first token, jumps. Decode then feeds each new token back in, one per step, to produce over and so on. On the timeline, prefill is a solid stretch measured as time to first token, followed by decode steps measured as time per output token.](../resources/lecture-02/prefill-and-decode.svg)
+
+*Redrawn from the prefill and decode diagram on [slide 123](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=123) and the metrics timeline on [slide 135](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=135).*
+
 Three similar terms now have different jobs: a **decoder-only Transformer** is a model architecture (Part 2); a **decoding method** chooses tokens from probabilities (Part 1); the **decode phase** is the token-by-token portion of inference.
 
 ### Why the two phases have different performance limits
@@ -227,6 +235,10 @@ The [KV-cache diagram (slide 133)](https://web.stanford.edu/class/cs329z/slides/
 ### Getting tokens out faster: speculative decoding
 
 In **speculative decoding**, a smaller or faster *draft model* proposes several tokens, and the *target model* checks them together ([slides 136-137](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=136)). Accepted draft tokens let the system advance multiple positions with fewer sequential target-model calls. If proposals are often rejected, the drafting and checking overhead can erase the speedup. The lecture shows that acceptance rates vary by domain; more predictable continuations can be easier to draft successfully. With the appropriate acceptance procedure, this is a speed technique that preserves the target model's output distribution, not a way to make the target model reason better.
+
+![A draft model proposes upon, a, time, there one token at a time after Once. The target model checks all four in one pass, accepting upon, a, and time and rejecting there.](../resources/lecture-02/speculative-decoding.svg)
+
+*Redrawn from the diagram on [slide 136](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=136).*
 
 ### Spending more computation on an answer
 
@@ -272,6 +284,10 @@ Why not include everything? The [context-rot slides (163-164)](https://web.stanf
 - **Add context sequentially:** Keep an unchanged prefix where possible so the serving system can reuse cached computations. In the slides' example, inserting text before previously cached tokens changes their positions and invalidates that cache ([slides 168-169](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=168)). This is a performance consideration, not a reason to omit information the task requires.
 - **Evaluate the choice:** Test whether a context change actually improves task outcomes, rather than assuming a longer or shorter prompt is better ([slide 170](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=170)).
 - **Compact carefully:** When history becomes too long, decide what must survive in a smaller context. Keeping too much leads to another compaction soon; dropping a critical requirement can change the agent's behavior ([slide 171](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=171)). The lecturer adds the example raised in Lecture 1, where compaction dropped an instruction to confirm before deleting emails and the agent then deleted them ([lecture video, 1:15:32](https://youtu.be/Vr1NzH8bT44?t=4532); see [Lecture 1's account](01-introduction-to-agentic-systems.md#agent-memory)).
+
+![Top: appending a token after The class was about keeps positions 1 to 4 unchanged, so their cached keys and values are reused and only the new token is computed. Bottom: inserting Actually at the start shifts every later token to a new position, so all of them must be recomputed.](../resources/lecture-02/kv-cache-append-vs-insert.svg)
+
+*Redrawn from the "Add sequentially" diagrams on [slides 168-169](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=168).*
 
 The lecture also presents **recursive language models** as a different way to handle very large material: keep the material in an external environment, inspect portions of it, and delegate subquestions instead of placing everything into one model call ([slides 172-173](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=172)). The result shown is one benchmark example, not a guarantee that recursion is best for every task.
 
