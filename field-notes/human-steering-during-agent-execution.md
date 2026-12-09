@@ -30,7 +30,7 @@ One message said that it would package a fixed-task candidate without arbitrary 
 
 Both decisions could be reasonable for an isolated experiment. However, together they suggested that the experimental constraints were becoming the design scope of the reusable capability.
 
-I noticed this before the intended general-purpose implementation was delivered.
+I noticed this before the intended general-purpose implementation was delivered. The archived conversation records the second progress message stating that the candidate had not yet been written, immediately followed by my correction and then the assistant's acknowledgment. The record establishes this message order, but not whether I interrupted an active run or responded between turns. I therefore describe this as steering before delivery, rather than a confirmed interruption of a running agent.
 
 I responded (translated from Chinese):
 
@@ -44,7 +44,8 @@ The distinction was not that authorization and safety controls should disappear.
 | --- | --- | --- |
 | Objective | Accelerate commonly used workflows | Package one connector inspection |
 | Test case | Evidence for a reusable approach | The scope of the candidate tool |
-| Authorization | Preserve existing authorization | Introduce additional experimental restrictions |
+| Prototype scope | A reusable execution layer for commonly used operations | A fixed connector inspection, without arbitrary URL or program inputs |
+| Authorization | Preserve existing authorization | No change to authorization policy established by this case |
 | Model usage | Use fast semantic decisions where useful | Risk of coupling decisions to a fixed workflow |
 
 The assistant acknowledged the distinction and revised the design toward a general-purpose execution layer.
@@ -66,7 +67,7 @@ I distinguish five practical activities:
 - **Prompting:** Communicating the intended outcome.
 - **Context engineering:** Supplying the relevant information and constraints.
 - **Delegation:** Deciding which work the agent should perform.
-- **Steering:** Recognizing and correcting a developing mismatch during execution.
+- **Steering:** Recognizing and correcting a developing mismatch before delivery, whether within a run or between turns.
 - **Evaluation:** Checking whether the delivered result meets the requirements.
 
 These activities can overlap. I use this distinction as a practical framework, not as an established taxonomy or a claim of novelty.
