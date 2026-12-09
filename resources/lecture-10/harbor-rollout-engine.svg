@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="408" viewBox="0 0 640 408" role="img" aria-labelledby="title description">
+  <title id="title">Harbor's rollout engine</title>
+  <desc id="description">Redrawn from Lecture 10, PDF page 57. Five inputs feed the Harbor Rollout Engine: tasks, models, agents, sandboxes, and skills. The engine feeds five outputs: trajectory analysis, evaluation, optimization, task QA, and artifacts. The slide describes Harbor as a framework for running any agent with any model on any task in any sandbox in parallel, under the line test, train, prod.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="408" rx="8"/>
+  <text class="heading" x="24" y="46">Harbor's rollout engine</text>
+  <text class="sub muted" x="24" y="80">Any agent, any model, any task, any sandbox, in parallel</text>
+  <rect class="f-neutral" x="24" y="106" width="112" height="44" rx="8"/>
+  <text class="tag" x="80" y="133.6" text-anchor="middle">Tasks</text>
+  <path class="connector" d="M80.0 150 C80.0 178 248.0 172 248.0 198"/>
+  <path class="connector" d="M242.5 189.0 L248 198 L253.5 189.0"/>
+  <rect class="f-neutral" x="146" y="106" width="112" height="44" rx="8"/>
+  <text class="tag" x="202" y="133.6" text-anchor="middle">Models</text>
+  <path class="connector" d="M202.0 150 C202.0 178 284.6 172 284.6 198"/>
+  <path class="connector" d="M279.1 189.0 L284.6 198 L290.1 189.0"/>
+  <rect class="f-neutral" x="268" y="106" width="112" height="44" rx="8"/>
+  <text class="tag" x="324" y="133.6" text-anchor="middle">Agents</text>
+  <path class="connector" d="M324.0 150 C324.0 178 321.2 172 321.2 198"/>
+  <path class="connector" d="M315.7 189.0 L321.2 198 L326.7 189.0"/>
+  <rect class="f-neutral" x="390" y="106" width="112" height="44" rx="8"/>
+  <text class="tag" x="446" y="133.6" text-anchor="middle">Sandboxes</text>
+  <path class="connector" d="M446.0 150 C446.0 178 357.8 172 357.8 198"/>
+  <path class="connector" d="M352.3 189.0 L357.8 198 L363.3 189.0"/>
+  <rect class="f-neutral" x="512" y="106" width="112" height="44" rx="8"/>
+  <text class="tag" x="568" y="133.6" text-anchor="middle">Skills</text>
+  <path class="connector" d="M568.0 150 C568.0 178 394.4 172 394.4 198"/>
+  <path class="connector" d="M388.9 189.0 L394.4 198 L399.9 189.0"/>
+  <rect class="f-blue" x="200" y="200" width="240" height="56" rx="8"/>
+  <text class="label" x="320" y="235" text-anchor="middle">Harbor Rollout Engine</text>
+  <path class="connector" d="M248.0 256 C248.0 290 80.0 280 80.0 306"/>
+  <path class="connector" d="M74.5 297.0 L80 306 L85.5 297.0"/>
+  <rect class="f-teal" x="24" y="310" width="112" height="52" rx="8"/>
+  <text class="tag" x="80" y="331.2" text-anchor="middle">Trajectory</text>
+  <text class="tag" x="80" y="352" text-anchor="middle">analysis</text>
+  <path class="connector" d="M284.6 256 C284.6 290 202.0 280 202.0 306"/>
+  <path class="connector" d="M196.5 297.0 L202 306 L207.5 297.0"/>
+  <rect class="f-teal" x="146" y="310" width="112" height="52" rx="8"/>
+  <text class="tag" x="202" y="341.6" text-anchor="middle">Evaluation</text>
+  <path class="connector" d="M321.2 256 C321.2 290 324.0 280 324.0 306"/>
+  <path class="connector" d="M318.5 297.0 L324 306 L329.5 297.0"/>
+  <rect class="f-teal" x="268" y="310" width="112" height="52" rx="8"/>
+  <text class="tag" x="324" y="341.6" text-anchor="middle">Optimization</text>
+  <path class="connector" d="M357.8 256 C357.8 290 446.0 280 446.0 306"/>
+  <path class="connector" d="M440.5 297.0 L446 306 L451.5 297.0"/>
+  <rect class="f-teal" x="390" y="310" width="112" height="52" rx="8"/>
+  <text class="tag" x="446" y="341.6" text-anchor="middle">Task QA</text>
+  <path class="connector" d="M394.4 256 C394.4 290 568.0 280 568.0 306"/>
+  <path class="connector" d="M562.5 297.0 L568 306 L573.5 297.0"/>
+  <rect class="f-teal" x="512" y="310" width="112" height="52" rx="8"/>
+  <text class="tag" x="568" y="341.6" text-anchor="middle">Artifacts</text>
+  <text class="small muted" x="24" y="396">The slide places all of this under the line “TEST / TRAIN / PROD”.</text>
+</svg>

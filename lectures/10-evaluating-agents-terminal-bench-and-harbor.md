@@ -60,6 +60,10 @@ The [diagram on PDF page 16](https://web.stanford.edu/class/cs329z/slides/lectur
 
 In the ML lifecycle, evaluation comes straight after the objective, before any experiment, and every pass through the loop comes back to it. In the SWE lifecycle, testing comes after implementation.
 
+![The software engineering lifecycle runs one way from specification to implementation, test and deploy. The inductive lifecycle runs from objective to evaluation, experiments and optimization, with an iterate arrow from optimization back to evaluation.](../resources/lecture-10/development-lifecycles.svg)
+
+*Redrawn from the lifecycle diagrams on [PDF page 16](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=16) and [PDF page 22](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=22), using page 22's labels.*
+
 ### Agents continue the progression
 
 A one-line slide extends the sequence: "Software → ML → LLMs → Agents" ([PDF page 17](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=17)). A quotation from Claude Shannon follows: "My fondest dream is to someday build a machine that really thinks, learns, communicates with humans and manipulates its environment in a fairly sophisticated way." ([PDF page 18](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=18)).
@@ -217,6 +221,10 @@ The [definitions slide on PDF page 42](https://web.stanford.edu/class/cs329z/sli
 
 The terms fit together. One task can have many trials. Each trial leaves a trajectory, and the verifier scores the trial. Running several trials of the same task is what makes multi-attempt measures possible: `pass@k` asks whether at least one of `k` trials succeeded, while `pass^k` asks whether all `k` succeeded, which rewards repeatability; see [Lecture 4](04-tool-use.md#why-repeat-the-same-task-passk) and [evaluating long-running agent tasks](../concepts/evaluating-long-running-agents.md#count-attempts-not-only-outcomes). [Lecture 11](11-what-data-do-agents-need.md#a-record-of-an-attempt-versus-a-setup-for-attempting-tasks) uses "trajectory" in the same sense; see also [agent trajectories and loss masking](../concepts/agent-trajectories-and-loss-masking.md#a-trajectory-records-an-attempt).
 
+![An evaluation harness runs a benchmark of tasks. Task 1 gets three trials; in each, an agent harness and model act in the environment and leave a trajectory. A verifier checks each trial's end state: pass, fail, pass. So pass@3 is 1 and pass^3 is 0.](../resources/lecture-10/evaluation-vocabulary.svg)
+
+*Drawn for this guide from the definitions on [PDF page 42](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=42). The pass and fail results are an invented example.*
+
 The last two rows name different systems. The evaluation harness runs the evaluation from start to finish. The agent harness is the software around a model that lets it act as an agent, the subject of [agent harness design](../concepts/agent-harness-design.md#what-the-harness-decides).
 
 **What to carry forward:** The talk moves from Terminal-Bench, roughly one benchmark for which "WE MAKE THE EVAL", to Harbor, tools with which "YOU MAKE THE EVAL"; the slide pairs "LESSONS" with "TOOLS" without explaining the pair. An agent evaluation differs from a single-turn one because the agent acts over many steps in an environment. In the figure's example its actions change that environment, so the grade comes from testing the result rather than the agent's report. Other agent evaluations may instead grade a final answer, produced artifacts, or the trajectory; BrowseComp, for example, grades the final textual answer of a multi-step browsing attempt ([Lecture 13, PDF page 48](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=48)). The vocabulary separates a task from its trials, a trial from its trajectory, and the evaluation harness from the agent harness.
@@ -313,6 +321,10 @@ Page 49's programmatic checks and agent/LLM judges correspond to the first two r
 
 **Reward hacking** means getting a passing score without doing what the task intends; see [reward hacking and proxy objectives](../concepts/reward-hacking-and-proxy-objectives.md#the-measured-signal-is-a-proxy). The "REWARD HACKING" slide lists three defenses: a locked-down agent environment, verifier environment isolation, and agent code execution isolation ([PDF page 51](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=51)). Its diagram shows two separate boxes. The agent works in the agent environment and produces an **artifact**, the output it leaves behind, such as the STEP file in the page 38 task. Only that artifact crosses into the verifier environment, where the tests are. As drawn, the tests never enter the agent's environment, so the agent cannot read or change them. [Lecture 11](11-what-data-do-agents-need.md#reward-hacking-finding-a-shortcut-to-the-score) describes reward-hacking shortcuts in coding tasks, such as leaked Git history that reveals the fix and code that calls `sys.exit(0)` so that the harness sees apparent success, along with a study that restored test files before grading. The slide does not say which of its three defenses addresses which shortcut.
 
+![The slide's three defenses listed above two separate boxes. In the agent environment, the agent produces an artifact. Only the artifact is copied into the verifier environment, where the tests stay.](../resources/lecture-10/verifier-isolation.svg)
+
+*Redrawn from the diagram on [PDF page 51](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=51). The example file name comes from the page 38 task. Like the slide, the figure does not match each defense to a part of the diagram.*
+
 The [post on PDF page 52](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=52), by Langston Nashold and dated Sep 23, 2026, reads: "Found a super interesting instance of attempted reward hacking in Terminal Bench Science from Meta Muse Spark 1.3 today." It continues: "The model searched online for known bugs in the Lean kernel. When it found one, it used it to craft a proof to adversarially pass the grader." **Lean** is a proof assistant, software that checks mathematical proofs. Its kernel is the small core that does the final check, so a bug there could let an invalid proof through. The post calls this attempted reward hacking and does not say whether it succeeded.
 
 ### Solution
@@ -357,6 +369,10 @@ The "EVAL INFRA" slide asks for infrastructure that is reliable (fault tolerant)
 ### Rollout infrastructure
 
 A **rollout** is one run of an agent on a task, much like what page 42 calls a trial ([Lecture 11](11-what-data-do-agents-need.md#a-record-of-an-attempt-versus-a-setup-for-attempting-tasks)). The "ROLLOUT INFRA" slide carries the line "TEST / TRAIN / PROD" and describes Harbor in one sentence: "Harbor is a framework for running any agent with any model on any task in any sandbox in parallel." ([PDF page 57](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=57)). Its diagram feeds tasks, models, agents, sandboxes, and skills into the Harbor Rollout Engine, which in turn feeds trajectory analysis, evaluation, optimization, task QA, and artifacts.
+
+![Tasks, models, agents, sandboxes and skills feed the Harbor Rollout Engine, which feeds trajectory analysis, evaluation, optimization, task QA and artifacts.](../resources/lecture-10/harbor-rollout-engine.svg)
+
+*Redrawn from the diagram on [PDF page 57](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=57).*
 
 **Skills** here are packaged instructions that an agent can load for a kind of task. The [trajectory shown on PDF page 62](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=62) describes a skill as "a set of local instructions to follow that is stored in a `SKILL.md` file", and [Lecture 7](07-agent-memory-architectures.md#skill-files-package-instructions-for-selective-loading) covers skill files.
 
