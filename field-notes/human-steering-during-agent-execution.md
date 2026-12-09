@@ -1,4 +1,4 @@
-# Human steering during agent execution: catching intent drift before delivery
+# Human steering before delivery: catching intent drift
 
 **Contributor:** [@guoyutw](https://github.com/guoyutw)
 
