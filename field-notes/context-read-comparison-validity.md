@@ -125,7 +125,7 @@ These links are my interpretation, not claims made in the course.
 - All second-CLI results came from one CLI and one vendor family. The first CLI's result is a single pair, and I had no traceable price for it, so it is reported in tokens only.
 - I counted tokens as input (including cache creation and cache reads) plus output so that the two tools' figures line up. Streaming snapshots of output tokens disagreed with the final figure, so I cross-checked only the input side.
 - I did not analyze elapsed time.
-- The small-tier model issued an undeclared command in 1 of 5 runs. The mid-size model also had a rejected smoke run because the adapter exposed an extra tool (Step 2). Only the small-tier failure was attributed to the model. That is too few runs to say the model is less compliant.
+- The small-tier model issued an undeclared command in 1 of its 5 CLI jobs (one smoke run and four pair runs). The mid-size model also had a rejected smoke run because the adapter exposed an extra tool (Step 2). Only the small-tier failure was attributed to the model. That is too few runs to say the model is less compliant.
 - Open: if the first result is large enough to be truncated, does the risk of truncation outweigh the saved round trip, or does what follows (later turns, caching) still decide the total?
 - Open: would a task where the initial reads are the larger share of the work (many large files up front) show a consistent saving?
 - Open: does anything that reduces the number of turns after the initial reads change the picture, since those turns dominated the totals here?
