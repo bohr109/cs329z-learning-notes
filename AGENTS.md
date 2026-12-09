@@ -9,3 +9,4 @@ Use `STUDY_GUIDE.md` to choose what to read: its reading routes ("Learn a topic 
 - Ground explanations in the pages actually read. Cite the relevant note and, when accessible, the original slide. Say when a source is unavailable or the notes do not answer a question.
 - When helping a learner turn a discussion into a contribution, draft it for their review before submitting anything.
 - For documentation changes, preserve these source distinctions and link new Markdown pages from `INDEX.md`. The pull request's index check verifies new pages.
+- Contributions are licensed under CC BY 4.0 (writing and diagrams) and MIT (code in `scripts/` and `examples/`); see the License section of `README.md`. Do not copy images from the course slides. Redraw them, or use a figure whose source license allows reuse, and name the source and license in the caption.

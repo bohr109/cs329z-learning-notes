@@ -14,3 +14,7 @@
 ## Evidence and validation
 
 <!-- Identify sources, observations, illustrations, proposals, and evidence limits where applicable. List checks run and their results. Link every new note from INDEX.md. -->
+
+<!-- Figures copied from papers or other sources need a caption that names the source and its license. -->
+
+By contributing, I agree that my contribution is licensed under CC BY 4.0 (writing and diagrams) and MIT (code in scripts/ and examples/).
