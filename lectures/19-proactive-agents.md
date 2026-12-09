@@ -84,6 +84,10 @@ A **trigger** starts a run, such as an incoming event or a timer becoming due. A
 
 **Spoken explanation: three additions to the course's agent figure.** The lecturer starts from the figure of agent components that recurs through the course ([recording, 11:20](https://youtu.be/qGPH0rxoBwE?t=680)): an LLM core, tools, agent actions, the environment, memory, and planning and reasoning. A proactive agent adds three things to it: a trigger, an interrupt gate, and feedback. The lecturer calls the result a very simple conceptual visualization.
 
+![A trigger wakes the agent; it perceives the user, models them, and optionally predicts what they need. An interrupt gate decides whether to speak up: if not, the agent stays quiet; if so, it acts and the user accepts or rejects the help. That feedback updates the user model. Trigger, interrupt gate, and feedback are highlighted as the proactive additions.](../resources/lecture-19/proactive-agent-parts.svg)
+
+*Drawn for this guide from the four steps on [PDF page 15](https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=15) and the components on [PDF page 16](https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=16). The slides list the parts without connecting them; the arrangement is this guide's.*
+
 ### OpenClaw separates the gateway from model execution
 
 The [example on PDF page 17](https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=17) puts the chat app on the user's phone, the OpenClaw gateway on a home Mac mini, and inference behind a cloud API. The gateway receives messages and runs integrations on the host. It requests model inference when work arrives and sends the reply back to the chat app. The gateway can stay available between calls.
@@ -107,6 +111,10 @@ The [example on PDF page 17](https://web.stanford.edu/class/cs329z/slides/lectur
 | **Outbox** | Holds updates or requests for delivery to the user. A run can finish silently. If it asks for input, the reply can arrive as a new event. |
 
 A **run** is one stretch of work. A **session** holds the conversation and tool history and can span several runs. If a run needs the user's approval, it can save its state and end. When the answer arrives, another run can resume that session. See [Anthropic's architecture guide](https://claude.com/resources/articles/building-always-on-agents) and [durable execution and retries](../concepts/durable-execution-and-retries.md).
+
+![What starts a run: timers fire later into the event inbox, which starts or resumes a run in a session. What a run works with: it reads and writes memory, each tool call is checked against permissions, and it can set a follow-up timer. What leaves a run: it sends to the outbox or says nothing; the outbox reaches the user, whose answer returns to the inbox as an event.](../resources/lecture-19/always-on-run-cycle.svg)
+
+*Redrawn from the diagram on [PDF page 20](https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=20), from Anthropic's [guide to building always-on agents](https://claude.com/resources/articles/building-always-on-agents).*
 
 **Spoken explanation: permissions and the outbox.** The lecturer describes an always-on agent as mostly waiting or sleeping ([recording, 15:44](https://youtu.be/qGPH0rxoBwE?t=944)): when an event arrives, it starts a session, does a short run, writes back what it needs to carry to the next session, and goes back to sleep. The lecturer singles out permissions and the outbox as the two parts that need extra design, since they cover what the agent may do when no one is watching and how its work gets back to you. The lecturer warns that an always-on agent without appropriate permission control can end up with high-stakes, consequential risks.
 
@@ -154,6 +162,10 @@ The [decision rule on PDF page 27](https://web.stanford.edu/class/cs329z/slides/
 
 Suggest only when the expected utility of interrupting is higher. A distracting interruption raises the cost of a false positive. A time-sensitive opportunity raises the cost of staying quiet. That is why the same estimated probability can lead to different decisions.
 
+![Expected utility against confidence P(τ). Staying quiet falls slowly from 0; interrupting rises steeply. With example costs, the lines cross at P = 0.4. When the false-positive cost triples, the interrupt line drops and the crossing moves to about 0.67.](../resources/lecture-19/interrupt-decision.svg)
+
+*Drawn for this guide from the decision rule on [PDF page 27](https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=27). The values of B, C_FP and C_FN are examples, not from the lecture; the threshold formula follows from the rule.*
+
 **Spoken explanation: where the numbers in the rule come from.** The lecturer says the rule turns a fuzzy problem into something that can be quantified at each decision point ([recording, 24:28](https://youtu.be/qGPH0rxoBwE?t=1468)), and that the idea goes back a long way. In the lecturer's account, systems built over roughly the last ten years needed a separate model with feature engineering for each quantity (the probability, the benefit, the cost of a false positive), and combining them suffered from cascading, compounding errors. What is new, the lecturer says, is that with a local user model you can ask the user model itself for these values. The [GUM paper (§4.3.2)](https://arxiv.org/html/2505.10831#S4.SS3.SSS2) does this: it elicits the costs and benefits with a prompt conditioned on the GUM's propositions, with no further training. It also adds a rate limit, because it found that suggestions would occasionally still pour through the decision boundary.
 
 ### Evaluate the inference and the help separately
@@ -189,6 +201,10 @@ $$
 - **Output** — The hat marks a prediction. $t+1:t+h$ means the next $h$ events. After seeing three snoozes, the model might predict one more snooze, then dismissing the alarm, then opening the phone.
 
 The target is the user's subsequent behavior. A good prediction can help an assistant prepare, while the decision to offer help still depends on timing, usefulness, and permission.
+
+![Three recent events, all snoozes from e at t−k to e at t, go into a vision-language model policy, which predicts the next h events: one more snooze, dismiss, and open phone.](../resources/lecture-19/next-action-prediction-windows.svg)
+
+*Drawn for this guide from the formulation on [PDF page 33](https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=33), using the alarm example above.*
 
 **Spoken example: predicting what the user will not need.** The lecturer frames next-action prediction as forecasting both what the user is going to do and what they are not going to do ([recording, 31:40](https://youtu.be/qGPH0rxoBwE?t=1900)). If the user is already about to correct a typo, suggesting that they fix it is not useful, because it is faster for them to fix it themselves a second later.
 

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="500" viewBox="0 0 640 500" role="img" aria-labelledby="title description">
+  <title id="title">An always-on agent: brief runs in an ongoing cycle</title>
+  <desc id="description">Redrawn from Lecture 19, PDF page 20, which shows a figure from Anthropic's guide to building always-on agents. What starts a run: timers fire later into the event inbox, and the inbox starts or resumes a run in a session. What a run works with: it reads and writes memory, each tool call is checked against permissions, and it can set a follow-up timer. What leaves a run: it sends to the outbox, or says nothing; the outbox reaches the user, and the user's answer comes back to the inbox as an event.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="500" rx="8"/>
+  <text class="heading" x="24" y="46">Always on: brief runs, endless cycle</text>
+  <text class="sub muted" x="24" y="80">Each run is short; the cycle never stops</text>
+  <text class="small muted" x="94" y="124" text-anchor="middle">What starts a run</text>
+  <text class="small muted" x="320" y="124" text-anchor="middle">What a run works with</text>
+  <text class="small muted" x="546" y="124" text-anchor="middle">What leaves a run</text>
+  <rect class="f-neutral" x="36" y="146" width="116" height="48" rx="8"/>
+  <text class="bodyb" x="94" y="176.3" text-anchor="middle">Timers</text>
+  <rect class="f-amber" x="36" y="252" width="116" height="52" rx="8"/>
+  <text class="bodyb" x="94" y="284.3" text-anchor="middle">Event inbox</text>
+  <path class="connector" d="M94 196 L94 250"/>
+  <path class="connector" d="M88.5 241.0 L94 250 L99.5 241.0"/>
+  <text class="small muted" x="102" y="228">fires later</text>
+  <rect class="f-blue" x="240" y="252" width="146" height="52" rx="8"/>
+  <text class="label" x="313" y="274.6" text-anchor="middle">A run</text>
+  <text class="small muted" x="313" y="296.6" text-anchor="middle">in a session</text>
+  <path class="connector" d="M154 278 L238 278"/>
+  <path class="connector" d="M229.0 283.5 L238 278 L229.0 272.5"/>
+  <text class="small muted" x="196" y="252" text-anchor="middle">starts or</text>
+  <text class="small muted" x="196" y="268" text-anchor="middle">resumes</text>
+  <path class="connector" d="M313 250 L313 170 L154 170"/>
+  <path class="connector" d="M163.0 164.5 L154 170 L163.0 175.5"/>
+  <rect class="background" x="175" y="159" width="118" height="22" rx="4"/>
+  <text class="small muted" x="234" y="175.6" text-anchor="middle">sets a follow-up</text>
+  <rect class="f-neutral" x="188" y="352" width="124" height="46" rx="8"/>
+  <text class="bodyb" x="250" y="381.3" text-anchor="middle">Memory</text>
+  <rect class="f-neutral" x="328" y="352" width="124" height="46" rx="8"/>
+  <text class="bodyb" x="390" y="381.3" text-anchor="middle">Permissions</text>
+  <path class="connector" d="M262 306 L262 350"/>
+  <path class="connector" d="M256.5 341.0 L262 350 L267.5 341.0"/>
+  <path class="connector" d="M267.5 315.0 L262 306 L256.5 315.0"/>
+  <path class="connector" d="M372 306 L372 350"/>
+  <path class="connector" d="M366.5 341.0 L372 350 L377.5 341.0"/>
+  <text class="small muted" x="254" y="334" text-anchor="end">read, write</text>
+  <text class="small muted" x="380" y="334">each tool call</text>
+  <rect class="f-teal" x="488" y="252" width="116" height="52" rx="8"/>
+  <text class="bodyb" x="546" y="284.3" text-anchor="middle">Outbox</text>
+  <path class="connector" d="M388 278 L486 278"/>
+  <path class="connector" d="M477.0 283.5 L486 278 L477.0 272.5"/>
+  <text class="small muted" x="437" y="252" text-anchor="middle">sends, or</text>
+  <text class="small muted" x="437" y="268" text-anchor="middle">says nothing</text>
+  <rect class="f-neutral" x="488" y="352" width="116" height="46" rx="8"/>
+  <text class="bodyb" x="546" y="381.3" text-anchor="middle">The user</text>
+  <path class="connector" d="M546 306 L546 350"/>
+  <path class="connector" d="M540.5 341.0 L546 350 L551.5 341.0"/>
+  <path class="connector" d="M546 400 L546 456 L94 456 L94 306"/>
+  <path class="connector" d="M99.5 315.0 L94 306 L88.5 315.0"/>
+  <rect class="background" x="235" y="445" width="170" height="22" rx="4"/>
+  <text class="small muted" x="320" y="461.6" text-anchor="middle">the answer, as an event</text>
+  <text class="small muted" x="24" y="490">A run waiting for approval can save its state and end; the reply resumes it.</text>
+</svg>
