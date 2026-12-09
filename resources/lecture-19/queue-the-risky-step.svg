@@ -3,11 +3,11 @@
   <desc id="d">Two timelines from the time the person leaves to the time they return. Top: the run stops on an approval prompt and all later work waits until the person returns and answers. Bottom: only the risky step goes into a queue, the rest of the task keeps running, and on return the person chooses Ship or Wait before the held step runs.</desc>
   <style>
     .ink{fill:#1f2328}.mute{fill:#57606a}.line{stroke:#8c959f}
-    .work{fill:#2da44e}.risk{fill:#cf222e}.wait{fill:#d0d7de}.ask{fill:#0969da}
+    .work{fill:#1a7f37}.risk{fill:#cf222e}.wait{fill:#d0d7de}.ask{fill:#0969da}
     .bg{fill:#ffffff}
     @media (prefers-color-scheme: dark){
       .ink{fill:#e6edf3}.mute{fill:#9198a1}.line{stroke:#6e7681}
-      .work{fill:#3fb950}.risk{fill:#f85149}.wait{fill:#30363d}.ask{fill:#4493f8}.bg{fill:#0d1117}
+      .work{fill:#238636}.risk{fill:#f85149}.wait{fill:#30363d}.ask{fill:#4493f8}.bg{fill:#0d1117}
     }
   </style>
   <rect class="bg" width="760" height="330"/>
@@ -44,7 +44,7 @@
   <text class="mute" x="241" y="214" text-anchor="middle">risky step</text>
   <text class="mute" x="241" y="230" text-anchor="middle">goes to queue</text>
   <text class="mute" x="683" y="214" text-anchor="middle">Ship or Wait</text>
-  <text class="mute" x="683" y="230" text-anchor="middle">in the Inbox</text>
+  <text class="mute" x="683" y="230" text-anchor="middle">on the task page</text>
   <text class="mute" x="740" y="250" text-anchor="end">held step runs</text>
   <path class="line" d="M241 238 C241 290 717 290 717 258" fill="none" stroke-dasharray="4 4" stroke-width="1.5"/>
 </svg>

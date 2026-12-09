@@ -43,7 +43,7 @@
   <rect class="empty" x="406" y="174" width="318" height="26" rx="4"/>
   <text class="mute" x="416" y="191">Review</text>
   <rect class="new" x="406" y="206" width="318" height="26" rx="4"/>
-  <text class="ink" x="416" y="223">Decisions the agent made: 2 local choices, logged</text>
+  <text class="ink" x="416" y="223">Decisions: 2 local choices, logged</text>
   <rect class="held" x="406" y="238" width="318" height="26" rx="4"/>
   <text class="ink" x="416" y="255">Queue: 1 held: git push</text>
   <rect class="card" x="20" y="316" width="350" height="208" rx="8"/>
