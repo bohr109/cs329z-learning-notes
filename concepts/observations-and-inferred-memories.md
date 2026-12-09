@@ -18,6 +18,12 @@ Reflexion turns an evaluated attempt into a lesson for a later attempt. Generati
 
 These categories can overlap: a summary can contain inferences, and an observation can be mistaken or incomplete. Their distinction helps identify what evidence a claim rests on. The lecture's architecture recap explicitly warns that reflective abstraction can introduce unsupported conclusions ([PDF page 66](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=66)).
 
+## Confidence-weighted propositions in a user model
+
+Lecture 19's **General User Model (GUM)** represents inferred knowledge or preferences as propositions with confidence estimates. A message asking for slides is an observation. The claim that the speaker put off preparing them adds an inference about why the slides are outstanding. GUM retrieves related propositions as new evidence arrives and can merge or revise them, including their confidence. A later message explaining that the deadline moved could change the interpretation. [Lecture 19: How GUM updates its model](../lectures/19-proactive-agents.md#how-gum-updates-its-model) · [PDF pages 24–25](https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=24)
+
+Confidence describes how likely the inference is to be correct. Whether a suggestion based on it will help requires a separate judgment about timing and the user's needs. [Mixed-initiative interaction and interruption timing](mixed-initiative-interaction-and-interruption-timing.md)
+
 ## Practical extension: preserve the basis for a conclusion
 
 Three morning-flight bookings are episodes. "The user prefers morning flights" is a derived claim. Price or meeting schedules might explain the choices instead. "The user always prefers morning flights" adds an even stronger claim that those episodes do not establish.

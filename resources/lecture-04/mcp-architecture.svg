@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="384" viewBox="0 0 640 384" role="img" aria-labelledby="title description">
+  <title id="title">MCP architecture: host, clients, servers</title>
+  <desc id="description">Redrawn from Lecture 4, PDF page 52. An MCP host, the AI application, contains four MCP clients. Each client has a dedicated connection to one server: client 1 to MCP Server A, local, for example a filesystem; client 2 to MCP Server B, local, for example a database; clients 3 and 4 both to MCP Server C, remote, for example Sentry.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="384" rx="8"/>
+  <text class="heading" x="24" y="46">MCP: host, clients, servers</text>
+  <text class="sub muted" x="24" y="80">Four clients are four connections, not four users</text>
+  <rect class="f-amber" x="24" y="100" width="592" height="104" rx="8"/>
+  <text class="bodyb" x="320" y="126" text-anchor="middle">MCP host (the AI application)</text>
+  <rect class="f-neutral" x="40" y="140" width="124" height="48" rx="8"/>
+  <text class="bodyb" x="102" y="170.3" text-anchor="middle">MCP client 1</text>
+  <rect class="f-neutral" x="188" y="140" width="124" height="48" rx="8"/>
+  <text class="bodyb" x="250" y="170.3" text-anchor="middle">MCP client 2</text>
+  <rect class="f-neutral" x="336" y="140" width="124" height="48" rx="8"/>
+  <text class="bodyb" x="398" y="170.3" text-anchor="middle">MCP client 3</text>
+  <rect class="f-neutral" x="484" y="140" width="124" height="48" rx="8"/>
+  <text class="bodyb" x="546" y="170.3" text-anchor="middle">MCP client 4</text>
+  <rect class="f-blue" x="24" y="276" width="176" height="64" rx="8"/>
+  <text class="bodyb" x="112" y="303.9" text-anchor="middle">MCP server A</text>
+  <text class="small muted" x="112" y="325.3" text-anchor="middle">local, e.g. filesystem</text>
+  <rect class="f-blue" x="220" y="276" width="176" height="64" rx="8"/>
+  <text class="bodyb" x="308" y="303.9" text-anchor="middle">MCP server B</text>
+  <text class="small muted" x="308" y="325.3" text-anchor="middle">local, e.g. database</text>
+  <rect class="f-blue" x="416" y="276" width="200" height="64" rx="8"/>
+  <text class="bodyb" x="516" y="303.9" text-anchor="middle">MCP server C</text>
+  <text class="small muted" x="516" y="325.3" text-anchor="middle">remote, e.g. Sentry</text>
+  <path class="connector" d="M102 190 L102 226 L112 254 L112 274"/>
+  <path class="connector" d="M106.5 265.0 L112 274 L117.5 265.0"/>
+  <path class="connector" d="M107.5 199.0 L102 190 L96.5 199.0"/>
+  <path class="connector" d="M250 190 L250 226 L308 254 L308 274"/>
+  <path class="connector" d="M302.5 265.0 L308 274 L313.5 265.0"/>
+  <path class="connector" d="M255.5 199.0 L250 190 L244.5 199.0"/>
+  <path class="connector" d="M398 190 L398 226 L486 254 L486 274"/>
+  <path class="connector" d="M480.5 265.0 L486 274 L491.5 265.0"/>
+  <path class="connector" d="M403.5 199.0 L398 190 L392.5 199.0"/>
+  <path class="connector" d="M546 190 L546 274"/>
+  <path class="connector" d="M540.5 265.0 L546 274 L551.5 265.0"/>
+  <path class="connector" d="M551.5 199.0 L546 190 L540.5 199.0"/>
+  <text class="small muted" x="320" y="370" text-anchor="middle">Each line is a dedicated connection; clients 3 and 4 share server C.</text>
+</svg>

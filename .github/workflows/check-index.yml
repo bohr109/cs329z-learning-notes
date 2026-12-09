@@ -24,3 +24,5 @@ jobs:
         run: node scripts/check-field-notes.mjs
       - name: Run the scripted ReAct illustration tests
         run: python3 examples/react-trace/test_react_trace.py
+      - name: Run the first agent loop tests
+        run: python3 examples/first-agent/test_agent.py

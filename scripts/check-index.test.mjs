@@ -26,7 +26,11 @@ test('new notes in existing or new folders need an INDEX.md link', () => {
     mkdirSync(join(dir, 'projects'));
     writeFileSync(join(dir, 'projects', 'new-project.md'), '# New project\n');
     writeFileSync(join(dir, 'README.md'), '# Repository readme\n');
-    git('add', 'concepts/new-note.md', 'projects/new-project.md', 'README.md');
+    writeFileSync(join(dir, 'README.zh-TW.md'), '# Translated readme\n');
+    writeFileSync(join(dir, 'CONTRIBUTING.md'), '# Contributing\n');
+    writeFileSync(join(dir, 'CODE_OF_CONDUCT.md'), '# Code of conduct\n');
+    git('add', 'concepts/new-note.md', 'projects/new-project.md', 'README.md',
+      'README.zh-TW.md', 'CONTRIBUTING.md', 'CODE_OF_CONDUCT.md');
     git('commit', '-qm', 'Add notes and readme');
 
     const check = () => spawnSync(process.execPath, [script, base], {
@@ -37,7 +41,9 @@ test('new notes in existing or new folders need an INDEX.md link', () => {
     assert.equal(missing.status, 1);
     assert.match(missing.stderr, /concepts\/new-note\.md/);
     assert.match(missing.stderr, /projects\/new-project\.md/);
-    assert.doesNotMatch(missing.stderr, /README\.md/);
+    assert.doesNotMatch(missing.stderr, /README/);
+    assert.doesNotMatch(missing.stderr, /CONTRIBUTING\.md/);
+    assert.doesNotMatch(missing.stderr, /CODE_OF_CONDUCT\.md/);
 
     writeFileSync(join(dir, 'INDEX.md'), [
       '[New note](concepts/new-note.md)',

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="848" viewBox="0 0 640 848" role="img" aria-labelledby="title description">
+  <title id="title">From prefix to next token</title>
+  <desc id="description">How a decoder-only Transformer generates text, one token at a time. The prefix is turned into token embeddings plus position information. Repeated Transformer blocks each compute Q·K scores, a softmax, and a weighted sum of V. The language-model head scores the final position's vector against every token in the vocabulary, and softmax turns the scores into next-token probabilities. These steps happen inside the model. Outside the model, a decoding method picks one token, which is appended to the prefix, and the loop repeats with the new prefix.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="848" rx="8"/>
+  <text class="heading" x="24" y="46">From prefix to next token</text>
+  <text class="sub muted" x="24" y="80">A decoder-only Transformer generates one token per loop.</text>
+  <rect class="c-blue" x="24" y="102" width="18" height="18" rx="4"/>
+  <text class="body muted" x="50" y="117">Inside the model</text>
+  <rect class="c-teal" x="212" y="102" width="18" height="18" rx="4"/>
+  <text class="body muted" x="238" y="117">Outside the model: a decoding rule</text>
+  <rect class="f-neutral" x="24" y="146" width="532" height="56" rx="8"/>
+  <text class="label" x="290" y="181" text-anchor="middle">Prefix: the tokens so far</text>
+  <rect class="f-blue" x="24" y="228" width="532" height="56" rx="8"/>
+  <text class="label" x="290" y="263" text-anchor="middle">Token embedding + position</text>
+  <path class="connector" d="M290 204 L290 226"/>
+  <path class="connector" d="M284.5 217.0 L290 226 L295.5 217.0"/>
+  <rect class="f-blue" x="24" y="310" width="532" height="78" rx="8"/>
+  <text class="label" x="290" y="344.3" text-anchor="middle">Transformer blocks, repeated</text>
+  <text class="body muted" x="290" y="368.3" text-anchor="middle">Each block: Q·K scores → softmax → weighted sum of V</text>
+  <path class="connector" d="M290 286 L290 308"/>
+  <path class="connector" d="M284.5 299.0 L290 308 L295.5 299.0"/>
+  <rect class="f-blue" x="24" y="414" width="532" height="56" rx="8"/>
+  <text class="label" x="290" y="449" text-anchor="middle">The final position's vector</text>
+  <path class="connector" d="M290 390 L290 412"/>
+  <path class="connector" d="M284.5 403.0 L290 412 L295.5 403.0"/>
+  <rect class="f-blue" x="24" y="496" width="532" height="78" rx="8"/>
+  <text class="label" x="290" y="530.3" text-anchor="middle">Language-model head</text>
+  <text class="body muted" x="290" y="554.3" text-anchor="middle">Scores it against every token in the vocabulary</text>
+  <path class="connector" d="M290 472 L290 494"/>
+  <path class="connector" d="M284.5 485.0 L290 494 L295.5 485.0"/>
+  <rect class="f-blue" x="24" y="600" width="532" height="56" rx="8"/>
+  <text class="label" x="290" y="635" text-anchor="middle">Softmax → next-token probabilities</text>
+  <path class="connector" d="M290 576 L290 598"/>
+  <path class="connector" d="M284.5 589.0 L290 598 L295.5 589.0"/>
+  <rect class="f-teal" x="24" y="682" width="532" height="56" rx="8"/>
+  <text class="label" x="290" y="717" text-anchor="middle">Decoding method picks one token</text>
+  <path class="connector" d="M290 658 L290 680"/>
+  <path class="connector" d="M284.5 671.0 L290 680 L295.5 671.0"/>
+  <rect class="f-neutral" x="24" y="764" width="532" height="56" rx="8"/>
+  <text class="label" x="290" y="799" text-anchor="middle">Append the token to the prefix</text>
+  <path class="connector" d="M290 740 L290 762"/>
+  <path class="connector" d="M284.5 753.0 L290 762 L295.5 753.0"/>
+  <path class="connector" d="M556 792 L596 792 L596 256 L558 256"/>
+  <path class="connector" d="M567.0 250.5 L558 256 L567.0 261.5"/>
+  <text class="small muted" x="618" y="524" text-anchor="middle" transform="rotate(-90 618 524)">repeat with the new prefix</text>
+</svg>

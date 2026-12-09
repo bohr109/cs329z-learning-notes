@@ -2,9 +2,18 @@
 
 **Course material:** [Lecture 4 slides][lecture-slides] | [Lecture video](https://youtu.be/s0S38lz6O7M) | [Course schedule](https://cs329z.stanford.edu/)
 
-Slide links below use PDF page numbers. This note covers five parts: why tools help, how models learn to call them, how tool use scales, standard interfaces, and evaluation.
+**Reading time:** about 30 minutes. **Helpful first:** [Lecture 1: The agent loop](01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components) and [Lecture 3, Part 1: Why RAG](03-rag-and-agents.md#part-1-why-rag-and-how-the-pipeline-works-slides-9-22), since this lecture picks up where RAG leaves off.
+
+This note covers five parts: why tools help, how models learn to call them, how tool use scales, standard interfaces, and evaluation.
+
+<details>
+<summary>How this page cites sources</summary>
+
+Slide links below use PDF page numbers.
 
 Spoken explanations and classroom Q&A are cited with timestamp links such as "lecture video, 28:36". These additions paraphrase the video's automatic captions, which can contain recognition errors. Each link starts near the relevant explanation; follow the discussion from that point for context. Practical extensions remain labeled separately.
+
+</details>
 
 ## Part 1: From RAG to tools (PDF pages 4-20)
 
@@ -76,6 +85,10 @@ For the [calculator example (PDF page 20)](https://web.stanford.edu/class/cs329z
 2. The model requests a calculator call with that expression. The surrounding application executes it and returns `15,541,316`.
 3. The model uses the returned value in its answer.
 
+![Lecture 4's calculator example in four steps: the user asks for 17,423 × 892, the model proposes a calculator call without running anything, the application runs the call and returns 15,541,316, and the model answers with the returned value.](../resources/tool-call-proposal-and-execution.svg)
+
+**Practical extension:** [Your first agent loop](../examples/first-agent/README.md) runs this exchange with a local model, a calculator, and a glossary lookup, and prints each proposed call and its result.
+
 The model's request is not the execution itself. The surrounding application decides which tools are available and passes their results back. In a more constrained [workflow](../concepts/workflows-vs-agents.md), code can choose the call and let the model interpret the result; who chooses the call is a separate design decision.
 
 **Classroom Q&A: What happened to type checking and interface versioning?** A student asks whether textual tool calls lose the protections of typed interfaces, especially when semantics change. The lecturer acknowledges that a model can invent function names or arguments just as it can invent citations; an external type check may reject the generated call ([lecture video, 28:36](https://youtu.be/s0S38lz6O7M?t=1716)). The exchange identifies a failure mode, without providing a complete semantic-versioning solution. Describing a tool in text does not remove the need for the host's checks; Parts 3-4 distinguish structural validation from the interface used to expose the tool.
@@ -103,6 +116,10 @@ Part 1 showed the shape of a tool call. This part asks how a model can learn **w
 3. **Filter by usefulness.** Compare how well the model predicts the *real continuation* with the result against predicting it without that result. Keep a call when its returned information helps enough, then fine-tune on the retained examples.
 
 The [method diagram (PDF page 24)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=24) follows those three steps through to the augmented training data.
+
+![Toolformer in three steps on the text "Pittsburgh is also known as the Steel City": sample two candidate calls, execute them to get Steel City and United States, and keep only the call whose answer helps. Below, the loss on "the Steel City" is 2.5 with no call, 2.1 with the call but no answer, and 0.8 with the answer, so usefulness is min(2.5, 2.1) minus 0.8, or 1.3.](../resources/lecture-04/toolformer-filtering.svg)
+
+*Redrawn from the method diagram on [PDF page 24](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=24) and the worked example on [PDF page 28](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=28). The slides show Figure 2 of [Schick et al., Toolformer](https://arxiv.org/abs/2302.04761) and its filtering example.*
 
 #### How are loss and usefulness calculated?
 
@@ -134,6 +151,10 @@ The [results (PDF pages 29-31)](https://web.stanford.edu/class/cs329z/slides/lec
 4. The returned value goes back into the context so the model can continue its answer.
 
 For example, the [diagram (PDF page 32)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=32) shows the model selecting a `square` toolken, filling in `16`, receiving `256`, and continuing the sentence about area.
+
+![ToolkenGPT's cycle: in reasoning mode the next token is the toolken [square]; step 1 switches to tool mode, where the model completes square(16); step 2 runs it outside the model, returning 256; step 3 puts 256 back into the text, which continues "the area is 256 square feet".](../resources/lecture-04/toolkengpt-mode-switch.svg)
+
+*Redrawn from the diagram on [PDF page 32](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=32), from [Hao et al., ToolkenGPT](https://papers.nips.cc/paper_files/paper/2023/file/8fd1a81c882cd45f64958da6284f4a3f-Paper-Conference.pdf). Simplified to the square step; on the slide, the model first calls a GCD toolken on (64, 48).*
 
 #### How does the model know when to switch?
 
@@ -237,6 +258,10 @@ The [tool-legibility concept note](../concepts/tool-legibility.md) extends this 
 
 In the [architecture diagram (PDF page 52)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=52), the **host** is the AI application, an **MCP client** manages a connection from that host, and an **MCP server** exposes capabilities. A host can connect to multiple local or remote servers. Servers can expose tools, resources, and prompts; this part of the lecture follows tools.
 
+![An MCP host, the AI application, contains four MCP clients. Client 1 connects to local server A, such as a filesystem; client 2 to local server B, such as a database; clients 3 and 4 both connect to remote server C, such as Sentry.](../resources/lecture-04/mcp-architecture.svg)
+
+*Redrawn from the architecture diagram on [PDF page 52](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=52).*
+
 **Spoken diagram clarification: Do four clients mean four users?** The lecturer stresses that the four clients in the diagram represent connections, not four people. Two of those connections can point to the same server. The client handles protocol work such as handshaking, listing tools, forwarding calls, and returning results ([lecture video, 1:10:14](https://youtu.be/s0S38lz6O7M?t=4214)). Read the diagram as connection management inside AI applications, rather than as a count of users or independent agents.
 
 The tool flow has two steps:
@@ -260,6 +285,10 @@ The [authentication diagram (PDF page 56)](https://web.stanford.edu/class/cs329z
 | --- | --- | --- |
 | Agent/host to MCP server (**inbound**) | `AGENT_TOKEN` | May this caller use the server? |
 | MCP server to LMS REST API (**outbound**) | `LMS_TOKEN` | May the server access the LMS? |
+
+![The agent reaches the course MCP server across the inbound boundary with AGENT_TOKEN: may this caller use the server? The server reaches the LMS REST API across the outbound boundary with LMS_TOKEN: may the server access the LMS?](../resources/lecture-04/mcp-two-tokens.svg)
+
+*Redrawn from the diagram on [PDF page 56](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=56). The questions beside each boundary come from the table above.*
 
 The MCP server verifies the inbound caller; the LMS authorizes the server's outbound request. Even when both credentials are valid, an application can require separate validation or human approval before a tool such as `post_grade` changes data. That approval policy is a system-design choice, not something the interface grants automatically.
 
@@ -287,7 +316,7 @@ ToolBench's [API hierarchy (PDF page 62)](https://web.stanford.edu/class/cs329z/
 
 In the [airline example (PDF page 63)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=63), a user asks to change a flight. The agent reads the reservation and discovers that the fare cannot be changed. It explains the available alternative and asks the user; after the user narrows the request to cancellation, the agent calls the cancellation tool. A good evaluation must account for the **policy**, the **user's updated instruction**, and the **resulting reservation state**, not merely whether `cancel_reservation` had well-formed arguments. The original [τ-bench paper](https://arxiv.org/abs/2406.12045) primarily scores the final database state against an annotated goal; that final-state check alone does not prove that every intermediate step was safe.
 
-**Practical extension:** [τ²-Bench: When Users Can Act Through Tools Too](04-tau2-bench-dual-control.md) extends this single-control setup with a telecom domain where the simulated user can also act through tools. Its ablations compare the agent working alone, collaborating with a user, and following an oracle plan to help distinguish reasoning from coordination failures.
+**Practical extension:** [τ²-Bench: When Users Can Act Through Tools Too](04a-tau2-bench-dual-control.md) extends this single-control setup with a telecom domain where the simulated user can also act through tools. Its ablations compare the agent working alone, collaborating with a user, and following an oracle plan to help distinguish reasoning from coordination failures.
 
 ### Why repeat the same task? `pass^k`
 
@@ -297,6 +326,10 @@ The [reliability slide (PDF pages 64-65)](https://web.stanford.edu/class/cs329z/
 - **`pass^k`:** Did *all* `k` attempts succeed? This rewards repeatability.
 
 For a simple illustration, suppose one task succeeds in three of four recorded runs. Choosing two of those runs gives `pass^2 = C(3,2) / C(4,2) = 3/6 = 0.5`, while `pass@2 = 1` because no pair consists of two failures. The [slide's formulas](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=64) average such estimates across tasks. A high `pass@k` can therefore coexist with unreliable behavior on any one run. The [evolution slide (PDF page 66)](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=66) also shows that the τ-bench family has expanded beyond its original retail and airline setup; compare results only within a clearly named version and domain.
+
+![Runs 1 to 3 pass and run 4 fails. Of the six ways to pick two runs, three have both runs passing and all six have at least one passing, so pass^2 is 3/6 = 0.5 and pass@2 is 6/6 = 1.](../resources/lecture-04/pass-at-k-vs-pass-hat-k.svg)
+
+*Drawn for this guide from the example above.*
 
 See [evaluating long-running agent tasks](../concepts/evaluating-long-running-agents.md#count-attempts-not-only-outcomes) for how repeated trials of a task differ from retries inside one run.
 
@@ -333,6 +366,6 @@ See [evaluating tool use](../concepts/evaluating-tool-use.md) for a compact comp
 | Instructions and execution gates have different authority. | [Hooks versus skills](../field-notes/hooks-as-guardrails-skills-as-advice.md): a plugin's simulated scenario and host tests distinguish advice, blocking, and asking. | Which part of your rule does the host enforce, and which part still depends on the model or a person? |
 | A valid value can still require review. | [OCR-to-ERP validation](../field-notes/ocr-to-erp-validation-gates.md): private batch and code evidence shows one flow blocking an unknown bank while another substitutes a value and only logs a warning. | Does the approver see substituted fields before the robot writes them? |
 
-Continue with [Control and authority](../PRACTICE_PATHS.md#control-and-authority).
+Continue with [Control and authority](../STUDY_GUIDE.md#control-and-authority).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture04.pdf

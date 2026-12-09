@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="730" viewBox="0 0 640 730" role="img" aria-labelledby="title description">
+  <title id="title">The agent loop: observe, decide, act, observe again</title>
+  <desc id="description">Simplified from Lecture 1, slide 30. Planning and reasoning and memory feed the LLM core, which produces the next response or action. Tools let it retrieve, calculate, or run code. Agent actions such as tool calls, interactions, and responses act on the environment, and the agent observes the environment's new state on the next pass.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; }
+    .background { fill: #ffffff; }
+    .heading { fill: #18181b; font-size: 28px; font-weight: 650; }
+    .label { fill: #18181b; font-size: 26px; font-weight: 650; }
+    .input-label { fill: #18181b; font-size: 22px; font-weight: 650; text-anchor: middle; }
+    .detail { fill: #52525b; font-size: 20px; }
+    .edge-label { fill: #52525b; font-size: 20px; font-weight: 700; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .input { fill: #fafafa; stroke: #d4d4d8; }
+    .core { fill: #eff6ff; stroke: #bfdbfe; }
+    .tool { fill: #f0fdfa; stroke: #99f6e4; }
+    .action { fill: #fdf2f8; stroke: #fbcfe8; }
+    .environment { fill: #fafafa; stroke: #a1a1aa; stroke-dasharray: 6 5; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      .heading, .label, .input-label { fill: #fafafa; }
+      .detail, .edge-label { fill: #d4d4d8; }
+      .connector { stroke: #71717a; }
+      .input { fill: #27272a; stroke: #52525b; }
+      .core { fill: #172337; stroke: #38577c; }
+      .tool { fill: #142e2b; stroke: #32645a; }
+      .action { fill: #321f2d; stroke: #75415e; }
+      .environment { fill: #27272a; stroke: #71717a; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="730" rx="8"/>
+  <text class="heading" x="24" y="46">The agent loop</text>
+  <text class="detail" x="24" y="80">Observe, decide, act, then observe again.</text>
+
+  <g class="connector">
+    <path d="M134 186 V224 m-5 -6 5 6 5 -6"/>
+    <path d="M370 186 V224 m-5 -6 5 6 5 -6"/>
+    <path d="M252 316 V354 m-5 -6 5 6 5 -6"/>
+    <path d="M252 446 V484 m-5 -6 5 6 5 -6"/>
+    <path d="M252 576 V614 m-5 -6 5 6 5 -6"/>
+    <path d="M480 661 H560 V271 H482 m6 -5 -6 5 6 5"/>
+  </g>
+
+  <rect class="input" x="24" y="106" width="220" height="80" rx="8"/>
+  <text class="input-label" x="134" y="139">Planning and</text>
+  <text class="input-label" x="134" y="167">reasoning</text>
+
+  <rect class="input" x="260" y="106" width="220" height="80" rx="8"/>
+  <text class="input-label" x="370" y="154">Memory</text>
+
+  <rect class="core" x="24" y="226" width="456" height="90" rx="8"/>
+  <rect x="24" y="246" width="4" height="50" rx="2" fill="#2563eb"/>
+  <text class="label" x="48" y="262">LLM core</text>
+  <text class="detail" x="48" y="294">Produces the next response or action.</text>
+
+  <rect class="tool" x="24" y="356" width="456" height="90" rx="8"/>
+  <rect x="24" y="376" width="4" height="50" rx="2" fill="#0f766e"/>
+  <text class="label" x="48" y="392">Tools</text>
+  <text class="detail" x="48" y="424">Retrieve, calculate, run code.</text>
+
+  <rect class="action" x="24" y="486" width="456" height="90" rx="8"/>
+  <rect x="24" y="506" width="4" height="50" rx="2" fill="#be185d"/>
+  <text class="label" x="48" y="522">Agent actions</text>
+  <text class="detail" x="48" y="554">Tool calls, interactions, responses.</text>
+
+  <text class="edge-label" x="266" y="602">act</text>
+
+  <rect class="environment" x="24" y="616" width="456" height="90" rx="8"/>
+  <rect x="24" y="636" width="4" height="50" rx="2" fill="#52525b"/>
+  <text class="label" x="48" y="652">Environment</text>
+  <text class="detail" x="48" y="684">The external system it acts on.</text>
+
+  <rect class="background" x="512" y="448" width="96" height="34" rx="6"/>
+  <text class="edge-label" x="560" y="472" text-anchor="middle">observe</text>
+</svg>

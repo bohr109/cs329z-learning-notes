@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="620" viewBox="0 0 640 620" role="img" aria-labelledby="title description">
+  <title id="title">CoALA: where an agent's memories sit</title>
+  <desc id="description">The Cognitive Architectures for Language Agents (CoALA) framework of Sumers et al. Inside the agent, three long-term memories sit at the top. Procedural memory holds the LLM and the agent's code: the decision procedure sends prompts to the LLM, parses its output, and retrieves procedures; learning can write new agent code. Semantic memory holds knowledge and episodic memory holds past experiences; each supports retrieval into working memory and learning from it. Working memory holds what is available for reasoning now and exchanges information with the decision procedure. Working memory sends actions to the environment, which can be dialogue, physical, or digital, and receives observations back.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="620" rx="8"/>
+  <text class="heading" x="24" y="46">CoALA: where an agent's memories sit</text>
+  <text class="sub muted" x="24" y="80">Long-term memories at the top, the current decision below.</text>
+  <rect class="f-neutral" x="24" y="100" width="592" height="336" rx="8"/>
+  <text class="tag muted" x="40" y="126">AGENT</text>
+  <rect class="f-blue" x="40" y="138" width="210" height="68" rx="8"/>
+  <text class="bodyb" x="145" y="167.9" text-anchor="middle">Procedural memory</text>
+  <text class="small muted" x="145" y="189.3" text-anchor="middle">the LLM and agent code</text>
+  <rect class="f-teal" x="266" y="138" width="160" height="68" rx="8"/>
+  <text class="bodyb" x="346" y="167.9" text-anchor="middle">Semantic memory</text>
+  <text class="small muted" x="346" y="189.3" text-anchor="middle">knowledge</text>
+  <rect class="f-amber" x="442" y="138" width="158" height="68" rx="8"/>
+  <text class="bodyb" x="521" y="167.9" text-anchor="middle">Episodic memory</text>
+  <text class="small muted" x="521" y="189.3" text-anchor="middle">past experiences</text>
+  <path class="connector" d="M70 300 L70 210"/>
+  <path class="connector" d="M75.5 219.0 L70 210 L64.5 219.0"/>
+  <text class="small muted" x="62" y="255" text-anchor="middle" transform="rotate(-90 62 255)">Prompt</text>
+  <path class="connector" d="M118 210 L118 300"/>
+  <path class="connector" d="M112.5 291.0 L118 300 L123.5 291.0"/>
+  <text class="small muted" x="110" y="255" text-anchor="middle" transform="rotate(-90 110 255)">Parse</text>
+  <path class="connector" d="M166 210 L166 300"/>
+  <path class="connector" d="M160.5 291.0 L166 300 L171.5 291.0"/>
+  <text class="small muted" x="158" y="255" text-anchor="middle" transform="rotate(-90 158 255)">Retrieval</text>
+  <path class="connector" d="M236 300 L236 210"/>
+  <path class="connector" d="M241.5 219.0 L236 210 L230.5 219.0"/>
+  <text class="small muted" x="228" y="255" text-anchor="middle" transform="rotate(-90 228 255)">Learning</text>
+  <path class="connector" d="M318 210 L318 300"/>
+  <path class="connector" d="M312.5 291.0 L318 300 L323.5 291.0"/>
+  <text class="small muted" x="310" y="255" text-anchor="middle" transform="rotate(-90 310 255)">Retrieval</text>
+  <path class="connector" d="M392 300 L392 210"/>
+  <path class="connector" d="M397.5 219.0 L392 210 L386.5 219.0"/>
+  <text class="small muted" x="384" y="255" text-anchor="middle" transform="rotate(-90 384 255)">Learning</text>
+  <path class="connector" d="M496 210 L496 300"/>
+  <path class="connector" d="M490.5 291.0 L496 300 L501.5 291.0"/>
+  <text class="small muted" x="488" y="255" text-anchor="middle" transform="rotate(-90 488 255)">Retrieval</text>
+  <path class="connector" d="M570 300 L570 210"/>
+  <path class="connector" d="M575.5 219.0 L570 210 L564.5 219.0"/>
+  <text class="small muted" x="562" y="255" text-anchor="middle" transform="rotate(-90 562 255)">Learning</text>
+  <rect class="f-neutral" x="40" y="304" width="156" height="116" rx="8"/>
+  <text class="bodyb" x="118" y="346.2" text-anchor="middle">Decision</text>
+  <text class="bodyb" x="118" y="369.6" text-anchor="middle">procedure</text>
+  <text class="small muted" x="118" y="391" text-anchor="middle">chooses actions</text>
+  <rect class="f-blue" x="212" y="304" width="388" height="116" rx="8"/>
+  <text class="bodyb" x="228" y="334">Working memory</text>
+  <text class="small muted" x="228" y="358">what is available for</text>
+  <text class="small muted" x="228" y="378">reasoning right now</text>
+  <path class="connector" d="M470 344 A40 26 0 1 1 470 380"/>
+  <path class="connector" d="M480.5 379.1 L470 380 L475.6 388.9"/>
+  <text class="small muted" x="512" y="367" text-anchor="middle">Reasoning</text>
+  <path class="connector" d="M198 352 L210 352"/>
+  <path class="connector" d="M201.0 357.5 L210 352 L201.0 346.5"/>
+  <path class="connector" d="M210 376 L198 376"/>
+  <path class="connector" d="M207.0 370.5 L198 376 L207.0 381.5"/>
+  <path class="connector" d="M300 422 L300 490"/>
+  <path class="connector" d="M294.5 481.0 L300 490 L305.5 481.0"/>
+  <text class="small muted" x="290" y="466" text-anchor="end">Actions</text>
+  <path class="connector" d="M420 490 L420 422"/>
+  <path class="connector" d="M425.5 431.0 L420 422 L414.5 431.0"/>
+  <text class="small muted" x="430" y="466">Observations</text>
+  <rect class="f-neutral" x="24" y="494" width="592" height="104" rx="8"/>
+  <text class="tag muted" x="40" y="522">ENVIRONMENT</text>
+  <rect class="f-neutral" x="40" y="538" width="176" height="44" rx="8"/>
+  <text class="body" x="128" y="566.3" text-anchor="middle">Dialogue</text>
+  <rect class="f-neutral" x="234" y="538" width="176" height="44" rx="8"/>
+  <text class="body" x="322" y="566.3" text-anchor="middle">Physical</text>
+  <rect class="f-neutral" x="428" y="538" width="176" height="44" rx="8"/>
+  <text class="body" x="516" y="566.3" text-anchor="middle">Digital</text>
+</svg>

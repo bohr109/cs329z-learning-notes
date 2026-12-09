@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-labelledby="title description">
+  <title id="title">Handoff: control moves to the specialist</title>
+  <desc id="description">A handoff, from CellCog's comparison of handoffs and agents as tools. Before: the user talks with the first agent, which owns the conversation. The first agent hands off, passing the relevant history and task details. After: the user talks directly with the specialist, which now owns the conversation and the next steps.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="420" rx="8"/>
+  <text class="heading" x="24" y="46">Handoff: control moves to the specialist</text>
+  <text class="sub muted" x="24" y="80">The receiver takes over the conversation.</text>
+  <text class="tag muted" x="24" y="128">BEFORE</text>
+  <rect class="f-amber" x="24" y="144" width="110" height="56" rx="8"/>
+  <text class="bodyb" x="79" y="178.3" text-anchor="middle">User</text>
+  <rect class="f-blue" x="196" y="144" width="196" height="56" rx="8"/>
+  <text class="bodyb" x="294" y="167.9" text-anchor="middle">Agent A</text>
+  <text class="small muted" x="294" y="189.3" text-anchor="middle">owns the conversation</text>
+  <rect class="f-neutral" x="420" y="144" width="196" height="56" rx="8"/>
+  <text class="bodyb" x="518" y="167.9" text-anchor="middle">Specialist</text>
+  <text class="small muted" x="518" y="189.3" text-anchor="middle">waiting</text>
+  <path class="connector" d="M136 172 L194 172"/>
+  <path class="connector" d="M185.0 177.5 L194 172 L185.0 166.5"/>
+  <path class="connector" d="M145.0 166.5 L136 172 L145.0 177.5"/>
+  <path class="connector s-blue" d="M394 172 L418 172"/>
+  <path class="connector s-blue" d="M409.0 177.5 L418 172 L409.0 166.5"/>
+  <text class="small muted" x="406" y="228" text-anchor="middle">hands off:</text>
+  <text class="small muted" x="406" y="248" text-anchor="middle">history + task</text>
+  <text class="tag muted" x="24" y="296">AFTER</text>
+  <rect class="f-amber" x="24" y="312" width="110" height="56" rx="8"/>
+  <text class="bodyb" x="79" y="346.3" text-anchor="middle">User</text>
+  <rect class="f-neutral" x="196" y="312" width="196" height="56" rx="8"/>
+  <text class="bodyb" x="294" y="335.9" text-anchor="middle">Agent A</text>
+  <text class="small muted" x="294" y="357.3" text-anchor="middle">steps back</text>
+  <rect class="f-blue" x="420" y="312" width="196" height="56" rx="8"/>
+  <text class="bodyb" x="518" y="335.9" text-anchor="middle">Specialist</text>
+  <text class="small muted" x="518" y="357.3" text-anchor="middle">owns the conversation</text>
+  <path class="connector" d="M134 352 Q280 412 420 356"/>
+  <path class="connector" d="M415.3 365.4 L420 356 L409.5 356.1"/>
+  <path class="connector" d="M420 356 Q280 412 134 352"/>
+  <path class="connector" d="M144.5 353.0 L134 352 L137.9 361.8"/>
+</svg>

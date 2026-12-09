@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="892" viewBox="0 0 640 892" role="img" aria-labelledby="title description">
+  <title id="title">Voyager's skill library</title>
+  <desc id="description">Adding a skill: GPT-4 writes a program, combatZombie, that equips a stone sword (crafting one if needed), crafts and equips a shield, recovers hunger, and then looks for and fights a zombie. GPT-3.5 writes a plain-language description of the program. The description's embedding becomes the key and the program becomes the value, and the pair is added to the skill library, which already holds skills such as Mine Wood Log, Make Crafting Table, Craft Wooden Pickaxe, Craft Stone Sword, Make Furnace, Combat Cow, Cook Steak, and Craft Iron Axe. Retrieving skills: for the task 'How to craft an iron pickaxe in Minecraft?', GPT-3.5 writes a plan (you need 3 iron ingots and 2 sticks), combined with environment feedback. Its embedding is the query, and the library returns the five most relevant skills: Smelt Iron Ingot, Craft Stick, Make Crafting Table, Make Furnace, and Craft Wooden Pickaxe.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="892" rx="8"/>
+  <text class="heading" x="24" y="46">Voyager's skill library</text>
+  <text class="sub muted" x="24" y="80">Search by a description; store and run the code.</text>
+  <text class="label c-blue" x="24" y="128">Add a skill</text>
+  <rect class="f-neutral" x="24" y="146" width="316" height="196" rx="8"/>
+  <text class="tag muted" x="40" y="170">PROGRAM WRITTEN BY GPT-4</text>
+  <text class="mono" x="40" y="198" xml:space="preserve">async function combatZombie(bot) {</text>
+  <text class="mono" x="40" y="218" xml:space="preserve">  // equip a stone sword,</text>
+  <text class="mono" x="40" y="238" xml:space="preserve">  //   crafting one if missing</text>
+  <text class="mono" x="40" y="258" xml:space="preserve">  // craft and equip a shield</text>
+  <text class="mono" x="40" y="278" xml:space="preserve">  // recover hunger</text>
+  <text class="mono" x="40" y="298" xml:space="preserve">  // look for and fight a zombie</text>
+  <text class="mono" x="40" y="318" xml:space="preserve">}</text>
+  <path class="connector" d="M120 344 L120 386"/>
+  <path class="connector" d="M114.5 377.0 L120 386 L125.5 377.0"/>
+  <text class="small muted" x="132" y="370">GPT-3.5 describes the code</text>
+  <rect class="f-neutral" x="24" y="388" width="316" height="130" rx="8"/>
+  <text class="tag muted" x="40" y="412">DESCRIPTION</text>
+  <text class="small" x="40" y="438">Equips a stone sword, crafting one if</text>
+  <text class="small" x="40" y="460">it is missing, then a shield. Once</text>
+  <text class="small" x="40" y="482">hunger is restored, it looks for a</text>
+  <text class="small" x="40" y="504">zombie and fights it.</text>
+  <rect class="f-amber" x="426" y="146" width="190" height="372" rx="8"/>
+  <text class="bodyb" x="442" y="174">Skill library</text>
+  <text class="small" x="442" y="206">Mine Wood Log</text>
+  <text class="small" x="442" y="236">Make Crafting Table</text>
+  <text class="small" x="442" y="266">Craft Wooden Pickaxe</text>
+  <text class="small" x="442" y="296">Craft Stone Sword</text>
+  <text class="small" x="442" y="326">Make Furnace</text>
+  <text class="small" x="442" y="356">…</text>
+  <text class="small" x="442" y="386">Combat Cow</text>
+  <text class="small" x="442" y="416">Cook Steak</text>
+  <text class="small" x="442" y="446">Craft Iron Axe</text>
+  <text class="tag c-blue" x="442" y="476">+ Combat Zombie</text>
+  <path class="connector" d="M342 244 L424 244"/>
+  <path class="connector" d="M415.0 249.5 L424 244 L415.0 238.5"/>
+  <text class="tag muted" x="383" y="234" text-anchor="middle">value</text>
+  <text class="small muted" x="383" y="264" text-anchor="middle">the code</text>
+  <path class="connector" d="M342 452 L424 452"/>
+  <path class="connector" d="M415.0 457.5 L424 452 L415.0 446.5"/>
+  <text class="tag muted" x="383" y="442" text-anchor="middle">key</text>
+  <text class="small muted" x="383" y="472" text-anchor="middle">embedding</text>
+  <path class="rule" d="M24 552 L616 552"/>
+  <text class="label c-blue" x="24" y="596">Retrieve skills for a new task</text>
+  <rect class="f-neutral" x="24" y="614" width="316" height="64" rx="8"/>
+  <text class="bodyb" x="36" y="641.9">Task</text>
+  <text class="small muted" x="36" y="663.3">How to craft an iron pickaxe in Minecraft?</text>
+  <path class="connector" d="M120 680 L120 716"/>
+  <path class="connector" d="M114.5 707.0 L120 716 L125.5 707.0"/>
+  <text class="small muted" x="132" y="703">GPT-3.5 writes a plan</text>
+  <rect class="f-neutral" x="24" y="718" width="316" height="150" rx="8"/>
+  <text class="small" x="40" y="746">To craft an iron pickaxe, you need 3</text>
+  <text class="small" x="40" y="768">iron ingots and 2 sticks. Once you have</text>
+  <text class="small" x="40" y="790">gathered the materials, …</text>
+  <path class="rule" d="M40 818 L324 818"/>
+  <text class="small muted" x="40" y="848">+ environment feedback</text>
+  <rect class="f-amber" x="426" y="614" width="190" height="254" rx="8"/>
+  <text class="bodyb" x="442" y="642">Top 5 skills</text>
+  <text class="small" x="442" y="676">Smelt Iron Ingot</text>
+  <text class="small" x="442" y="708">Craft Stick</text>
+  <text class="small" x="442" y="740">Make Crafting Table</text>
+  <text class="small" x="442" y="772">Make Furnace</text>
+  <text class="small" x="442" y="804">Craft Wooden Pickaxe</text>
+  <path class="connector" d="M342 792 L424 792"/>
+  <path class="connector" d="M415.0 797.5 L424 792 L415.0 786.5"/>
+  <text class="tag muted" x="383" y="782" text-anchor="middle">query</text>
+  <text class="small muted" x="383" y="812" text-anchor="middle">embedding</text>
+</svg>

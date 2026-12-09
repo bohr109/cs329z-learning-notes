@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="452" viewBox="0 0 640 452" role="img" aria-labelledby="title description">
+  <title id="title">Specialists in the compiler team</title>
+  <desc id="description">From the lecture's diagram inspired by Carlini's report on building a C compiler with a team of agents. Six specialists contribute to one shared compiler codebase: implementation and debugging (fix distinct compiler failures), deduplication (consolidate repeated code), documentation (maintain project documentation), compiler performance (make compilation faster), generated-code efficiency (make compiled programs faster), and Rust design and code quality (review and refactor structure).</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="452" rx="8"/>
+  <text class="heading" x="24" y="46">Specialists in the compiler team</text>
+  <text class="sub muted" x="24" y="80">Each agent has a different objective.</text>
+  <rect class="f-teal" x="24" y="104" width="192" height="64" rx="8"/>
+  <text class="bodyb" x="120" y="131.9" text-anchor="middle">Implementation</text>
+  <text class="small muted" x="120" y="153.3" text-anchor="middle">fix compiler failures</text>
+  <path class="connector" d="M120 170 L240 222"/>
+  <path class="connector" d="M229.6 223.5 L240 222 L233.9 213.4"/>
+  <rect class="f-teal" x="224" y="104" width="192" height="64" rx="8"/>
+  <text class="bodyb" x="320" y="131.9" text-anchor="middle">Deduplication</text>
+  <text class="small muted" x="320" y="153.3" text-anchor="middle">consolidate code</text>
+  <path class="connector" d="M320 170 L320 222"/>
+  <path class="connector" d="M314.5 213.0 L320 222 L325.5 213.0"/>
+  <rect class="f-teal" x="424" y="104" width="192" height="64" rx="8"/>
+  <text class="bodyb" x="520" y="131.9" text-anchor="middle">Documentation</text>
+  <text class="small muted" x="520" y="153.3" text-anchor="middle">maintain docs</text>
+  <path class="connector" d="M520 170 L400 222"/>
+  <path class="connector" d="M406.1 213.4 L400 222 L410.4 223.5"/>
+  <rect class="f-blue" x="120" y="224" width="400" height="60" rx="8"/>
+  <text class="label" x="320" y="261" text-anchor="middle">Shared compiler codebase</text>
+  <rect class="f-teal" x="24" y="340" width="192" height="64" rx="8"/>
+  <text class="bodyb" x="120" y="367.9" text-anchor="middle">Compiler speed</text>
+  <text class="small muted" x="120" y="389.3" text-anchor="middle">faster compiling</text>
+  <path class="connector" d="M120 338 L240 286"/>
+  <path class="connector" d="M233.9 294.6 L240 286 L229.6 284.5"/>
+  <rect class="f-teal" x="224" y="340" width="192" height="64" rx="8"/>
+  <text class="bodyb" x="320" y="367.9" text-anchor="middle">Output speed</text>
+  <text class="small muted" x="320" y="389.3" text-anchor="middle">faster programs</text>
+  <path class="connector" d="M320 338 L320 286"/>
+  <path class="connector" d="M325.5 295.0 L320 286 L314.5 295.0"/>
+  <rect class="f-teal" x="424" y="340" width="192" height="64" rx="8"/>
+  <text class="bodyb" x="520" y="367.9" text-anchor="middle">Rust quality</text>
+  <text class="small muted" x="520" y="389.3" text-anchor="middle">review, refactor</text>
+  <path class="connector" d="M520 338 L400 286"/>
+  <path class="connector" d="M410.4 284.5 L400 286 L406.1 294.6"/>
+  <text class="small muted" x="320" y="432" text-anchor="middle">Specialization through assigned objectives.</text>
+</svg>

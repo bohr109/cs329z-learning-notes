@@ -1,0 +1,9 @@
+# Code owners for this repository.
+#
+# With "Require review from Code Owners" turned on for main, a pull request
+# can merge only after a listed code owner approves it. Collaborators can
+# still push branches and review, but their approval alone is not enough.
+#
+# Add trusted reviewers to this line to let them approve merges too.
+
+* @bohr109

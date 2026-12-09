@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="828" viewBox="0 0 640 828" role="img" aria-labelledby="title description">
+  <title id="title">GraphRAG: from communities to an answer</title>
+  <desc id="description">During indexing, extracted entities and relationships form communities. Community A centers on Orion Cloud: revenue growth 3%, reporting period Q2 2025, development team Orion Team. Community B centers on Nova Edge: revenue growth not shown, reporting period Q2 2025, development team Nova Team. Each community gets a summary: Orion Cloud's growth and Nova Edge's growth. For a broad question, such as 'What are the main trends across product lines?', each community summary yields a partial answer, and the partial answers are combined into the final answer.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="828" rx="8"/>
+  <text class="heading" x="24" y="46">GraphRAG: from communities to an answer</text>
+  <text class="sub muted" x="24" y="80">Built once during indexing, then used for broad questions.</text>
+  <text class="label c-teal" x="24" y="132">During indexing</text>
+  <rect class="f-neutral" x="24" y="150" width="288" height="236" rx="8"/>
+  <text class="tag muted" x="40" y="178">Community A</text>
+  <rect class="f-teal" x="36" y="262" width="92" height="60" rx="8"/>
+  <text class="bodyb" x="82" y="286.6" text-anchor="middle">Orion</text>
+  <text class="bodyb" x="82" y="310" text-anchor="middle">Cloud</text>
+  <rect class="f-neutral" x="152" y="194" width="150" height="52" rx="8"/>
+  <text class="small" x="227" y="213.9" text-anchor="middle">Revenue growth</text>
+  <text class="bodyb" x="227" y="236.7" text-anchor="middle">3%</text>
+  <path class="connector" d="M128 292 L150 220"/>
+  <path class="connector" d="M152.6 230.2 L150 220 L142.1 227.0"/>
+  <rect class="f-neutral" x="152" y="256" width="150" height="52" rx="8"/>
+  <text class="small" x="227" y="275.9" text-anchor="middle">Reporting period</text>
+  <text class="bodyb" x="227" y="298.7" text-anchor="middle">Q2 2025</text>
+  <path class="connector" d="M128 292 L150 282"/>
+  <path class="connector" d="M144.1 290.7 L150 282 L139.5 280.7"/>
+  <rect class="f-neutral" x="152" y="318" width="150" height="52" rx="8"/>
+  <text class="small" x="227" y="337.9" text-anchor="middle">Development team</text>
+  <text class="bodyb" x="227" y="360.7" text-anchor="middle">Orion Team</text>
+  <path class="connector" d="M128 292 L150 344"/>
+  <path class="connector" d="M141.4 337.9 L150 344 L151.6 333.6"/>
+  <rect class="f-pink" x="24" y="418" width="288" height="64" rx="8"/>
+  <text class="bodyb" x="168" y="445.9" text-anchor="middle">Community summary</text>
+  <text class="small muted" x="168" y="467.3" text-anchor="middle">Orion Cloud's growth</text>
+  <path class="connector" d="M168 388 L168 416"/>
+  <path class="connector" d="M162.5 407.0 L168 416 L173.5 407.0"/>
+  <rect class="f-neutral" x="328" y="150" width="288" height="236" rx="8"/>
+  <text class="tag muted" x="344" y="178">Community B</text>
+  <rect class="f-teal" x="340" y="262" width="92" height="60" rx="8"/>
+  <text class="bodyb" x="386" y="286.6" text-anchor="middle">Nova</text>
+  <text class="bodyb" x="386" y="310" text-anchor="middle">Edge</text>
+  <rect class="f-neutral" x="456" y="194" width="150" height="52" rx="8"/>
+  <text class="small" x="531" y="213.9" text-anchor="middle">Revenue growth</text>
+  <text class="bodyb" x="531" y="236.7" text-anchor="middle">…</text>
+  <path class="connector" d="M432 292 L454 220"/>
+  <path class="connector" d="M456.6 230.2 L454 220 L446.1 227.0"/>
+  <rect class="f-neutral" x="456" y="256" width="150" height="52" rx="8"/>
+  <text class="small" x="531" y="275.9" text-anchor="middle">Reporting period</text>
+  <text class="bodyb" x="531" y="298.7" text-anchor="middle">Q2 2025</text>
+  <path class="connector" d="M432 292 L454 282"/>
+  <path class="connector" d="M448.1 290.7 L454 282 L443.5 280.7"/>
+  <rect class="f-neutral" x="456" y="318" width="150" height="52" rx="8"/>
+  <text class="small" x="531" y="337.9" text-anchor="middle">Development team</text>
+  <text class="bodyb" x="531" y="360.7" text-anchor="middle">Nova Team</text>
+  <path class="connector" d="M432 292 L454 344"/>
+  <path class="connector" d="M445.4 337.9 L454 344 L455.6 333.6"/>
+  <rect class="f-pink" x="328" y="418" width="288" height="64" rx="8"/>
+  <text class="bodyb" x="472" y="445.9" text-anchor="middle">Community summary</text>
+  <text class="small muted" x="472" y="467.3" text-anchor="middle">Nova Edge's growth</text>
+  <path class="connector" d="M472 388 L472 416"/>
+  <path class="connector" d="M466.5 407.0 L472 416 L477.5 407.0"/>
+  <path class="rule" d="M24 512 L616 512"/>
+  <text class="label c-blue" x="24" y="552">For a broad question</text>
+  <rect class="f-blue" x="170" y="570" width="300" height="64" rx="8"/>
+  <text class="bodyb" x="320" y="596.6" text-anchor="middle">What are the main trends</text>
+  <text class="bodyb" x="320" y="620" text-anchor="middle">across product lines?</text>
+  <rect class="f-neutral" x="24" y="670" width="288" height="52" rx="8"/>
+  <text class="bodyb" x="168" y="702.3" text-anchor="middle">Partial answer A</text>
+  <path class="connector" d="M64 484 L64 668"/>
+  <path class="connector" d="M58.5 659.0 L64 668 L69.5 659.0"/>
+  <path class="connector" d="M250 636 L250 668"/>
+  <path class="connector" d="M244.5 659.0 L250 668 L255.5 659.0"/>
+  <rect class="f-neutral" x="328" y="670" width="288" height="52" rx="8"/>
+  <text class="bodyb" x="472" y="702.3" text-anchor="middle">Partial answer B</text>
+  <path class="connector" d="M576 484 L576 668"/>
+  <path class="connector" d="M570.5 659.0 L576 668 L581.5 659.0"/>
+  <path class="connector" d="M390 636 L390 668"/>
+  <path class="connector" d="M384.5 659.0 L390 668 L395.5 659.0"/>
+  <rect class="f-neutral" x="170" y="756" width="300" height="52" rx="8"/>
+  <text class="bodyb" x="320" y="788.3" text-anchor="middle">Combine into the final answer</text>
+  <path class="connector" d="M168 724 L168 740 L260 740 L260 754"/>
+  <path class="connector" d="M254.5 745.0 L260 754 L265.5 745.0"/>
+  <path class="connector" d="M472 724 L472 740 L380 740 L380 754"/>
+  <path class="connector" d="M374.5 745.0 L380 754 L385.5 745.0"/>
+</svg>

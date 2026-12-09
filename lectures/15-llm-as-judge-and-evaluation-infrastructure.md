@@ -1,12 +1,25 @@
 # Lecture 15: LLM-as-Judge & Evaluation Infrastructure
 
-**Course material:** [Lecture 15 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
+**Course material:** [Lecture 15 slides][lecture-slides] | [Lecture recording][lecture-video] | [Course schedule](https://cs329z.stanford.edu/)
 
-Slide links below use PDF page numbers. The five study parts follow the [lecture roadmap on PDF page 2](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=2): motivation, grader types, LM-as-a-judge, biases and validating judgment, and handling nondeterminism. All five parts are drafted below.
+**Reading time:** about 55 minutes. **Helpful first:** [Lecture 13: Evaluation Fundamentals & Benchmark Design](13-evaluation-fundamentals-and-benchmark-design.md).
+
+The five study parts follow the [lecture roadmap on PDF page 2](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=2): motivation, grader types, LM-as-a-judge, biases and validating judgment, and handling nondeterminism. All five parts are drafted below.
 
 Related reading: [Lecture 13: Evaluation Fundamentals & Benchmark Design](13-evaluation-fundamentals-and-benchmark-design.md); [benchmark tasks and evaluation protocols](../concepts/benchmark-tasks-and-evaluation-protocols.md); [evaluating tool use](../concepts/evaluating-tool-use.md); [evaluation uncertainty and cost](../concepts/evaluation-uncertainty-and-cost.md).
 
 Concept references: [grader design and evidence](../concepts/grader-design-and-evidence.md); [model-based judging](../concepts/model-based-judging.md); [judge biases and validation](../concepts/judge-biases-and-validation.md); [repeated-trial success and consistency](../concepts/repeated-trial-success-and-consistency.md).
+
+<details>
+<summary>How this page cites sources</summary>
+
+The recording title says “Lecture 13.” This note follows the course slide numbering.
+
+Slide links below use PDF page numbers.
+
+Some points come from what the lecturer said rather than from the slides. These cite the [lecture recording][lecture-video] with a timestamp link, such as "recording, 9:30". Citations at a whole or half minute come from the recording's automatic captions, grouped into one line per 30 seconds, so the cited point begins within 30 seconds after the linked time. Because the captions are machine-generated and contain recognition errors, spoken content is paraphrased, and only short, unambiguous phrases are quoted. The lecturer's opinions and hedged remarks are attributed as such, not presented as reported findings.
+
+</details>
 
 ## Part 1: Motivation (PDF pages 3-11)
 
@@ -47,6 +60,8 @@ The lecture identifies four things unit tests might miss:
 
 This motivates choosing a grader that matches the property being assessed. It does not mean code can never check process or award partial credit: a script can inspect a tool trace or score several requirements separately when those criteria can be specified. Part 2 compares code, human, and model-based graders and their trade-offs.
 
+**Spoken explanation: the right answer can change over time.** The lecturer adds a further reason a fixed check can fall short: for some tasks the answer itself changes. If a task involves web browsing, the same search query run today and four years ago returns different results. The environment can sometimes be adjusted so that the search engine's output stays fixed, but the lecturer notes that this can be quite difficult, so grading should be robust to such changes ([recording, 7:30](https://youtu.be/J61-q-mk9y0?t=450)).
+
 ### A grader can make two different mistakes
 
 The [matrix on PDF page 8](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=8) separates whether a solution actually satisfies the task from whether the grader accepts it. Here, **positive** means the grader calls the attempt successful:
@@ -62,6 +77,8 @@ The slide gives two examples:
 - **False positive:** a SWE-bench example in which a patch passes the fail-to-pass tests but fails unregistered pass-to-pass tests. The lecture attributes this to Wang (2025).
 
 **Fail-to-pass (F2P)** tests fail before the repair and should pass afterward. **Pass-to-pass (P2P)** tests already pass and should continue to pass, checking for regressions. Passing the first group can show that the targeted bug was fixed while leaving a regression elsewhere undetected. These are examples reported by the slide, not experiments reproduced for this note.
+
+**Spoken explanation: why would a grader run only some of the tests?** The lecturer explains that SWE-bench's task construction does not always run a repository's whole test suite: running everything can take a very long time, and some of the repository's own tests are flaky or tied too closely to details of the repo. When the grader runs only a partial set, an incorrect solution can be marked as passing. According to the lecturer, the paper cited on slide 8 found that running proposed solutions against all the tests exposes such failures ([recording, 9:30](https://youtu.be/J61-q-mk9y0?t=570)). This is the lecturer's account of how the false positive arises, not a description of how every task selects its tests.
 
 False positives can inflate a benchmark score; false negatives can deflate it. The remedy depends on the error: rejecting valid alternatives calls for reviewing the acceptance criteria, while accepting broken solutions calls for checking what evidence or requirements the grader omitted. A stricter grader is not automatically a better-calibrated one.
 
@@ -80,6 +97,8 @@ fail, pass, fail, fail, pass
 | **Every attempt succeeds** | No | This set of trials did not achieve consistent success. | How many failures occurred and whether they came from task behavior or infrastructure problems. |
 
 The observed 40% is not proof that every future attempt has exactly a 40% chance of success. Likewise, succeeding once does not show that the agent can be relied on for a single user-facing attempt.
+
+**Spoken explanation: why repeat attempts, and when does an average hide more?** The lecturer stresses that turning the temperature to zero does not make an agent on a multi-turn, long-horizon task arrive at the same solution every time; there will still be some level of nondeterminism. The lecturer leaves the reason to more theory-focused language modeling courses and works from that abstraction ([recording, 11:00](https://youtu.be/J61-q-mk9y0?t=660)). The lecturer also notes that the average works quite well when the task reward is binary. With a continuous reward between 0 and 1, a 40% average could mean that every run scored 0.4, or that two runs scored 1 and three scored 0 ([recording, 12:00](https://youtu.be/J61-q-mk9y0?t=720)).
 
 Across a collection of tasks, an average can also hide whether the agent is inconsistent on each task or consistently solves some tasks and fails others. Reporting success at least once tends to become easier as the attempt budget grows, while requiring every attempt to pass becomes harder. Neither summary is meaningful without the number of attempts and the evaluation conditions. Part 5 develops these questions through `pass@k` and `pass^k`.
 
@@ -118,6 +137,8 @@ The slide labels code grading reliable. Read that alongside Part 1's false-posit
 
 A **code-based grader** runs a script against the environment or transcript. The [examples on PDF page 14](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=14) include string or regular-expression matches, unit tests, environment-state checks, static analysis, and checks for particular tool calls. **Static analysis** inspects code without executing the application; it can check properties such as syntax or compliance with specified coding rules.
 
+**Spoken explanation: why the lecturer likes unit tests.** The lecturer personally really likes unit testing because it is cheap and fast: unlike a human or model grader, a test does not need to be paid again to regrade; it is simply rerun ([recording, 5:30](https://youtu.be/J61-q-mk9y0?t=330); [recording, 17:00](https://youtu.be/J61-q-mk9y0?t=1020)). A test can also be strict or loose. In an example the lecturer says is improvised, a biology task that outputs a DNA sequence could be tested for one exact sequence, or only for a pattern that must occur a certain number of times ([recording, 16:00](https://youtu.be/J61-q-mk9y0?t=960)). Tests no longer have to be found in the wild, as SWE-bench's were, or written by people, as Terminal-Bench's were: the lecturer adds that language models are now good enough to generate tests against the expected artifact, and those tests need generating only once ([recording, 17:30](https://youtu.be/J61-q-mk9y0?t=1050)).
+
 The [benchmark comparison on PDF page 15](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=15) shows different inspection targets:
 
 | Benchmark | What the lecture says its checks inspect |
@@ -141,6 +162,10 @@ The [warning on PDF page 16](https://web.stanford.edu/class/cs329z/slides/lectur
 
 The point is about the specification embodied in the tests. Tests can be revised, and sometimes a particular interface is itself required. An unchecked property is also not literally proven correct: it is simply absent from the evidence supporting the pass. Code checks are useful when the encoded criteria match what we need to know.
 
+**Spoken example: move the check up one level of abstraction.** For *prescriptive*, the lecturer contrasts a test that inspects whether a specific function, class, or method header exists, for instance in a Fibonacci implementation, with a benchmark the lecturer calls ProgramBench, which is not on the slides. As the lecturer describes it, the model re-implements an existing command-line program (FFmpeg, jq, and ripgrep are named as the kind of tool), its codebase is compiled into an executable, and the tests invoke that executable on inputs with flags and check the output. Both are unit tests, but the second checks what the code compiles into rather than what the codebase looks like. The lecturer offers this as a way out when a hard task's verification would otherwise be so fine-grained that it constrains the solution space: go one level of abstraction up in where the verification sits ([recording, 19:30](https://youtu.be/J61-q-mk9y0?t=1170)). The lecturer then adds that this is still prescriptive. Tests against executable invocations still require, for example, that the program accept a particular input file type and that a flag have an exact name: whatever level the check sits at, that interface becomes a requirement ([recording, 22:00](https://youtu.be/J61-q-mk9y0?t=1320)).
+
+**Spoken explanation: static and reductive in practice.** On *static*, the lecturer lists SWE-bench Verified, SWE-bench Multilingual, Terminal-Bench 1.0, and WebArena as fully saturated at the time of the lecture, and attributes much of this to their unit-test grading: once a model passes everything in the suite, those tests stop being useful. The lecturer likens such tests to fossil fuel, readily available and easy to generate but spent once used: they no longer give RL signal in training, or the discriminating signal a benchmark needs ([recording, 18:00](https://youtu.be/J61-q-mk9y0?t=1080)). On *reductive*, the lecturer's example is Fibonacci: tests can check the first 1,000 numbers while nothing checks the 1,001st, so the tests may not cover the whole solution space. Formal methods are mentioned only in passing ([recording, 23:00](https://youtu.be/J61-q-mk9y0?t=1380)).
+
 ### Human graders: choose people suited to the question
 
 The [setups on PDF page 17](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=17) include expert review, crowd voting, pairwise comparisons, and ratings after live use. **Pairwise** means comparing two outputs, rather than scoring each independently.
@@ -153,7 +178,13 @@ The [examples on PDF page 18](https://web.stanford.edu/class/cs329z/slides/lectu
 | **GDPval** | Occupational experts across 44 occupations. | Blind comparisons of model and human-expert deliverables, reported as win rates against experts. |
 | **Co-Gym (Real)** | Real users working on their own tasks. | Both the outcome and the collaboration process in a shared workspace. |
 
+**Spoken explanation: why GDPval uses human graders.** The lecturer notes that many GDPval tasks involve spreadsheets, slide decks, and other office documents, for which unit tests are hard to write: what matters is whether the work answers the question, not whether column A holds a particular value ([recording, 24:30](https://youtu.be/J61-q-mk9y0?t=1470)). One could force unit tests to work by making the problem statement super explicit, as in the spreadsheet example below, but then the problem statement becomes prescriptive. The lecturer describes this as a tug of war between a prescriptive problem statement and comprehensive unit tests, and presents a human judge as a way out, since people are treated as the "oracles" of what they want done ([recording, 25:30](https://youtu.be/J61-q-mk9y0?t=1530); [recording, 26:30](https://youtu.be/J61-q-mk9y0?t=1590)). Here "oracle" is the lecturer's word for human judgment as the reference; it is not the benchmark-provided oracle metric discussed in Part 3.
+
 The lecture treats human judgment as an important reference for what people value, while [PDF page 19](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=19) emphasizes its costs and variability. New evaluations require more rater time; two people can disagree; and later evaluations may involve different people or contexts. **Inter-annotator agreement** measures how consistently raters judge the same items. Reporting it helps readers interpret the reference labels rather than assuming every human verdict is unanimous.
+
+**Spoken explanation.** Consider a task that asks for a spreadsheet analyzing a company filing. A fixed filename and column order would make the artifact easier to test, but those requirements would also narrow what counts as a valid deliverable. A domain expert can assess whether different layouts answer the original question. The lecturer also notes that even the same human grader can give different verdicts at different times. [Recording, 25:50](https://youtu.be/J61-q-mk9y0?t=1550)
+
+**Spoken explanation: disagreement beyond cost.** To the lecturer, disagreement is the bigger potential issue with human grading, beyond cost ([recording, 26:30](https://youtu.be/J61-q-mk9y0?t=1590)). Unlike a human verdict, a test, barring flakiness, gives the same verdict on every run ([recording, 27:00](https://youtu.be/J61-q-mk9y0?t=1620)). The lecturer does not treat this as an Achilles heel; the expectation is that human grading comes with confidence intervals or statistical testing showing it is reliable and reproducible, which is itself costly and hard to rerun ([recording, 27:30](https://youtu.be/J61-q-mk9y0?t=1650)).
 
 ### LM judges: specify what judgment is being delegated
 
@@ -165,6 +196,8 @@ An **LM-as-a-judge** uses a language model to assess work according to a prompt 
 | **Rubric scoring** | How well does this response meet specified criteria, such as on a 1-10 scale? |
 | **Pairwise preference** | Which of two responses is better under the criteria? |
 | **Assertions** | Is a specified statement about the output true? |
+
+**Spoken explanation: four formats, two forms.** The lecturer groups the four formats into two basic forms. In reference-based, rubric, and assertion checks, the model applies a rubric, checklist, or reference text to one solution. In pairwise judging, the model chooses between two solutions or ranks them, as in Chatbot Arena, and a rubric can still be included in that comparison ([recording, 28:00](https://youtu.be/J61-q-mk9y0?t=1680)).
 
 The [examples on PDF page 21](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=21) range from BrowseComp and Humanity's Last Exam, where a judge compares a response with a reference, to MT-Bench's conversation scoring or comparisons and AlpacaEval's preference comparisons with length-controlled reporting. A reference answer in a preference comparison is a comparison response, not necessarily the only correct answer.
 
@@ -220,6 +253,8 @@ These phases are the lecture's organizing framework, not mutually exclusive impl
 
 Traditional metrics such as ROUGE compare text with references using word-sequence overlap. Similar wording is only a proxy for qualities such as whether a summary is coherent or faithful to its source. **G-Eval**, introduced on [PDF pages 27-29](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=27), asks whether a language model can assess these qualities more directly.
 
+**Spoken analogy: the same weakness as lexical retrieval.** The lecturer compares n-gram overlap grading with BM25 from the course's retrieval material: a query containing "queen" will not match text that says "empress", although the meanings are close. Overlap-based summary grading has the same blind spot for wording that differs while the meaning stays similar ([recording, 33:00](https://youtu.be/J61-q-mk9y0?t=1980); compare [Lecture 3 on BM25](03-rag-and-agents.md#bm25-a-strong-exact-term-baseline)).
+
 Read the [method diagram on PDF page 28](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=28) in three steps:
 
 1. Supply the task description and evaluation criterion, such as summary coherence.
@@ -231,6 +266,8 @@ For a 1-5 criterion, the scoring idea is a probability-weighted sum: `score = su
 **Practical extension: illustrative arithmetic.** If the only nonzero normalized rating probabilities were 0.25 for score 3 and 0.75 for score 4, the weighted score would be `3 * 0.25 + 4 * 0.75 = 3.75`. This gives finer resolution than returning only the most likely integer, 4. It does not make 3.75 a verified fact about quality.
 
 The slide reports **0.514 Spearman correlation** with human summarization judgments and warns of a possible preference for model-generated text. **Spearman correlation** measures how similarly two sets of scores rank the evaluated items. It is not the fraction of examples graded correctly, so 0.514 does not mean 51.4% accuracy.
+
+**Spoken explanation: repeated sampling, weighting, and validation by correlation.** The lecturer emphasizes the paper's observation that the model does not give the same score every time it rates the same pair of reference and candidate. In the lecturer's account, the paper does multiple rollouts "to account for that variance" and takes the weighted average of the resulting score distribution, which the lecturer connects to the repeated-attempt questions of Part 5 ([recording, 34:00](https://youtu.be/J61-q-mk9y0?t=2040)). The repeated rollouts and the probability-weighted sum above are two steps of one procedure: because GPT-4 did not output token probabilities, the authors sampled 20 ratings per input (n = 20, temperature 1) to estimate the score-token probabilities, and those estimates are the weights `p_s` in the score ([G-Eval paper, section 3.1](https://aclanthology.org/2023.emnlp-main.153.pdf#page=4)). Variance is the lecturer's framing of the motive; the paper's own stated reason for the weighting (section 2) is that one score digit tends to dominate and integer-only outputs produce many ties. The lecturer also highlights how the result is validated: each metric is judged by how well it correlates with human scores on the same dimension ([recording, 35:30](https://youtu.be/J61-q-mk9y0?t=2130)). Showing alignment with human judgment in order to replace a traditional metric is, in the lecturer's words, a pattern echoed "again and again" through this part ([recording, 36:00](https://youtu.be/J61-q-mk9y0?t=2160)).
 
 #### GPTScore: score the candidate's likelihood under an instruction
 
@@ -250,6 +287,12 @@ GPTScore therefore does not simply ask the model to write a number from 1 to 5. 
 The study by Chiang and Lee on [PDF pages 33-35](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=33) asks whether a model can follow the same evaluation instructions, inspect the same samples, and answer the same questions as expert human raters.
 
 The [paper](https://aclanthology.org/2023.acl-long.870/) examines story generation and adversarial attacks. The lecture highlights alignment with expert rankings and stability under the studied instruction and sampling changes, alongside greater leniency toward unnatural text. The result supports studying model judges as human-evaluation proxies in those settings; it does not establish that human review can be removed from every task.
+
+**Spoken aside: self-preference is a separate research line.** The lecturer says the leniency finding hints at a separate line of papers that this lecture does not cover: if several models generate summaries but one of them also does the grading, does the grader favor its own outputs? The lecturer's summary is that models, at least a year or two before the lecture, tended to prefer their own generations ([recording, 41:00](https://youtu.be/J61-q-mk9y0?t=2460)). Part 4's self-preference row names the same concern.
+
+**Classroom Q&A.** What might “unnatural text” look like to a grader? The lecturer gives an illustrative summary that repeats the same sentence several times. A judge that favors longer answers could reward the repetition even though the summary conveys the same information. This example also shows how a preference bias can become a training incentive if the judge supplies rewards. [Q&A, 43:35](https://youtu.be/J61-q-mk9y0?t=2615)
+
+**Spoken caveat:** The lecturer attaches a condition to this example: the repetition can be rewarded when summary length is unconstrained and the rubric does not account for it ([recording, 44:00](https://youtu.be/J61-q-mk9y0?t=2640)). The lecturer also acknowledges that "unnatural" is a gray term that could mean different things to different people, and reads the paper's usage as text everyone would agree is strange ([recording, 44:30](https://youtu.be/J61-q-mk9y0?t=2670)). This is the lecturer's interpretation given in answer to the question, not a definition quoted from the paper.
 
 ### Phase 2: Human preferences (PDF pages 36-53)
 
@@ -278,6 +321,8 @@ The [study](https://arxiv.org/abs/2009.01325) reports summaries preferred over t
 
 The key change is the target: learning to imitate a reference summary and learning to produce summaries that receive high human-preference rewards are different objectives.
 
+**Spoken explanation: taking people out of the training loop.** The lecturer points out that in principle the reward could come from people: an imagined army of 10,000 annotators, ready to rate each generation as it arrives and send the reward back. That does not work for reasons of cost and technical feasibility, so the trained reward model stands in for the human and removes people from the training loop ([recording, 49:00](https://youtu.be/J61-q-mk9y0?t=2940); [recording, 49:30](https://youtu.be/J61-q-mk9y0?t=2970)).
+
 #### InstructGPT: demonstrations, comparisons, then reinforcement learning
 
 **InstructGPT**, on [PDF pages 42-44](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=42), applies this broad approach beyond summarization. The [diagram on PDF page 43](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=43) distinguishes three training stages:
@@ -302,6 +347,8 @@ The [three formats on PDF page 46](https://web.stanford.edu/class/cs329z/slides/
 
 The [paper](https://arxiv.org/abs/2306.05685) and lecture report over **80% agreement** between strong model judges such as GPT-4 and human preferences, comparable to human-human agreement in the studied comparisons. They also identify position, verbosity, and self-enhancement biases. Agreement is agreement with the reference raters on these judgments, not universal factual accuracy or a guarantee for a different application.
 
+**Spoken explanation: a data fix for position bias.** Discussing the position bias found in this study, the lecturer thinks the intervention to suppress such preferences is, in many cases, "quite simple": build a dataset of questions, present the same question with the answers in a mixed-up order, and use that data to train the behavior out, which the lecturer likens to whack-a-mole ([recording, 55:00](https://youtu.be/J61-q-mk9y0?t=3300)). This is a training-data remedy offered as the lecturer's view; Part 4 covers evaluation-time strategies such as balanced position calibration.
+
 #### Prometheus: train a rubric-following evaluator
 
 **Prometheus**, on [PDF pages 49-51](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=49), asks whether an open model can be trained specifically for detailed rubric-based evaluation.
@@ -319,6 +366,8 @@ The slide and [paper](https://openreview.net/pdf/e1025a2fb9ebc79023236cdbf04c36c
 The [example on PDF page 52](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=52) asks for an explanation of why the sky is blue **for a ten-year-old**. One response uses technical physics terminology; the other explains the idea in simpler language.
 
 **Pointwise** evaluation scores each response against a rubric. **Pairwise** evaluation asks which response better satisfies the request. In either case, the intended audience belongs in the criterion: technical detail alone does not establish suitability for a child. A pairwise preference identifies the better of the supplied alternatives, which can both still fall short of the task.
+
+**Spoken explanation: neither format is known to be better.** The lecturer has not seen a paper that clearly shows pointwise or pairwise judging to be better than the other. In the lecturer's view, researchers propose these different formats largely to show that the downstream training objective can take in preferences presented in a variety of ways ([recording, 59:00](https://youtu.be/J61-q-mk9y0?t=3540)).
 
 The [phase recap on PDF page 53](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=53) ties these approaches together: preference-trained reward models, prompted judges validated against people, and specialized rubric-following evaluators are related ways to approximate human judgment.
 
@@ -345,9 +394,13 @@ Keep two measurements separate:
 
 The lecture also reports an automatic aggregate success estimate of about **57.1%**, close to the human-rated 59.1%, while individual websites can differ by over ten percentage points. Similar overall rates do not imply that the graders agreed on every task: false positives and false negatives can offset one another. The practical question is both how well the judge tracks outcomes overall and where its errors concentrate.
 
+**Spoken explanation.** Treat the evidence supplied to the judge as an evaluation variable. Comparing verdicts on the same runs with and without screenshots can show whether visual evidence helps the judge assess task completion. If the verdicts change, check both against the human reference to see which evidence helps. [Recording, 1:06:06](https://youtu.be/J61-q-mk9y0?t=3966)
+
 #### Autonomous evaluation and refinement: use verdicts as feedback
 
 On [PDF pages 60-63](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=60), Pan et al. evaluate digital agents from task instructions and screenshots of their trajectories. The evaluator predicts success or failure. An **oracle metric** here is a benchmark-provided reference check, not a claim of an infallible judge for arbitrary tasks.
+
+**Spoken explanation: replacing hand-written checks.** The lecturer notes that in OSWorld all of the verification was written by people, and frames this study as asking whether a model can judge the trajectory directly, skipping human-written checks, and pass its verdict back as a reward to improve the agent ([recording, 1:07:00](https://youtu.be/J61-q-mk9y0?t=4020)). The lecturer describes two ways the study produces that judgment. In *caption then reason*, a weaker VLM describes each screenshot in text, and a language model reasons over those descriptions to decide whether the agent succeeded. In the second, a strong vision model evaluates the trajectory directly ([recording, 1:08:00](https://youtu.be/J61-q-mk9y0?t=4080)).
 
 [![WebArena evaluator prompt supplies task-specific success criteria and asks the model to inspect user intent, action history, the final screenshot, and the agent response](../resources/lecture-15/webarena-evaluator-prompt.png)](../resources/lecture-15/webarena-evaluator-prompt.png)
 
@@ -358,6 +411,8 @@ The prompt distinguishes information seeking, navigation, and content modificati
 The lecture reports **74.4-92.9% agreement** with oracle metrics across the tested settings. It also reports improvement when these evaluators supply feedback for agent refinement: about **29% relative improvement on WebArena** and **75% on an iOS agent**. The [study](https://arxiv.org/abs/2404.06474) examines autonomous evaluation and refinement, including using evaluation feedback to improve behavior. A relative improvement of 29% means multiplying a baseline rate by 1.29; it does not mean adding 29 percentage points.
 
 This returns to the evaluation-versus-training distinction: the same kind of verdict can report how an agent performed or become a signal used to improve it. A useful feedback signal can still make individual mistakes. Improving against that signal therefore does not remove the need to validate the evaluator against the intended outcome.
+
+**Spoken explanation.** In the example discussed in class, an agent posts the requested comment and then stops with an exception. The evaluator can still mark the task successful when the trajectory shows the comment was posted. If the task also requires a clean finish, that condition belongs in the grading criteria. [Recording, 1:09:08](https://youtu.be/J61-q-mk9y0?t=4148)
 
 #### Agent-as-a-Judge: let the evaluator gather evidence
 
@@ -372,6 +427,8 @@ The lecture describes **DevAI**, with 55 AI-development tasks and 365 hierarchic
 These are evaluator-agreement and resource measurements, not a 90% success rate for the agents being evaluated. Nor does giving a judge tools guarantee that it finds every relevant file or verifies every requirement correctly. The change is that it can gather evidence instead of relying only on the material placed in a fixed prompt.
 
 The [recap on PDF pages 67-68](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=67) highlights both the promise and the remaining gaps. Screenshot-based evaluation can approximate human judgments; active inspection can improve agreement; and evaluator feedback can support improvement. Aggregate agreement still needs to be read alongside task-specific errors and the evidence available to the judge.
+
+**Spoken caveat:** The lecturer's assessment is more cautious than page 68's "good enough to train with". The lecturer says the autonomous-evaluation study, and some coding-agent trajectories as well, showed that models are not particularly good out of the box at deciding from a trajectory whether an agent succeeded: judging against trajectories "did not work as well" as first expected ([recording, 1:09:30](https://youtu.be/J61-q-mk9y0?t=4170)). Read the slide's training result alongside this caveat about out-of-the-box judgment.
 
 ### Read the reported numbers as different kinds of evidence
 
@@ -414,7 +471,7 @@ A longer answer can genuinely be better, and a model can genuinely produce the b
 
 **Large Language Models are not Fair Evaluators**, introduced on [PDF page 71](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=71), investigates whether changing presentation order changes the ranking of the same responses.
 
-**Source clarification:** The prose on PDF pages 72-74 repeats the DevAI method and Agent-as-a-Judge results from Part 3. Those statements do not describe the position-bias paper. The figure on page 72 does show its calibration framework and order-swap results. The explanation below follows that figure and the [cited Wang et al. paper](https://aclanthology.org/2024.acl-long.511/), rather than attributing the repeated DevAI claims to it.
+**Source clarification:** The prose on PDF pages 72-74 repeats the DevAI method and Agent-as-a-Judge results from Part 3. Those statements do not describe the position-bias paper. The figure on page 72 does show its calibration framework and order-swap results. The explanation below follows that figure and the [cited Wang et al. paper](https://aclanthology.org/2024.acl-long.511/), rather than attributing the repeated DevAI claims to it. The lecturer notices the slide aloud ("repeating the text from before") and summarizes the paper only briefly: swap the order of the responses, check whether the judge stays consistent, and calibrate it to be more consistent ([recording, 1:11:30](https://youtu.be/J61-q-mk9y0?t=4290)).
 
 In the page 72 table, GPT-4 judging Vicuna-13B against ChatGPT gives Vicuna a 51.3% win rate when placed first and 23.8% when placed second; 37 of 80 comparisons conflict across the two orders. These figures concern the tested models and prompts, not every judge.
 
@@ -461,6 +518,8 @@ The slide's core pipeline combines candidate metrics and learns how to weight th
 
 In plain language, instead of assuming one generic judge captures quality, the system builds an evaluator whose component scores predict the available human feedback. A **metric** is a computable measure; the learned combination is itself the resulting evaluation metric.
 
+**Spoken explanation: why bootstrap a judge from a few labels.** The lecturer motivates AutoMetrics with cost. Some open-ended tasks are easy enough to grade without an expert, but for new tasks, collecting many human preference votes is expensive, so the question is whether a handful of human labels can bootstrap a judge that mimics them; the lecturer compares this to few-shot learning ([recording, 1:13:30](https://youtu.be/J61-q-mk9y0?t=4410)).
+
 [![AutoMetrics generates candidate metrics, retrieves candidates from those and MetricBank, fits weights to human data, and reports a combined metric](../resources/lecture-15/autometrics-pipeline.png)](../resources/lecture-15/autometrics-pipeline.png)
 
 *Michael J. Ryan et al., [AutoMetrics, Figure 2, PDF page 3](https://arxiv.org/pdf/2512.17267v1#page=3), also shown on [Lecture 15 PDF page 80](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=80). Reused under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped and rasterized from the original paper; surrounding text omitted, figure content unchanged.*
@@ -470,6 +529,8 @@ In plain language, instead of assuming one generic judge captures quality, the s
 The [paper](https://arxiv.org/abs/2512.17267) reports **up to 33.4% improvement in Kendall correlation** with human ratings over LLM-as-a-Judge across five studied tasks, using fewer than 100 feedback points. The slide's shorthand omits "up to"; the reported gain is not uniform across tasks. **Kendall correlation** measures agreement in the relative ordering of items. A relative improvement in correlation is neither 33.4 percentage points of accuracy nor a guarantee for a new application.
 
 The lecture also highlights using the learned metric as a proxy reward during optimization. That is evidence about the reported experiment, not that human-aligned metrics and executable outcome checks are interchangeable for every task. See [reward hacking and proxy objectives](../concepts/reward-hacking-and-proxy-objectives.md) for why optimizing a signal requires checking what it actually rewards.
+
+**Spoken explanation.** Think of AutoMetrics as a bank of candidate measures. A small labeled set helps identify which measures track the judgments of a particular group of raters for a particular task. When the task or rater population changes, the selected measures may need to change too. [Recording, 1:15:06](https://youtu.be/J61-q-mk9y0?t=4506)
 
 ### Practical extension: validate a judge before using it as a gate
 
@@ -513,6 +574,8 @@ The [formulas on PDF pages 85-86](https://web.stanford.edu/class/cs329z/slides/l
 `C(a, b)`, read "a choose b," counts the ways to select `b` distinct items from `a` items without regard to order. For these formulas, it is zero when `b > a`. The combinations are subsets of recorded trials, not additional agent executions.
 
 **Source clarification:** Page 85 cites the HumanEval work as Chen et al. (2023); the linked [Evaluating Large Language Models Trained on Code](https://arxiv.org/abs/2107.03374) was initially released in 2021. Page 86's heading and formula describe `pass^k`, although its introductory sentence says `pass@k`. The notes use the heading and formula, consistent with the [tau-bench paper](https://arxiv.org/abs/2406.12045).
+
+**Spoken clarification:** The lecturer qualifies page 85's "Introduced in HumanEval" aloud: earlier coding work already looked at `pass@k`, and HumanEval is where it was made explicit ([recording, 1:16:00](https://youtu.be/J61-q-mk9y0?t=4560)).
 
 ### pass@k: count groups with at least one success
 
@@ -591,6 +654,8 @@ The [closing slide on PDF page 88](https://web.stanford.edu/class/cs329z/slides/
 
 These are reasons to emphasize one metric, not a prohibition on reporting both. Neither metric measures the severity of a failure, and a consistency score alone does not authorize an irreversible action.
 
+**Spoken example: when one success is enough.** The lecturer's example for `pass@k` is a very hard problem such as the Navier-Stokes Millennium problem: whether it is solved 40% of the time hardly matters, because solving it once would already be remarkable ([recording, 12:30](https://youtu.be/J61-q-mk9y0?t=750)). The lecturer returns to the same contrast at the end: for a very hard math problem you may be willing to spend a lot of compute and care only that it is solved once, while `pass^k` is for when reliability matters ([recording, 1:19:00](https://youtu.be/J61-q-mk9y0?t=4740)).
+
 Report **both `k` and `n`**, along with task coverage, success criteria, and the conditions for each trial. More allowed attempts generally raise the at-least-one probability and lower the all-success probability for a task with a nontrivial failure chance, so changing `k` changes the question being asked.
 
 **Practical extension: make trials comparable.** The estimators target repeated attempts drawn under the stated task conditions. Resetting the environment, fixing the harness and grader versions, and recording infrastructure errors separately help interpret them. An adaptive repair loop that gives later attempts earlier failures is a different protocol from independent trials; describe and evaluate that loop explicitly rather than silently treating its steps as independent samples. Correlated failures, shared mutable state, and grader mistakes remain possible even when the formulas are calculated correctly.
@@ -609,10 +674,12 @@ The lecture moves from defining the verification problem to selecting graders, b
 
 | Course idea | Case and evidence | Question to carry into your own system |
 | --- | --- | --- |
-| Check item-level coverage before accepting an overall pass. | [Missing judge verdict](../field-notes/missing-judge-verdict.md): a private multi-round QA incident review found a worker-reported check that the judge never assessed, yet the ticket was marked verified. The repair distinguishes never-judged items from carried verdicts; the original QA records are private. | Which items were due for judgment, and does each have a current or eligible earlier verdict? |
+| Give each grader a requirement it can assess. | [HTML slide layout checks](../field-notes/html-slide-layout-checks.md) describes a firsthand workflow where code checks slide boundaries and a model reviews readability and design intent. The worked slide is a simplified example. | When text overlaps an image, what can geometry establish, and what still needs visual judgment? |
+| Compare each rubric mark with its reference. | [Checking a model grader's marks](../field-notes/model-grader-verification.md#3-look-at-each-item-not-just-the-total) illustrates a firsthand observation with a fictional answer. The grader withholds one earned mark and awards one unearned mark, giving the expected total of 2/3. | If a test checks only the total, which two mistakes would it miss? |
 | Separate an evaluator's verdict from its availability and the gate's policy. | [Fail-closed memory critic](../field-notes/fail-closed-memory-critic.md): a firsthand incident and a small local 7B experiment with simulated failures separate default approvals from incorrect parsed verdicts. No downstream memory retrieval was run in the experiment. | When a judge times out or returns unusable output, is the result unknown, and what may the system do next? |
 | Match repeated-run aggregation to the deployment question. | [Testing a nondeterministic agent](../field-notes/testing-non-deterministic-agents.md): a builder describes integration graders and an average-pass-rate promotion gate, explicitly distinguishing it from `pass^k`; final-state comparison is planned. | Does your gate measure average success, at least one success, or all-attempt consistency, and what evidence does each passing trial require? |
 
-Continue with [Checks and outcomes](../PRACTICE_PATHS.md#checks-and-outcomes).
+Continue with [Checks and outcomes](../STUDY_GUIDE.md#checks-and-outcomes).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture15.pdf
+[lecture-video]: https://www.youtube.com/watch?v=J61-q-mk9y0

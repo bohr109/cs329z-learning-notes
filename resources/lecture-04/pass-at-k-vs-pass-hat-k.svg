@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="468" viewBox="0 0 640 468" role="img" aria-labelledby="title description">
+  <title id="title">pass@2 versus pass^2 for one task</title>
+  <desc id="description">Drawn for this guide from the guide's example. One task ran four times: runs 1, 2 and 3 passed and run 4 failed. There are six ways to choose two runs. In three pairs, runs 1 and 2, 1 and 3, and 2 and 3, both passed. In the other three, each including run 4, one passed. pass^2 counts pairs where all passed: 3 of 6, or 0.5. pass@2 counts pairs where at least one passed: 6 of 6, or 1.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="468" rx="8"/>
+  <text class="heading" x="24" y="46">pass@2 vs. pass^2</text>
+  <text class="sub muted" x="24" y="80">One task, four recorded runs</text>
+  <rect class="f-teal" x="24" y="100" width="68" height="44" rx="8"/>
+  <text class="bodyb" x="58" y="128.3" text-anchor="middle">Run 1</text>
+  <rect class="f-teal" x="104" y="100" width="68" height="44" rx="8"/>
+  <text class="bodyb" x="138" y="128.3" text-anchor="middle">Run 2</text>
+  <rect class="f-teal" x="184" y="100" width="68" height="44" rx="8"/>
+  <text class="bodyb" x="218" y="128.3" text-anchor="middle">Run 3</text>
+  <rect class="f-pink" x="264" y="100" width="68" height="44" rx="8"/>
+  <text class="bodyb" x="298" y="128.3" text-anchor="middle">Run 4</text>
+  <text class="body muted" x="352" y="128">3 passed, 1 failed</text>
+  <text class="bodyb" x="24" y="182">Every way to pick two runs:</text>
+  <rect class="f-neutral" x="24" y="198" width="188" height="92" rx="8"/>
+  <rect class="f-teal" x="36" y="210" width="44" height="30" rx="8"/>
+  <text class="bodyb" x="58" y="231.3" text-anchor="middle">1</text>
+  <rect class="f-teal" x="88" y="210" width="44" height="30" rx="8"/>
+  <text class="bodyb" x="110" y="231.3" text-anchor="middle">2</text>
+  <text class="small muted" x="148" y="231">runs</text>
+  <text class="small" x="36" y="264" xml:space="preserve"><tspan class="small muted">all passed: </tspan><tspan class="bodyb c-teal">yes</tspan></text>
+  <text class="small" x="36" y="282" xml:space="preserve"><tspan class="small muted">at least one: </tspan><tspan class="bodyb c-teal">yes</tspan></text>
+  <rect class="f-neutral" x="226" y="198" width="188" height="92" rx="8"/>
+  <rect class="f-teal" x="238" y="210" width="44" height="30" rx="8"/>
+  <text class="bodyb" x="260" y="231.3" text-anchor="middle">1</text>
+  <rect class="f-teal" x="290" y="210" width="44" height="30" rx="8"/>
+  <text class="bodyb" x="312" y="231.3" text-anchor="middle">3</text>
+  <text class="small muted" x="350" y="231">runs</text>
+  <text class="small" x="238" y="264" xml:space="preserve"><tspan class="small muted">all passed: </tspan><tspan class="bodyb c-teal">yes</tspan></text>
+  <text class="small" x="238" y="282" xml:space="preserve"><tspan class="small muted">at least one: </tspan><tspan class="bodyb c-teal">yes</tspan></text>
+  <rect class="f-neutral" x="428" y="198" width="188" height="92" rx="8"/>
+  <rect class="f-teal" x="440" y="210" width="44" height="30" rx="8"/>
+  <text class="bodyb" x="462" y="231.3" text-anchor="middle">2</text>
+  <rect class="f-teal" x="492" y="210" width="44" height="30" rx="8"/>
+  <text class="bodyb" x="514" y="231.3" text-anchor="middle">3</text>
+  <text class="small muted" x="552" y="231">runs</text>
+  <text class="small" x="440" y="264" xml:space="preserve"><tspan class="small muted">all passed: </tspan><tspan class="bodyb c-teal">yes</tspan></text>
+  <text class="small" x="440" y="282" xml:space="preserve"><tspan class="small muted">at least one: </tspan><tspan class="bodyb c-teal">yes</tspan></text>
+  <rect class="f-neutral" x="24" y="302" width="188" height="92" rx="8"/>
+  <rect class="f-teal" x="36" y="314" width="44" height="30" rx="8"/>
+  <text class="bodyb" x="58" y="335.3" text-anchor="middle">1</text>
+  <rect class="f-pink" x="88" y="314" width="44" height="30" rx="8"/>
+  <text class="bodyb" x="110" y="335.3" text-anchor="middle">4</text>
+  <text class="small muted" x="148" y="335">runs</text>
+  <text class="small" x="36" y="368" xml:space="preserve"><tspan class="small muted">all passed: </tspan><tspan class="bodyb c-pink">no</tspan></text>
+  <text class="small" x="36" y="386" xml:space="preserve"><tspan class="small muted">at least one: </tspan><tspan class="bodyb c-teal">yes</tspan></text>
+  <rect class="f-neutral" x="226" y="302" width="188" height="92" rx="8"/>
+  <rect class="f-teal" x="238" y="314" width="44" height="30" rx="8"/>
+  <text class="bodyb" x="260" y="335.3" text-anchor="middle">2</text>
+  <rect class="f-pink" x="290" y="314" width="44" height="30" rx="8"/>
+  <text class="bodyb" x="312" y="335.3" text-anchor="middle">4</text>
+  <text class="small muted" x="350" y="335">runs</text>
+  <text class="small" x="238" y="368" xml:space="preserve"><tspan class="small muted">all passed: </tspan><tspan class="bodyb c-pink">no</tspan></text>
+  <text class="small" x="238" y="386" xml:space="preserve"><tspan class="small muted">at least one: </tspan><tspan class="bodyb c-teal">yes</tspan></text>
+  <rect class="f-neutral" x="428" y="302" width="188" height="92" rx="8"/>
+  <rect class="f-teal" x="440" y="314" width="44" height="30" rx="8"/>
+  <text class="bodyb" x="462" y="335.3" text-anchor="middle">3</text>
+  <rect class="f-pink" x="492" y="314" width="44" height="30" rx="8"/>
+  <text class="bodyb" x="514" y="335.3" text-anchor="middle">4</text>
+  <text class="small muted" x="552" y="335">runs</text>
+  <text class="small" x="440" y="368" xml:space="preserve"><tspan class="small muted">all passed: </tspan><tspan class="bodyb c-pink">no</tspan></text>
+  <text class="small" x="440" y="386" xml:space="preserve"><tspan class="small muted">at least one: </tspan><tspan class="bodyb c-teal">yes</tspan></text>
+  <text class="body" x="24" y="430" xml:space="preserve"><tspan class="monob">pass^2 = 3/6 = 0.5</tspan><tspan class="small muted">   all runs in the pair passed</tspan></text>
+  <text class="body" x="24" y="456" xml:space="preserve"><tspan class="monob">pass@2 = 6/6 = 1</tspan><tspan class="small muted">     at least one run passed</tspan></text>
+</svg>

@@ -1,0 +1,99 @@
+{
+  "model": "qwen2.5:3b",
+  "question": "Look up pass^k in the glossary. If an agent succeeds on a task 90% of the time and its trials are independent, what is its pass^3?",
+  "events": [
+    {
+      "type": "proposal",
+      "turn": 1,
+      "tool": "lookup_term",
+      "arguments": {
+        "term": "pass^k"
+      }
+    },
+    {
+      "type": "observation",
+      "turn": 1,
+      "tool": "lookup_term",
+      "result": "pass^k: A repeated-trial metric that asks whether all k trials of the same task succeeded, rewarding repeatability rather than a single success. For example, if a task succeeds in three of four recorded runs, 3 of the 6 possible pairs of runs are both successes, so pass^2 = 0.5, while pass@2 = 1 because every pair contains a success."
+    },
+    {
+      "type": "proposal",
+      "turn": 1,
+      "tool": "calculator",
+      "arguments": {
+        "expression": "calculator.Evaluate('0.9 ** 3')"
+      }
+    },
+    {
+      "type": "observation",
+      "turn": 1,
+      "tool": "calculator",
+      "result": "error: only numbers and + - * / ** ( ) are allowed"
+    },
+    {
+      "type": "proposal",
+      "turn": 2,
+      "tool": "calculator",
+      "arguments": {
+        "expression": "calculator.Evaluate('0.9 ** 3')"
+      }
+    },
+    {
+      "type": "observation",
+      "turn": 2,
+      "tool": "calculator",
+      "result": "error: only numbers and + - * / ** ( ) are allowed"
+    },
+    {
+      "type": "proposal",
+      "turn": 3,
+      "tool": "calculator",
+      "arguments": {
+        "expression": "calculator.Evaluate('0.9 ** 3')"
+      }
+    },
+    {
+      "type": "observation",
+      "turn": 3,
+      "tool": "calculator",
+      "result": "error: only numbers and + - * / ** ( ) are allowed"
+    },
+    {
+      "type": "proposal",
+      "turn": 4,
+      "tool": "calculator",
+      "arguments": {
+        "expression": "calculator.Evaluate('0.9 ** 3')"
+      }
+    },
+    {
+      "type": "observation",
+      "turn": 4,
+      "tool": "calculator",
+      "result": "error: only numbers and + - * / ** ( ) are allowed"
+    },
+    {
+      "type": "proposal",
+      "turn": 5,
+      "tool": "calculator",
+      "arguments": {
+        "expression": "0.9 ** 3"
+      }
+    },
+    {
+      "type": "observation",
+      "turn": 5,
+      "tool": "calculator",
+      "result": "0.729"
+    },
+    {
+      "type": "answer",
+      "turn": 6,
+      "text": "The calculation of 0.9 raised to the power of 3, which is the value of pass^3, results in 0.729. This represents the probability of success in three out of three trials."
+    },
+    {
+      "type": "stop",
+      "reason": "answered"
+    }
+  ]
+}
