@@ -215,6 +215,8 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [What crosses the role boundary when each person brings their own agent? Artifacts and handoff records across a software development lifecycle](field-notes/artifact-handoffs-between-human-roles.md) - when the roles in a development team are different people, each with their own agent, what passes between them: the conversation, or typed documents with a handoff record; what the tool checks (that documents exist and their status fields), and what it leaves to people (content, and who approved).
 - [Written rules, broken again: what a five-month incident ledger can and cannot show about where rules fail](field-notes/written-rules-broken-again.md) - 62 of 170 logged incidents were marked as repeats of an earlier one: a rough cause tagging by two independent readers, two rules traced from text to guard to script, and how answering incidents mostly with more rule text kept the rule set growing.
 
+- [Working with an Agent: Define Principles Before Design and Verification](field-notes/principle-driven-change.md) - a decision-module case: approve written principles before design, derive verification targets from them, and record the process in a skill.
+
 ## Study and reference
 
 - [Study guide](STUDY_GUIDE.md) - what to read next. [Reading routes](STUDY_GUIDE.md#learn-a-topic-in-order) for agent foundations, reliability, and what an agent knows, and [question paths](STUDY_GUIDE.md#answer-a-specific-question) on stopping, approval, recovery, human handoff, control flow, skills, outcomes, missing evidence, context selection, and improvement, each with field-note cases and an exercise.
