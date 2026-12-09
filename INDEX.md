@@ -222,6 +222,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [Your first agent loop](examples/first-agent/README.md) - a runnable loop in which a local 3B model calls a glossary lookup and a calculator; standard library only.
 - [Scripted ReAct illustration](examples/react-trace/README.md) - a fixed-rule trace with no language-model call.
 - [Fail-open versus fail-closed critic](examples/fail-closed-critic/README.md) - a small local 7B experiment and its raw results, supporting the fail-closed field note.
+- [Queue the risky step](examples/queue-risky-step/README.md) - a standard-library model of one guard rule: which step runs, which asks, and which waits in a queue, supporting the queue-the-risky-step field note.
 - [Agent guidance](AGENTS.md) - repository instructions for assistants.
 
 ## Contributing
