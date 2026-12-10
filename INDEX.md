@@ -219,6 +219,8 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [Written rules, broken again: what a five-month incident ledger can and cannot show about where rules fail](field-notes/written-rules-broken-again.md) - 62 of 170 logged incidents were marked as repeats of an earlier one: a rough cause tagging by two independent readers, two rules traced from text to guard to script, and how answering incidents mostly with more rule text kept the rule set growing.
 - [When an always-on agent team waits for approval: whether the orchestrator or a sub-agent is stuck makes a big difference](field-notes/always-on-team-approval-wait.md) - a permission prompt, raised because the command check could not parse a shell command, held the orchestrator for about five and a half hours, while a sub-agent's prompt delayed only its own workflow, as the orchestrator stayed responsive and no script notice happened to be due; the shlex root cause and a checklist for your own setup.
 
+- [Working with an Agent: Define Principles Before Design and Verification](field-notes/principle-driven-change.md) - a decision-module case: approve written principles before design, derive verification targets from them, and record the process in a skill.
+
 ## Study and reference
 
 - [Study guide](STUDY_GUIDE.md) - what to read next. [Reading routes](STUDY_GUIDE.md#learn-a-topic-in-order) for agent foundations, reliability, and what an agent knows, and [question paths](STUDY_GUIDE.md#answer-a-specific-question) on stopping, approval, recovery, human handoff, control flow, skills, outcomes, missing evidence, context selection, and improvement, each with field-note cases and an exercise.
