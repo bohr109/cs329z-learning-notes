@@ -231,6 +231,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [Scripted ReAct illustration](examples/react-trace/README.md) - a fixed-rule trace with no language-model call.
 - [Fail-open versus fail-closed critic](examples/fail-closed-critic/README.md) - a small local 7B experiment and its raw results, supporting the fail-closed field note.
 - [Queue the risky step](examples/queue-risky-step/README.md) - a standard-library model of one guard rule: which step runs, which asks, and which waits in a queue, supporting the queue-the-risky-step field note.
+- [LangGraph orchestration notebook](examples/langgraph-orchestration/README.md) - a runnable LangGraph example of state, nodes, edges, and routing from Lecture 5, with a human-approval pause before a simulated calendar write. Needs no model API key.
 - [Agent guidance](AGENTS.md) - repository instructions for assistants.
 
 ## Contributing

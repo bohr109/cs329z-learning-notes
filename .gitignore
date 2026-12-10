@@ -13,3 +13,5 @@ local-notes/
 .local/
 .obsidian/
 .claude/worktrees/
+.venv/
+.ipynb_checkpoints/
