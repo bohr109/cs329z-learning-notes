@@ -137,26 +137,30 @@ def decide(answer, remote_update, command):
     return "ask" if asks else "run"
 
 
+# Each step names the earlier step it needs, or None.
 SAMPLE_TASK = [
-    "pytest -q",
-    "git commit -m 'feat: add retry'",
-    "git push origin feat/retry",
-    "gh pr create --fill",
-    "pytest -q tests/integration",
-    "write the task report",
+    ("pytest -q", None),
+    ("git commit -m 'feat: add retry'", None),
+    ("git push origin feat/retry", None),
+    ("gh pr create --fill", "git push origin feat/retry"),
+    ("gh pr checks", "gh pr create --fill"),  # a read, but it needs the queued pull request
+    ("pytest -q tests/integration", None),
+    ("write the task report", None),
 ]
 
 
 def run_task(steps, on_visible_step):
-    """Run steps in order. on_visible_step is 'wait' (block on a prompt) or 'queue'.
+    """Run (step, needs) pairs in order. on_visible_step is 'wait' (block on a prompt) or 'queue'.
 
     Returns (steps done before the person returns, steps queued for the person).
     """
     if on_visible_step not in POLICIES:
         raise ValueError(f"unknown policy: {on_visible_step!r}")
     done, queued = [], []
-    for step in steps:
-        if decide("llm", "guarded", step) != "queue":
+    for step, needs in steps:
+        if needs in queued:
+            queued.append(step)  # it waits with the step it needs
+        elif decide("llm", "guarded", step) != "queue":
             done.append(step)
         elif on_visible_step == "wait":
             return done, queued  # the prompt holds the run, and every later step waits with it
@@ -232,7 +236,7 @@ def selftest():
     done, queued = run_task(SAMPLE_TASK, "wait")
     assert len(done) == 2 and queued == []
     done, queued = run_task(SAMPLE_TASK, "queue")
-    assert len(done) == 4 and queued == ["git push origin feat/retry", "gh pr create --fill"]
+    assert len(done) == 4 and queued == ["git push origin feat/retry", "gh pr create --fill", "gh pr checks"]
     print("selftest: all checks pass")
 
 

@@ -95,14 +95,14 @@ None of the 13 folders has a queue file. The logs do not record whether remote s
 
 ### A runnable illustration
 
-[examples/queue-risky-step](../examples/queue-risky-step/README.md) models the rule in about 200 lines of Python with no extra packages. It is a simplified model for readers, not the plugin's guard. Its demo runs one task of six steps while the agent answers and remote steps are on hold. Two of the steps are visible to others: a branch push and a pull request.
+[examples/queue-risky-step](../examples/queue-risky-step/README.md) models the rule in about 200 lines of Python with no extra packages. It is a simplified model for readers, not the plugin's guard. Its demo runs one task of seven steps while the agent answers and remote steps are on hold. Two of the steps are visible to others: a branch push and a pull request. A third step, `gh pr checks`, needs the pull request.
 
 ```text
-  wait : 2 of 6 steps done, queued for the person: []
-  queue: 4 of 6 steps done, queued for the person: ['git push origin feat/retry', 'gh pr create --fill']
+  wait : 2 of 7 steps done, queued for the person: []
+  queue: 4 of 7 steps done, queued for the person: ['git push origin feat/retry', 'gh pr create --fill', 'gh pr checks']
 ```
 
-With "wait", the first visible step stops the run, and it and the three steps after it wait. With "queue", every local step finishes. The person returns to two queued steps and one question.
+With "wait", the first visible step stops the run, and it and the four steps after it wait. With "queue", every local step that needs no queued step finishes. `gh pr checks` waits with the pull request that it needs. The person returns to three queued steps and one question.
 
 ### What the design log shows
 
@@ -117,7 +117,7 @@ With "wait", the first visible step stops the run, and it and the three steps af
    ```
 
    So a hook that asks still fired in that mode, in one test. The test did not run the guard itself.
-2. The command that changes the setting was itself a risky step. At first, the command told the agent to run a script in the shell. The guard stopped that shell call. So the switch failed in the middle of a task, and I had to run the script by hand. The fix ran the script before the agent reads the command. The fix also opened a hole: the agent was now able to start the command itself and switch who answers. One flag now closes the hole. The log says: "`disable-model-invocation: true` is now the one thing that keeps the model from flipping the answer through the skill." The flag stops the agent from starting the command on its own. I did not test whether the agent can change the setting another way, for example by editing the settings file.
+2. The command that changes the setting was itself a risky step. At first, the command told the agent to run a script in the shell. The guard stopped that shell call. So the switch failed in the middle of a task, and I had to run the script by hand. The fix ran the script before the agent reads the command. The fix also opened a hole: the agent was now able to start the command itself and switch who answers. A flag now closes one path through that hole. The log says: "`disable-model-invocation: true` is now the one thing that keeps the model from flipping the answer through the skill." The flag stops the agent from starting the command on its own. I did not test whether the agent can change the setting another way, for example by editing the settings file. So the flag is not the authorization rule. That rule is a separate requirement: only the person can change who answers, by any path. The flag meets it for one path.
 3. The setting names changed twice. The first names were `night` and `day`. They described a time, not who decides. The status bar read "night" in the afternoon. The second names were `away` and `here`. They still did not say who answers. The current name says it: `answer: me` or `answer: llm`.
 4. A removed setting stayed in the files and looked live. A clock once switched who answers at fixed hours. I removed the clock, and the plugin ignored the old lines with no message. The log records the result: "With no note, 14 of 15 local wStack.yaml files kept a `flip: llm` or `away_window:` line, and the user read them as live settings." A later release made the status command name each dead line.
 
@@ -125,7 +125,7 @@ With "wait", the first visible step stops the run, and it and the three steps af
 
 These are proposals from the setup of one person. None of them is a measured rate.
 
-1. Hold the risky step, not the run. A prompt that stops the run also stops every safe step after it. A queue lets the safe steps finish, and the risky step waits for the person. This has two costs. A harmless command that the guard cannot read waits too. A later step that needs a queued step runs without it.
+1. Hold the risky step, not the run. A prompt that stops the run also stops every safe step after it. A queue lets the safe steps finish, and the risky step waits for the person. This has two costs. A harmless command that the guard cannot read waits too. The real guard does not track which step needs which, so a later step that needs a queued step runs without it. The model shows one fix: such a step waits with the step it needs.
 2. In these 13 tasks, every recorded hold came from the agent, not from the guard. It held 3 risky steps by its rule "pick the local option that is easy to undo". A fourth step did not run, because the tool had no command for it, and the agent reported the gap. I cannot compare this with the guard's queue, because the logs do not show which tasks had the queue on. The trade-off: the agent's rule works only if the agent follows it. Claude Code enforces the guard for the shell commands that it matches, whatever the agent decides.
 3. The setting for who answers is a risky step too. If the agent can switch it to itself, every other guard is one call away from off. Treat the switch like a merge: only the person can do it. In my plugin, one flag blocks one way to switch it, and I did not test the other ways.
 4. In this plugin, a setting name that says who decides worked better. `night` described a time, and `away` did not say who answers. `llm` names who answers. I renamed each name that needed a table to explain it.

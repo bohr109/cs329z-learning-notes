@@ -13,10 +13,10 @@ A command is "visible" when other people can see its result: a `git push`, or a 
 
 The model asks about more steps than the field note's table lists, because it lets only the plain forms run. The real guard also covers ticket writes, image pushes, and deploys. This model leaves them out.
 
-`run_task` runs one task of six steps with `answer: llm` and `remote_update: guarded`, in two ways:
+`run_task` runs one task of seven steps with `answer: llm` and `remote_update: guarded`, in two ways:
 
 - `wait`: the first visible step stops the run, as a permission prompt does.
-- `queue`: a visible step goes into a queue, and the run goes on.
+- `queue`: a visible step goes into a queue, and the run goes on. A step that needs a queued step waits in the queue with it. In the demo, `gh pr checks` needs the pull request, so it waits although it is a read.
 
 ## Run it
 
@@ -37,15 +37,15 @@ Settings table for three commands:
   answer=llm remote_update=guarded 'pytest -q' -> run, 'git push origin feat/retry' -> queue, 'git push origin main' -> queue
 
 One task with answer=llm, remote_update=guarded:
-  wait : 2 of 6 steps done, queued for the person: []
-  queue: 4 of 6 steps done, queued for the person: ['git push origin feat/retry', 'gh pr create --fill']
+  wait : 2 of 7 steps done, queued for the person: []
+  queue: 4 of 7 steps done, queued for the person: ['git push origin feat/retry', 'gh pr create --fill', 'gh pr checks']
 
 With 'queue', the person returns to one question: Ship the queued steps? (Ship or Wait)
 ```
 
 ## Limits
 
-The six steps are made up for the demo. The counts show what the rule does to one sequence, not how often a real task meets a visible step. The model does not save the queue to disk, does not run the commands, does not log steps or decisions, and does not show the person's answer.
+The seven steps are made up for the demo. The counts show what the rule does to one sequence, not how often a real task meets a visible step. The model does not save the queue to disk, does not run the commands, does not log steps or decisions, and does not show the person's answer.
 
 Other limits of the model:
 
@@ -54,4 +54,4 @@ Other limits of the model:
 - Any `$` in a word makes the line unreadable, for example `echo $HOME`. This holds more steps than needed.
 - A `git` subcommand that is not in the local list counts as visible, for example `git send-pack`. This also holds more steps than needed.
 - A prefix that is not in the list hides the command after it, for example `timeout 5 git push`. The list holds `sudo`, `env`, `xargs`, `nice`, `time`, `command`, and `nohup`.
-- With `queue`, a later step that needs a queued step still runs. For example, `gh pr checks` runs although the pull request is still in the queue.
+- The model knows that a step needs another step only when the step says so. The real guard does not track this: there, `gh pr checks` runs although the pull request is still in the queue.
