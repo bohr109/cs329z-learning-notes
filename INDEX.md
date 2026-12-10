@@ -221,6 +221,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 - [When an always-on agent team waits for approval: whether the orchestrator or a sub-agent is stuck makes a big difference](field-notes/always-on-team-approval-wait.md) - a permission prompt, raised because the command check could not parse a shell command, held the orchestrator for about five and a half hours, while a sub-agent's prompt delayed only its own workflow, as the orchestrator stayed responsive and no script notice happened to be due; the shlex root cause and a checklist for your own setup.
 
 - [Working with an Agent: Define Principles Before Design and Verification](field-notes/principle-driven-change.md) - a decision-module case: approve written principles before design, derive verification targets from them, and record the process in a skill.
+- [Tuning chatbot retrieval against logged visitor turns](field-notes/retrieval-changes-measured-on-logged-turns.md) - how a cost-driven cut to top-K removed most of the vector half under RRF, which changes a log-derived proxy metric supported, which common ideas it rejected, and a gain that shrank after code review.
 
 ## Study and reference
 
