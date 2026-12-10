@@ -19,6 +19,8 @@ An agent benchmark combines a **task formulation** with an **evaluation protocol
 
 The first three define the task formulation ([PDF pages 32-36](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=32)). The protocol supplies the conditions of the experiment ([PDF page 37](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=37)). See [verifiable tasks and environment synthesis](verifiable-tasks-and-environment-synthesis.md) for constructing executable exercises.
 
+[Lecture 18's comparison of coding benchmarks](../lectures/18-coding-and-software-agents.md#compare-benchmarks-by-the-work-they-ask-agents-to-do) illustrates how the problem statement changes what the score means. SWE-bench gives the agent a reported issue. SWE-sweep gives it a repository and asks it to discover and repair unspecified bugs. The second setup measures discovery alongside repair. Compare scores in light of which clues the task supplies and what the verifier counts as a successful fix. [PDF page 46](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf#page=46) · [PDF page 82](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf#page=82)
+
 ## Grade the evidence the task requires
 
 A text-response evaluation can grade a returned answer. An interactive evaluation may also need submitted files, final environment state, or the trajectory ([PDF pages 30-31](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=30)). A final claim that an order changed does not establish that the database changed.

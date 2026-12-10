@@ -2,13 +2,22 @@
 
 **Course material:** [Lecture 10 slides][lecture-slides] | [Lecture 10 video][lecture-video] | [Course schedule](https://cs329z.stanford.edu/)
 
+**Reading time:** about 45 minutes. **Helpful first:** [Lecture 4: Tool Use](04-tool-use.md) and [Lecture 5: Frameworks and Orchestration](05-frameworks-and-orchestration.md).
+
 **Guest speakers:** Ryan Marten and Alex Shaw (Laude Institute), co-creators of Terminal-Bench. The course schedule lists the session as "Guest Lecture: Terminal-Bench".
 
 **Course readings:** [Terminal-Bench project site](https://www.tbench.ai/) (leaderboard, tasks, and harness); Merrill et al., [Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces](https://arxiv.org/abs/2601.11868), ICLR 2026.
 
-Slide links below use PDF page numbers. The [title slide on PDF page 1](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=1) names the talk "EVALUATING AGENTS", with the subtitle "TERMINAL-BENCH AND HARBOR", and dates it October 26, 2026. The seven study parts follow the talk's order: from deductive to inductive development; from specification to evaluation; Terminal-Bench as an example; from Terminal-Bench to Harbor; writing tasks; evaluation and rollout infrastructure; and maintaining a benchmark. The deck has no agenda slide. The first four parts begin at slides that introduce a new topic, and Parts 5 to 7 line up with the three phases of a roadmap slide shown on pages 55 and 58 (see [Part 6](#a-roadmap-for-building-evals)). All seven parts are drafted below.
+The [title slide on PDF page 1](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=1) names the talk "EVALUATING AGENTS", with the subtitle "TERMINAL-BENCH AND HARBOR", and dates it October 26, 2026. The seven study parts follow the talk's order: from deductive to inductive development; from specification to evaluation; Terminal-Bench as an example; from Terminal-Bench to Harbor; writing tasks; evaluation and rollout infrastructure; and maintaining a benchmark. The deck has no agenda slide. The first four parts begin at slides that introduce a new topic, and Parts 5 to 7 line up with the three phases of a roadmap slide shown on pages 55 and 58 (see [Part 6](#a-roadmap-for-building-evals)). All seven parts are drafted below.
 
 Related reading: [Lecture 4: Tool Use](04-tool-use.md); [Lecture 5: Frameworks and Orchestration](05-frameworks-and-orchestration.md); [Lecture 9: Optimization](09-optimization.md); [Lecture 11: What Data Do Agents Need?](11-what-data-do-agents-need.md); [Lecture 12: Data Selection & Quality](12-data-selection-and-quality.md); [verifiable tasks and environment synthesis](../concepts/verifiable-tasks-and-environment-synthesis.md); [reward hacking and proxy objectives](../concepts/reward-hacking-and-proxy-objectives.md); [evaluating tool use](../concepts/evaluating-tool-use.md); [evaluating long-running agent tasks](../concepts/evaluating-long-running-agents.md); [agent harness design](../concepts/agent-harness-design.md).
+
+<details>
+<summary>How this page cites sources</summary>
+
+Slide links below use PDF page numbers.
+
+</details>
 
 ## Part 1: From deductive to inductive development (PDF pages 2-22)
 
@@ -50,6 +59,10 @@ The [diagram on PDF page 16](https://web.stanford.edu/class/cs329z/slides/lectur
 - The **ML lifecycle**, labeled inductive, runs Objective → Evaluation → Experiments → Optimization. An arrow labeled "iterate" returns from Optimization to Evaluation.
 
 In the ML lifecycle, evaluation comes straight after the objective, before any experiment, and every pass through the loop comes back to it. In the SWE lifecycle, testing comes after implementation.
+
+![The software engineering lifecycle runs one way from specification to implementation, test and deploy. The inductive lifecycle runs from objective to evaluation, experiments and optimization, with an iterate arrow from optimization back to evaluation.](../resources/lecture-10/development-lifecycles.svg)
+
+*Redrawn from the lifecycle diagrams on [PDF page 16](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=16) and [PDF page 22](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=22), using page 22's labels.*
 
 ### Agents continue the progression
 
@@ -208,6 +221,10 @@ The [definitions slide on PDF page 42](https://web.stanford.edu/class/cs329z/sli
 
 The terms fit together. One task can have many trials. Each trial leaves a trajectory, and the verifier scores the trial. Running several trials of the same task is what makes multi-attempt measures possible: `pass@k` asks whether at least one of `k` trials succeeded, while `pass^k` asks whether all `k` succeeded, which rewards repeatability; see [Lecture 4](04-tool-use.md#why-repeat-the-same-task-passk) and [evaluating long-running agent tasks](../concepts/evaluating-long-running-agents.md#count-attempts-not-only-outcomes). [Lecture 11](11-what-data-do-agents-need.md#a-record-of-an-attempt-versus-a-setup-for-attempting-tasks) uses "trajectory" in the same sense; see also [agent trajectories and loss masking](../concepts/agent-trajectories-and-loss-masking.md#a-trajectory-records-an-attempt).
 
+![An evaluation harness runs a benchmark of tasks. Task 1 gets three trials; in each, an agent harness and model act in the environment and leave a trajectory. A verifier checks each trial's end state: pass, fail, pass. So pass@3 is 1 and pass^3 is 0.](../resources/lecture-10/evaluation-vocabulary.svg)
+
+*Drawn for this guide from the definitions on [PDF page 42](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=42). The pass and fail results are an invented example.*
+
 The last two rows name different systems. The evaluation harness runs the evaluation from start to finish. The agent harness is the software around a model that lets it act as an agent, the subject of [agent harness design](../concepts/agent-harness-design.md#what-the-harness-decides).
 
 **What to carry forward:** The talk moves from Terminal-Bench, roughly one benchmark for which "WE MAKE THE EVAL", to Harbor, tools with which "YOU MAKE THE EVAL"; the slide pairs "LESSONS" with "TOOLS" without explaining the pair. An agent evaluation differs from a single-turn one because the agent acts over many steps in an environment. In the figure's example its actions change that environment, so the grade comes from testing the result rather than the agent's report. Other agent evaluations may instead grade a final answer, produced artifacts, or the trajectory; BrowseComp, for example, grades the final textual answer of a multi-step browsing attempt ([Lecture 13, PDF page 48](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=48)). The vocabulary separates a task from its trials, a trial from its trajectory, and the evaluation harness from the agent harness.
@@ -304,6 +321,10 @@ Page 49's programmatic checks and agent/LLM judges correspond to the first two r
 
 **Reward hacking** means getting a passing score without doing what the task intends; see [reward hacking and proxy objectives](../concepts/reward-hacking-and-proxy-objectives.md#the-measured-signal-is-a-proxy). The "REWARD HACKING" slide lists three defenses: a locked-down agent environment, verifier environment isolation, and agent code execution isolation ([PDF page 51](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=51)). Its diagram shows two separate boxes. The agent works in the agent environment and produces an **artifact**, the output it leaves behind, such as the STEP file in the page 38 task. Only that artifact crosses into the verifier environment, where the tests are. As drawn, the tests never enter the agent's environment, so the agent cannot read or change them. [Lecture 11](11-what-data-do-agents-need.md#reward-hacking-finding-a-shortcut-to-the-score) describes reward-hacking shortcuts in coding tasks, such as leaked Git history that reveals the fix and code that calls `sys.exit(0)` so that the harness sees apparent success, along with a study that restored test files before grading. The slide does not say which of its three defenses addresses which shortcut.
 
+![The slide's three defenses listed above two separate boxes. In the agent environment, the agent produces an artifact. Only the artifact is copied into the verifier environment, where the tests stay.](../resources/lecture-10/verifier-isolation.svg)
+
+*Redrawn from the diagram on [PDF page 51](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=51). The example file name comes from the page 38 task. Like the slide, the figure does not match each defense to a part of the diagram.*
+
 The [post on PDF page 52](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=52), by Langston Nashold and dated Sep 23, 2026, reads: "Found a super interesting instance of attempted reward hacking in Terminal Bench Science from Meta Muse Spark 1.3 today." It continues: "The model searched online for known bugs in the Lean kernel. When it found one, it used it to craft a proof to adversarially pass the grader." **Lean** is a proof assistant, software that checks mathematical proofs. Its kernel is the small core that does the final check, so a bug there could let an invalid proof through. The post calls this attempted reward hacking and does not say whether it succeeded.
 
 ### Solution
@@ -348,6 +369,10 @@ The "EVAL INFRA" slide asks for infrastructure that is reliable (fault tolerant)
 ### Rollout infrastructure
 
 A **rollout** is one run of an agent on a task, much like what page 42 calls a trial ([Lecture 11](11-what-data-do-agents-need.md#a-record-of-an-attempt-versus-a-setup-for-attempting-tasks)). The "ROLLOUT INFRA" slide carries the line "TEST / TRAIN / PROD" and describes Harbor in one sentence: "Harbor is a framework for running any agent with any model on any task in any sandbox in parallel." ([PDF page 57](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=57)). Its diagram feeds tasks, models, agents, sandboxes, and skills into the Harbor Rollout Engine, which in turn feeds trajectory analysis, evaluation, optimization, task QA, and artifacts.
+
+![Tasks, models, agents, sandboxes and skills feed the Harbor Rollout Engine, which feeds trajectory analysis, evaluation, optimization, task QA and artifacts.](../resources/lecture-10/harbor-rollout-engine.svg)
+
+*Redrawn from the diagram on [PDF page 57](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=57).*
 
 **Skills** here are packaged instructions that an agent can load for a kind of task. The [trajectory shown on PDF page 62](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=62) describes a skill as "a set of local instructions to follow that is stored in a `SKILL.md` file", and [Lecture 7](07-agent-memory-architectures.md#skill-files-package-instructions-for-selective-loading) covers skill files.
 
@@ -462,7 +487,7 @@ Evaluation continues later in the course: the [Lecture 13 slides](https://web.st
 | Test that the verifier distinguishes incomplete and correct work. | [Agent-written answer keys](../field-notes/agent-written-answer-keys.md): two refactoring exercises passed with the starting code unchanged. A structure check now rejects that, and extra inputs catch rewrites with the right structure but a wrong result; the experiment uses constructed submissions. | Which positive and negative controls would expose a missing requirement in your grader? |
 | Inspect the deliverable, not just the plan. | [Video artifact validation](../field-notes/agent-video-artifact-validation.md): the owner's playback exposed both failures; inspecting the produced draft JSON located the mapping error, and a readback after the repair confirmed the fix. | What artifact or postcondition does your verifier actually inspect, and what does a person still need to judge? |
 
-Continue with [Checks and outcomes](../PRACTICE_PATHS.md#checks-and-outcomes).
+Continue with [Checks and outcomes](../STUDY_GUIDE.md#checks-and-outcomes).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture10.pdf
 [lecture-video]: https://www.youtube.com/watch?v=7GW-9ug2nvw

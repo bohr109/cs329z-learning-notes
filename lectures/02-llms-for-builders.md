@@ -1,38 +1,27 @@
 # Lecture 2: LLMs for Builders
 
-**Course material:** [Lecture 2 slides][lecture-slides] | [Course schedule](https://cs329z.stanford.edu/)
+**Course material:** [Lecture 2 slides][lecture-slides] | [Lecture video](https://youtu.be/Vr1NzH8bT44) | [Course schedule](https://cs329z.stanford.edu/)
 
-Slide references below use PDF page numbers and link to the cited page.
-
-Some points come from what the lecturer said rather than from the slides. These cite the [lecture video](https://youtu.be/Vr1NzH8bT44) with a timestamp link, such as "lecture video, 52:13". The timestamps come from the video's automatic captions, whose lines start about 8 seconds apart (never more than 15), so a cited point begins within 15 seconds after the linked time. Because the captions are machine-generated and contain recognition errors, spoken content is paraphrased, and only short, unambiguous phrases are quoted.
+**Reading time:** about 30 minutes. **Helpful first:** nothing. It starts from what a language model is.
 
 This lecture has five parts: what language models are, language model architecture, training, inference, and LLMs for agents. All five parts are drafted below; this page is still under review.
 
 Shorter concept guides: [attention and usable context](../concepts/attention-and-usable-context.md); [training stages](../concepts/training-stages.md); [forward pass and backward pass](../concepts/forward-and-backward-pass.md); [prefill, decode, and the KV cache](../concepts/prefill-decode-and-kv-cache.md); [inference-time scaling](../concepts/inference-time-scaling.md); [structured output and validation](../concepts/structured-output-and-validation.md); [context engineering](../concepts/context-engineering.md); [encoder-decoder architecture history](../concepts/encoder-decoder-architecture-history.md); [decoding strategy history](../concepts/decoding-strategy-history.md).
 
+<details>
+<summary>How this page cites sources</summary>
+
+Slide references below use PDF page numbers and link to the cited page.
+
+Some points come from what the lecturer said rather than from the slides. These cite the [lecture video](https://youtu.be/Vr1NzH8bT44) with a timestamp link, such as "lecture video, 52:13". The timestamps come from the video's automatic captions, whose lines start about 8 seconds apart (never more than 15), so a cited point begins within 15 seconds after the linked time. Because the captions are machine-generated and contain recognition errors, spoken content is paraphrased, and only short, unambiguous phrases are quoted.
+
+</details>
+
 ## LLM Stack
 
 Although CS 329Z focuses on agents at the application layer of the LLM stack, understanding the layers below helps us choose models and design agent systems around their strengths and limitations.
 
-```mermaid
-flowchart BT
-    subgraph ENG["LLM Engineering"]
-        direction LR
-        E1[Distributed Compute] ~~~ E2[Architectures] ~~~ E3[GPU Kernels] ~~~ E4[Scaling Laws] ~~~ E5[Post-training] ~~~ E6[Pretraining] ~~~ E7[RL] ~~~ E8[Tokenizer]
-    end
-
-    subgraph ADP["LLM Adaptation"]
-        direction LR
-        A1[Finetuning] ~~~ A2[Distillation] ~~~ A3[In-Context Learning] ~~~ A4[LoRA] ~~~ A5["Learning from Feedback (RLHF/DPO)"]
-    end
-
-    subgraph APP["LLM Applications"]
-        direction LR
-        P1[Agents] ~~~ P2[Chatbots] ~~~ P3[RAG]
-    end
-
-    ENG --> ADP --> APP
-```
+![The LLM stack: applications (agents, chatbots, RAG) build on adaptation (finetuning, distillation, in-context learning, LoRA, learning from feedback), which builds on engineering (tokenizer, architectures, pretraining, post-training, RL, scaling laws, GPU kernels, distributed compute).](../resources/llm-stack.svg)
 
 ## Part 1: What are language models? (slides 6-23)
 
@@ -82,7 +71,7 @@ The [closing slide for this part (slide 22)](https://web.stanford.edu/class/cs32
 
 **Where did these methods come from?** The lecture presents this table as a snapshot; it does not explain why the field moved from one method to the next. For that history, see [encoder-decoder architecture history](../concepts/encoder-decoder-architecture-history.md) (why encoding and decoding exist as separate steps at all, from Shannon 1948 to GPT-1) and [decoding strategy history](../concepts/decoding-strategy-history.md) (why beam search gave way to top-k and top-p, starting around 2016).
 
-**Practical extension:** The [inference and training dry run](02-inference-and-training-dry-run.md#2-inference-predict-then-select) works through greedy selection, sampling, top-k, top-p, and temperature with illustrative token probabilities.
+**Practical extension:** The [inference and training dry run](02b-inference-and-training-dry-run.md#2-inference-predict-then-select) works through greedy selection, sampling, top-k, top-p, and temperature with illustrative token probabilities.
 
 ### What this suggests for agent builders
 
@@ -100,19 +89,11 @@ The word *decoder* here names part of the model's architecture. A *decoding meth
 
 ### From tokens to a next-token distribution
 
-The lecture briefly traces language models from n-grams through recurrent networks and LSTMs to Transformers ([slides 25-27](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=25)). It then builds a **decoder-only Transformer** step by step ([slides 28-60](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=28)). Here is the path through that build-up:
-
-```mermaid
-flowchart LR
-  A["Input tokens"] --> B["Token and position information"]
-  B --> C["Transformer blocks, repeated"]
-  C --> D["Language-model head"]
-  D --> E["Next-token probabilities"]
-```
+The lecture briefly traces language models from n-grams through recurrent networks and LSTMs to Transformers ([slides 25-27](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=25)). It then builds a **decoder-only Transformer** step by step ([slides 28-60](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=28)). Along the way, input tokens become token and position information, pass through repeated Transformer blocks, and reach a language-model head that outputs next-token probabilities. The diagram after the attention example below shows the whole loop.
 
 Each token is converted into a vector, called an **embedding**. The model also needs position information: without it, the same token vectors would not tell it whether one word came before another. The slides depict this by adding positional embeddings to token embeddings ([slides 28-31](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=28), [original Transformer paper, §3.5](https://papers.nips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf#page=5)). A stack of Transformer blocks then transforms those vectors. Finally, a language-model head produces scores for possible next tokens, which softmax turns into probabilities ([slides 50-60](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=50)). Those are the probabilities discussed in Part 1.
 
-**Practical extension.** Follow `The class was about` through token and position vectors, attention, next-token prediction, and the first step that reuses cached keys and values. [Worked Transformer example](02-transformer-worked-example.md)
+**Practical extension.** Follow `The class was about` through token and position vectors, attention, next-token prediction, and the first step that reuses cached keys and values. [Worked Transformer example](02a-transformer-worked-example.md)
 
 ### What attention does
 
@@ -122,17 +103,7 @@ The slides construct attention with three learned projections of the input vecto
 
 **Worked example:** Take "The worker crashed because it ran out of memory" and look at the position holding "it". Its query is compared with the keys of every eligible position up through "it" (the causal mask excludes anything after "it"); suppose the resulting raw scores are 0.5 for "The", 4.0 for "worker", 1.0 for "crashed", 0.3 for "because", and 1.2 for "it" itself. **This is where softmax comes in:** it exponentiates each score (`e^0.5 ≈ 1.65`, `e^4.0 ≈ 54.6`, `e^1.0 ≈ 2.72`, `e^0.3 ≈ 1.35`, `e^1.2 ≈ 3.32`, summing to about `63.6`) and divides each exponentiated score by that sum, turning the five raw scores into weights that sum to 1 — about 0.03, 0.86, 0.04, 0.02, and 0.05. Because exponentiation amplifies differences between scores, "worker"'s modest lead in raw score (4.0 versus the next-highest 1.2) becomes a dominant share of the weight. "It"'s new representation is then the weighted sum of the five value vectors using those weights, so it ends up carrying mostly "worker"'s information. **This attention calculation happens inside every stacked Transformer block, not once before them** — each block has its own learned Q/K/V projections, so "it"'s representation is refined across all the layers. After the last block, the language-model head takes only the final position's resulting vector — a single vector, not the handful of candidate positions compared above — and compares it against every word in the vocabulary to produce the next-token scores.
 
-```mermaid
-flowchart LR
-  A["prefix"] --> B["Token embedding + position"]
-  B --> C["Transformer blocks, repeated<br/>(each layer: Q·K scores → softmax → weighted V)"]
-  C --> D["Final position's vector"]
-  D --> E["Language-model head<br/>(compared against the whole vocabulary)"]
-  E --> F["Softmax<br/>&rarr; next-token probabilities"]
-  F --> G["Decoding method selects a token"]
-  G --> H["Token appended to the prefix"]
-  H -.->|new prefix, repeat| B
-```
+![The generation loop: the prefix becomes token embeddings plus position, passes through repeated Transformer blocks, and the language-model head scores the final position's vector to give next-token probabilities. A decoding method outside the model picks a token, which is appended to the prefix before the loop repeats.](../resources/next-token-loop.svg)
 
 The **causal mask** prevents a position from attending to tokens that come after it ([slide 37](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=37)). During next-token prediction, the model must not peek at future tokens. The course also uses the word *mask* for two other mechanisms, Lecture 6's observation masking and Lecture 11's loss mask, which do different jobs. See [how the three masks differ](../concepts/agent-trajectories-and-loss-masking.md#three-masks-do-different-jobs).
 
@@ -190,7 +161,7 @@ The error measure is called **loss**. For one correct next token, its cross-entr
 
 **Arithmetic note:** [Slide 99](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=99) shows `-log(0.0124) = 1.907`. That number uses base-10 logarithms. Cross-entropy is commonly reported with the natural logarithm, for which `-ln(0.0124)` is about `4.39`. The lesson is the same: assigning little probability to the actual next token incurs a larger loss.
 
-**Practical extension:** Continue with the [training dry run](02-inference-and-training-dry-run.md#3-training-where-do-those-probabilities-come-from) for shifted targets and causal masking, followed by two hand-calculated rounds of loss, backpropagation, and parameter updates in a small teaching network.
+**Practical extension:** Continue with the [training dry run](02b-inference-and-training-dry-run.md#3-training-where-do-those-probabilities-come-from) for shifted targets and causal masking, followed by two hand-calculated rounds of loss, backpropagation, and parameter updates in a small teaching network.
 
 ### Pretraining: learning from a broad data mix
 
@@ -220,6 +191,10 @@ The lecturer illustrates the first problem with their own studies on personaliza
 
 Asked how pretraining, midtraining, and posttraining differ, the lecturer calls it "a very vibes thing": the learning-rate cooldown may change, but mostly the data distribution changes ([lecture video, 51:54](https://youtu.be/Vr1NzH8bT44?t=3114)). As it was described to the lecturer, the stages differ in how well you know the data. In pretraining you do not really know what is in it. In midtraining you have a sense of it (for example, that it contains some good math) and look at samples, but volume still matters. In posttraining you know exactly what you are training on ([lecture video, 52:13](https://youtu.be/Vr1NzH8bT44?t=3133)).
 
+![Three training stages: pretraining on a broad, filtered, deduplicated text mix; midtraining, where the mix shifts toward target domains such as code or math; and posttraining, which shapes behavior with instruction tuning, human preferences, and verifiable rewards. A bar underneath shows how well you know the data, from not really to exactly.](../resources/lecture-02/training-stages.svg)
+
+*Drawn for this guide from [slides 101-116](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=101) and the lecturer's answer above.*
+
 ### Training for agent tasks
 
 The lecture closes this section with [SWE-Smith (slides 117-118)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=117), an example of producing software-engineering task instances from real repositories and tests. The [pipeline diagram (slide 117)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=117) shows environment creation, task generation, and verified tests. For agent training, the examples and checks need to reflect interaction with an environment, not just a polished final answer. This is the lecture's example of agent-specific training; it does not imply that every agent builder needs to train a model.
@@ -245,6 +220,10 @@ Answering a student question, the lecturer adds two points about training. The f
 
 The [timeline (slide 123)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=123) shows the prompt processed in prefill, followed by successive decode steps. The [KV-cache diagram (slide 133)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=133) shows the stored keys and values. The [metrics slide (slide 135)](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=135) names **time to first token** and **time per output token**. These measure different parts of the experience: a model can start slowly yet stream quickly, or start quickly yet generate slowly.
 
+![Prefill processes the prompt tokens The, quick, brown, fox together and caches their keys and values, producing the first token, jumps. Decode then feeds each new token back in, one per step, to produce over and so on. On the timeline, prefill is a solid stretch measured as time to first token, followed by decode steps measured as time per output token.](../resources/lecture-02/prefill-and-decode.svg)
+
+*Redrawn from the prefill and decode diagram on [slide 123](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=123) and the metrics timeline on [slide 135](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=135).*
+
 Three similar terms now have different jobs: a **decoder-only Transformer** is a model architecture (Part 2); a **decoding method** chooses tokens from probabilities (Part 1); the **decode phase** is the token-by-token portion of inference.
 
 ### Why the two phases have different performance limits
@@ -256,6 +235,10 @@ The [KV-cache diagram (slide 133)](https://web.stanford.edu/class/cs329z/slides/
 ### Getting tokens out faster: speculative decoding
 
 In **speculative decoding**, a smaller or faster *draft model* proposes several tokens, and the *target model* checks them together ([slides 136-137](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=136)). Accepted draft tokens let the system advance multiple positions with fewer sequential target-model calls. If proposals are often rejected, the drafting and checking overhead can erase the speedup. The lecture shows that acceptance rates vary by domain; more predictable continuations can be easier to draft successfully. With the appropriate acceptance procedure, this is a speed technique that preserves the target model's output distribution, not a way to make the target model reason better.
+
+![A draft model proposes upon, a, time, there one token at a time after Once. The target model checks all four in one pass, accepting upon, a, and time and rejecting there.](../resources/lecture-02/speculative-decoding.svg)
+
+*Redrawn from the diagram on [slide 136](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=136).*
 
 ### Spending more computation on an answer
 
@@ -302,6 +285,10 @@ Why not include everything? The [context-rot slides (163-164)](https://web.stanf
 - **Evaluate the choice:** Test whether a context change actually improves task outcomes, rather than assuming a longer or shorter prompt is better ([slide 170](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=170)).
 - **Compact carefully:** When history becomes too long, decide what must survive in a smaller context. Keeping too much leads to another compaction soon; dropping a critical requirement can change the agent's behavior ([slide 171](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=171)). The lecturer adds the example raised in Lecture 1, where compaction dropped an instruction to confirm before deleting emails and the agent then deleted them ([lecture video, 1:15:32](https://youtu.be/Vr1NzH8bT44?t=4532); see [Lecture 1's account](01-introduction-to-agentic-systems.md#agent-memory)).
 
+![Top: appending a token after The class was about keeps positions 1 to 4 unchanged, so their cached keys and values are reused and only the new token is computed. Bottom: inserting Actually at the start shifts every later token to a new position, so all of them must be recomputed.](../resources/lecture-02/kv-cache-append-vs-insert.svg)
+
+*Redrawn from the "Add sequentially" diagrams on [slides 168-169](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=168).*
+
 The lecture also presents **recursive language models** as a different way to handle very large material: keep the material in an external environment, inspect portions of it, and delegate subquestions instead of placing everything into one model call ([slides 172-173](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=172)). The result shown is one benchmark example, not a guarantee that recursion is best for every task.
 
 **Learning check:** How does constrained decoding differ from a typed signature, and why can a well-formed tool call still be wrong? If an agent compacts its history once it grows too long, what could go wrong, and how would you know whether the compaction helped?
@@ -317,6 +304,6 @@ The lecture also presents **recursive language models** as a different way to ha
 | Inspect the input the model actually receives. | [Inherited CLI configuration](../field-notes/cli-calls-inherit-user-config.md): a private development setup added personal configuration outside the app's own prompt logs. | Where would you look for context added by the host, and what would you measure before removing it? |
 | Select useful context rather than loading everything. | [OpenWrt directory selection](../field-notes/openwrt-directory-selection.md): firsthand use of read/skip instructions, without a controlled comparison. | Could one fixed skip list exclude evidence needed for a different kind of problem? |
 
-Continue with [Context and memory](../PRACTICE_PATHS.md#context-and-memory).
+Continue with [Context and memory](../STUDY_GUIDE.md#context-and-memory).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture02.pdf

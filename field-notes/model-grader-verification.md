@@ -6,7 +6,7 @@
 
 **Evidence basis:** I tested a model grader on a small set of prepared answers. The library question, rubric, answers, and grader outputs below are fictional.
 
-**Course connections:** [Lecture 15 on validating a judge](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#practical-extension-validate-a-judge-before-using-it-as-a-gate), [Inference-time scaling](../concepts/inference-time-scaling.md), [Structured output and validation](../concepts/structured-output-and-validation.md), [Evaluating tool use](../concepts/evaluating-tool-use.md), [Lecture 1 companion on evaluation concepts](../lectures/01-adversarial-popups-and-action-validation.md#evaluation-concepts), and [Lecture 5 on metrics](../lectures/05-frameworks-and-orchestration.md#optimizers-need-data-and-a-metric).
+**Course connections:** [Lecture 15 on validating a judge](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#practical-extension-validate-a-judge-before-using-it-as-a-gate), [Inference-time scaling](../concepts/inference-time-scaling.md), [Structured output and validation](../concepts/structured-output-and-validation.md), [Evaluating tool use](../concepts/evaluating-tool-use.md), [Lecture 1 companion on evaluation concepts](../lectures/01d-adversarial-popups-and-action-validation.md#evaluation-concepts), and [Lecture 5 on metrics](../lectures/05-frameworks-and-orchestration.md#optimizers-need-data-and-a-metric).
 
 ## Case and context
 
@@ -24,7 +24,7 @@ So if a model is doing the grading, how do you check its grades?
 - **Made up for this note:** the question, rubric, answers, and grader outputs are invented to show each lesson. They do not come from my system.
 - **No accuracy figures:** I tested with a small set of prepared answers. Nothing here is a measured error rate.
 
-"Grader" is used as in the [evaluation vocabulary of the Lecture 1 companion](../lectures/01-adversarial-popups-and-action-validation.md#evaluation-concepts): a procedure that applies a check or judgment. Here the procedure is a model following a rubric.
+"Grader" is used as in the [evaluation vocabulary of the Lecture 1 companion](../lectures/01d-adversarial-popups-and-action-validation.md#evaluation-concepts): a procedure that applies a check or judgment. Here the procedure is a model following a rubric.
 
 ### A made-up question and rubric
 

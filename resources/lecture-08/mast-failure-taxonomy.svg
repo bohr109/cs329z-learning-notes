@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="744" viewBox="0 0 640 744" role="img" aria-labelledby="title description">
+  <title id="title">MAST: where multi-agent systems fail</title>
+  <desc id="description">The Multi-Agent System Failure Taxonomy from Cemri et al., with the share of annotated failures in each mode and the conversation stages it spans: pre-execution, execution, post-execution. System design issues, 44.2 percent: disobey task specification 11.8, disobey role specification 1.5, step repetition 15.7, loss of conversation history 2.8, unaware of termination conditions 12.4. Inter-agent misalignment, 32.3 percent: conversation reset 2.2, fail to ask for clarification 6.8, task derailment 7.4, information withholding 0.8, ignored other agent's input 1.9, reasoning-action mismatch 13.2. Task verification, 23.5 percent: premature termination 6.2, no or incomplete verification 8.2, incorrect verification 9.1.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="744" rx="8"/>
+  <text class="heading" x="24" y="46">MAST: where multi-agent systems fail</text>
+  <text class="sub muted" x="24" y="80">Share of annotated failures, and the stages each spans.</text>
+  <text class="small muted" x="512" y="124" text-anchor="middle" transform="rotate(-50 512 124)"></text>
+  <text class="small muted" x="556" y="124" text-anchor="middle" transform="rotate(-50 556 124)"></text>
+  <text class="small muted" x="600" y="124" text-anchor="middle" transform="rotate(-50 600 124)"></text>
+  <text class="tag muted" x="556" y="118" text-anchor="middle">STAGES</text>
+  <text class="small muted" x="512" y="140" text-anchor="middle">pre</text>
+  <text class="small muted" x="556" y="140" text-anchor="middle">exec</text>
+  <text class="small muted" x="600" y="140" text-anchor="middle">post</text>
+  <text class="bodyb c-blue" x="24" y="178">System design issues</text>
+  <text class="bodyb c-blue" x="488" y="178" text-anchor="end">44.2%</text>
+  <text class="small" x="36" y="210">1.1 Disobey task specification</text>
+  <rect class="f-blue" x="344" y="196" width="76.7" height="18" rx="3"/>
+  <text class="small muted" x="428.7" y="210">11.8%</text>
+  <rect class="c-blue" x="500" y="196" width="24" height="18" rx="3"/>
+  <rect class="c-blue" x="544" y="196" width="24" height="18" rx="3"/>
+  <rect class="f-neutral" x="588" y="196" width="24" height="18" rx="3"/>
+  <text class="small" x="36" y="240">1.2 Disobey role specification</text>
+  <rect class="f-blue" x="344" y="226" width="9.75" height="18" rx="3"/>
+  <text class="small muted" x="361.75" y="240">1.5%</text>
+  <rect class="c-blue" x="500" y="226" width="24" height="18" rx="3"/>
+  <rect class="c-blue" x="544" y="226" width="24" height="18" rx="3"/>
+  <rect class="f-neutral" x="588" y="226" width="24" height="18" rx="3"/>
+  <text class="small" x="36" y="270">1.3 Step repetition</text>
+  <rect class="f-blue" x="344" y="256" width="102.05" height="18" rx="3"/>
+  <text class="small muted" x="454.05" y="270">15.7%</text>
+  <rect class="f-neutral" x="500" y="256" width="24" height="18" rx="3"/>
+  <rect class="c-blue" x="544" y="256" width="24" height="18" rx="3"/>
+  <rect class="f-neutral" x="588" y="256" width="24" height="18" rx="3"/>
+  <text class="small" x="36" y="300">1.4 Loss of conversation history</text>
+  <rect class="f-blue" x="344" y="286" width="18.2" height="18" rx="3"/>
+  <text class="small muted" x="370.2" y="300">2.8%</text>
+  <rect class="c-blue" x="500" y="286" width="24" height="18" rx="3"/>
+  <rect class="c-blue" x="544" y="286" width="24" height="18" rx="3"/>
+  <rect class="f-neutral" x="588" y="286" width="24" height="18" rx="3"/>
+  <text class="small" x="36" y="330">1.5 Unaware of termination conditions</text>
+  <rect class="f-blue" x="344" y="316" width="80.6" height="18" rx="3"/>
+  <text class="small muted" x="432.6" y="330">12.4%</text>
+  <rect class="c-blue" x="500" y="316" width="24" height="18" rx="3"/>
+  <rect class="c-blue" x="544" y="316" width="24" height="18" rx="3"/>
+  <rect class="c-blue" x="588" y="316" width="24" height="18" rx="3"/>
+  <text class="bodyb c-pink" x="24" y="376">Inter-agent misalignment</text>
+  <text class="bodyb c-pink" x="488" y="376" text-anchor="end">32.3%</text>
+  <text class="small" x="36" y="408">2.1 Conversation reset</text>
+  <rect class="f-pink" x="344" y="394" width="14.3" height="18" rx="3"/>
+  <text class="small muted" x="366.3" y="408">2.2%</text>
+  <rect class="f-neutral" x="500" y="394" width="24" height="18" rx="3"/>
+  <rect class="c-pink" x="544" y="394" width="24" height="18" rx="3"/>
+  <rect class="f-neutral" x="588" y="394" width="24" height="18" rx="3"/>
+  <text class="small" x="36" y="438">2.2 Fail to ask for clarification</text>
+  <rect class="f-pink" x="344" y="424" width="44.2" height="18" rx="3"/>
+  <text class="small muted" x="396.2" y="438">6.8%</text>
+  <rect class="c-pink" x="500" y="424" width="24" height="18" rx="3"/>
+  <rect class="c-pink" x="544" y="424" width="24" height="18" rx="3"/>
+  <rect class="f-neutral" x="588" y="424" width="24" height="18" rx="3"/>
+  <text class="small" x="36" y="468">2.3 Task derailment</text>
+  <rect class="f-pink" x="344" y="454" width="48.1" height="18" rx="3"/>
+  <text class="small muted" x="400.1" y="468">7.4%</text>
+  <rect class="f-neutral" x="500" y="454" width="24" height="18" rx="3"/>
+  <rect class="c-pink" x="544" y="454" width="24" height="18" rx="3"/>
+  <rect class="f-neutral" x="588" y="454" width="24" height="18" rx="3"/>
+  <text class="small" x="36" y="498">2.4 Information withholding</text>
+  <rect class="f-pink" x="344" y="484" width="5.2" height="18" rx="3"/>
+  <text class="small muted" x="357.2" y="498">0.8%</text>
+  <rect class="c-pink" x="500" y="484" width="24" height="18" rx="3"/>
+  <rect class="c-pink" x="544" y="484" width="24" height="18" rx="3"/>
+  <rect class="f-neutral" x="588" y="484" width="24" height="18" rx="3"/>
+  <text class="small" x="36" y="528">2.5 Ignored other agent's input</text>
+  <rect class="f-pink" x="344" y="514" width="12.35" height="18" rx="3"/>
+  <text class="small muted" x="364.35" y="528">1.9%</text>
+  <rect class="f-neutral" x="500" y="514" width="24" height="18" rx="3"/>
+  <rect class="c-pink" x="544" y="514" width="24" height="18" rx="3"/>
+  <rect class="f-neutral" x="588" y="514" width="24" height="18" rx="3"/>
+  <text class="small" x="36" y="558">2.6 Reasoning-action mismatch</text>
+  <rect class="f-pink" x="344" y="544" width="85.8" height="18" rx="3"/>
+  <text class="small muted" x="437.8" y="558">13.2%</text>
+  <rect class="c-pink" x="500" y="544" width="24" height="18" rx="3"/>
+  <rect class="c-pink" x="544" y="544" width="24" height="18" rx="3"/>
+  <rect class="f-neutral" x="588" y="544" width="24" height="18" rx="3"/>
+  <text class="bodyb c-teal" x="24" y="604">Task verification</text>
+  <text class="bodyb c-teal" x="488" y="604" text-anchor="end">23.5%</text>
+  <text class="small" x="36" y="636">3.1 Premature termination</text>
+  <rect class="f-teal" x="344" y="622" width="40.3" height="18" rx="3"/>
+  <text class="small muted" x="392.3" y="636">6.2%</text>
+  <rect class="f-neutral" x="500" y="622" width="24" height="18" rx="3"/>
+  <rect class="c-teal" x="544" y="622" width="24" height="18" rx="3"/>
+  <rect class="c-teal" x="588" y="622" width="24" height="18" rx="3"/>
+  <text class="small" x="36" y="666">3.2 No or incomplete verification</text>
+  <rect class="f-teal" x="344" y="652" width="53.3" height="18" rx="3"/>
+  <text class="small muted" x="405.3" y="666">8.2%</text>
+  <rect class="f-neutral" x="500" y="652" width="24" height="18" rx="3"/>
+  <rect class="f-neutral" x="544" y="652" width="24" height="18" rx="3"/>
+  <rect class="c-teal" x="588" y="652" width="24" height="18" rx="3"/>
+  <text class="small" x="36" y="696">3.3 Incorrect verification</text>
+  <rect class="f-teal" x="344" y="682" width="59.15" height="18" rx="3"/>
+  <text class="small muted" x="411.15" y="696">9.1%</text>
+  <rect class="f-neutral" x="500" y="682" width="24" height="18" rx="3"/>
+  <rect class="f-neutral" x="544" y="682" width="24" height="18" rx="3"/>
+  <rect class="c-teal" x="588" y="682" width="24" height="18" rx="3"/>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">Estimated cost and tokens per session</title>
+  <desc id="desc">Two bar charts comparing before routing, October and November 1–11. Reported estimated cost per million tokens is $1.05, $0.52 and $0.39. Median tokens per session are 1.37 million, 1.50 million and 1.03 million. Routing rules started 1 October, between the first and second period. Both vertical scales start at zero.</desc>
+  <rect width="960" height="420" rx="16" fill="#fff"/>
+  <g font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="32" y="39" font-size="20" font-weight="600" fill="#292d32">Estimated cost and tokens per session</text>
+    <text x="32" y="63" font-size="13" fill="#666b73">Three observed periods; estimated prices, not billed amounts</text>
+    <g font-size="13" font-weight="600" fill="#41464e">
+      <text x="32" y="99">API-equivalent cost per 1M tokens</text>
+      <text x="512" y="99">Median tokens per session (millions)</text>
+    </g>
+    <!-- Zero baselines at y=300. Cost scale 130 px/$; tokens scale 90 px/M. Headroom separates values from panel titles. -->
+    <g stroke="#e9ebee" stroke-width="1">
+      <path d="M48 170H448 M48 235H448 M528 165H928 M528 232.5H928"/>
+    </g>
+    <g stroke="#c7cbd0" stroke-width="1">
+      <path d="M48 300H448 M528 300H928"/>
+    </g>
+    <g stroke="#9ba1a9" stroke-width="1" stroke-dasharray="3 4">
+      <path d="M138 136V300 M618 136V300"/>
+    </g>
+    <g font-size="11" fill="#666b73">
+      <text x="146" y="277">Routing rules</text>
+      <text x="146" y="292">start 1 Oct</text>
+      <text x="626" y="277">Routing rules</text>
+      <text x="626" y="292">start 1 Oct</text>
+    </g>
+    <g>
+      <rect x="70" y="163.5" width="64" height="136.5" rx="3" fill="#b74716"/>
+      <rect x="220" y="232.4" width="64" height="67.6" rx="3" fill="#216685"/>
+      <rect x="370" y="249.3" width="64" height="50.7" rx="3" fill="#216685"/>
+      <rect x="550" y="176.7" width="64" height="123.3" rx="3" fill="#7b838d"/>
+      <rect x="700" y="165" width="64" height="135" rx="3" fill="#7b838d"/>
+      <rect x="850" y="207.3" width="64" height="92.7" rx="3" fill="#7b838d"/>
+    </g>
+    <g text-anchor="middle" font-size="15" font-weight="600" fill="#343940">
+      <text x="102" y="155.5">$1.05</text>
+      <text x="252" y="224.4">$0.52</text>
+      <text x="402" y="241.3">$0.39</text>
+      <text x="582" y="168.7">1.37M</text>
+      <text x="732" y="157">1.50M</text>
+      <text x="882" y="199.3">1.03M</text>
+    </g>
+    <g text-anchor="middle" font-size="12" fill="#50565f">
+      <text x="102" y="323"><tspan x="102">Before routing</tspan><tspan x="102" dy="17">14 Aug–30 Sep</tspan></text>
+      <text x="252" y="323">After, October</text>
+      <text x="402" y="323">After, 1–11 Nov</text>
+      <text x="582" y="323"><tspan x="582">Before routing</tspan><tspan x="582" dy="17">14 Aug–30 Sep</tspan></text>
+      <text x="732" y="323">After, October</text>
+      <text x="882" y="323">After, 1–11 Nov</text>
+    </g>
+    <text x="32" y="384" font-size="11" fill="#717780"><tspan x="32">Source: one user's Codex logs, 14 Aug–11 Nov 2026. Cost is API-equivalent at OpenAI Standard prices;</tspan><tspan x="32" dy="16">automatic review sessions excluded.</tspan></text>
+  </g>
+</svg>

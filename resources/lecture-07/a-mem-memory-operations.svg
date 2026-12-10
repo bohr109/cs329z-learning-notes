@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="892" viewBox="0 0 640 892" role="img" aria-labelledby="title description">
+  <title id="title">A-Mem's four memory operations</title>
+  <desc id="description">A-Mem's architecture, from Xu et al. 1, note construction: an LLM turns each conversation into a note with a timestamp, content, context, keywords, tags, and an embedding. Conversation 1 asks for help implementing a custom cache system for a web application that handles both memory and disk storage. Conversation 2 says the cache works but memory use is high in production, and asks to add an LRU eviction policy. 2, link generation: the new note retrieves its top-k most similar notes from memory, an LLM decides which to link, and the note is stored with its links. 3, memory evolution: the LLM revises the linked notes' context, keywords, and tags in light of the new note. 4, memory retrieval: a query is embedded, the top-k notes are retrieved, and they are given to the LLM agent.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="892" rx="8"/>
+  <text class="heading" x="24" y="46">A-Mem's four memory operations</text>
+  <text class="sub muted" x="24" y="80">Memory notes that link and revise themselves.</text>
+  <circle class="c-blue" cx="36" cy="126" r="12"/>
+  <text class="tag on-accent" x="36" y="131.5" text-anchor="middle">1</text>
+  <text class="label" x="56" y="132">Note construction</text>
+  <rect class="f-neutral" x="24" y="150" width="288" height="140" rx="8"/>
+  <text class="tag muted" x="40" y="176">CONVERSATION 1</text>
+  <text class="small" x="40" y="202">Can you help me implement a</text>
+  <text class="small" x="40" y="224">custom cache system for my web</text>
+  <text class="small" x="40" y="246">application? I need it to handle</text>
+  <text class="small" x="40" y="268">both memory and disk storage.</text>
+  <path class="connector" d="M168 292 L168 324"/>
+  <path class="connector" d="M162.5 315.0 L168 324 L173.5 315.0"/>
+  <text class="small muted" x="180" y="314">LLM writes</text>
+  <rect class="f-blue" x="24" y="326" width="288" height="44" rx="8"/>
+  <text class="bodyb" x="168" y="354.3" text-anchor="middle">Note 1</text>
+  <rect class="f-neutral" x="328" y="150" width="288" height="140" rx="8"/>
+  <text class="tag muted" x="344" y="176">CONVERSATION 2</text>
+  <text class="small" x="344" y="202">The cache system works great,</text>
+  <text class="small" x="344" y="224">but we're seeing high memory</text>
+  <text class="small" x="344" y="246">usage in production. Can we add</text>
+  <text class="small" x="344" y="268">an LRU eviction policy?</text>
+  <path class="connector" d="M472 292 L472 324"/>
+  <path class="connector" d="M466.5 315.0 L472 324 L477.5 315.0"/>
+  <text class="small muted" x="484" y="314">LLM writes</text>
+  <rect class="f-blue" x="328" y="326" width="288" height="44" rx="8"/>
+  <text class="bodyb" x="472" y="354.3" text-anchor="middle">Note 2</text>
+  <text class="small muted" x="320" y="398" text-anchor="middle">Each note: timestamp · content · context · keywords · tags · embedding</text>
+  <path class="rule" d="M24 424 L616 424"/>
+  <circle class="c-blue" cx="36" cy="458" r="12"/>
+  <text class="tag on-accent" x="36" y="463.5" text-anchor="middle">2</text>
+  <text class="label" x="56" y="464">Link generation</text>
+  <rect class="f-neutral" x="24" y="484" width="176" height="72" rx="8"/>
+  <text class="small" x="112" y="515.2" text-anchor="middle">Retrieve the top-k</text>
+  <text class="small" x="112" y="536" text-anchor="middle">most similar notes</text>
+  <rect class="f-blue" x="232" y="484" width="176" height="72" rx="8"/>
+  <text class="small" x="320" y="515.2" text-anchor="middle">LLM decides which</text>
+  <text class="small" x="320" y="536" text-anchor="middle">notes to link</text>
+  <path class="connector" d="M202 520 L230 520"/>
+  <path class="connector" d="M221.0 525.5 L230 520 L221.0 514.5"/>
+  <rect class="f-neutral" x="440" y="484" width="176" height="72" rx="8"/>
+  <text class="small" x="528" y="515.2" text-anchor="middle">Store the new note</text>
+  <text class="small" x="528" y="536" text-anchor="middle">with its links</text>
+  <path class="connector" d="M410 520 L438 520"/>
+  <path class="connector" d="M429.0 525.5 L438 520 L429.0 514.5"/>
+  <circle class="c-blue" cx="36" cy="598" r="12"/>
+  <text class="tag on-accent" x="36" y="603.5" text-anchor="middle">3</text>
+  <text class="label" x="56" y="604">Memory evolution</text>
+  <rect class="f-neutral" x="24" y="624" width="280" height="72" rx="8"/>
+  <text class="small" x="164" y="665.6" text-anchor="middle">Linked notes</text>
+  <rect class="f-blue" x="336" y="624" width="280" height="72" rx="8"/>
+  <text class="small" x="476" y="655.2" text-anchor="middle">LLM revises their</text>
+  <text class="small" x="476" y="676" text-anchor="middle">context, keywords, tags</text>
+  <path class="connector" d="M306 660 L334 660"/>
+  <path class="connector" d="M325.0 665.5 L334 660 L325.0 654.5"/>
+  <circle class="c-blue" cx="36" cy="738" r="12"/>
+  <text class="tag on-accent" x="36" y="743.5" text-anchor="middle">4</text>
+  <text class="label" x="56" y="744">Memory retrieval</text>
+  <rect class="f-neutral" x="24" y="764" width="124" height="72" rx="8"/>
+  <text class="small" x="86" y="805.6" text-anchor="middle">Query</text>
+  <rect class="f-neutral" x="180" y="764" width="124" height="72" rx="8"/>
+  <text class="small" x="242" y="805.6" text-anchor="middle">Embed it</text>
+  <path class="connector" d="M150 800 L178 800"/>
+  <path class="connector" d="M169.0 805.5 L178 800 L169.0 794.5"/>
+  <rect class="f-neutral" x="336" y="764" width="124" height="72" rx="8"/>
+  <text class="small" x="398" y="805.6" text-anchor="middle">Top-k notes</text>
+  <path class="connector" d="M306 800 L334 800"/>
+  <path class="connector" d="M325.0 805.5 L334 800 L325.0 794.5"/>
+  <rect class="f-blue" x="492" y="764" width="124" height="72" rx="8"/>
+  <text class="small" x="554" y="805.6" text-anchor="middle">LLM agent</text>
+  <path class="connector" d="M462 800 L490 800"/>
+  <path class="connector" d="M481.0 805.5 L490 800 L481.0 794.5"/>
+</svg>

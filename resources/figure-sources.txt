@@ -226,3 +226,10 @@ lecture-15/autometrics-pipeline.png
   Source PDF: https://arxiv.org/pdf/2512.17267v1#page=3
   CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
   Cropped and rasterized; surrounding text omitted. Shown on Lecture 15 PDF page 80.
+
+field-notes/model-routing/token-mix.svg
+field-notes/model-routing/cost-per-token.svg
+  Original wiki illustrations of the contributor's own Codex usage data
+  for the field note field-notes/model-routing-token-spend.md.
+  Prices: https://developers.openai.com/api/docs/pricing (read 2026-11-11).
+  Not reproductions of course or paper artwork.

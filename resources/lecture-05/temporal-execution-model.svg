@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="438" viewBox="0 0 640 438" role="img" aria-labelledby="title description">
+  <title id="title">Temporal's execution model</title>
+  <desc id="description">Redrawn from Lecture 5, PDF page 98. On the client side, your code defines activities, functional units that can fail, and a workflow that links them together; here the calendar steps extract event, select emoji, and add to calendar. Activity workers and workflow workers run them. On the server side, a task queue holds an activity queue and a workflow queue, and execution history and state are kept in storage, so a run's progress is not only in a worker's memory.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="438" rx="8"/>
+  <text class="heading" x="24" y="46">Temporal's execution model</text>
+  <text class="sub muted" x="24" y="80">Progress is recorded on the server, not only in a worker</text>
+  <text class="label" x="162" y="120" text-anchor="middle">Your code (client)</text>
+  <rect class="f-neutral" x="24" y="134" width="276" height="92" rx="8"/>
+  <rect class="f-pink" x="40" y="150" width="72" height="36" rx="8"/>
+  <text class="small" x="76" y="173.6" text-anchor="middle">extract</text>
+  <rect class="f-pink" x="128" y="150" width="72" height="36" rx="8"/>
+  <text class="small" x="164" y="173.6" text-anchor="middle">emoji</text>
+  <path class="connector s-teal" d="M112 168 L128 168"/>
+  <rect class="f-pink" x="216" y="150" width="72" height="36" rx="8"/>
+  <text class="small" x="252" y="173.6" text-anchor="middle">calendar</text>
+  <path class="connector s-teal" d="M200 168 L216 168"/>
+  <text class="small c-teal" x="162" y="212" text-anchor="middle">a workflow links the activities</text>
+  <text class="small c-pink" x="24" y="250">Activities are units of work that can fail.</text>
+  <rect class="f-neutral" x="24" y="266" width="276" height="112" rx="8"/>
+  <rect class="f-pink" x="40" y="282" width="116" height="80" rx="8"/>
+  <text class="bodyb" x="98" y="316.6" text-anchor="middle">Activity</text>
+  <text class="bodyb" x="98" y="340" text-anchor="middle">workers</text>
+  <rect class="f-teal" x="168" y="282" width="116" height="80" rx="8"/>
+  <text class="bodyb" x="226" y="316.6" text-anchor="middle">Workflow</text>
+  <text class="bodyb" x="226" y="340" text-anchor="middle">workers</text>
+  <path class="rule" d="M320 110 L320 390"/>
+  <text class="label" x="478" y="120" text-anchor="middle">Server</text>
+  <rect class="f-neutral" x="340" y="134" width="276" height="132" rx="8"/>
+  <rect class="f-pink" x="356" y="148" width="244" height="40" rx="8"/>
+  <text class="bodyb" x="478" y="174.3" text-anchor="middle">Activity queue</text>
+  <rect class="f-teal" x="356" y="196" width="244" height="40" rx="8"/>
+  <text class="bodyb" x="478" y="222.3" text-anchor="middle">Workflow queue</text>
+  <text class="small muted" x="478" y="256" text-anchor="middle">task queue</text>
+  <rect class="f-blue" x="398" y="282" width="160" height="48" rx="8"/>
+  <text class="bodyb" x="478" y="301.9" text-anchor="middle">Execution history</text>
+  <text class="small muted" x="478" y="323.3" text-anchor="middle">and state</text>
+  <path class="connector" d="M478 332 L478 350"/>
+  <path class="connector" d="M472.5 341.0 L478 350 L483.5 341.0"/>
+  <path class="connector" d="M483.5 341.0 L478 332 L472.5 341.0"/>
+  <path class="f-neutral" d="M418 362 A60 10 0 0 1 538 362 L538 392 A60 10 0 0 1 418 392 Z"/>
+  <path class="f-neutral" style="fill: none" d="M418 362 A60 10 0 0 0 538 362"/>
+  <text class="bodyb" x="478" y="388.3" text-anchor="middle">Storage</text>
+  <text class="small muted" x="24" y="428">Workers pull tasks from the queues. Activity names follow the guide’s example.</text>
+</svg>

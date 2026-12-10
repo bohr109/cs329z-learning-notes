@@ -2,13 +2,20 @@
 
 **Course material:** [Lecture 3 slides][lecture-slides] | [Lecture video](https://youtu.be/psLc-46GqY0) | [Course schedule](https://cs329z.stanford.edu/)
 
-Slide references below use PDF page numbers.
-
-Spoken explanations and classroom Q&A are cited with timestamp links such as "lecture video, 21:47". These additions paraphrase the video's automatic captions, which can contain recognition errors. Each link starts near the relevant explanation; follow the discussion from that point for context. Practical extensions remain labeled separately.
+**Reading time:** about 30 minutes. **Helpful first:** [Lecture 2, Part 1: What are language models?](02-llms-for-builders.md#part-1-what-are-language-models-slides-6-23).
 
 This note covers why RAG and the basic pipeline; indexing; retrieval and ranking; agentic RAG; and failure modes. The opening project guidance (PDF pages 4-8) is separate from the RAG lesson.
 
 Shorter concept guides: [retrieval units and indexing](../concepts/retrieval-units-and-indexing.md); [lexical, dense, and hybrid retrieval](../concepts/lexical-dense-and-hybrid-retrieval.md); [retrieval evaluation and answer grounding](../concepts/retrieval-evaluation-and-grounding.md); [agentic retrieval and stopping](../concepts/agentic-retrieval-and-stopping.md).
+
+<details>
+<summary>How this page cites sources</summary>
+
+Slide references below use PDF page numbers.
+
+Spoken explanations and classroom Q&A are cited with timestamp links such as "lecture video, 21:47". These additions paraphrase the video's automatic captions, which can contain recognition errors. Each link starts near the relevant explanation; follow the discussion from that point for context. Practical extensions remain labeled separately.
+
+</details>
 
 ## Part 1: Why RAG and how the pipeline works (slides 9-22)
 
@@ -24,15 +31,7 @@ The lecture asks which office hour this week is least crowded ([slide 10](https:
 
 The basic pipeline is **retrieve, then read/generate** ([slides 12-16](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=12)):
 
-```mermaid
-flowchart LR
-  Q["Question"] --> R["Retriever"]
-  D["Document collection"] --> R
-  R --> P["Relevant passages"]
-  Q --> G["Reader / generator"]
-  P --> G
-  G --> A["Answer grounded in passages"]
-```
+![Retrieve, then read: a retriever uses the question to search the document collection and returns relevant passages; a reader or generator uses the question and passages to produce a grounded answer.](../resources/rag-retrieve-then-read.svg)
 
 The **retriever** searches a collection and returns a small set of passages likely to help with the question. The **reader or generator** uses the question and those passages to produce an answer. Earlier open-domain question-answering systems used this retriever-reader pattern; modern RAG systems commonly use a language model as the generator ([slides 12-14](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=12)). The precise search method is a separate design choice, covered later in this lecture.
 
@@ -57,7 +56,7 @@ The original RAG model describes a retriever that scores passages for a question
 
 The slides distinguish **RAG-Sequence**, which uses passage evidence for a whole answer sequence, from **RAG-Token**, which can combine passage evidence separately while generating each token ([slide 16](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=16)). We do not need to implement either variant to understand the engineering idea: answer quality depends on both *which evidence gets retrieved* and *how the generator uses it*. Training the retriever and generator together is one approach presented in the slides ([slide 17](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=17)); many practical systems also assemble separately chosen retrievers and generators.
 
-**Lecture companion:** [Marginalizing over retrieved passages](03-rag-marginalization.md) explains why the negative marginal log-likelihood on slide 17 trains the retriever without passage labels, and what a system gives up by putting all top-K passages into one prompt.
+**Lecture companion:** [Marginalizing over retrieved passages](03a-rag-marginalization.md) explains why the negative marginal log-likelihood on slide 17 trains the retriever without passage labels, and what a system gives up by putting all top-K passages into one prompt.
 
 ### Generator and evidence from the original RAG system
 
@@ -91,13 +90,7 @@ This diagram uses *RAG* in a broader systems sense than the particular jointly t
 
 **Indexing** turns source documents into searchable units. Most of this work happens before a user asks a question: split or organize documents, attach useful context, compute representations, and store them in a search index. At query time, the retriever searches that index. The distinction matters because a source document can exist while the index is missing it, stale, or split in a way that hides the answer.
 
-```mermaid
-flowchart LR
-  A["Source documents"] --> B["Chunks and metadata"]
-  B --> C["Optional context enrichment"]
-  C --> D["Embeddings and search indexes"]
-  D --> E["Searchable collection"]
-```
+![Indexing happens before the question: source documents become chunks and metadata, optionally get added context, and are built into embeddings and search indexes. When a question arrives, the retriever searches those indexes and returns relevant passages.](../resources/rag-indexing-before-query.svg)
 
 An **embedding** is a vector representation produced by a model. A passage embedding tries to put chunks with related meaning near each other under a similarity measure such as cosine similarity or inner product ([PDF page 23](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=23)). The slide also lists word, token, multimodal, and graph embeddings; they represent different units, so they are not interchangeable. In a basic passage-retrieval setup, we compare an embedded query with embedded chunks. A vector can help match paraphrases, but it does not preserve every exact fact or identifier in a chunk.
 
@@ -157,23 +150,9 @@ The four methods change different parts of the searchable collection:
 
 This diagram shows where each method changes the material that the retriever can search. The paths can be combined.
 
-```mermaid
-flowchart TD
-  D["Source documents"] --> B["Select chunk boundaries"]
-  B --> F["Index original chunks"]
-  B --> C["Contextual Retrieval: add context text to each chunk"]
-  C --> CI["Build lexical and vector indexes"]
-  D --> E["Late Chunking: encode the long document"]
-  B --> P["Pool token vectors within chunk boundaries"]
-  E --> P
-  P --> V["Index chunk vectors with context"]
-  B --> R["RAPTOR: repeat clustering and summarization"]
-  R --> T["Index leaves and summary nodes"]
-  B --> G["GraphRAG: extract entities and relationships"]
-  G --> H["Index graph communities and summaries"]
-```
+![Where each indexing method acts. After source documents are split at chosen chunk boundaries: original chunks are indexed as written; Contextual Retrieval indexes LLM-written context plus each chunk; Late Chunking indexes chunk vectors pooled from a whole-document encoding; RAPTOR indexes leaves and summary nodes; GraphRAG indexes communities and their summaries. Paths can be combined.](../resources/indexing-methods-in-pipeline.svg)
 
-**Lecture companion:** [Choosing chunks and index structures](03-indexing.md) explains the methods from PDF pages 24-35 in more detail, with diagrams and source links.
+**Lecture companion:** [Choosing chunks and index structures](03b-indexing.md) explains the methods from PDF pages 24-35 in more detail, with diagrams and source links.
 
 ### Search many vectors without scanning them all
 
@@ -342,6 +321,6 @@ When a failed case reveals a gap in a searchable knowledge base, review whether 
 | Separate retrieval from answer quality. | [RAGFlow hybrid retrieval](../field-notes/ragflow-hybrid-retrieval.md): trace filters, candidates, ranking, and retrieval-test settings before generation. | If a needed chunk is missing, which stage would you inspect before changing the model? |
 | A stopping rule is not an evidence guarantee. | [Gemini LangGraph research loop](../field-notes/gemini-langgraph-research-agent.md): model sufficiency judgments operate inside a code-defined loop cap. | What should happen when the search budget ends while evidence is still insufficient? |
 
-Continue with [Retrieval and stopping](../PRACTICE_PATHS.md#retrieval-and-stopping).
+Continue with [Retrieval and stopping](../STUDY_GUIDE.md#retrieval-and-stopping).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture03.pdf

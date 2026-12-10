@@ -26,6 +26,8 @@ Any grader type can assess final-state or trajectory evidence. A script can insp
 
 Multiple valid answers, process requirements, subjective quality, and partial credit motivate going beyond one exact-match or binary test. They do not imply that code can never inspect a process or award partial credit.
 
+[Execution-based evaluation of code](execution-based-evaluation-of-code.md) explains what evidence HumanEval, SWE-bench, and ProgramBench obtain by running submitted code, and what a passing verdict can leave unknown.
+
 ## Distinguish the grader's two error directions
 
 Here, positive means the grader accepts the attempt:

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" font-size="13">
+  <title id="t">Wait on the prompt, or queue the risky step</title>
+  <desc id="d">Two timelines from the time the person leaves to the time they return. Top: the run stops on an approval prompt and all later work waits until the person returns and answers. Bottom: only the risky step goes into a queue, the rest of the task keeps running, and on return the person chooses Ship or Wait before the held step runs.</desc>
+  <style>
+    .ink{fill:#1f2328}.mute{fill:#57606a}.line{stroke:#8c959f}
+    .work{fill:#1a7f37}.risk{fill:#cf222e}.wait{fill:#d0d7de}.ask{fill:#0969da}
+    .bg{fill:#ffffff}
+    @media (prefers-color-scheme: dark){
+      .ink{fill:#e6edf3}.mute{fill:#9198a1}.line{stroke:#6e7681}
+      .work{fill:#238636}.risk{fill:#f85149}.wait{fill:#30363d}.ask{fill:#4493f8}.bg{fill:#0d1117}
+    }
+  </style>
+  <rect class="bg" width="760" height="330"/>
+  <!-- time axis -->
+  <line class="line" x1="140" y1="300" x2="740" y2="300" stroke-width="1"/>
+  <text class="mute" x="140" y="318">you leave: the agent answers</text>
+  <text class="mute" x="740" y="318" text-anchor="end">you return</text>
+
+  <!-- lane A -->
+  <text class="ink" x="20" y="62" font-weight="600">Wait on</text>
+  <text class="ink" x="20" y="78" font-weight="600">the prompt</text>
+  <rect class="work" x="140" y="50" width="90" height="34" rx="4"/>
+  <text x="185" y="72" text-anchor="middle" style="fill:#fff">work</text>
+  <rect class="risk" x="230" y="50" width="22" height="34" rx="4"/>
+  <rect class="wait" x="252" y="50" width="420" height="34" rx="4"/>
+  <text class="ink" x="462" y="72" text-anchor="middle">prompt waits, everything behind it waits</text>
+  <rect class="ask" x="672" y="50" width="22" height="34" rx="4"/>
+  <rect class="work" x="694" y="50" width="46" height="34" rx="4"/>
+  <text class="mute" x="241" y="104" text-anchor="middle">risky step</text>
+  <text class="mute" x="683" y="104" text-anchor="middle">you answer</text>
+
+  <!-- lane B -->
+  <text class="ink" x="20" y="172" font-weight="600">Queue the</text>
+  <text class="ink" x="20" y="188" font-weight="600">risky step</text>
+  <rect class="work" x="140" y="160" width="90" height="34" rx="4"/>
+  <text x="185" y="182" text-anchor="middle" style="fill:#fff">work</text>
+  <rect class="risk" x="230" y="160" width="22" height="34" rx="4"/>
+  <rect class="work" x="252" y="160" width="300" height="34" rx="4"/>
+  <text x="402" y="182" text-anchor="middle" style="fill:#fff">build, test, review keep going</text>
+  <rect class="wait" x="552" y="160" width="120" height="34" rx="4"/>
+  <text class="ink" x="612" y="182" text-anchor="middle">done, waits</text>
+  <rect class="ask" x="672" y="160" width="22" height="34" rx="4"/>
+  <rect class="risk" x="694" y="160" width="46" height="34" rx="4"/>
+  <text class="mute" x="241" y="214" text-anchor="middle">risky step</text>
+  <text class="mute" x="241" y="230" text-anchor="middle">goes to queue</text>
+  <text class="mute" x="683" y="214" text-anchor="middle">Ship or Wait</text>
+  <text class="mute" x="683" y="230" text-anchor="middle">on the task page</text>
+  <text class="mute" x="740" y="250" text-anchor="end">held step runs</text>
+  <path class="line" d="M241 238 C241 290 717 290 717 258" fill="none" stroke-dasharray="4 4" stroke-width="1.5"/>
+</svg>

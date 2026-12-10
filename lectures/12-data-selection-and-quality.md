@@ -2,13 +2,22 @@
 
 **Course material:** [Lecture 12 slides][lecture-slides] | [Lecture recording][lecture-video] | [Course schedule](https://cs329z.stanford.edu/)
 
-The recording title says “Lecture 11.” This note follows the course slide numbering.
+**Reading time:** about 35 minutes. **Helpful first:** [Lecture 11: What Data Do Agents Need?](11-what-data-do-agents-need.md).
 
-Slide links below use PDF page numbers. The five study parts follow the [lecture roadmap on PDF page 4](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=4): motivation, which tasks are worth training on, which trajectories are worth imitating, more data versus better data, and takeaways. All five parts are drafted below.
+The five study parts follow the [lecture roadmap on PDF page 4](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=4): motivation, which tasks are worth training on, which trajectories are worth imitating, more data versus better data, and takeaways. All five parts are drafted below.
 
 Related reading: [Lecture 11: What Data Do Agents Need?](11-what-data-do-agents-need.md); [Lecture 9: Optimization](09-optimization.md); [agent trajectories and loss masking](../concepts/agent-trajectories-and-loss-masking.md); [verifiable tasks and environment synthesis](../concepts/verifiable-tasks-and-environment-synthesis.md).
 
 Lecture 12 concept guides: [task difficulty and adaptive curricula](../concepts/task-difficulty-and-adaptive-curricula.md); [trajectory quality and segment selection](../concepts/trajectory-quality-and-segment-selection.md); [learning from failed trajectories](../concepts/learning-from-failed-trajectories.md); [data curation, scale, and diversity](../concepts/data-curation-scale-and-diversity.md).
+
+<details>
+<summary>How this page cites sources</summary>
+
+The recording title says “Lecture 11.” This note follows the course slide numbering.
+
+Slide links below use PDF page numbers.
+
+</details>
 
 ## Part 1: Motivation (PDF pages 5-12)
 
@@ -458,7 +467,7 @@ The next lecture asks how to tell whether an agent actually improved. Better-sel
 | Automated checks decide what is kept, and an LLM judgment can be wrong. | [Fail-closed memory critic](../field-notes/fail-closed-memory-critic.md): a critic that failed returned a pass, so unvetted results entered memory as successful examples; a local 7B experiment with published results and simulated failures compares write-gate defaults. | What does an unavailable grader permit, and how would you measure the cost of rejecting useful content? |
 | Run positive and negative controls on generated exercises. | [Agent-written answer keys](../field-notes/agent-written-answer-keys.md): running the unchanged starting code as a negative control exposed a refactoring-grader gap; same-family auditors and private evidence limit the broader claims. | Would the starting state fail and a valid solution pass, and which alternative solutions remain untested? |
 
-Continue with [Checks and outcomes](../PRACTICE_PATHS.md#checks-and-outcomes).
+Continue with [Checks and outcomes](../STUDY_GUIDE.md#checks-and-outcomes).
 
 [lecture-slides]: https://web.stanford.edu/class/cs329z/slides/lecture12.pdf
 [lecture-video]: https://www.youtube.com/watch?v=y2cwbmOy12U

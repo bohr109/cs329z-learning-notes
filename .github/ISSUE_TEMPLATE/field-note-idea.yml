@@ -1,0 +1,42 @@
+name: Propose a field note
+description: Share a decision, failure, investigation, or open question from a system you built or studied.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Partial results and failed approaches are welcome. You don't need numbers or a finished product. See the [field-note guide](https://github.com/bohr109/cs329z-learning-notes/blob/main/field-notes/README.md) for what a note covers.
+  - type: textarea
+    id: case
+    attributes:
+      label: The case
+      description: What system or task, and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What you observed
+      description: What you did or inspected, and what it showed. Say if something is a proposal you haven't tested.
+    validations:
+      required: true
+  - type: input
+    id: course
+    attributes:
+      label: Course connection
+      description: Which lecture or concept does it help explain?
+    validations:
+      required: false
+  - type: textarea
+    id: open
+    attributes:
+      label: What's still uncertain?
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I've left out private code, credentials, customer data, and other sensitive details.
+          required: true

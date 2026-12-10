@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 700" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" font-size="13">
+  <title id="t">What the person sees: the task page at each stage, then one question</title>
+  <desc id="d">Four sketches of one task page while the agent works alone. At Spec, the page shows the approved plan. At Execute, it adds the change, two decisions the agent made alone, and a queue with one held step, a git push. At Verify, it adds the review result, 0 blocking findings. At Deliver, the queue holds two steps, the git push and a pull request. When the person returns, they read the Decisions and Queue sections and answer one question, Ship the queued steps, with Ship now or Wait. Ship now runs the held steps. Wait keeps them in the queue.</desc>
+  <style>
+    .ink{fill:#1f2328}.mute{fill:#57606a}.line{stroke:#8c959f}
+    .bg{fill:#ffffff}.card{fill:#f6f8fa;stroke:#d0d7de}
+    .new{fill:#dafbe1;stroke:#2da44e}.kept{fill:#ffffff;stroke:#d0d7de}
+    .held{fill:#ffebe9;stroke:#cf222e}.empty{fill:none;stroke:#d0d7de;stroke-dasharray:4 3}
+    .ask{fill:#ddf4ff;stroke:#0969da}.btn{fill:#0969da}.btn2{fill:#ffffff;stroke:#8c959f}
+    @media (prefers-color-scheme: dark){
+      .ink{fill:#e6edf3}.mute{fill:#9198a1}.line{stroke:#6e7681}
+      .bg{fill:#0d1117}.card{fill:#161b22;stroke:#30363d}
+      .new{fill:#12261e;stroke:#3fb950}.kept{fill:#0d1117;stroke:#30363d}
+      .held{fill:#2d1214;stroke:#f85149}.empty{fill:none;stroke:#30363d;stroke-dasharray:4 3}
+      .ask{fill:#0c2d4a;stroke:#4493f8}.btn{fill:#1f6feb}.btn2{fill:#0d1117;stroke:#6e7681}
+    }
+  </style>
+  <rect class="bg" width="760" height="700"/>
+  <text class="ink" x="20" y="30" font-weight="600" font-size="15">While you are away: the agent works, and the page grows</text>
+  <rect class="new" x="20" y="44" width="14" height="12" rx="2"/><text class="mute" x="40" y="54">added at this stage</text>
+  <rect class="held" x="180" y="44" width="14" height="12" rx="2"/><text class="mute" x="200" y="54">held for you</text>
+  <rect class="empty" x="300" y="44" width="14" height="12" rx="2"/><text class="mute" x="320" y="54">not yet</text>
+  <rect class="card" x="20" y="70" width="350" height="208" rx="8"/>
+  <text class="ink" x="36" y="96" font-weight="600">1. Spec</text>
+  <text class="mute" x="354" y="96" text-anchor="end">task page</text>
+  <rect class="new" x="36" y="110" width="318" height="26" rx="4"/>
+  <text class="ink" x="46" y="127">Plan: what the agent will do, approved</text>
+  <rect class="empty" x="36" y="142" width="318" height="26" rx="4"/>
+  <text class="mute" x="46" y="159">Change</text>
+  <rect class="empty" x="36" y="174" width="318" height="26" rx="4"/>
+  <text class="mute" x="46" y="191">Review</text>
+  <rect class="empty" x="36" y="206" width="318" height="26" rx="4"/>
+  <text class="mute" x="46" y="223">Decisions the agent made</text>
+  <rect class="empty" x="36" y="238" width="318" height="26" rx="4"/>
+  <text class="mute" x="46" y="255">Queue</text>
+  <rect class="card" x="390" y="70" width="350" height="208" rx="8"/>
+  <text class="ink" x="406" y="96" font-weight="600">2. Execute</text>
+  <text class="mute" x="724" y="96" text-anchor="end">task page</text>
+  <rect class="kept" x="406" y="110" width="318" height="26" rx="4"/>
+  <text class="ink" x="416" y="127">Plan</text>
+  <rect class="new" x="406" y="142" width="318" height="26" rx="4"/>
+  <text class="ink" x="416" y="159">Change: the diff</text>
+  <rect class="empty" x="406" y="174" width="318" height="26" rx="4"/>
+  <text class="mute" x="416" y="191">Review</text>
+  <rect class="new" x="406" y="206" width="318" height="26" rx="4"/>
+  <text class="ink" x="416" y="223">Decisions: 2 local choices, logged</text>
+  <rect class="held" x="406" y="238" width="318" height="26" rx="4"/>
+  <text class="ink" x="416" y="255">Queue: 1 held: git push</text>
+  <rect class="card" x="20" y="316" width="350" height="208" rx="8"/>
+  <text class="ink" x="36" y="342" font-weight="600">3. Verify</text>
+  <text class="mute" x="354" y="342" text-anchor="end">task page</text>
+  <rect class="kept" x="36" y="356" width="318" height="26" rx="4"/>
+  <text class="ink" x="46" y="373">Plan</text>
+  <rect class="kept" x="36" y="388" width="318" height="26" rx="4"/>
+  <text class="ink" x="46" y="405">Change</text>
+  <rect class="new" x="36" y="420" width="318" height="26" rx="4"/>
+  <text class="ink" x="46" y="437">Review: 0 blocking findings</text>
+  <rect class="kept" x="36" y="452" width="318" height="26" rx="4"/>
+  <text class="ink" x="46" y="469">Decisions the agent made: 2 local choices</text>
+  <rect class="held" x="36" y="484" width="318" height="26" rx="4"/>
+  <text class="ink" x="46" y="501">Queue: 1 held: git push</text>
+  <rect class="card" x="390" y="316" width="350" height="208" rx="8"/>
+  <text class="ink" x="406" y="342" font-weight="600">4. Deliver</text>
+  <text class="mute" x="724" y="342" text-anchor="end">task page</text>
+  <rect class="kept" x="406" y="356" width="318" height="26" rx="4"/>
+  <text class="ink" x="416" y="373">Plan</text>
+  <rect class="kept" x="406" y="388" width="318" height="26" rx="4"/>
+  <text class="ink" x="416" y="405">Change</text>
+  <rect class="kept" x="406" y="420" width="318" height="26" rx="4"/>
+  <text class="ink" x="416" y="437">Review</text>
+  <rect class="kept" x="406" y="452" width="318" height="26" rx="4"/>
+  <text class="ink" x="416" y="469">Decisions the agent made: 2 local choices</text>
+  <rect class="held" x="406" y="484" width="318" height="26" rx="4"/>
+  <text class="ink" x="416" y="501">Queue: 2 held: git push, pull request</text>
+  <text class="ink" x="20" y="576" font-weight="600" font-size="15">When you return: read two sections, answer one question</text>
+  <rect class="ask" x="20" y="590" width="720" height="92" rx="8"/>
+  <text class="ink" x="40" y="616">1. Read "Decisions the agent made": was each local choice right?</text>
+  <text class="ink" x="40" y="636">2. Read "Queue": do you want each held step to go out?</text>
+  <text class="ink" x="40" y="662" font-weight="600">Ship the queued steps?</text>
+  <rect class="btn" x="230" y="645" width="110" height="26" rx="4"/>
+  <text x="285" y="662" text-anchor="middle" style="fill:#fff">Ship now</text>
+  <rect class="btn2" x="352" y="645" width="80" height="26" rx="4"/>
+  <text class="ink" x="392" y="662" text-anchor="middle">Wait</text>
+  <text class="mute" x="448" y="656">Ship now: the held steps run.</text>
+  <text class="mute" x="448" y="672">Wait: they stay in the queue.</text>
+</svg>

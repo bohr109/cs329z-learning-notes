@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="452" viewBox="0 0 640 452" role="img" aria-labelledby="title description">
+  <title id="title">Pretraining, midtraining, posttraining</title>
+  <desc id="description">Drawn for this guide from Lecture 2, PDF pages 101 to 116, and the lecturer's answer about how the stages differ. Pretraining predicts next tokens over a broad, filtered and deduplicated text mix. Midtraining shifts the mix toward target domains such as code or math. Posttraining shapes assistant behavior with instruction fine-tuning, learning from human preferences, and reinforcement learning with verifiable rewards. Across the stages, mostly the data changes: in pretraining you don't really know what is in it, in midtraining you have a sense of it, and in posttraining you know exactly.</desc>
+  <style>
+    svg { color-scheme: light dark; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; fill: #18181b; }
+    .background { fill: #ffffff; }
+    .muted { fill: #52525b; }
+    .on-accent { fill: #ffffff; }
+    .mono, .monob { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .connector { fill: none; stroke: #a1a1aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 6; }
+    .rule { stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .mono { font-size: 14px; font-weight: 400; }
+    .monob { font-size: 14px; font-weight: 650; }
+    .heading { font-size: 28px; font-weight: 650; }
+    .sub { font-size: 20px; font-weight: 400; }
+    .label { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 400; }
+    .bodyb { font-size: 18px; font-weight: 650; }
+    .small { font-size: 16px; font-weight: 400; }
+    .tag { font-size: 16px; font-weight: 700; }
+    .f-neutral { fill: #fafafa; stroke: #d4d4d8; stroke-width: 2; }
+    .c-neutral { fill: #52525b; }
+    .s-neutral { stroke: #52525b; }
+    .f-blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 2; }
+    .c-blue { fill: #1d4ed8; }
+    .s-blue { stroke: #1d4ed8; }
+    .f-teal { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 2; }
+    .c-teal { fill: #0f766e; }
+    .s-teal { stroke: #0f766e; }
+    .f-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 2; }
+    .c-amber { fill: #b45309; }
+    .s-amber { stroke: #b45309; }
+    .f-pink { fill: #fdf2f8; stroke: #fbcfe8; stroke-width: 2; }
+    .c-pink { fill: #be185d; }
+    .s-pink { stroke: #be185d; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #18181b; }
+      text { fill: #fafafa; }
+      .muted { fill: #d4d4d8; }
+      .on-accent { fill: #18181b; }
+      .connector { stroke: #71717a; }
+      .rule { stroke: #52525b; }
+      .f-neutral { fill: #27272a; stroke: #52525b; }
+      .c-neutral { fill: #d4d4d8; }
+      .s-neutral { stroke: #d4d4d8; }
+      .f-blue { fill: #172337; stroke: #38577c; }
+      .c-blue { fill: #93c5fd; }
+      .s-blue { stroke: #93c5fd; }
+      .f-teal { fill: #142e2b; stroke: #32645a; }
+      .c-teal { fill: #5eead4; }
+      .s-teal { stroke: #5eead4; }
+      .f-amber { fill: #30291a; stroke: #8b7539; }
+      .c-amber { fill: #fcd34d; }
+      .s-amber { stroke: #fcd34d; }
+      .f-pink { fill: #351a2a; stroke: #7a3a5c; }
+      .c-pink { fill: #f9a8d4; }
+      .s-pink { stroke: #f9a8d4; }
+    }
+  </style>
+
+  <rect class="background" width="640" height="452" rx="8"/>
+  <text class="heading" x="24" y="46">Three training stages</text>
+  <text class="sub muted" x="24" y="80">Mostly, what changes is the data</text>
+  <rect class="f-neutral" x="24" y="104" width="184" height="188" rx="8"/>
+  <text class="label" x="116" y="136" text-anchor="middle">Pretraining</text>
+  <text class="small" x="116" y="168" text-anchor="middle">broad text mix</text>
+  <text class="small muted" x="116" y="212" text-anchor="middle">extract text, detect</text>
+  <text class="small muted" x="116" y="234" text-anchor="middle">language, filter,</text>
+  <text class="small muted" x="116" y="256" text-anchor="middle">deduplicate</text>
+  <rect class="f-amber" x="228" y="104" width="184" height="188" rx="8"/>
+  <text class="label" x="320" y="136" text-anchor="middle">Midtraining</text>
+  <text class="small" x="320" y="168" text-anchor="middle">mix shifts toward</text>
+  <text class="small muted" x="320" y="190" text-anchor="middle">target domains</text>
+  <text class="small muted" x="320" y="234" text-anchor="middle">e.g. code, math</text>
+  <path class="connector" d="M212 198 L224 198"/>
+  <path class="connector" d="M215.0 203.5 L224 198 L215.0 192.5"/>
+  <rect class="f-teal" x="432" y="104" width="184" height="188" rx="8"/>
+  <text class="label" x="524" y="136" text-anchor="middle">Posttraining</text>
+  <text class="small" x="524" y="168" text-anchor="middle">shape behavior</text>
+  <text class="small muted" x="524" y="212" text-anchor="middle">instruction tuning</text>
+  <text class="small muted" x="524" y="234" text-anchor="middle">human preferences</text>
+  <text class="small muted" x="524" y="256" text-anchor="middle">verifiable rewards</text>
+  <path class="connector" d="M416 198 L428 198"/>
+  <path class="connector" d="M419.0 203.5 L428 198 L419.0 192.5"/>
+  <text class="bodyb" x="24" y="330">How well do you know the training data?</text>
+  <defs><linearGradient id="know" x1="0" x2="1"><stop offset="0" stop-color="#a1a1aa" stop-opacity="0.15"/><stop offset="1" stop-color="#14b8a6" stop-opacity="0.9"/></linearGradient></defs>
+  <rect x="24" y="348" width="592" height="18" rx="9" fill="url(#know)"/>
+  <text class="small muted" x="116" y="392" text-anchor="middle">not really</text>
+  <text class="small muted" x="320" y="392" text-anchor="middle">a sense of it</text>
+  <text class="small muted" x="524" y="392" text-anchor="middle">exactly</text>
+  <text class="small muted" x="24" y="432">The lecturer: between stages, mostly the data distribution changes.</text>
+</svg>
