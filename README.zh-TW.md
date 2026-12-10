@@ -4,7 +4,7 @@
 
 [![內容授權：CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE) [![程式碼授權：MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE-CODE)
 
-這是史丹佛大學 CS 329Z（一門關於 AI 代理人的課程）的非官方社群 wiki。內容包含 **17 份課堂導讀**與 **50 篇以上的實務筆記（field notes）**，介紹如何建構、測試與除錯 AI 代理人。
+這是史丹佛大學 CS 329Z（一門關於 AI 代理人的課程）的非官方社群 wiki。內容包含 **17 份課堂導讀**與 **60 篇以上的實務筆記（field notes）**，介紹如何建構、測試與除錯 AI 代理人。
 
 > **語言說明：** 本頁是英文 README 的中文版。wiki 的其他頁面目前以英文撰寫，下方連結會帶你到英文原文。
 

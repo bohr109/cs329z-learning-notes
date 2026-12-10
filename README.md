@@ -4,7 +4,7 @@
 
 [![Content license: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE) [![Code license: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE-CODE)
 
-An unofficial community wiki for Stanford's CS 329Z, a course on AI agents. It has **17 lecture guides** and **50+ field notes** on how to build, test, and debug agents.
+An unofficial community wiki for Stanford's CS 329Z, a course on AI agents. It has **17 lecture guides** and **60+ field notes** on how to build, test, and debug agents.
 
 **New to AI agents?** You don't need to be enrolled in the course or to have built an agent. Knowing what an API is helps. Pick the row that fits you:
 
