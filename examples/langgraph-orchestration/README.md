@@ -2,7 +2,7 @@
 
 Lecture 5 builds a small calendar workflow in LangGraph: read a request, check that it has a title, date, and time, then add it to a calendar. This notebook rebuilds that workflow in code you can run and change. You don't need a model API key. The two steps that call a model in the lecture are replaced by simple Python stand-ins.
 
-**This is a contributor example, not a course lab.** It was written for these notes and follows [Lecture 5, Part 3](../../lectures/05-frameworks-and-orchestration.md#part-3-langgraph---state-nodes-and-edges-pdf-pages-52-77). Section 6, where the run stops and waits for a person to approve the calendar write, goes beyond the slides. The lecture covers that kind of durability with Temporal, not LangGraph ([Part 5](../../lectures/05-frameworks-and-orchestration.md#part-5-orchestration-and-telemetry-pdf-pages-90-122)).
+**This is a contributor example, not a course lab.** It was written for these notes and follows [Lecture 5, Part 3](../../lectures/05-frameworks-and-orchestration.md#part-3-langgraph---state-nodes-and-edges-pdf-pages-52-77). Section 6, where the run stops and waits for a person to approve the calendar write (simulated: it only prints the event), goes beyond the slides. The lecture covers that kind of durability with Temporal, not LangGraph ([Part 5](../../lectures/05-frameworks-and-orchestration.md#part-5-orchestration-and-telemetry-pdf-pages-90-122)).
 
 Some of the code is adapted from [LangChain Academy](https://github.com/langchain-ai/langchain-academy) under the MIT License. Details are under "Sources and license" below.
 
