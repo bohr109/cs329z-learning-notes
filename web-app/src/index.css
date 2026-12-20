@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: clamp(15px, 0.92vw + 1px, 18px);
+    scroll-behavior: smooth;
+  }
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #fff6e5;
+    color: #0f172a;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #fef0d4;
+    border-left: 2.5px solid #0f172a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #f59e0b;
+    border: 2px solid #0f172a;
+    border-radius: 6px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ef4444;
+  }
+}
+
+/* Crisp font utility overrides so Bangers never clips or faux-bolds */
+.font-comic {
+  font-family: 'Bangers', 'Space Grotesk', sans-serif;
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: 0.045em;
+}
+.font-kanji {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+}
+
+/* Warm Washi Paper + Subtle Manga Halftone Background */
+.comic-paper-bg {
+  background-color: #fff6e5;
+  background-image:
+    radial-gradient(rgba(15, 23, 42, 0.05) 1.2px, transparent 1.2px),
+    radial-gradient(ellipse 90% 45% at 8% 0%, rgba(251, 191, 36, 0.2), transparent 60%),
+    radial-gradient(ellipse 75% 40% at 92% 6%, rgba(56, 189, 248, 0.16), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 85% 96%, rgba(244, 63, 94, 0.12), transparent 60%);
+  background-size: 22px 22px, 100% 100%, 100% 100%, 100% 100%;
+}
+
+.halftone-dots {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.11) 1.3px, transparent 1.3px);
+  background-size: 12px 12px;
+}
+
+/* Primary Comic Panel & Button System (standardized 3px / 2.5px ink) */
+.comic-panel {
+  background-color: #fffdf7;
+  border: 3px solid #0f172a;
+  box-shadow: 5px 5px 0px #0f172a;
+  border-radius: 18px;
+}
+
+.comic-panel-hover {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.comic-panel-hover:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0px #0f172a;
+}
+
+.comic-btn {
+  border: 2.5px solid #0f172a;
+  box-shadow: 3px 3px 0px #0f172a;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.comic-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #0f172a;
+}
+.comic-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #0f172a;
+}
+
+/* Crisp KaTeX light-comic overrides */
+.katex {
+  font-size: 1.15em;
+  color: #0f172a;
+  font-weight: 600;
+}
+.katex-display {
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0.25rem;
+}
+
+/* Speech bubble tail pointing toward Jiraiya */
+.speech-tail::after {
+  content: '';
+  position: absolute;
+  bottom: -11px;
+  right: 32px;
+  width: 18px;
+  height: 18px;
+  background: inherit;
+  border-right: 3px solid #0f172a;
+  border-bottom: 3px solid #0f172a;
+  transform: rotate(45deg);
+}
+
+/* Comic SFX tilted stamp */
+.sfx-stamp {
+  font-family: 'Bangers', 'Space Grotesk', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-shadow: 2px 2px 0px #0f172a;
+}
+
+/* Chunky comic range slider */
+input[type='range'].chakra-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 9999px;
+  background: #fef0d4;
+  border: 2.5px solid #0f172a;
+  outline: none;
+}
+input[type='range'].chakra-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #0ea5e9;
+  border: 3px solid #0f172a;
+  box-shadow: 2px 2px 0px #0f172a;
+  cursor: pointer;
+}
+input[type='range'].chakra-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #0ea5e9;
+  border: 3px solid #0f172a;
+  box-shadow: 2px 2px 0px #0f172a;
+  cursor: pointer;
+}
+
+/* Motion library (respects prefers-reduced-motion) */
+@keyframes chakra-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes sun-rays-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes cloud-drift {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(18px); }
+}
+@keyframes chakra-dash {
+  to { stroke-dashoffset: -36; }
+}
+@keyframes petal-drift {
+  0% { transform: translate(0, -10px) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.85; }
+  100% { transform: translate(-45px, 240px) rotate(220deg); opacity: 0; }
+}
+@keyframes float-idle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes alert-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+.animate-chakra-spin { animation: chakra-spin 10s linear infinite; }
+.animate-sun-rays { animation: sun-rays-spin 42s linear infinite; transform-origin: 420px 190px; }
+.animate-cloud-a { animation: cloud-drift 11s ease-in-out infinite; }
+.animate-cloud-b { animation: cloud-drift 15s ease-in-out infinite reverse; }
+.animate-chakra-dash { animation: chakra-dash 1.2s linear infinite; }
+.animate-petal { animation: petal-drift 7.5s linear infinite; }
+.animate-float-idle { animation: float-idle 3.6s ease-in-out infinite; }
+.animate-alert-shake { animation: alert-shake 0.42s ease-in-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-chakra-spin,
+  .animate-sun-rays,
+  .animate-cloud-a,
+  .animate-cloud-b,
+  .animate-chakra-dash,
+  .animate-petal,
+  .animate-float-idle,
+  .animate-alert-shake {
+    animation: none !important;
+  }
+}
