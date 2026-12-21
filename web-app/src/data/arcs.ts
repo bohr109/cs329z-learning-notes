@@ -19,6 +19,10 @@ export const ARCS: ArcDefinition[] = [
         slideUrl: 'https://web.stanford.edu/class/cs329z/slides/lecture01.pdf',
       },
       {
+        label: 'Lecture 1a: History of Agents',
+        path: 'lectures/01a-history-of-agents.md',
+      },
+      {
         label: 'Lecture 1c: Agentless, SWE-agent & AlphaCode 2',
         path: 'lectures/01c-workflow-and-agent-examples.md',
       },
@@ -26,6 +30,10 @@ export const ARCS: ArcDefinition[] = [
         label: 'Lecture 2: LLMs for Builders',
         path: 'lectures/02-llms-for-builders.md',
         slideUrl: 'https://web.stanford.edu/class/cs329z/slides/lecture02.pdf',
+      },
+      {
+        label: 'Lecture 2b: Inference & Training Dry Run',
+        path: 'lectures/02b-inference-and-training-dry-run.md',
       },
       {
         label: 'Lecture 5: Frameworks & Orchestration',
@@ -148,6 +156,10 @@ export const ARCS: ArcDefinition[] = [
         label: 'Lecture 2: Prefill, Decode & KV Cache',
         path: 'lectures/02-llms-for-builders.md',
         slideUrl: 'https://web.stanford.edu/class/cs329z/slides/lecture02.pdf',
+      },
+      {
+        label: 'Lecture 2a: Transformer Worked Example (Q/K/V)',
+        path: 'lectures/02a-transformer-worked-example.md',
       },
       {
         label: 'Lecture 6: Context Management Patterns',
@@ -288,6 +300,10 @@ export const ARCS: ArcDefinition[] = [
         label: 'Lecture 3: RAG + Agents',
         path: 'lectures/03-rag-and-agents.md',
         slideUrl: 'https://web.stanford.edu/class/cs329z/slides/lecture03.pdf',
+      },
+      {
+        label: 'Lecture 3a: Marginalizing Over Passages',
+        path: 'lectures/03a-rag-marginalization.md',
       },
       {
         label: 'Lecture 3b: Indexing & Contextual Retrieval',

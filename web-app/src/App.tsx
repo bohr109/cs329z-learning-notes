@@ -9,8 +9,9 @@ import { JiraiyaHUD } from './components/jiraiya/JiraiyaHUD';
 import { MountMyobokuMap } from './components/three/MountMyobokuMap';
 import { ArcModuleView } from './components/arc/ArcModuleView';
 import { ProfileView } from './components/profile/ProfileView';
+import { FoundationsView } from './components/foundations/FoundationsView';
 
-type AppView = 'map' | 'arc' | 'profile';
+type AppView = 'map' | 'arc' | 'profile' | 'foundations';
 
 const ScrollUnfurlCurtain: React.FC<{ active: boolean; title: string; color: string }> = ({
   active,
@@ -50,6 +51,7 @@ const ScrollUnfurlCurtain: React.FC<{ active: boolean; title: string; color: str
 const DojoShell: React.FC = () => {
   const [view, setView] = useState<AppView>('map');
   const [activeArcId, setActiveArcId] = useState<ArcId>(ARCS[0].id);
+  const [foundationTopicId, setFoundationTopicId] = useState<string | undefined>(undefined);
   const [searchOpen, setSearchOpen] = useState(false);
   const [unfurling, setUnfurling] = useState<{ title: string; color: string } | null>(null);
 
@@ -84,6 +86,7 @@ const DojoShell: React.FC = () => {
         currentView={view}
         activeArcTitle={activeArc.title}
         onGoHome={() => setView('map')}
+        onOpenFoundations={() => setView('foundations')}
         onOpenProfile={() => setView('profile')}
         onOpenSearch={() => setSearchOpen(true)}
       />
@@ -129,6 +132,21 @@ const DojoShell: React.FC = () => {
             <ProfileView onSelectArc={enterArc} />
           </motion.div>
         )}
+
+        {view === 'foundations' && (
+          <motion.div
+            key="view-foundations"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <FoundationsView
+              onBack={() => setView('map')}
+              initialTopicId={foundationTopicId}
+            />
+          </motion.div>
+        )}
       </AnimatePresence>
 
       <ScrollUnfurlCurtain
@@ -141,6 +159,10 @@ const DojoShell: React.FC = () => {
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
         onSelectArc={enterArc}
+        onSelectFoundation={(id) => {
+          setFoundationTopicId(id);
+          setView('foundations');
+        }}
       />
 
       <JiraiyaHUD />

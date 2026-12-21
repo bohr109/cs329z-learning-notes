@@ -1,13 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Flame, Map, Radar, Search, Zap } from 'lucide-react';
+import { Flame, Layers, Map, Radar, Search, Zap } from 'lucide-react';
 import { useProgress } from '../../store/progressStore';
 import { getNextRank, getRankForXp } from '../../data/ranks';
 
 interface TopNavProps {
-  currentView: 'map' | 'arc' | 'profile';
+  currentView: 'map' | 'arc' | 'profile' | 'foundations';
   activeArcTitle?: string;
   onGoHome: () => void;
+  onOpenFoundations: () => void;
   onOpenProfile: () => void;
   onOpenSearch: () => void;
 }
@@ -16,6 +17,7 @@ export const TopNav: React.FC<TopNavProps> = ({
   currentView,
   activeArcTitle,
   onGoHome,
+  onOpenFoundations,
   onOpenProfile,
   onOpenSearch,
 }) => {
@@ -58,6 +60,7 @@ export const TopNav: React.FC<TopNavProps> = ({
         <nav aria-label="Primary navigation" className="flex items-center gap-2">
           {[
             { id: 'map', label: 'World Map', icon: Map, color: '#38BDF8', action: onGoHome },
+            { id: 'foundations', label: 'Foundations', icon: Layers, color: '#C4B5FD', action: onOpenFoundations },
             { id: 'profile', label: 'Mastery', icon: Radar, color: '#FBBF24', action: onOpenProfile },
           ].map((item) => {
             const Icon = item.icon;

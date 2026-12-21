@@ -3,12 +3,14 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ExternalLink, Search, X } from 'lucide-react';
 import { ARCS } from '../../data/arcs';
 import { FIELD_SCROLLS } from '../../data/fieldScrolls';
+import { FOUNDATION_TOPICS } from '../../data/foundations/registry';
 import { ArcId } from '../../types/dojo';
 
 interface GlobalSearchDrawerProps {
   open: boolean;
   onClose: () => void;
   onSelectArc: (arcId: ArcId) => void;
+  onSelectFoundation?: (topicId: string) => void;
 }
 
 const GLOSSARY_QUICK = [
@@ -26,12 +28,23 @@ const GLOSSARY_QUICK = [
   { term: 'GUM', def: 'General User Models inferred from always-on computer use.' },
 ];
 
-export const GlobalSearchDrawer: React.FC<GlobalSearchDrawerProps> = ({ open, onClose, onSelectArc }) => {
+export const GlobalSearchDrawer: React.FC<GlobalSearchDrawerProps> = ({ open, onClose, onSelectArc, onSelectFoundation }) => {
   const [query, setQuery] = useState('');
   const q = query.trim().toLowerCase();
 
   const matchingArcs = useMemo(
     () => ARCS.filter((a) => !q || a.title.toLowerCase().includes(q) || a.subtitle.toLowerCase().includes(q)),
+    [q]
+  );
+  const matchingFoundations = useMemo(
+    () =>
+      FOUNDATION_TOPICS.filter(
+        (t) =>
+          !q ||
+          t.title.toLowerCase().includes(q) ||
+          t.category.toLowerCase().includes(q) ||
+          t.tagline.toLowerCase().includes(q)
+      ),
     [q]
   );
   const matchingScrolls = useMemo(
@@ -89,6 +102,27 @@ export const GlobalSearchDrawer: React.FC<GlobalSearchDrawerProps> = ({ open, on
                   ))}
                 </div>
               </div>
+
+              {onSelectFoundation && matchingFoundations.length > 0 && (
+                <div>
+                  <h3 className="mb-2 font-comic text-xl text-[#0F172A]">Foundations &amp; Bridges ({matchingFoundations.length})</h3>
+                  <div className="space-y-2">
+                    {matchingFoundations.map((t) => (
+                      <button
+                        key={t.id}
+                        onClick={() => { onSelectFoundation(t.id); onClose(); }}
+                        className="comic-btn flex w-full items-center justify-between rounded-xl bg-white p-3.5 text-left"
+                      >
+                        <div>
+                          <span className="font-mono text-xs font-bold" style={{ color: t.accentColor }}>{t.category}</span>
+                          <div className="font-display text-base font-bold text-[#0F172A]">{t.title}</div>
+                        </div>
+                        <ArrowRight className="h-4 w-4 text-[#0F172A]" />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div>
                 <h3 className="mb-2 font-comic text-xl text-[#0F172A]">Concept Glossary ({matchingGlossary.length})</h3>
