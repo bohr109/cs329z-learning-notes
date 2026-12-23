@@ -83,6 +83,10 @@ The lecture contrasts [reasoning without acting (slide 35)](https://web.stanford
 
 In the slides' Apple Remote question, reasoning alone gives an incorrect answer. The ReAct trace searches for the software the remote originally controlled, follows a search result to the right entry, and answers **keyboard function keys**. The [comparison slide (slide 37)](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=37) notes that hallucination is a serious issue for CoT and that ReAct can help mitigate it. The next slide introduces **self-consistency**: sample multiple CoT reasoning paths and aggregate their final answers. That can improve an answer without adding the external observations that distinguish ReAct.
 
+The tables on slide 37 also show a trade-off. ReAct scores higher than CoT on Fever (60.9 versus 56.3 accuracy) but slightly lower on HotpotQA (27.4 versus 29.4 exact match). In the slide's error analysis, hallucination accounts for 56% of CoT's failures and 0% of ReAct's, while reasoning errors account for 47% of ReAct's failures and 16% of CoT's. Another 23% of ReAct's failures come from searches that returned nothing useful. Among the prompting methods in the table, the best score on each dataset comes from combining ReAct with CoT self-consistency.
+
+**Practical extension:** These percentages are shares of failed examples, not overall error rates. The ReAct authors labeled 50 correct and 50 incorrect HotpotQA trajectories per method by hand ([Yao et al., PDF page 6](https://arxiv.org/pdf/2210.03629#page=6)).
+
 [When to decide the next action](../concepts/when-to-decide-the-next-action.md) compares ReAct's schedule (a new decision after every observation) with planning several actions before executing them, as Lecture 6's ReWOO and LLMCompiler do.
 
 #### Scripted illustration, no LLM call
