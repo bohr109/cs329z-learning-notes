@@ -4,7 +4,7 @@
 
 The recording title says "Lecture 16." This note follows the course slide numbering.
 
-**Reading time:** about 20 minutes. **Helpful first:** [Lecture 7: Agent Memory Architectures](07-agent-memory-architectures.md).
+**Reading time:** about 40 minutes. **Helpful first:** [Lecture 7: Agent Memory Architectures](07-agent-memory-architectures.md).
 
 The [overview on PDF page 3](https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=3) organizes the lecture into six parts: why proactive agents now, perceive, model, predict, act, and privacy and open questions. The lecture asks how an agent can use context to decide when to help and how we can evaluate that decision.
 

@@ -31,7 +31,7 @@ Start with a lecture to follow the course, or scan the concepts and field notes 
 - [Lecture 15: LLM-as-Judge & Evaluation Infrastructure](lectures/15-llm-as-judge-and-evaluation-infrastructure.md) (55 min) - verification and grader types, text/preference/action judges, position and length biases, AutoMetrics, human-grounded validation, pass@k versus pass^k, finite-sample estimates, and deployment-oriented reliability reporting.
 - [Lecture 17: Safety and Risks](lectures/17-safety-and-risks.md) (70 min) - threat modeling, agent accidents, injection and misuse, insider threats, collusion, adaptive attacks, architectural defenses, CaMeL, simulation, runtime monitoring, scalable oversight, evaluation gaps, and human agency.
 - [Lecture 18: Coding & Software Agents](lectures/18-coding-and-software-agents.md) (45 min) - terminal-based coding agents, program synthesis, HumanEval, InterCode, SWE-bench, SWE-agent's interface design, and newer benchmarks for terminal work, program construction, and bug discovery.
-- [Lecture 19: Proactive Agents](lectures/19-proactive-agents.md) (20 min) - mixed-initiative help, always-on observation, GUM and GUMBO, next-action prediction with NAPsack and LongNAP, intervention evaluation with ProactiveBench, ProAgentBench, and Coco, and privacy boundaries for local observers.
+- [Lecture 19: Proactive Agents](lectures/19-proactive-agents.md) (40 min) - mixed-initiative help, always-on observation, GUM and GUMBO, next-action prediction with NAPsack and LongNAP, intervention evaluation with ProactiveBench, ProAgentBench, and Coco, and privacy boundaries for local observers.
 
 ## Concepts
 
