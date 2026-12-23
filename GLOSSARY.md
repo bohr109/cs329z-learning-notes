@@ -268,7 +268,7 @@ While [INDEX.md](INDEX.md) is organized around questions, this glossary is organ
 - A prompt optimizer that works in three stages: it bootstraps candidate demonstrations from program traces that score well on the task metric, has a proposal model write candidate instructions grounded in program and data summaries, successful traces, and prompting tips, and then searches combinations of instructions and demonstration sets. A Bayesian surrogate model, updated as evaluation scores arrive, guides which combination to try next. The result is a prompt configuration; the task model's weights do not change.
 - *Course reference:* [Lecture 9: MIPROv2](lectures/09-optimization.md#miprov2-combine-instructions-with-demonstrations) | [Reflective prompt optimization](concepts/reflective-prompt-optimization.md#grounding-and-search-beliefs-in-miprov2)
 
-### GEPA (Genetic Pareto Prompt Evolution)
+### GEPA (Genetic-Pareto)
 - A reflective prompt optimizer that runs candidate prompts on sampled tasks, reads the execution feedback, and proposes revised prompts; it can also merge improvements from two candidates across a program's modules. Its Pareto-based selection keeps candidates with complementary task-level strengths rather than only the best overall scorer (*Pareto* here concerns performance across tasks, not a cost-versus-quality trade-off). As a context-optimization method, it changes prompts rather than the target model's weights.
 - *Course reference:* [Lecture 9: GEPA](lectures/09-optimization.md#gepa-evolve-candidates-using-execution-feedback) | [Reflective prompt optimization](concepts/reflective-prompt-optimization.md#propose-evaluate-and-select)
 

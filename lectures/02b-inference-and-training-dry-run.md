@@ -130,7 +130,7 @@ Thus, even with identical predicted probabilities, sampling can produce differen
 
 ### 2.4 Top-k, top-p, and temperature
 
-These settings adjust the candidate set or the sampling weights. For parameter definitions, see  [PDF page 18-22](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=18) and [Hugging Face: GenerationConfig](https://huggingface.co/docs/transformers/main_classes/text_generation#transformers.GenerationConfig) .
+These settings adjust the candidate set or the sampling weights. For parameter definitions, see [PDF pages 18-22](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=18) and [Hugging Face: GenerationConfig](https://huggingface.co/docs/transformers/main_classes/text_generation#transformers.GenerationConfig) .
 
 | Setting | Effect | Example |
 |---|---|---|

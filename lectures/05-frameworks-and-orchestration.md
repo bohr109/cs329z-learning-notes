@@ -163,7 +163,7 @@ The backup demo creates a prebuilt tool-using calendar agent with `create_agent`
 
 ### Recap: DSPy, LangGraph, and LangChain
 
-The [recap (PDF pages 77)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=77) contrasts the main abstractions of DSPy and LangGraph: DSPy emphasizes signatures, modules, and optimization against a metric; LangGraph emphasizes state, nodes, and edges. Both can compose model calls with program logic. Neither chooses the right control boundary or evaluation target for the builder.
+The [recap (PDF page 77)](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=77) contrasts the main abstractions of DSPy and LangGraph: DSPy emphasizes signatures, modules, and optimization against a metric; LangGraph emphasizes state, nodes, and edges. Both can compose model calls with program logic. Neither chooses the right control boundary or evaluation target for the builder.
 
 **Classroom Q&A: Should structured-output consistency decide between them?** Asked which framework to use for a large data-processing task needing consistent output, the lecturer says both support structured formats. He instead points to orchestration needs as a reason to consider LangGraph, and suggests putting DSPy calls inside graph nodes when prompt optimization is useful ([lecture video, 52:37](https://youtu.be/q0Q-Hy8TTps?t=3157)). This is advice about their different emphases, not a measured scaling comparison or a requirement to combine the libraries.
 

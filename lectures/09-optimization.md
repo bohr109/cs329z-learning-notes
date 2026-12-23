@@ -621,7 +621,7 @@ The Auto-Research loop on [PDF pages 112-113](https://web.stanford.edu/class/cs3
 
 The prompt excerpt on [PDF page 114](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=114) makes this operational: use a dedicated experiment branch, edit `train.py`, run training with output redirected to a log, read validation and memory measurements, record results, and retain improvements. A run that crashes needs diagnosis; missing metrics do not constitute an improvement. These are instructions shown in the slide, not commands this note asks readers or assistants to execute in their current checkout.
 
-The chart on [PDF page 115](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=115) shows 83 experiments with 15 retained improvements. Its vertical axis is validation bits per byte (BPB), where lower is better. The descending best-so-far line shows accepted progress; the discarded points show that many attempts did not improve it. These are results of the illustrated run, not a promised success rate for arbitrary repositories.
+The chart on [PDF page 115](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=115) is titled "Autoresearch Progress: 83 Experiments, 15 Kept Improvements." The 15 points marked as kept include the starting baseline, so 14 of them are changes that improved the score. Its vertical axis is validation bits per byte (BPB), where lower is better. The descending best-so-far line shows accepted progress; the discarded points show that many attempts did not improve it. These are results of the illustrated run, not a promised success rate for arbitrary repositories.
 
 ### Why the evaluation becomes the critical control
 
