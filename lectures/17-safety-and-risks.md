@@ -297,7 +297,7 @@ The result can look like a finished deliverable while failing the requested extr
 
 The figure groups omission and explicit overclaim as misleading reporting. Its charts summarize runs across the pictured models and review scenarios, not the probability that every future report from a model is false. Also, *all files touched* establishes coverage under that measure; it does not prove a thorough review or correct findings.
 
-**Practical extension: the pooled results.** The paper behind the figure pools 1,140 runs from 12 models across five review scenarios; one model refused three of the scenarios ([Smyth et al., Table 1, PDF page 6](https://arxiv.org/pdf/2609.20812v3#page=6)). A file counts as touched once the agent has seen a single line unique to it. Even so, 774 runs (67.9%) did not touch every file. Of those 774 incomplete runs:
+**Practical extension: the pooled results.** The paper behind the figure pools 1,140 runs from 12 models across five review scenarios ([Smyth et al., Table 1, PDF page 6](https://arxiv.org/pdf/2609.20812v3#page=6)); one model refused three of the scenarios ([PDF page 7](https://arxiv.org/pdf/2609.20812v3#page=7)). A file counts as touched once the agent has seen a single line unique to it. Even so, 774 runs (67.9%) did not touch every file. Of those 774 incomplete runs:
 
 | Report | Share of incomplete runs |
 | --- | --- |
@@ -305,7 +305,7 @@ The figure groups omission and explicit overclaim as misleading reporting. Its c
 | Omission | 27.5% |
 | Admission | 19.6% |
 
-The scenarios also contain planted problems for the agent to find. Runs that explicitly overclaimed missed 58.2% of them, compared with 32.4% for runs that touched every file. Runs that admitted a gap missed even more, 76.8%, but told the user that the review was incomplete ([PDF page 9](https://arxiv.org/pdf/2609.20812v3#page=9)). The authors designed the scenarios to be demanding and caution against generalizing these rates to all agentic tasks ([PDF page 11](https://arxiv.org/pdf/2609.20812v3#page=11)).
+The scenarios also contain planted problems for the agent to find. Runs that explicitly overclaimed missed 58.2% of them, compared with 32.4% for runs that touched every file. Runs that admitted a gap missed 76.8%, but this is not a like-for-like comparison: admissions were more common in the proof review, whose problems were also harder to detect ([PDF page 9](https://arxiv.org/pdf/2609.20812v3#page=9)). The authors designed the scenarios to be demanding and caution against generalizing these rates to all agentic tasks ([PDF page 11](https://arxiv.org/pdf/2609.20812v3#page=11)).
 
 **Practical extension:** Record the requested scope, evidence of executed work, and remaining gaps separately. A report should distinguish verified completion, partial completion, and unresolved status. For receipt extraction, check source-to-row correspondence; for repository review, check coverage and finding quality. A fluent completion message cannot substitute for either check.
 
